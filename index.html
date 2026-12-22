@@ -6476,6 +6476,188 @@ html body #barcelona-fm.fm-docked
 
         height: 41px;
     }
+}
+/* ======================================
+   ИМПЕРСКИЕ ПРЕСТОЛЫ
+   СЮЖЕТНЫЕ ГЛАВЫ
+====================================== */
+
+.chapter-card {
+    padding: 22px 18px !important;
+    text-align: center;
+}
+
+.chapter-card br {
+    display: none;
+}
+
+.chapter-number {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+    color: #bda576;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.chapter-title {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: normal;
+    line-height: 1.25;
+    color: #dfc58e;
+    margin: 10px 0 18px;
+}
+
+.chapter-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #c5a36a;
+    margin: 18px 0;
+    font-size: 13px;
+}
+
+.chapter-divider::before,
+.chapter-divider::after {
+    content: "";
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ab8a52
+    );
+}
+
+.chapter-divider::after {
+    transform: rotate(180deg);
+}
+
+.chapter-card p {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #eee3d0;
+    margin: 13px 0;
+}
+
+.chapter-card .chapter-gold {
+    color: #e0c58d;
+    font-style: italic;
+}
+
+.chapter-card .chapter-note {
+    font-size: 14px;
+    font-style: italic;
+    color: #c6b69b;
+    line-height: 1.4;
+}
+
+.chapter-task {
+    margin: 20px 0;
+    padding: 15px 12px;
+    border-top: 1px solid #927748;
+    border-bottom: 1px solid #927748;
+    background: #1d151329;
+}
+
+.chapter-task-title {
+    color: #d7bc82;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.chapter-question {
+    color: #dfc58e;
+    font-size: 19px;
+    font-style: italic;
+    margin: 20px 0 15px;
+}
+
+.chapter-choice {
+    margin: 9px 0;
+}
+
+.chapter-choice tw-link,
+.chapter-choice button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 10px;
+    margin: 0;
+    border: 1px solid #a68a59;
+    outline: 1px solid #a68a5960;
+    outline-offset: -4px;
+    background: linear-gradient(
+        #544033,
+        #392a22
+    );
+    color: #f0dfbd !important;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.chapter-choice tw-link:hover,
+.chapter-choice button:hover {
+    background: linear-gradient(
+        #745336,
+        #4d3423
+    );
+    color: #fff0c8 !important;
+}
+
+.chapter-choice tw-link:active,
+.chapter-choice button:active {
+    background: #84633c;
+}
+
+.chapter-choice button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.chapter-choice.joke tw-link {
+    font-style: italic;
+    color: #cbb794 !important;
+}
+
+.chapter-seal {
+    display: inline-block;
+    margin: 12px auto;
+    border: 3px double #b49561;
+    padding: 6px 12px;
+    transform: rotate(-3deg);
+    color: #ceb17c;
+    font: bold 12px Georgia, serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+
+    .chapter-card {
+        padding: 18px 13px !important;
+    }
+
+    .chapter-card p {
+        font-size: 16px;
+    }
+
+    .chapter-choice tw-link,
+    .chapter-choice button {
+        font-size: 15px;
+        padding: 12px 9px;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -15469,9 +15651,138 @@ if (!s.has_save) {
 
 })();
 
+/* ======================================
+   ГЛАВА I — ТАЙНА ПЕРЕПИСКИ
+====================================== */
 
+window.EmpireTelegramLesson = async function (
+    answer,
+    prefix,
+    player
+) {
 
+    const panel = document.getElementById(
+        "telegram-lesson-status"
+    );
 
+    if (!panel) return;
+
+    if (
+        window.Empire?.rehearsal ||
+        player === "Тест"
+    ) {
+
+        panel.textContent = "Учебный режим.";
+
+        return;
+    }
+
+    const match = /^Empire-(\d+)-$/.exec(prefix);
+
+    if (!match) {
+
+        panel.textContent =
+            "Не удалось определить номер партии.";
+
+        return;
+    }
+
+    panel.textContent = "Канцелярия проверяет сведения…";
+
+    try {
+
+        const db = await Empire.connect();
+
+        const { data, error } = await db.rpc(
+            "empire_lesson_telegram",
+            {
+                p_answer: Number(answer),
+                p_session: Number(match[1]),
+                p_character: player
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data?.success) {
+
+            throw new Error(
+                data?.message || "Ошибка проверки"
+            );
+        }
+
+        window.Empire?.relationsLive?.refresh();
+
+        if (!panel.isConnected) return;
+
+        panel.textContent =
+            data.delta === 0
+                ? "Отношения уже достигли предела."
+                : "Сведения внесены в личное дело.";
+
+    } catch (error) {
+
+        console.error(
+            "Урок переписки:",
+            error
+        );
+
+        if (!panel.isConnected) return;
+
+        panel.textContent =
+            error.message || "Нет связи с канцелярией.";
+
+        const retry = document.createElement("button");
+
+        retry.type = "button";
+        retry.textContent = "Повторить проверку";
+
+        retry.onclick = function () {
+
+            window.EmpireTelegramLesson(
+                answer,
+                prefix,
+                player
+            );
+        };
+
+        panel.appendChild(retry);
+    }
+};
+
+/* ======================================
+   ПЕРСОНАЛЬНАЯ СЮЖЕТНАЯ ПРЕССА
+   БАРСЕЛОНСКАЯ ИМПЕРИЯ
+====================================== */
+
+window.EmpireStoryNews = {
+
+    show: function (id, title, message) {
+
+        if (!window.Empire) return;
+
+        if (Empire.rehearsal) return;
+
+        const issue = {
+
+            id: "story-" + id,
+
+            title: title,
+
+            message: message,
+
+            rating_change: 0,
+
+            created_at: new Date().toISOString()
+
+        };
+
+        Empire.newsQueue.push(issue);
+
+        Empire.showNews();
+    }
+
+};
 
 
 </script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
@@ -15588,7 +15899,7 @@ if (!s.has_save) {
 (set: $authority to 0)
 (set: $resources to 3)
 (set: $hasAbility to true)
-(set: $abilityUsed to false)</tw-passagedata><tw-passagedata pid="6" name="Досье Валерия" tags="valera" position="925,625" size="100,100">(set: $player to &quot;Валерий&quot;)
+(set: $abilityUsed to false)</tw-passagedata><tw-passagedata pid="6" name="Досье Валерия" tags="valera" position="1050,625" size="100,100">(set: $player to &quot;Валерий&quot;)
 &lt;div class=&quot;intro-card dossier-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Личное дело&lt;/h1&gt;
 &lt;div class=&quot;dossier-instruction&quot;&gt;
@@ -15608,7 +15919,7 @@ if (!s.has_save) {
 (set: $authority to 4)
 (set: $resources to 7)
 (set: $hasAbility to true)
-(set: $abilityUsed to false)</tw-passagedata><tw-passagedata pid="7" name="Досье Марии" tags="maria" position="1050,625" size="100,100">(set: $player to &quot;Мария&quot;)
+(set: $abilityUsed to false)</tw-passagedata><tw-passagedata pid="7" name="Досье Марии" tags="maria" position="925,625" size="100,100">(set: $player to &quot;Мария&quot;)
 &lt;div class=&quot;intro-card dossier-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Личное дело&lt;/h1&gt;
 &lt;div class=&quot;dossier-instruction&quot;&gt;
@@ -15668,21 +15979,42 @@ if (!s.has_save) {
 (set: $authority to 10)
 (set: $resources to 10)
 (set: $hasAbility to false)
-(set: $abilityUsed to false)</tw-passagedata><tw-passagedata pid="10" name="Ася — Глава 1" tags="asya" position="425,750" size="100,100">(set: $agentInterface to true)
+(set: $abilityUsed to false)</tw-passagedata><tw-passagedata pid="10" name="Ася — Глава 1" tags="asya" position="425,750" size="100,100">{
+(set: $agentInterface to true)
 (set: $storyChapter to 1)
-(link: &quot;Испытать государственные полномочия&quot;)[
-
-(set: $statChange to (a: -1, 2, 1, 1, -2, 3))
-
-(display: &quot;Изменение характеристик&quot;)
-
-]</tw-passagedata><tw-passagedata pid="11" name="Артём — Глава 1" tags="artem" position="550,750" size="100,100">(set: $agentInterface to true)
-(set: $storyChapter to 1)</tw-passagedata><tw-passagedata pid="12" name="Алла — Глава 1" tags="alla" position="675,750" size="100,100">(set: $agentInterface to true)
-(set: $storyChapter to 1)</tw-passagedata><tw-passagedata pid="13" name="Мария — Глава 1" tags="maria" position="1050,750" size="100,100">(set: $agentInterface to true)
-(set: $storyChapter to 1)</tw-passagedata><tw-passagedata pid="14" name="Валерий — Глава 1" tags="valera" position="925,750" size="100,100">(set: $agentInterface to true)
-(set: $storyChapter to 1)</tw-passagedata><tw-passagedata pid="15" name="Роман — Глава 1" tags="roman" position="1175,750" size="100,100">(set: $agentInterface to true)
-(set: $storyChapter to 1)</tw-passagedata><tw-passagedata pid="16" name="Артемий — Глава 1" tags="imperator" position="800,750" size="100,100">(set: $agentInterface to true)
-(set: $storyChapter to 1)</tw-passagedata><tw-passagedata pid="17" name="Игровые данные" tags="startup" position="675,125" size="100,100">{
+(set: $chapterIntro to &quot;Ваша неприкосновенность по-прежнему гарантирована. Пока соответствующий указ не утратил силу.&quot;)
+(display: &quot;I — Адаптация&quot;)
+}</tw-passagedata><tw-passagedata pid="11" name="Артём — Глава 1" tags="artem" position="550,750" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 1)
+(set: $chapterIntro to &quot;В случае обнаружения противоречий в настоящей инструкции Вам надлежит незамедлительно изменить соответствующую реальность.&quot;)
+(display: &quot;I — Адаптация&quot;)
+}</tw-passagedata><tw-passagedata pid="12" name="Алла — Глава 1" tags="alla" position="675,750" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 1)
+(set: $chapterIntro to &quot;Обращаем Ваше внимание, что близкое знакомство с Министром правды не освобождает от прохождения аттестации.&quot;)
+(display: &quot;I — Адаптация&quot;)
+}</tw-passagedata><tw-passagedata pid="13" name="Мария — Глава 1" tags="maria" position="925,750" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 1)
+(set: $chapterIntro to &quot;Если Вам уже известно содержание настоящей инструкции, просим пока не распространять его среди остальных.&quot;)
+(display: &quot;I — Адаптация&quot;)
+}</tw-passagedata><tw-passagedata pid="14" name="Валерий — Глава 1" tags="valera" position="1050,750" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 1)
+(set: $chapterIntro to &quot;На время прохождения курса Вы освобождаетесь от обязанности переносить холодильники государственного значения.&quot;)
+(display: &quot;I — Адаптация&quot;)
+}</tw-passagedata><tw-passagedata pid="15" name="Роман — Глава 1" tags="roman" position="1175,750" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 1)
+(set: $chapterIntro to &quot;Просим Вас по возможности не обсуждать содержание секретных государственных документов в кровати на ночь.&quot;)
+(display: &quot;I — Адаптация&quot;)
+}</tw-passagedata><tw-passagedata pid="16" name="Артемий — Глава 1" tags="imperator" position="800,750" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 1)
+(set: $chapterIntro to &quot;Настоятельно рекомендуем ознакомиться с устройством государства, которое Вы создали. Хотя бы из любопытства.&quot;)
+(display: &quot;I — Адаптация&quot;)
+}</tw-passagedata><tw-passagedata pid="17" name="Игровые данные" tags="startup" position="675,125" size="100,100">{
 (set: $imperialRating to 50)
 (set: $evidence to (a:))
 
@@ -16328,7 +16660,39 @@ window.EmpireBackup.save(
 &lt;div class=&quot;press-archive-label&quot;&gt;
 АРХИВ ГОСУДАРСТВЕННОЙ ПРЕССЫ
 &lt;/div&gt;
+(if: $pressLessonRead is true)[
 
+&lt;details class=&quot;press-issue&quot;&gt;
+
+&lt;summary&gt;
+
+&lt;div class=&quot;press-issue-top&quot;&gt;
+
+&lt;span class=&quot;press-issue-number&quot;&gt;
+СПЕЦВЫПУСК № 01
+&lt;/span&gt;
+
+&lt;span class=&quot;press-issue-date&quot;&gt;
+ГЛАВА I
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;press-issue-title&quot;&gt;
+(print: $pressLessonTitle)
+&lt;/div&gt;
+
+&lt;span class=&quot;press-issue-toggle&quot;&gt;&lt;/span&gt;
+
+&lt;/summary&gt;
+
+&lt;div class=&quot;press-issue-text&quot;&gt;
+(verbatim-print: $pressLessonText)
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+]
 &lt;div id=&quot;empire-news-archive&quot;&gt;
 Загрузка выпусков…
 &lt;/div&gt;
@@ -16859,6 +17223,710 @@ window.EmpireStats.show($statDelta);
 &lt;/script&gt;
 
 (set: $statChange to (a: 0,0,0,0,0,0))
+}</tw-passagedata><tw-passagedata pid="34" name="I — Адаптация" tags="" position="425,875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ГЛАВА I
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Научитесь жить в новом мире
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Ещё вчера вы жили в демократической стране, имели право голоса и могли открыто выражать недовольство действующей властью.
+&lt;/p&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня действующая власть — Вы.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня у вас есть работа.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+Поздравляем.
+&lt;/p&gt;
+
+&lt;p&gt;
+В связи со сменой политического режима вам предстоит пройти краткий курс государственной адаптации.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+(print: $chapterIntro)
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is not &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Отказ от обучения является добровольным.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как и последующая отставка.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+(link: &quot;Быть по сему&quot;)[
+(go-to: &quot;I — Радио&quot;)
+]
+
+](else:)[
+
+(link: &quot;Приступить к обучению&quot;)[
+(go-to: &quot;I — Радио&quot;)
+]
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="35" name="I — Радио" tags="" position="550,875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+УРОК № 1
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Право на информацию
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В Барселонской Империи каждый гражданин имеет право на получение достоверной информации.
+&lt;/p&gt;
+
+&lt;p&gt;
+А Министерство правды — на определение того, какая информация является достоверной.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Громкость правды вы можете регулировать самостоятельно.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Служебное задание № 1
+&lt;/div&gt;
+
+&lt;p&gt;
+Включите радиоприёмник над вашим делом.
+&lt;/p&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Найдите волну государственной пропаганды и прослушайте передачу о себе любимом.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Найдите волну государственной пропаганды и прослушайте передачу об Артемии I Великом.
+&lt;/p&gt;
+
+]
+
+(if: $player is &quot;Артём&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Если в ходе прослушивания Вы обнаружите недостоверные сведения, просим Вас вспомнить, кто их утвердил.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Рекомендуем не выключать радио до конца игры, чтобы не пропустить экстренные обращения и государственные объявления.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+О чём была передача?
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;О необходимости предоставить Императору ещё больше власти.&quot;)[
+(set: $radioAnswer to 1)
+(display: &quot;I — Решение радио&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;О человеке, за которым должен следовать народ.&quot;)[
+(set: $radioAnswer to 2)
+(display: &quot;I — Решение радио&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Меня больше заинтересовало то, о чём умолчали.&quot;)[
+(set: $radioAnswer to 3)
+(display: &quot;I — Решение радио&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Я всё понял. Но предпочту этого не комментировать.&quot;)[
+(set: $radioAnswer to 4)
+(display: &quot;I — Решение радио&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;О величайшем правителе в истории Барселоны.&quot;)[
+(set: $radioAnswer to 5)
+(display: &quot;I — Решение радио&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;А сколько бюджетных денег на это потратили?&quot;)[
+(set: $radioAnswer to 6)
+(display: &quot;I — Решение радио&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot;&gt;
+(link: &quot;А мне понравилась песня.&quot;)[
+(set: $radioAnswer to 7)
+(display: &quot;I — Решение радио&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="36" name="I — Решение радио" tags="" position="675,875" size="100,100">{
+(if: $radioLessonDone is not true)[
+
+(set: $radioLessonDone to true)
+
+(set: _amount to 1)
+
+(if: $player is &quot;Артемий&quot;)[
+(set: _amount to -1)
+]
+
+(set: _chosen to $radioAnswer)
+
+(if: $player is not &quot;Артемий&quot; and $radioAnswer &lt; 7)[
+
+(set: _stats to (a:
+$power,
+$influence,
+$awareness,
+$cunning,
+$authority,
+$resources
+))
+
+(if: (_stats&#39;s (_chosen)) &gt;= 10)[
+
+(set: _found to false)
+
+(for: each _i, ...(range: 1,6))[
+
+(if: _found is false and (_stats&#39;s (_i)) &lt; 10)[
+
+(set: _chosen to _i)
+(set: _found to true)
+
+]
+
+]
+
+]
+
+]
+
+(set: $statChange to (a:0,0,0,0,0,0))
+
+(if: $radioAnswer is 7)[
+
+(if: $player is &quot;Артемий&quot;)[
+
+(set: $statChange to (a:0,0,-2,0,0,0))
+
+](else:)[
+
+(set: $statChange to (a:0,0,-1,0,0,0))
+
+]
+
+](else:)[
+
+(set: $statChange&#39;s (_chosen) to _amount)
+
+]
+
+(display: &quot;Изменение характеристик&quot;)
+
+]
+
+(go-to: &quot;I — Аттестация&quot;)
+}</tw-passagedata><tw-passagedata pid="37" name="I — Аттестация" tags="" position="800,875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+РЕЗУЛЬТАТЫ АТТЕСТАЦИИ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+(if: $radioAnswer is 7)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Ваше Императорское Величество!
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы не смогли найти государственную пропаганду в государстве, в котором лично её утвердили.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Тайная канцелярия воздержится от дальнейших комментариев.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Ваше Императорское Величество!
+&lt;/div&gt;
+
+&lt;p&gt;
+Пока Вы слушали радио, государство некоторое время функционировало без Вашего участия.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+К сожалению, вполне успешно.
+&lt;/p&gt;
+
+&lt;p&gt;
+Напоминаем, что глава государства должен принимать решения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Иначе решения начинают принимать за него.
+&lt;/p&gt;
+
+]
+
+](else-if: $radioAnswer is 7)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Возникли некоторые вопросы
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы прослушали музыкальную передачу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Музыкальная передача не является государственной пропагандой.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Во всяком случае, пока.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Заключение комиссии
+&lt;/div&gt;
+
+&lt;p&gt;
+Ваше мнение о собственной деятельности признано исключительно объективным.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+По заключению Вашего же министерства.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Заключение комиссии
+&lt;/div&gt;
+
+&lt;p&gt;
+Комиссия единогласно пришла к выводу, что вы обладаете определёнными способностями.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Какими именно — можете ознакомиться самостоятельно.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Откройте вкладку &lt;strong&gt;«Личность»&lt;/strong&gt; в нижней части экрана.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Ваши решения влияют на характеристики и отношения с окружающими. Даже самые безобидные.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(if: $radioAnswer is 7)[
+
+(link: &quot;Зато песня хорошая&quot;)[
+(go-to: &quot;I — Телеграф&quot;)
+]
+
+](else-if: $player is &quot;Артемий&quot;)[
+
+(link: &quot;Впредь буду осмотрительнее&quot;)[
+(go-to: &quot;I — Телеграф&quot;)
+]
+
+](else:)[
+
+(link: &quot;Продолжить обучение&quot;)[
+(go-to: &quot;I — Телеграф&quot;)
+]
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="38" name="I — Телеграф" tags="" position="925,875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+УРОК № 2
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Тайна переписки
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Каждый гражданин Империи имеет право на тайну личной переписки.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Тайная канцелярия тоже.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Служебное задание № 2
+&lt;/div&gt;
+
+&lt;p&gt;
+Откройте вкладку &lt;strong&gt;«Почта»&lt;/strong&gt; и отправьте телеграмму любому представителю двора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Удачно подобранные слова способны укрепить дружбу. Неудачно подобранные — стать уликой.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Просим Вас не пользоваться служебным положением для ознакомления с чужой перепиской.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Хотя бы во время обучения.
+&lt;/p&gt;
+
+]
+
+(if: $player is &quot;Алла&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Да, Министру правды тоже можно.
+&lt;/p&gt;
+
+]
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Напоминаем, что сообщение, написанное заглавными буквами, не приобретает юридическую силу указа.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Ну, признавайтесь.&lt;br&gt;
+Что вы отправили?
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Любовное письмо&quot;)[
+(set: $telegramAnswer to 1)
+(go-to: &quot;I — Тайна переписки&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Тайный шифр&quot;)[
+(set: $telegramAnswer to 2)
+(go-to: &quot;I — Тайна переписки&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Угрожающее послание&quot;)[
+(set: $telegramAnswer to 3)
+(go-to: &quot;I — Тайна переписки&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot;&gt;
+(link: &quot;Товарищ майор, ну сами прочитайте.&quot;)[
+(set: $telegramAnswer to 4)
+(go-to: &quot;I — Тайна переписки&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="39" name="I — Тайна переписки" tags="" position="1050,875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-seal&quot;&gt;
+Перлюстрировано
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Возникли некоторые обстоятельства
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $telegramAnswer is 1)[
+
+&lt;p&gt;
+Ваше любовное письмо было признано исключительно трогательным.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Двое сотрудников канцелярии прослезились.
+&lt;/p&gt;
+
+]
+
+(if: $telegramAnswer is 2)[
+
+&lt;p&gt;
+На расшифровку вашего сообщения потребовалось четырнадцать секунд.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Двенадцать из них сотрудник искал очки.
+&lt;/p&gt;
+
+]
+
+(if: $telegramAnswer is 3)[
+
+&lt;p&gt;
+Ваше сообщение было приобщено к материалам уголовного дела.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+К какому именно — пока решается.
+&lt;/p&gt;
+
+]
+
+(if: $telegramAnswer is 4)[
+
+&lt;p&gt;
+Прочитал.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+С уважением, товарищ майор.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Виктория с удивлением обнаружила, что Вы способны общаться с людьми без издания соответствующего указа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, в Вас ещё осталось что-то человеческое.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Виктория узнала, что Вы располагаете свободным временем для личной переписки.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+А на её сообщение вчера так и не ответили.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+Виктория узнала, что Министерство пропаганды располагает исправным телеграфом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Следовательно, все предыдущие сообщения Вы игнорировали сознательно.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Виктории стало известно, что Вы воспользовались услугами государственного телеграфа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+А написать ей всё это время было некогда?
+&lt;/p&gt;
+
+]
+
+&lt;div id=&quot;telegram-lesson-status&quot;
+class=&quot;chapter-note chapter-choice&quot;&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireTelegramLesson(
+    $telegramAnswer,
+    $sessionPrefix,
+    $player
+);
+&lt;/script&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Даже обычная переписка может иметь последствия.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Изменения взаимоотношений можно посмотреть во вкладке «Личность».
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Кажется, я начинаю понимать&quot;)[
+(go-to: &quot;I — Пресса&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="40" name="I — Пресса" tags="" position="1175,875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+УРОК № 3
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Свобода печати
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В Барселонской Империи отсутствует цензура.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Просто некоторые события не происходят.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Служебное задание № 3
+&lt;/div&gt;
+
+&lt;p&gt;
+Ознакомьтесь со свежим выпуском государственной газеты.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Пропущенные выпуски можно найти во вкладке «Рейтинг».
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Некоторые публикации способны изменить общественное мнение и повлиять на судьбу Империи.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+А некоторые лучше читать между строк.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $pressLessonRead is not true)[
+
+(set: $pressLessonTitle to &quot;Тайна переписки остаётся неприкосновенной&quot;)
+
+(set: $pressLessonText to &quot;Министерство правды опровергло слухи о незаконном чтении личной переписки граждан.
+
+Все поступившие сегодня телеграммы были тщательно изучены и не содержат доказательств нарушения тайны переписки.
+
+Отдельную благодарность сотрудники выражают автору любовного послания.
+
+Между тем из архива Тайной канцелярии исчез экземпляр служебного документа № 17.
+
+Граждан просят сохранять спокойствие.
+
+Указанного документа никогда не существовало.&quot;)
+
+(set: $pressLessonRead to true)
+
+&lt;script&gt;
+window.EmpireStoryNews.show(
+    &quot;lesson-01&quot;,
+    $pressLessonTitle,
+    $pressLessonText
+);
+&lt;/script&gt;
+
+]
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
