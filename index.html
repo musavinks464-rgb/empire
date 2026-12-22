@@ -17527,7 +17527,3614 @@ window.EmpireDesk = (() => {
     inspect();
 
 })();
-</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
+/* ======================================
+   УЛИКА № 1
+   НЕВИДИМЫЕ ЧЕРНИЛА
+====================================== */
+
+(() => {
+
+    if (window.EmpireInkPuzzle) return;
+
+    window.EmpireInkPuzzle = true;
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+
+    /* ОФОРМЛЕНИЕ */
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+
+    .ink-stage {
+        position: relative;
+        width: 100%;
+        height: min(52dvh, 430px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        isolation: isolate;
+        touch-action: none;
+        user-select: none;
+    }
+
+    .ink-document {
+        position: relative;
+        width: 88%;
+        height: 94%;
+        box-sizing: border-box;
+        padding: 8% 7%;
+
+        background:
+            radial-gradient(
+                ellipse at center,
+                #fff0cf 0%,
+                #efdbaf 70%,
+                #d0ae76 100%
+            );
+
+        border: 1px solid #b89662;
+
+        box-shadow:
+            inset 0 0 26px #8f5b2944,
+            0 12px 25px #0008;
+
+        transform: rotate(-2deg);
+        animation: inkExtract .65s ease;
+        overflow: hidden;
+    }
+
+    .ink-document::before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px solid #ae875755;
+        pointer-events: none;
+    }
+
+    .ink-document::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background:
+            linear-gradient(
+                90deg,
+                transparent 49%,
+                #89663820 50%,
+                #fff3d530 51%,
+                transparent 52%
+            ),
+            linear-gradient(
+                transparent 49%,
+                #89663820 50%,
+                #fff3d530 51%,
+                transparent 52%
+            );
+
+        pointer-events: none;
+    }
+
+    .ink-crown {
+        text-align: center;
+        color: #94703f;
+        font-size: 25px;
+        margin-bottom: 5%;
+        opacity: .65;
+    }
+
+    .ink-writing {
+        position: relative;
+        height: 78%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: 5px;
+        text-align: left;
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: clamp(13px, 3.8vw, 18px);
+        line-height: 1.35;
+        color: #412c24;
+        z-index: 2;
+    }
+
+    .ink-line {
+        opacity: 0;
+        transition: opacity .55s ease;
+    }
+
+    .ink-line.discovered {
+        opacity: 1;
+    }
+
+    .ink-heading {
+        font-family: Georgia, serif;
+        font-style: normal;
+        text-align: center;
+        font-size: .73em;
+        letter-spacing: 1.5px;
+        color: #7d332c;
+        font-weight: bold;
+    }
+
+    .ink-signature {
+        text-align: right;
+        padding-right: 10%;
+    }
+
+    .ink-lamp {
+        position: absolute;
+        width: 27% !important;
+        height: auto !important;
+        max-height: 40% !important;
+
+        object-fit: contain;
+        z-index: 6;
+
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+
+        filter:
+            drop-shadow(4px 8px 6px #0009);
+
+        transform: translate(-50%, -50%);
+        transition: filter .2s ease;
+
+        animation: inkLampAppear .6s ease;
+    }
+
+    .ink-lamp:active {
+        cursor: grabbing;
+        filter:
+            drop-shadow(8px 14px 9px #000a)
+            brightness(1.1);
+    }
+
+    .ink-light {
+        position: absolute;
+        width: 35%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        z-index: 4;
+
+        background:
+            radial-gradient(
+                circle,
+                #fff7c599 0%,
+                #ffd47770 30%,
+                #ffb13b32 56%,
+                transparent 73%
+            );
+
+        mix-blend-mode: screen;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: opacity .4s ease;
+    }
+
+    .ink-stamp {
+        position: absolute;
+        right: 7%;
+        bottom: 5%;
+
+        border: 3px double #8e2929;
+        color: #8e2929;
+
+        font-family: Georgia, serif;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+        letter-spacing: 1px;
+
+        padding: 5px 8px;
+
+        transform: rotate(-9deg);
+        opacity: .85;
+        z-index: 5;
+
+        animation: inkStamp .35s ease;
+    }
+
+    @keyframes inkExtract {
+
+        from {
+            opacity: 0;
+            transform:
+                translateY(20%)
+                rotate(-6deg)
+                scale(.85);
+        }
+
+        to {
+            opacity: 1;
+            transform:
+                translateY(0)
+                rotate(-2deg)
+                scale(1);
+        }
+    }
+
+    @keyframes inkLampAppear {
+
+        from {
+            opacity: 0;
+            transform:
+                translate(-100%, 10%);
+        }
+
+        to {
+            opacity: 1;
+            transform:
+                translate(-50%, -50%);
+        }
+    }
+
+    @keyframes inkStamp {
+
+        from {
+            opacity: 0;
+            transform: scale(2) rotate(-15deg);
+        }
+
+        to {
+            opacity: .85;
+            transform: scale(1) rotate(-9deg);
+        }
+    }
+
+    @media (max-height: 650px) {
+
+        .ink-writing {
+            font-size: 12px;
+            line-height: 1.2;
+        }
+
+        .ink-crown {
+            font-size: 18px;
+            margin-bottom: 2%;
+        }
+
+        .ink-document {
+            padding: 5% 7%;
+        }
+    }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    /* ОТКРЫТИЕ КОНВЕРТА */
+
+    document.addEventListener(
+        "empire:paper",
+        event => {
+
+            const { id, opened } = event.detail;
+
+            if (id !== 1 || !opened) return;
+
+            const paper = event.target;
+
+            if (paper.dataset.inkStarted) return;
+
+            paper.dataset.inkStarted = "true";
+
+            setTimeout(() => {
+
+                if (paper.isConnected) {
+
+                    startPuzzle(paper);
+                }
+
+            }, 450);
+        }
+    );
+
+
+    /* СОЗДАНИЕ ГОЛОВОЛОМКИ */
+
+    function startPuzzle(paper) {
+
+        paper.style.height = "auto";
+        paper.style.cursor = "default";
+        paper.style.perspective = "none";
+
+        paper.removeAttribute("role");
+        paper.removeAttribute("tabindex");
+
+        const stage = document.createElement("div");
+
+        stage.className = "ink-stage";
+
+        stage.innerHTML = `
+
+            <div class="ink-document">
+
+                <div class="ink-crown">
+                    ♛
+                </div>
+
+                <div class="ink-writing">
+
+                    <div class="ink-line ink-heading">
+                        ЛИЧНО. БЕЗ РЕГИСТРАЦИИ.
+                    </div>
+
+                    <div class="ink-line">
+                        Роман,
+                    </div>
+
+                    <div class="ink-line">
+                        Я знаю, что ты получил приказ
+                        установить за мной наблюдение.
+                    </div>
+
+                    <div class="ink-line">
+                        Спасибо, что предупредил.
+                    </div>
+
+                    <div class="ink-line">
+                        В следующий раз хотя бы пришли
+                        человека, которого я не знаю лично.
+                    </div>
+
+                    <div class="ink-line ink-signature">
+                        Целую. В.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="ink-light"></div>
+
+            <img
+                class="ink-lamp"
+                src="${base}lamp.png"
+                alt="Настольная лампа"
+                draggable="false"
+                tabindex="0"
+            >
+
+        `;
+
+        paper.replaceChildren(stage);
+
+        const lamp = stage.querySelector(
+            ".ink-lamp"
+        );
+
+        const light = stage.querySelector(
+            ".ink-light"
+        );
+
+        const sheet = stage.querySelector(
+            ".ink-document"
+        );
+
+        const lines = Array.from(
+            stage.querySelectorAll(".ink-line")
+        );
+
+        const panel = paper.closest(
+            ".inventory-examine-inner"
+        );
+
+        const title = panel?.querySelector(
+            ".inventory-examine-title"
+        );
+
+        let dragging = false;
+        let solved = false;
+
+        let offsetX = 0;
+        let offsetY = 0;
+
+        let x = 0.12;
+        let y = 0.79;
+
+        let activePointer = null;
+
+
+        /* ПОЛОЖЕНИЕ ЛАМПЫ */
+
+        function positionLamp() {
+
+            lamp.style.left = x * 100 + "%";
+            lamp.style.top = y * 100 + "%";
+
+            light.style.left =
+                (x + .095) * 100 + "%";
+
+            light.style.top =
+                (y - .045) * 100 + "%";
+        }
+
+        positionLamp();
+
+
+        /* ПРОЯВЛЕНИЕ ЧЕРНИЛ */
+
+        function discover() {
+
+            if (solved) return;
+
+            const glow =
+                light.getBoundingClientRect();
+
+            const centerX =
+                glow.left + glow.width / 2;
+
+            const centerY =
+                glow.top + glow.height / 2;
+
+            const radius =
+                glow.width * .33;
+
+            for (const line of lines) {
+
+                if (
+                    line.classList.contains(
+                        "discovered"
+                    )
+                ) continue;
+
+                const rect =
+                    line.getBoundingClientRect();
+
+                const targetY =
+                    rect.top + rect.height / 2;
+
+                const targetX = Math.max(
+                    rect.left,
+                    Math.min(centerX, rect.right)
+                );
+
+                const distance = Math.hypot(
+                    centerX - targetX,
+                    centerY - targetY
+                );
+
+                if (distance <= radius) {
+
+                    line.classList.add(
+                        "discovered"
+                    );
+                }
+            }
+
+            const complete = lines.every(
+                line => line.classList.contains(
+                    "discovered"
+                )
+            );
+
+            if (complete) {
+
+                solved = true;
+
+                setTimeout(finishPuzzle, 700);
+            }
+        }
+
+
+        /* ПЕРЕМЕЩЕНИЕ */
+
+        function moveLamp(clientX, clientY) {
+
+            const rect =
+                stage.getBoundingClientRect();
+
+            x = Math.max(
+                .03,
+                Math.min(
+                    .92,
+                    (
+                        clientX -
+                        rect.left -
+                        offsetX
+                    ) / rect.width
+                )
+            );
+
+            y = Math.max(
+                .08,
+                Math.min(
+                    .96,
+                    (
+                        clientY -
+                        rect.top -
+                        offsetY
+                    ) / rect.height
+                )
+            );
+
+            positionLamp();
+            discover();
+        }
+
+
+        /* НАЖАТИЕ */
+
+        lamp.addEventListener(
+            "pointerdown",
+            event => {
+
+                if (solved || dragging) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                dragging = true;
+
+                activePointer = event.pointerId;
+
+                const rect =
+                    stage.getBoundingClientRect();
+
+                offsetX =
+                    event.clientX -
+                    (rect.left + x * rect.width);
+
+                offsetY =
+                    event.clientY -
+                    (rect.top + y * rect.height);
+
+                lamp.setPointerCapture(
+                    event.pointerId
+                );
+
+                light.style.opacity = "1";
+
+                discover();
+            }
+        );
+
+
+        /* ДВИЖЕНИЕ МЫШКОЙ ИЛИ ПАЛЬЦЕМ */
+
+        lamp.addEventListener(
+            "pointermove",
+            event => {
+
+                if (
+                    !dragging ||
+                    solved ||
+                    event.pointerId !== activePointer
+                ) return;
+
+                event.preventDefault();
+
+                moveLamp(
+                    event.clientX,
+                    event.clientY
+                );
+            }
+        );
+
+
+        /* ОТПУСКАЕМ ЛАМПУ */
+
+        function release(event) {
+
+            if (
+                event.pointerId !== activePointer
+            ) return;
+
+            dragging = false;
+            activePointer = null;
+        }
+
+        lamp.addEventListener(
+            "pointerup",
+            release
+        );
+
+        lamp.addEventListener(
+            "pointercancel",
+            release
+        );
+
+        lamp.addEventListener(
+            "lostpointercapture",
+            release
+        );
+
+
+        /* УПРАВЛЕНИЕ С КЛАВИАТУРЫ */
+
+        lamp.addEventListener(
+            "keydown",
+            event => {
+
+                if (solved) return;
+
+                const moves = {
+
+                    ArrowLeft: [-.06, 0],
+                    ArrowRight: [.06, 0],
+                    ArrowUp: [0, -.06],
+                    ArrowDown: [0, .06]
+
+                };
+
+                const move = moves[event.key];
+
+                if (!move) return;
+
+                event.preventDefault();
+
+                x = Math.max(
+                    .03,
+                    Math.min(.92, x + move[0])
+                );
+
+                y = Math.max(
+                    .08,
+                    Math.min(.96, y + move[1])
+                );
+
+                positionLamp();
+                discover();
+            }
+        );
+
+
+        /* ДОКУМЕНТ РАСШИФРОВАН */
+
+        function finishPuzzle() {
+
+            if (!paper.isConnected) return;
+
+            lamp.style.transition =
+                "opacity .7s ease";
+
+            lamp.style.opacity = "0";
+            lamp.style.pointerEvents = "none";
+
+            light.style.opacity = "0";
+
+            if (title) {
+
+                title.innerHTML = `
+
+                    <div style="
+                        color:#e7c283;
+                        font-size:18px;
+                        letter-spacing:2px;
+                        line-height:1.5;
+                    ">
+
+                        ОБНАРУЖЕНЫ
+                        КОМПРОМЕТИРУЮЩИЕ
+                        МАТЕРИАЛЫ
+
+                    </div>
+
+                    <div style="
+                        color:#f1dfbf;
+                        font-size:16px;
+                        margin-top:8px;
+                        font-style:italic;
+                    ">
+
+                        Роман Верноподданный
+
+                    </div>
+
+                `;
+            }
+
+            const stamp =
+                document.createElement("div");
+
+            stamp.className = "ink-stamp";
+
+            stamp.textContent = "СЕКРЕТНО";
+
+            sheet.appendChild(stamp);
+
+            try {
+
+                window.EmpireSound?.seal();
+
+            } catch (error) {}
+
+            paper.dataset.solved = "true";
+
+            paper.dispatchEvent(
+
+                new CustomEvent(
+                    "empire:evidence-solved",
+                    {
+                        bubbles: true,
+
+                        detail: {
+
+                            id: 1,
+                            character: "Роман",
+                            type: "evidence"
+
+                        }
+                    }
+                )
+            );
+        }
+    }
+
+})();
+/* ======================================
+   УЛИКА № 2
+   СЛЕДЫ НА БУМАГЕ
+   КАРАНДАШ
+====================================== */
+
+(() => {
+
+    if (window.EmpirePencilPuzzle) return;
+
+    window.EmpirePencilPuzzle = true;
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+
+    /* ОФОРМЛЕНИЕ */
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+
+    .pencil-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 526 / 365;
+        isolation: isolate;
+        touch-action: none;
+        user-select: none;
+        overflow: visible;
+    }
+
+    .pencil-stage .pencil-paper {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: fill !important;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+    }
+
+    .pencil-stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: crosshair;
+        z-index: 2;
+    }
+
+    .pencil-stage .archive-pencil {
+        position: absolute;
+        width: 39% !important;
+        height: auto !important;
+        max-width: none !important;
+        object-fit: contain !important;
+
+        z-index: 5;
+
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-drag: none;
+
+        transform: translate(-12%, -94%);
+
+        filter:
+            drop-shadow(3px 5px 3px #16090080);
+
+        transition:
+            filter .2s ease,
+            opacity .4s ease;
+
+        animation: archivePencilAppear .5s ease;
+    }
+
+    .pencil-stage .archive-pencil.writing {
+        cursor: grabbing;
+
+        filter:
+            drop-shadow(1px 2px 2px #16090070);
+    }
+
+    .pencil-stage .archive-pencil.finished {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .pencil-result {
+        color: #e6ca94;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        letter-spacing: 1.5px;
+        line-height: 1.4;
+    }
+
+    .pencil-person {
+        color: #f0dfc0;
+        font-family: Georgia, serif;
+        font-size: 16px;
+        font-style: italic;
+        margin-top: 8px;
+    }
+
+    @keyframes archivePencilAppear {
+
+        from {
+            opacity: 0;
+            transform:
+                translate(15%, -70%)
+                rotate(12deg);
+        }
+
+        to {
+            opacity: 1;
+            transform:
+                translate(-12%, -94%)
+                rotate(0deg);
+        }
+    }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    /* ОЖИДАНИЕ ОТКРЫТИЯ ЗАПИСКИ */
+
+    document.addEventListener(
+        "empire:paper",
+        event => {
+
+            const { id, opened } = event.detail;
+
+            if (id !== 2 || !opened) return;
+
+            const paper = event.target;
+
+            if (paper.dataset.pencilStarted) return;
+
+            paper.dataset.pencilStarted = "true";
+
+            startPuzzle(paper);
+        }
+    );
+
+
+    /* СОЗДАНИЕ ГОЛОВОЛОМКИ */
+
+    function startPuzzle(paper) {
+
+        paper.style.height = "auto";
+        paper.style.cursor = "default";
+        paper.style.perspective = "none";
+
+        paper.removeAttribute("role");
+        paper.removeAttribute("tabindex");
+
+        const stage = document.createElement("div");
+
+        stage.className = "pencil-stage";
+
+        stage.innerHTML = `
+
+            <img
+                class="pencil-paper"
+                src="${base}evidence2-open.png"
+                draggable="false"
+                alt="Зелёная записка"
+            >
+
+            <canvas
+                width="1052"
+                height="730"
+                tabindex="0"
+                aria-label="Заштриховать записку"
+            ></canvas>
+
+            <img
+                class="archive-pencil"
+                src="${base}pencil.png"
+                draggable="false"
+                alt="Карандаш"
+            >
+
+        `;
+
+        paper.replaceChildren(stage);
+
+        const canvas = stage.querySelector("canvas");
+
+        const pencil = stage.querySelector(
+            ".archive-pencil"
+        );
+
+        const ctx = canvas.getContext("2d");
+
+        const panel = paper.closest(
+            ".inventory-examine-inner"
+        );
+
+        const title = panel?.querySelector(
+            ".inventory-examine-title"
+        );
+
+
+        /* РАЗМЕРЫ БУМАГИ */
+
+        const W = 526;
+        const H = 365;
+
+        ctx.scale(2, 2);
+
+
+        /* СЕКРЕТНЫЙ ТЕКСТ */
+
+        const lines = [
+
+            {
+                text: "Итоги выборов утвердил.",
+                x: 82,
+                y: 115
+            },
+
+            {
+                text: "В пятницу — в печать.",
+                x: 82,
+                y: 164
+            },
+
+            {
+                text: "Голосование в воскресенье.",
+                x: 82,
+                y: 238
+            },
+
+            {
+                text: "А. Двапутин",
+                x: 245,
+                y: 287
+            }
+
+        ];
+
+
+        /* СКРЫТЫЙ СЛОЙ С НАДПИСЯМИ */
+
+        const secret = document.createElement(
+            "canvas"
+        );
+
+        secret.width = 1052;
+        secret.height = 730;
+
+        const secretCtx = secret.getContext("2d");
+
+        secretCtx.scale(2, 2);
+
+        secretCtx.font = "italic 25px Georgia";
+        secretCtx.fillStyle = "#282a23";
+
+        for (const line of lines) {
+
+            const maxWidth = 440 - line.x;
+
+            line.width = Math.min(
+                secretCtx.measureText(
+                    line.text
+                ).width,
+                maxWidth
+            );
+
+            secretCtx.fillText(
+                line.text,
+                line.x,
+                line.y,
+                maxWidth
+            );
+        }
+
+
+        /* СЛОЙ ГРАФИТОВЫХ СЛЕДОВ */
+
+        const graphite = document.createElement(
+            "canvas"
+        );
+
+        graphite.width = 1052;
+        graphite.height = 730;
+
+        const graphiteCtx =
+            graphite.getContext("2d");
+
+        graphiteCtx.scale(2, 2);
+
+
+        /* СЛОЙ ПРОЯВЛЕНИЯ */
+
+        const mask = document.createElement(
+            "canvas"
+        );
+
+        mask.width = 1052;
+        mask.height = 730;
+
+        const maskCtx = mask.getContext("2d");
+
+        maskCtx.scale(2, 2);
+
+
+        const revealed = document.createElement(
+            "canvas"
+        );
+
+        revealed.width = 1052;
+        revealed.height = 730;
+
+        const revealCtx =
+            revealed.getContext("2d");
+
+
+        /* КОНТРОЛЬНАЯ СЕТКА */
+
+        const points = [];
+
+        for (const line of lines) {
+
+            for (
+                let x = line.x;
+                x <= line.x + line.width;
+                x += 16
+            ) {
+
+                points.push({
+
+                    x,
+                    y: line.y - 9,
+                    found: false
+
+                });
+            }
+        }
+
+
+        let drawing = false;
+        let solved = false;
+
+        let pointer = null;
+
+        let lastX = null;
+        let lastY = null;
+
+        let pencilX = 337;
+        let pencilY = 305;
+
+        let offsetX = 0;
+        let offsetY = 0;
+
+
+        /* НАЧАЛЬНОЕ ПОЛОЖЕНИЕ */
+
+        function positionPencil(x, y) {
+
+            pencilX = x;
+            pencilY = y;
+
+            pencil.style.left =
+                x / W * 100 + "%";
+
+            pencil.style.top =
+                y / H * 100 + "%";
+        }
+
+        positionPencil(pencilX, pencilY);
+
+
+        /* ОТРИСОВКА */
+
+        function render() {
+
+            ctx.clearRect(0, 0, W, H);
+
+            ctx.drawImage(
+                graphite,
+                0, 0, W, H
+            );
+
+            revealCtx.clearRect(
+                0, 0,
+                revealed.width,
+                revealed.height
+            );
+
+            revealCtx.globalCompositeOperation =
+                "source-over";
+
+            revealCtx.drawImage(secret, 0, 0);
+
+            if (!solved) {
+
+                revealCtx.globalCompositeOperation =
+                    "destination-in";
+
+                revealCtx.drawImage(mask, 0, 0);
+            }
+
+            ctx.drawImage(
+                revealed,
+                0, 0, W, H
+            );
+        }
+
+
+        /* ШТРИХОВКА */
+
+        function shade(x, y) {
+
+            if (solved) return;
+
+            if (
+                x < 65 ||
+                x > 490 ||
+                y < 48 ||
+                y > 320
+            ) return;
+
+
+            /* МЕЛКИЕ СЛЕДЫ КАРАНДАША */
+
+            graphiteCtx.save();
+
+            graphiteCtx.beginPath();
+
+            graphiteCtx.rect(
+                65, 48, 425, 272
+            );
+
+            graphiteCtx.clip();
+
+            for (let i = 0; i < 13; i++) {
+
+                const dx =
+                    (Math.random() - .5) * 55;
+
+                const dy =
+                    (Math.random() - .5) * 42;
+
+                const length =
+                    3 + Math.random() * 14;
+
+                graphiteCtx.beginPath();
+
+                graphiteCtx.strokeStyle =
+                    "rgba(45,48,41," +
+                    (.025 + Math.random() * .055) +
+                    ")";
+
+                graphiteCtx.lineWidth =
+                    .25 + Math.random() * .55;
+
+                graphiteCtx.moveTo(
+                    x + dx,
+                    y + dy
+                );
+
+                graphiteCtx.lineTo(
+                    x + dx + length,
+                    y + dy - length * .5
+                );
+
+                graphiteCtx.stroke();
+            }
+
+            graphiteCtx.restore();
+
+
+            /* ПРОЯВЛЕНИЕ БУКВ */
+
+            const gradient =
+                maskCtx.createRadialGradient(
+                    x, y, 10,
+                    x, y, 43
+                );
+
+            gradient.addColorStop(
+                0,
+                "rgba(0,0,0,1)"
+            );
+
+            gradient.addColorStop(
+                .65,
+                "rgba(0,0,0,.85)"
+            );
+
+            gradient.addColorStop(
+                1,
+                "rgba(0,0,0,0)"
+            );
+
+            maskCtx.fillStyle = gradient;
+
+            maskCtx.fillRect(
+                x - 43,
+                y - 43,
+                86,
+                86
+            );
+
+
+            /* ПРОВЕРКА ОТКРЫТЫХ УЧАСТКОВ */
+
+            for (const point of points) {
+
+                if (point.found) continue;
+
+                const distance = Math.hypot(
+                    point.x - x,
+                    point.y - y
+                );
+
+                if (distance < 35) {
+
+                    point.found = true;
+                }
+            }
+        }
+
+
+        /* НЕПРЕРЫВНЫЙ СЛЕД */
+
+        function drawTo(x, y) {
+
+            if (solved) return;
+
+            if (lastX === null) {
+
+                shade(x, y);
+
+            } else {
+
+                const distance = Math.hypot(
+                    x - lastX,
+                    y - lastY
+                );
+
+                const steps = Math.max(
+                    1,
+                    Math.ceil(distance / 7)
+                );
+
+                for (let i = 1; i <= steps; i++) {
+
+                    const fraction = i / steps;
+
+                    shade(
+
+                        lastX +
+                        (x - lastX) * fraction,
+
+                        lastY +
+                        (y - lastY) * fraction
+                    );
+                }
+            }
+
+            lastX = x;
+            lastY = y;
+
+            render();
+
+            checkProgress();
+        }
+
+
+        /* ПРОВЕРКА РЕШЕНИЯ */
+
+        function checkProgress() {
+
+            if (solved) return;
+
+            const found = points.filter(
+                point => point.found
+            ).length;
+
+            const progress =
+                found / points.length;
+
+
+            /* ДОСТАТОЧНО ПРОЯВИТЬ 55% */
+
+            if (progress >= .55) {
+
+                solved = true;
+                drawing = false;
+
+                pencil.classList.remove(
+                    "writing"
+                );
+
+                pencil.classList.add(
+                    "finished"
+                );
+
+                canvas.style.cursor = "default";
+
+                render();
+
+                setTimeout(finishPuzzle, 450);
+            }
+        }
+
+
+        /* КООРДИНАТЫ ПАЛЬЦА ИЛИ МЫШИ */
+
+        function coordinates(event) {
+
+            const rect =
+                canvas.getBoundingClientRect();
+
+            return {
+
+                x:
+                    (event.clientX - rect.left)
+                    / rect.width * W,
+
+                y:
+                    (event.clientY - rect.top)
+                    / rect.height * H
+
+            };
+        }
+
+
+        /* НАЧАЛО РИСОВАНИЯ */
+
+        stage.addEventListener(
+            "pointerdown",
+            event => {
+
+                if (
+                    solved ||
+                    drawing ||
+                    !event.isPrimary
+                ) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                const pos = coordinates(event);
+
+                drawing = true;
+                pointer = event.pointerId;
+
+                lastX = null;
+                lastY = null;
+
+                if (event.target === pencil) {
+
+                    offsetX = pos.x - pencilX;
+                    offsetY = pos.y - pencilY;
+
+                } else {
+
+                    offsetX = 0;
+                    offsetY = 0;
+                }
+
+                stage.setPointerCapture(
+                    event.pointerId
+                );
+
+                pencil.classList.add(
+                    "writing"
+                );
+
+                const x = pos.x - offsetX;
+                const y = pos.y - offsetY;
+
+                positionPencil(x, y);
+                drawTo(x, y);
+            }
+        );
+
+
+        /* ДВИЖЕНИЕ КАРАНДАША */
+
+        stage.addEventListener(
+            "pointermove",
+            event => {
+
+                if (
+                    !drawing ||
+                    solved ||
+                    pointer !== event.pointerId
+                ) return;
+
+                event.preventDefault();
+
+                const pos = coordinates(event);
+
+                const x = Math.max(
+                    30,
+                    Math.min(
+                        510,
+                        pos.x - offsetX
+                    )
+                );
+
+                const y = Math.max(
+                    20,
+                    Math.min(
+                        345,
+                        pos.y - offsetY
+                    )
+                );
+
+                positionPencil(x, y);
+
+                drawTo(x, y);
+            }
+        );
+
+
+        /* ОТПУСКАЕМ КАРАНДАШ */
+
+        function release(event) {
+
+            if (pointer !== event.pointerId) return;
+
+            drawing = false;
+            pointer = null;
+
+            lastX = null;
+            lastY = null;
+
+            pencil.classList.remove(
+                "writing"
+            );
+        }
+
+        stage.addEventListener(
+            "pointerup",
+            release
+        );
+
+        stage.addEventListener(
+            "pointercancel",
+            release
+        );
+
+        stage.addEventListener(
+            "lostpointercapture",
+            release
+        );
+
+
+        /* РАЗГАДКА */
+
+        function finishPuzzle() {
+
+            if (!paper.isConnected) return;
+
+            if (title) {
+
+                title.innerHTML = `
+
+                    <div class="pencil-result">
+                        ОБНАРУЖЕНЫ
+                        КОМПРОМЕТИРУЮЩИЕ
+                        МАТЕРИАЛЫ
+                    </div>
+
+                    <div class="pencil-person">
+                        Артём Двапутин
+                    </div>
+
+                `;
+            }
+
+            try {
+
+                window.EmpireSound?.seal();
+
+            } catch (error) {}
+
+            paper.dataset.solved = "true";
+
+            paper.dispatchEvent(
+
+                new CustomEvent(
+                    "empire:evidence-solved",
+                    {
+                        bubbles: true,
+
+                        detail: {
+
+                            id: 2,
+                            character: "Артём",
+                            type: "evidence"
+
+                        }
+                    }
+                )
+            );
+        }
+
+    }
+
+})();
+/* ======================================
+   УЛИКА № 3
+   ФОТОГРАФИЯ ИЗ ГОТИЧЕСКОГО КВАРТАЛА
+====================================== */
+
+(() => {
+
+    if (window.EmpirePhotoPuzzle) return;
+
+    window.EmpirePhotoPuzzle = true;
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const prepared = new WeakSet();
+
+
+    /* ОФОРМЛЕНИЕ */
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+
+    .archive-photo-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 526 / 480;
+        touch-action: none;
+        user-select: none;
+        isolation: isolate;
+        perspective: 1200px;
+    }
+
+    .archive-photo-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .archive-photo-stage.dragging canvas {
+        cursor: grabbing;
+    }
+
+    .photo-conclusion {
+        font-family: Georgia, serif;
+        font-size: 15px;
+        font-style: italic;
+        line-height: 1.5;
+        color: #e8d5b3;
+        margin: 15px auto 0;
+        max-width: 410px;
+        animation: photoConclusion .6s ease;
+    }
+
+    .photo-secret-title {
+        color: #e7c283;
+        font-size: 17px;
+        line-height: 1.5;
+        letter-spacing: 1.5px;
+    }
+
+    .photo-secret-person {
+        color: #f0dfc0;
+        font-size: 17px;
+        font-style: italic;
+        margin-top: 9px;
+    }
+
+    @keyframes photoConclusion {
+
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    /* ЗАГРУЗКА ИЗОБРАЖЕНИЙ */
+
+    function loadImage(name) {
+
+        return new Promise((resolve, reject) => {
+
+            const img = new Image();
+
+            img.onload = () => resolve(img);
+
+            img.onerror = () => reject(
+                new Error("Не загружено: " + name)
+            );
+
+            img.src = base + name;
+        });
+    }
+
+
+    /* ЗВУКИ */
+
+    function sound(name) {
+
+        try {
+
+            window.EmpireSound?.[name]?.();
+
+        } catch (error) {}
+    }
+
+
+    /* ПОИСК ОТКРЫТОЙ ФОТОГРАФИИ */
+
+    function inspect() {
+
+        const paper = document.querySelector(
+            "#inventory-examine .inventory-large-paper"
+        );
+
+        if (!paper || prepared.has(paper)) return;
+
+        const img = paper.querySelector("img");
+
+        if (
+            !img ||
+            !/evidence3\.png/i.test(img.src)
+        ) return;
+
+        prepared.add(paper);
+
+        start(paper).catch(error => {
+
+            console.warn("Фотография:", error);
+
+            prepared.delete(paper);
+        });
+    }
+
+
+    /* ЗАПУСК */
+
+    async function start(paper) {
+
+        const [front, back, magnifier] =
+            await Promise.all([
+
+                loadImage("evidence3.png"),
+                loadImage("evidence3-open.png"),
+                loadImage("magnifier.png")
+
+            ]);
+
+        if (!paper.isConnected) return;
+
+
+        /* ОТКЛЮЧАЕМ ОБЫЧНЫЙ ПЕРЕВОРОТ
+           ТОЛЬКО ДЛЯ ЭТОЙ ФОТОГРАФИИ */
+
+        paper.addEventListener(
+            "click",
+            event => {
+
+                event.stopImmediatePropagation();
+
+            },
+            true
+        );
+
+        paper.addEventListener(
+            "keydown",
+            event => {
+
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+
+                    event.stopImmediatePropagation();
+                    event.preventDefault();
+
+                    flip();
+                }
+
+            },
+            true
+        );
+
+        paper.style.height = "auto";
+        paper.style.perspective = "1200px";
+
+        const stage = document.createElement("div");
+
+        stage.className = "archive-photo-stage";
+
+        stage.innerHTML = `
+
+            <canvas
+                width="1052"
+                height="960"
+                aria-label="Архивная фотография"
+            ></canvas>
+
+        `;
+
+        paper.replaceChildren(stage);
+
+        const canvas = stage.querySelector("canvas");
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.scale(2, 2);
+
+        const panel = paper.closest(
+            ".inventory-examine-inner"
+        );
+
+        const title = panel?.querySelector(
+            ".inventory-examine-title"
+        );
+
+
+        /* РАЗМЕРЫ */
+
+        const W = 526;
+        const H = 480;
+
+        const photoX = 0;
+        const photoY = 37;
+        const photoW = 526;
+        const photoH = 380;
+
+
+        /* НАСТРОЙКИ ЛУПЫ */
+
+        const zoom = 2.7;
+
+        const radius = 62;
+
+        let lensX = 375;
+        let lensY = 125;
+
+
+        /* МЕСТО ПЕРЕДАЧИ ДОКУМЕНТА */
+
+        const secretX = 205;
+        const secretY = 291;
+
+
+        /* СОСТОЯНИЕ */
+
+        let reversed = false;
+
+        let sawBack = false;
+        let sawNumber = false;
+
+        let solved = false;
+        let flipping = false;
+
+        let pointer = null;
+        let dragging = false;
+        let moved = false;
+
+        let startX = 0;
+        let startY = 0;
+
+        let offsetX = 0;
+        let offsetY = 0;
+
+        let discoveryTimer = null;
+
+
+        /* ==================================
+           ЛИЦЕВАЯ СТОРОНА
+        ================================== */
+
+        function drawFront(context) {
+
+            context.drawImage(
+                front,
+                photoX,
+                photoY,
+                photoW,
+                photoH
+            );
+
+
+            /* КРОШЕЧНЫЙ ДОКУМЕНТ В РУКАХ */
+
+            context.save();
+
+            context.translate(
+                secretX,
+                secretY
+            );
+
+            context.rotate(-.08);
+
+            context.fillStyle = "#b8aa91";
+
+            context.fillRect(
+                -10,
+                -4.5,
+                20,
+                9
+            );
+
+            context.strokeStyle = "#574b3b";
+            context.lineWidth = .4;
+
+            context.strokeRect(
+                -10,
+                -4.5,
+                20,
+                9
+            );
+
+            context.fillStyle = "#33291e";
+
+            context.font = "bold 7px Georgia";
+            context.textAlign = "center";
+            context.textBaseline = "middle";
+
+            context.fillText(
+                "№ 17",
+                0,
+                0
+            );
+
+            context.restore();
+        }
+
+
+        /* ==================================
+           ОБРАТНАЯ СТОРОНА
+        ================================== */
+
+        function drawBack(context) {
+
+            context.drawImage(
+                back,
+                photoX,
+                photoY,
+                photoW,
+                photoH
+            );
+
+            context.save();
+
+            context.translate(49, 184);
+
+            context.rotate(-.025);
+
+            context.fillStyle = "#54402c";
+
+            context.font = "italic 20px Georgia";
+
+            context.textAlign = "left";
+
+            context.fillText(
+                "Валера, в следующий раз",
+                0,
+                0,
+                390
+            );
+
+            context.fillText(
+                "забирай документы без свидетелей.",
+                0,
+                30,
+                390
+            );
+
+            context.fillText(
+                "И сними уже эту шляпу.",
+                0,
+                78,
+                390
+            );
+
+            context.fillText(
+                "Тебя и так все узнают.",
+                0,
+                108,
+                390
+            );
+
+            context.restore();
+        }
+
+
+        /* ВЫБОР СТОРОНЫ */
+
+        function drawPhoto(context) {
+
+            if (reversed) {
+
+                drawBack(context);
+
+            } else {
+
+                drawFront(context);
+            }
+        }
+
+
+        /* ==================================
+           УВЕЛИЧИТЕЛЬНОЕ СТЕКЛО
+        ================================== */
+
+        function drawLens() {
+
+            ctx.save();
+
+
+            /* ТЕНЬ */
+
+            ctx.beginPath();
+
+            ctx.arc(
+                lensX + 4,
+                lensY + 6,
+                radius + 4,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = "#150b0650";
+
+            ctx.fill();
+
+            ctx.restore();
+
+
+            /* УВЕЛИЧЕННАЯ ОБЛАСТЬ */
+
+            ctx.save();
+
+            ctx.beginPath();
+
+            ctx.arc(
+                lensX,
+                lensY,
+                radius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.clip();
+
+            ctx.translate(lensX, lensY);
+
+            ctx.scale(zoom, zoom);
+
+            ctx.translate(-lensX, -lensY);
+
+            drawPhoto(ctx);
+
+            ctx.restore();
+
+
+            /* ОПТИЧЕСКИЙ ОТБЛЕСК */
+
+            ctx.save();
+
+            ctx.beginPath();
+
+            ctx.arc(
+                lensX,
+                lensY,
+                radius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.clip();
+
+            const gradient =
+                ctx.createRadialGradient(
+
+                    lensX - 18,
+                    lensY - 22,
+                    5,
+
+                    lensX,
+                    lensY,
+                    radius
+                );
+
+            gradient.addColorStop(
+                0,
+                "rgba(255,244,208,.1)"
+            );
+
+            gradient.addColorStop(
+                .75,
+                "rgba(255,255,255,0)"
+            );
+
+            gradient.addColorStop(
+                1,
+                "rgba(49,31,10,.2)"
+            );
+
+            ctx.fillStyle = gradient;
+
+            ctx.fillRect(
+                lensX - radius,
+                lensY - radius,
+                radius * 2,
+                radius * 2
+            );
+
+            ctx.restore();
+
+
+            /* ЛАТУННАЯ ОПРАВА */
+
+            const scale = radius / 145;
+
+            ctx.drawImage(
+
+                magnifier,
+
+                lensX - 217 * scale,
+                lensY - 216 * scale,
+
+                magnifier.naturalWidth * scale,
+                magnifier.naturalHeight * scale
+            );
+        }
+
+
+        /* ==================================
+           ОБЩАЯ ОТРИСОВКА
+        ================================== */
+
+        function render() {
+
+            ctx.clearRect(0, 0, W, H);
+
+            drawPhoto(ctx);
+
+            if (!solved && !flipping) {
+
+                drawLens();
+            }
+
+
+            /* ОТМЕТКА НАЙДЕННОЙ УЛИКИ */
+
+            if (sawNumber && !reversed) {
+
+                ctx.save();
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    secretX,
+                    secretY,
+                    25,
+                    17,
+                    -.18,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.strokeStyle = "#9c342a";
+                ctx.lineWidth = 2;
+
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+
+        /* ==================================
+           ПРОВЕРКА НАЙДЕННОЙ ДЕТАЛИ
+        ================================== */
+
+        function checkDiscovery() {
+
+            if (
+                reversed ||
+                solved ||
+                sawNumber
+            ) return;
+
+            const distance = Math.hypot(
+                lensX - secretX,
+                lensY - secretY
+            );
+
+            if (distance > 42) {
+
+                clearTimeout(discoveryTimer);
+                discoveryTimer = null;
+
+                return;
+            }
+
+            if (discoveryTimer) return;
+
+            discoveryTimer = setTimeout(() => {
+
+                discoveryTimer = null;
+
+                if (
+                    !paper.isConnected ||
+                    reversed ||
+                    flipping ||
+                    sawNumber
+                ) return;
+
+                const currentDistance =
+                    Math.hypot(
+                        lensX - secretX,
+                        lensY - secretY
+                    );
+
+                if (currentDistance > 42) return;
+
+                sawNumber = true;
+
+                sound("seal");
+
+                render();
+
+                checkSolved();
+
+            }, 550);
+        }
+
+
+        /* ==================================
+           ПЕРЕВОРОТ ФОТОГРАФИИ
+        ================================== */
+
+        async function flip() {
+
+            if (flipping) return;
+
+            flipping = true;
+
+            clearTimeout(discoveryTimer);
+            discoveryTimer = null;
+
+            sound("letter");
+
+            render();
+
+            const reduced = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            try {
+
+                if (canvas.animate && !reduced) {
+
+                    await canvas.animate(
+
+                        [
+                            {
+                                transform:
+                                    "rotateY(0deg)"
+                            },
+                            {
+                                transform:
+                                    "rotateY(90deg)"
+                            }
+                        ],
+
+                        {
+                            duration: 230,
+                            easing: "ease-in"
+                        }
+
+                    ).finished;
+                }
+
+                if (!paper.isConnected) return;
+
+                reversed = !reversed;
+
+                if (reversed) {
+
+                    sawBack = true;
+                }
+
+                render();
+
+                if (canvas.animate && !reduced) {
+
+                    await canvas.animate(
+
+                        [
+                            {
+                                transform:
+                                    "rotateY(-90deg)"
+                            },
+                            {
+                                transform:
+                                    "rotateY(0deg)"
+                            }
+                        ],
+
+                        {
+                            duration: 230,
+                            easing: "ease-out"
+                        }
+
+                    ).finished;
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Переворот фотографии",
+                    error
+                );
+
+            } finally {
+
+                flipping = false;
+
+                render();
+
+                checkSolved();
+            }
+        }
+
+
+        /* ==================================
+           КООРДИНАТЫ
+        ================================== */
+
+        function coordinates(event) {
+
+            const rect =
+                canvas.getBoundingClientRect();
+
+            return {
+
+                x:
+                    (event.clientX - rect.left)
+                    / rect.width * W,
+
+                y:
+                    (event.clientY - rect.top)
+                    / rect.height * H
+
+            };
+        }
+
+
+        /* ПРОВЕРКА НАЖАТИЯ НА ЛУПУ */
+
+        function onMagnifier(x, y) {
+
+            const distance = Math.hypot(
+                x - lensX,
+                y - lensY
+            );
+
+            if (distance <= radius + 15) {
+
+                return true;
+            }
+
+            const dx = x - lensX;
+            const dy = y - lensY;
+
+            return (
+
+                dx > 25 &&
+                dy > 25 &&
+                dx < 165 &&
+                dy < 175 &&
+                Math.abs(dx - dy) < 27
+            );
+        }
+
+
+        /* ==================================
+           НАЖАТИЕ ПАЛЬЦЕМ ИЛИ МЫШКОЙ
+        ================================== */
+
+        canvas.addEventListener(
+            "pointerdown",
+            event => {
+
+                if (
+                    flipping ||
+                    pointer !== null ||
+                    !event.isPrimary
+                ) return;
+
+                event.preventDefault();
+
+                const pos = coordinates(event);
+
+                pointer = event.pointerId;
+
+                startX = pos.x;
+                startY = pos.y;
+
+                moved = false;
+
+                dragging =
+                    !solved &&
+                    onMagnifier(pos.x, pos.y);
+
+                if (dragging) {
+
+                    offsetX = pos.x - lensX;
+                    offsetY = pos.y - lensY;
+
+                    stage.classList.add(
+                        "dragging"
+                    );
+
+                } else {
+
+                    offsetX = 0;
+                    offsetY = 0;
+                }
+
+                canvas.setPointerCapture(
+                    event.pointerId
+                );
+            }
+        );
+
+
+        /* ==================================
+           ПЕРЕМЕЩЕНИЕ ЛУПЫ
+        ================================== */
+
+        canvas.addEventListener(
+            "pointermove",
+            event => {
+
+                if (
+                    event.pointerId !== pointer ||
+                    flipping ||
+                    solved
+                ) return;
+
+                const pos = coordinates(event);
+
+                const distance = Math.hypot(
+                    pos.x - startX,
+                    pos.y - startY
+                );
+
+                if (distance > 8) {
+
+                    moved = true;
+                }
+
+                if (!moved) return;
+
+                event.preventDefault();
+
+                dragging = true;
+
+                stage.classList.add("dragging");
+
+                lensX = Math.max(
+                    64,
+                    Math.min(
+                        W - 65,
+                        pos.x - offsetX
+                    )
+                );
+
+                lensY = Math.max(
+                    80,
+                    Math.min(
+                        H - 80,
+                        pos.y - offsetY
+                    )
+                );
+
+                render();
+
+                checkDiscovery();
+            }
+        );
+
+
+        /* ==================================
+           ОТПУСКАЕМ ЛУПУ
+        ================================== */
+
+        canvas.addEventListener(
+            "pointerup",
+            event => {
+
+                if (
+                    event.pointerId !== pointer
+                ) return;
+
+                const shouldFlip =
+                    !moved && !dragging;
+
+                pointer = null;
+                dragging = false;
+
+                stage.classList.remove(
+                    "dragging"
+                );
+
+                if (shouldFlip) {
+
+                    flip();
+                }
+            }
+        );
+
+
+        function cancel(event) {
+
+            if (event.pointerId !== pointer) return;
+
+            pointer = null;
+            dragging = false;
+
+            stage.classList.remove(
+                "dragging"
+            );
+        }
+
+        canvas.addEventListener(
+            "pointercancel",
+            cancel
+        );
+
+        canvas.addEventListener(
+            "lostpointercapture",
+            cancel
+        );
+
+
+        /* ==================================
+           ДОКУМЕНТ РАСШИФРОВАН
+        ================================== */
+
+        function checkSolved() {
+
+            if (
+                solved ||
+                !sawBack ||
+                !sawNumber ||
+                !paper.isConnected
+            ) return;
+
+            solved = true;
+
+            render();
+
+            if (title) {
+
+                title.innerHTML = `
+
+                    <div class="photo-secret-title">
+
+                        ОБНАРУЖЕНЫ
+                        КОМПРОМЕТИРУЮЩИЕ
+                        МАТЕРИАЛЫ
+
+                    </div>
+
+                    <div class="photo-secret-person">
+
+                        Валерий — Барон Индезит
+
+                    </div>
+
+                `;
+            }
+
+            const conclusion =
+                document.createElement("div");
+
+            conclusion.className =
+                "photo-conclusion";
+
+            conclusion.textContent =
+
+                "На фотографии запечатлён момент " +
+                "передачи документа № 17, " +
+                "существование которого официально " +
+                "опровергнуто Министерством правды.";
+
+            paper.after(conclusion);
+
+            paper.dataset.solved = "true";
+
+            paper.dispatchEvent(
+
+                new CustomEvent(
+                    "empire:evidence-solved",
+
+                    {
+                        bubbles: true,
+
+                        detail: {
+
+                            id: 3,
+                            character: "Валерий",
+                            type: "evidence"
+
+                        }
+                    }
+                )
+            );
+        }
+
+
+        /* ПЕРВОНАЧАЛЬНОЕ ОТОБРАЖЕНИЕ */
+
+        render();
+    }
+
+
+    /* ОТСЛЕЖИВАНИЕ ОТКРЫТИЯ */
+
+    const observer = new MutationObserver(
+        inspect
+    );
+
+    observer.observe(document.body, {
+
+        childList: true,
+        subtree: true
+    });
+
+    inspect();
+
+})();
+/* ======================================
+   ЗАКЛЮЧЕНИЯ ТАЙНОЙ КАНЦЕЛЯРИИ
+====================================== */
+
+(() => {
+
+    if (window.EmpireEvidenceReports) return;
+
+    window.EmpireEvidenceReports = true;
+
+    const reports = {
+
+        1: {
+
+            text:
+                "Верховный канцлер предупреждает " +
+                "представительницу оппозиции о проведении " +
+                "в отношении неё оперативно-разыскных мероприятий.",
+
+            note:
+                "Семейные обстоятельства признаны отягчающими."
+        },
+
+        2: {
+
+            text:
+                "Министр правды утвердил результаты " +
+                "предстоящих выборов за два дня " +
+                "до начала голосования.",
+
+            note:
+                "Столь ответственный подход к планированию " +
+                "вызывает определённые вопросы."
+        },
+
+        4: {
+
+            text:
+                "Обнаружен подписанный Аллой донос, " +
+                "составленный до установления личности " +
+                "предполагаемого преступника.",
+
+            note:
+                "Осталось подобрать подходящего преступника."
+        }
+
+    };
+
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+
+    .archive-conclusion {
+        margin: 18px auto 0;
+        max-width: 430px;
+        padding: 14px 8px 0;
+        border-top: 1px solid #b5945e70;
+
+        font-family: Georgia, serif;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #eee0c4;
+        text-align: center;
+
+        animation: archiveReportAppear .6s ease;
+    }
+
+    .archive-conclusion-note {
+        color: #d9b77d;
+        font-style: italic;
+        margin-top: 10px;
+        font-size: 15px;
+    }
+
+    @keyframes archiveReportAppear {
+
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    document.addEventListener(
+        "empire:evidence-solved",
+        event => {
+
+            const paper = event.target;
+
+            const report = reports[event.detail.id];
+
+            if (!report || !paper.isConnected) return;
+
+            const panel = paper.closest(
+                ".inventory-examine-inner"
+            );
+
+            if (
+                !panel ||
+                panel.querySelector(".archive-conclusion")
+            ) return;
+
+            const conclusion =
+                document.createElement("div");
+
+            conclusion.className =
+                "archive-conclusion";
+
+            const text = document.createElement("div");
+
+            text.textContent = report.text;
+
+            const note = document.createElement("div");
+
+            note.className =
+                "archive-conclusion-note";
+
+            note.textContent = report.note;
+
+            conclusion.append(text, note);
+
+            paper.after(conclusion);
+        }
+    );
+
+})();
+/* ======================================
+   УЛИКА № 4
+   КРАСНОЕ СТЕКЛО
+   АЛЛА БЛАГОНАДЁЖНАЯ
+====================================== */
+
+(() => {
+
+    if (window.EmpireRedGlass) return;
+
+    window.EmpireRedGlass = true;
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+
+    /* ОФОРМЛЕНИЕ */
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+
+    .red-glass-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 516 / 450;
+        touch-action: none;
+        user-select: none;
+        isolation: isolate;
+    }
+
+    .red-glass-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .red-glass-stage.moving canvas {
+        cursor: grabbing;
+    }
+
+    .red-glass-heading {
+        color: #e7c283;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        line-height: 1.5;
+        letter-spacing: 1.5px;
+    }
+
+    .red-glass-person {
+        color: #f0dfc0;
+        font-size: 17px;
+        font-style: italic;
+        margin-top: 9px;
+    }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    /* ОЖИДАНИЕ ОТКРЫТИЯ ПАПКИ */
+
+    document.addEventListener(
+        "empire:paper",
+        event => {
+
+            const { id, opened } = event.detail;
+
+            if (id !== 4 || !opened) return;
+
+            const paper = event.target;
+
+            if (paper.dataset.glassStarted) return;
+
+            paper.dataset.glassStarted = "true";
+
+            startPuzzle(paper).catch(error => {
+
+                console.warn(
+                    "Красное стекло:",
+                    error
+                );
+
+                const box = paper
+                    .closest(".inventory-examine-inner")
+                    ?.querySelector(".inventory-error");
+
+                if (box) {
+
+                    box.textContent =
+                        "Не удалось загрузить стекло. " +
+                        "Верните папку и откройте снова.";
+                }
+            });
+        }
+    );
+
+
+    /* ЗАГРУЗКА ИЗОБРАЖЕНИЙ */
+
+    function loadImage(name) {
+
+        return new Promise((resolve, reject) => {
+
+            const img = new Image();
+
+            img.onload = () => resolve(img);
+
+            img.onerror = () => reject(
+                new Error("Не загружено: " + name)
+            );
+
+            img.src = base + name;
+        });
+    }
+
+
+    /* СОЗДАНИЕ ГОЛОВОЛОМКИ */
+
+    async function startPuzzle(paper) {
+
+        const [folder, glass] =
+            await Promise.all([
+
+                loadImage("evidence4-open.png"),
+                loadImage("glass.png")
+
+            ]);
+
+        if (!paper.isConnected) return;
+
+        paper.style.height = "auto";
+        paper.style.cursor = "default";
+        paper.style.perspective = "none";
+
+        paper.removeAttribute("role");
+        paper.removeAttribute("tabindex");
+
+        const stage = document.createElement("div");
+
+        stage.className = "red-glass-stage";
+
+        stage.innerHTML = `
+
+            <canvas
+                width="1032"
+                height="900"
+                tabindex="0"
+                aria-label="Изучить документ через красное стекло"
+            ></canvas>
+
+        `;
+
+        paper.replaceChildren(stage);
+
+        const canvas = stage.querySelector("canvas");
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.scale(2, 2);
+
+        const panel = paper.closest(
+            ".inventory-examine-inner"
+        );
+
+        const title = panel?.querySelector(
+            ".inventory-examine-title"
+        );
+
+
+        /* РАЗМЕРЫ */
+
+        const W = 516;
+        const H = 450;
+
+
+        /* СЕКРЕТНЫЙ ТЕКСТ */
+
+        const lines = [
+
+            {
+                text: "ДОНОС",
+                y: 112,
+                font: "bold 18px Georgia"
+            },
+
+            {
+                text: "Виновность",
+                y: 149,
+                font: "italic 17px Georgia"
+            },
+
+            {
+                text: "подтверждаю.",
+                y: 171,
+                font: "italic 17px Georgia"
+            },
+
+            {
+                text: "Фамилию обвиняемого",
+                y: 207,
+                font: "italic 16px Georgia"
+            },
+
+            {
+                text: "прошу сообщить",
+                y: 229,
+                font: "italic 17px Georgia"
+            },
+
+            {
+                text: "дополнительно.",
+                y: 251,
+                font: "italic 17px Georgia"
+            },
+
+            {
+                text: "Алла.",
+                y: 282,
+                font: "italic bold 18px Georgia"
+            }
+
+        ];
+
+
+        /* ОБЛАСТИ ДЛЯ ОБНАРУЖЕНИЯ */
+
+        const targets = [
+
+            { x: 380, y: 112, found: false },
+            { x: 380, y: 161, found: false },
+            { x: 380, y: 218, found: false },
+            { x: 380, y: 274, found: false }
+
+        ];
+
+
+        /* ПОЛОЖЕНИЕ СТЕКЛА */
+
+        let glassX = 129;
+        let glassY = 151;
+
+        const lensW = 180;
+        const lensH = 96;
+
+        let dragging = false;
+        let pointer = null;
+
+        let offsetX = 0;
+        let offsetY = 0;
+
+        let solved = false;
+
+
+        /* ==================================
+           ЛОЖНЫЕ НАДПИСИ
+        ================================== */
+
+        const noise = document.createElement(
+            "canvas"
+        );
+
+        noise.width = 1032;
+        noise.height = 900;
+
+        const noiseCtx = noise.getContext("2d");
+
+        noiseCtx.scale(2, 2);
+
+        const alphabet =
+            "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЯ0123456789";
+
+        noiseCtx.save();
+
+        noiseCtx.beginPath();
+
+        noiseCtx.rect(
+            282, 89,
+            195, 199
+        );
+
+        noiseCtx.clip();
+
+
+        /* СЛУЧАЙНЫЕ СИМВОЛЫ */
+
+        for (let i = 0; i < 390; i++) {
+
+            const x = 282 + Math.random() * 195;
+            const y = 93 + Math.random() * 195;
+
+            const symbol = alphabet[
+                Math.floor(
+                    Math.random() * alphabet.length
+                )
+            ];
+
+            noiseCtx.save();
+
+            noiseCtx.translate(x, y);
+
+            noiseCtx.rotate(
+                (Math.random() - .5) * 1.4
+            );
+
+            noiseCtx.font =
+                (10 + Math.random() * 8) +
+                "px Georgia";
+
+            noiseCtx.fillStyle =
+                "rgba(161,37,29," +
+                (.17 + Math.random() * .37) +
+                ")";
+
+            noiseCtx.fillText(
+                symbol,
+                0,
+                0
+            );
+
+            noiseCtx.restore();
+        }
+
+
+        /* ПЕРЕСЕКАЮЩИЕСЯ ЛИНИИ */
+
+        for (let i = 0; i < 45; i++) {
+
+            noiseCtx.beginPath();
+
+            noiseCtx.moveTo(
+                282 + Math.random() * 195,
+                89 + Math.random() * 199
+            );
+
+            noiseCtx.lineTo(
+                282 + Math.random() * 195,
+                89 + Math.random() * 199
+            );
+
+            noiseCtx.strokeStyle =
+                "rgba(153,34,25,.22)";
+
+            noiseCtx.lineWidth =
+                .25 + Math.random() * .7;
+
+            noiseCtx.stroke();
+        }
+
+        noiseCtx.restore();
+
+
+        /* ==================================
+           НАСТОЯЩИЕ НАДПИСИ
+        ================================== */
+
+        function drawText(color) {
+
+            ctx.save();
+
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            for (const line of lines) {
+
+                ctx.font = line.font;
+                ctx.fillStyle = color;
+
+                ctx.fillText(
+                    line.text,
+                    380,
+                    line.y,
+                    192
+                );
+            }
+
+            ctx.restore();
+        }
+
+
+        /* ==================================
+           ОТРИСОВКА ДОКУМЕНТА
+        ================================== */
+
+        function drawFolder() {
+
+            ctx.drawImage(
+                folder,
+                0,
+                12,
+                516,
+                365
+            );
+
+            if (solved) {
+
+                drawText("#402b20");
+
+            } else {
+
+                drawText(
+                    "rgba(90,64,43,.13)"
+                );
+
+                ctx.drawImage(
+                    noise,
+                    0, 0,
+                    W, H
+                );
+            }
+        }
+
+
+        /* ==================================
+           КРАСНОЕ СТЕКЛО
+        ================================== */
+
+        function drawGlass() {
+
+            const scale = lensW / 380;
+
+            const imageX =
+                glassX - 315 * scale;
+
+            const imageY =
+                glassY - 192 * scale;
+
+
+            /* ТЕНЬ И ОПРАВА */
+
+            ctx.save();
+
+            ctx.shadowColor =
+                "rgba(21,8,2,.48)";
+
+            ctx.shadowBlur = 12;
+            ctx.shadowOffsetX = 3;
+            ctx.shadowOffsetY = 6;
+
+            ctx.drawImage(
+                glass,
+                imageX,
+                imageY,
+                glass.naturalWidth * scale,
+                glass.naturalHeight * scale
+            );
+
+            ctx.restore();
+
+
+            /* ПРОЗРАЧНАЯ ЧАСТЬ СТЕКЛА */
+
+            ctx.save();
+
+            ctx.beginPath();
+
+            ctx.roundRect(
+                glassX - lensW / 2,
+                glassY - lensH / 2,
+                lensW,
+                lensH,
+                13
+            );
+
+            ctx.clip();
+
+
+            /* ПОКАЗЫВАЕМ ПАПКУ БЕЗ ЛОЖНЫХ СИМВОЛОВ */
+
+            ctx.drawImage(
+                folder,
+                0,
+                12,
+                516,
+                365
+            );
+
+
+            /* ОПТИЧЕСКИЙ ФИЛЬТР */
+
+            ctx.fillStyle =
+                "rgba(164,14,9,.48)";
+
+            ctx.fillRect(
+                glassX - lensW / 2,
+                glassY - lensH / 2,
+                lensW,
+                lensH
+            );
+
+
+            /* ПРОЯВЛЕНИЕ СЛОВ */
+
+            drawText("#260b08");
+
+
+            /* ОТБЛЕСК */
+
+            const shine =
+                ctx.createLinearGradient(
+
+                    glassX - 80,
+                    glassY - 45,
+
+                    glassX + 80,
+                    glassY + 45
+                );
+
+            shine.addColorStop(
+                0,
+                "rgba(255,235,220,.25)"
+            );
+
+            shine.addColorStop(
+                .5,
+                "rgba(255,255,255,0)"
+            );
+
+            shine.addColorStop(
+                1,
+                "rgba(85,0,0,.15)"
+            );
+
+            ctx.fillStyle = shine;
+
+            ctx.fillRect(
+                glassX - lensW / 2,
+                glassY - lensH / 2,
+                lensW,
+                lensH
+            );
+
+            ctx.restore();
+        }
+
+
+        /* ==================================
+           ОБЩАЯ ОТРИСОВКА
+        ================================== */
+
+        function render() {
+
+            ctx.clearRect(
+                0, 0,
+                W, H
+            );
+
+            drawFolder();
+
+            if (!solved) {
+
+                drawGlass();
+            }
+        }
+
+
+        /* ==================================
+           ПРОВЕРКА РЕШЕНИЯ
+        ================================== */
+
+        function discover() {
+
+            if (solved) return;
+
+            for (const target of targets) {
+
+                if (target.found) continue;
+
+                const inside =
+
+                    Math.abs(
+                        target.x - glassX
+                    ) < 65 &&
+
+                    Math.abs(
+                        target.y - glassY
+                    ) < 39;
+
+                if (inside) {
+
+                    target.found = true;
+                }
+            }
+
+            if (
+                targets.every(
+                    target => target.found
+                )
+            ) {
+
+                solved = true;
+
+                setTimeout(
+                    finishPuzzle,
+                    450
+                );
+            }
+        }
+
+
+        /* ==================================
+           КООРДИНАТЫ
+        ================================== */
+
+        function coordinates(event) {
+
+            const rect =
+                canvas.getBoundingClientRect();
+
+            return {
+
+                x:
+                    (event.clientX - rect.left)
+                    / rect.width * W,
+
+                y:
+                    (event.clientY - rect.top)
+                    / rect.height * H
+
+            };
+        }
+
+
+        function move(x, y) {
+
+            if (solved) return;
+
+            glassX = Math.max(
+                93,
+                Math.min(W - 93, x)
+            );
+
+            glassY = Math.max(
+                65,
+                Math.min(290, y)
+            );
+
+            render();
+
+            discover();
+        }
+
+
+        /* ==================================
+           ВЗЯТЬ СТЕКЛО
+        ================================== */
+
+        canvas.addEventListener(
+            "pointerdown",
+            event => {
+
+                if (
+                    solved ||
+                    dragging ||
+                    !event.isPrimary
+                ) return;
+
+                event.preventDefault();
+
+                const pos = coordinates(event);
+
+                const onLens =
+
+                    Math.abs(
+                        pos.x - glassX
+                    ) < 105 &&
+
+                    Math.abs(
+                        pos.y - glassY
+                    ) < 65;
+
+                const onHandle =
+
+                    Math.abs(
+                        pos.x - glassX
+                    ) < 28 &&
+
+                    pos.y > glassY &&
+
+                    pos.y < glassY + 200;
+
+                dragging = true;
+
+                pointer = event.pointerId;
+
+                if (onLens || onHandle) {
+
+                    offsetX = pos.x - glassX;
+                    offsetY = pos.y - glassY;
+
+                } else {
+
+                    offsetX = 0;
+                    offsetY = 0;
+                }
+
+                stage.classList.add("moving");
+
+                canvas.setPointerCapture(
+                    event.pointerId
+                );
+
+                move(
+
+                    pos.x - offsetX,
+                    pos.y - offsetY
+                );
+            }
+        );
+
+
+        /* ПЕРЕМЕЩЕНИЕ */
+
+        canvas.addEventListener(
+            "pointermove",
+            event => {
+
+                if (
+                    !dragging ||
+                    solved ||
+                    event.pointerId !== pointer
+                ) return;
+
+                event.preventDefault();
+
+                const pos = coordinates(event);
+
+                move(
+
+                    pos.x - offsetX,
+                    pos.y - offsetY
+                );
+            }
+        );
+
+
+        /* ОТПУСКАЕМ */
+
+        function release(event) {
+
+            if (event.pointerId !== pointer) return;
+
+            dragging = false;
+            pointer = null;
+
+            stage.classList.remove("moving");
+        }
+
+        canvas.addEventListener(
+            "pointerup",
+            release
+        );
+
+        canvas.addEventListener(
+            "pointercancel",
+            release
+        );
+
+        canvas.addEventListener(
+            "lostpointercapture",
+            release
+        );
+
+
+        /* УПРАВЛЕНИЕ КЛАВИАТУРОЙ */
+
+        canvas.addEventListener(
+            "keydown",
+            event => {
+
+                if (solved) return;
+
+                const directions = {
+
+                    ArrowLeft: [-20, 0],
+                    ArrowRight: [20, 0],
+                    ArrowUp: [0, -20],
+                    ArrowDown: [0, 20]
+
+                };
+
+                const direction =
+                    directions[event.key];
+
+                if (!direction) return;
+
+                event.preventDefault();
+
+                move(
+
+                    glassX + direction[0],
+                    glassY + direction[1]
+                );
+            }
+        );
+
+
+        /* ==================================
+           РАЗГАДКА
+        ================================== */
+
+        function finishPuzzle() {
+
+            if (!paper.isConnected) return;
+
+            render();
+
+            canvas.style.cursor = "default";
+
+            if (title) {
+
+                title.innerHTML = `
+
+                    <div class="red-glass-heading">
+
+                        ОБНАРУЖЕНЫ
+                        КОМПРОМЕТИРУЮЩИЕ
+                        МАТЕРИАЛЫ
+
+                    </div>
+
+                    <div class="red-glass-person">
+
+                        Алла Благонадёжная
+
+                    </div>
+
+                `;
+            }
+
+            try {
+
+                window.EmpireSound?.seal();
+
+            } catch (error) {}
+
+            paper.dataset.solved = "true";
+
+            paper.dispatchEvent(
+
+                new CustomEvent(
+                    "empire:evidence-solved",
+
+                    {
+                        bubbles: true,
+
+                        detail: {
+
+                            id: 4,
+                            character: "Алла",
+                            type: "evidence"
+
+                        }
+                    }
+                )
+            );
+        }
+
+        render();
+    }
+
+})();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
 Устанавливаем связь с канцелярией…
@@ -19522,14 +23129,46 @@ $resources
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
-(if: $player is &quot;Артемий&quot;)[
+(if: $telegramAnswer is 4)[
+
+    (if: $player is &quot;Артемий&quot;)[
+
+    &lt;p&gt;
+    Виктория узнала, что Вы лично одобряете чтение чужой переписки.
+    &lt;/p&gt;
+
+    &lt;p class=&quot;chapter-gold&quot;&gt;
+    Она и раньше была о Вас невысокого мнения.
+    &lt;/p&gt;
+
+    &lt;p&gt;
+    Оказывается, было куда стремиться.
+    &lt;/p&gt;
+
+    ](else:)[
+
+    &lt;p&gt;
+    О Вашем остроумии доложили лично Императору.
+    &lt;/p&gt;
+
+    &lt;p&gt;
+    Его Величество шутку не оценил.
+    &lt;/p&gt;
+
+    &lt;p class=&quot;chapter-gold&quot;&gt;
+    Товарищ майор, впрочем, посмеялся.
+    &lt;/p&gt;
+
+    ]
+
+](else-if: $player is &quot;Артемий&quot;)[
 
 &lt;p&gt;
 Виктория с удивлением обнаружила, что Вы способны общаться с людьми без издания соответствующего указа.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-Возможно, в Вас ещё осталось что-то человеческое.
+Хотя, возможно, стоило сложить полномочия в письме.
 &lt;/p&gt;
 
 ](else-if: $player is &quot;Роман&quot;)[
@@ -19545,7 +23184,7 @@ $resources
 ](else-if: $player is &quot;Артём&quot;)[
 
 &lt;p&gt;
-Виктория узнала, что Министерство пропаганды располагает исправным телеграфом.
+Виктория узнала, что Министерство правды располагает исправным телеграфом.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
@@ -19559,7 +23198,7 @@ $resources
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-А написать ей всё это время было некогда?
+Стоило написать признание.
 &lt;/p&gt;
 
 ]
