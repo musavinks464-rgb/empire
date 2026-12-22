@@ -16693,7 +16693,840 @@ window.EmpireDesk = (() => {
     };
 
 })();
+/* ======================================
+   БАРСЕЛОНСКАЯ ИМПЕРИЯ
+   ОЖИВЛЕНИЕ АРХИВНЫХ ДОКУМЕНТОВ
+====================================== */
 
+(() => {
+
+    if (window.EmpirePaperFX) return;
+
+    window.EmpirePaperFX = true;
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const prepared = new WeakSet();
+
+    const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+    /* ЗВУКИ КАНЦЕЛЯРИИ */
+
+    function sound(name) {
+
+        try {
+
+            const engine = window.EmpireSound;
+
+            if (
+                engine &&
+                typeof engine[name] === "function"
+            ) {
+
+                engine[name]();
+            }
+
+        } catch (error) {
+
+            console.warn("Звук документа:", error);
+        }
+    }
+
+
+    /* ПРОИГРЫВАНИЕ АНИМАЦИИ */
+
+    async function animate(
+        element,
+        frames,
+        duration = 400,
+        easing = "ease-in-out"
+    ) {
+
+        if (
+            !element.isConnected ||
+            reduced.matches ||
+            !element.animate
+        ) return;
+
+        const animation = element.animate(
+            frames,
+            {
+                duration,
+                easing,
+                fill: "none"
+            }
+        );
+
+        try {
+
+            await animation.finished;
+
+        } catch (error) {}
+    }
+
+
+    /* ПРЕДВАРИТЕЛЬНАЯ ЗАГРУЗКА */
+
+    function loadImage(url) {
+
+        return new Promise((resolve, reject) => {
+
+            const img = new Image();
+
+            img.onload = () => resolve(img);
+
+            img.onerror = () => reject(
+                new Error("Не удалось загрузить документ")
+            );
+
+            img.src = url;
+        });
+    }
+
+
+    /* ПОДГОТОВКА ПРЕДМЕТА */
+
+    function prepare(paper) {
+
+        if (
+            !paper ||
+            prepared.has(paper) ||
+            !paper.isConnected
+        ) return;
+
+        const original = paper.firstElementChild;
+
+        if (!original) return;
+
+        let id;
+
+        if (
+            original.classList.contains(
+                "desk-fragments"
+            )
+        ) {
+
+            id = 7;
+
+        } else {
+
+            const match = original.src?.match(
+                /evidence(\d+)\.png/i
+            );
+
+            if (!match) return;
+
+            id = Number(match[1]);
+        }
+
+        prepared.add(paper);
+
+        paper.dataset.item = id;
+        paper.dataset.opened = "false";
+
+        paper.style.cursor = "pointer";
+        paper.style.perspective = "1200px";
+        paper.style.touchAction = "manipulation";
+        paper.style.webkitTapHighlightColor =
+            "transparent";
+
+        paper.setAttribute("role", "button");
+        paper.setAttribute("tabindex", "0");
+
+        paper.setAttribute(
+            "aria-label",
+            "Осмотреть документ"
+        );
+
+        let opened = false;
+        let busy = false;
+
+        const closedURL =
+            base + "evidence" + id + ".png";
+
+        const openedURL =
+            base + "evidence" + id + "-open.png";
+
+
+        /* ПРЕДЗАГРУЗКА ВТОРОЙ СТОРОНЫ */
+
+        let preload = id !== 7
+            ? loadImage(openedURL).catch(() => null)
+            : null;
+
+
+        /* ЗВУК ПОДНЯТИЯ СО СТОЛА */
+
+        sound("letter");
+
+
+        /* ОСНОВНОЕ ВЗАИМОДЕЙСТВИЕ */
+
+        async function interact() {
+
+            if (busy || !paper.isConnected) return;
+
+            const reversible = id === 3 || id === 6;
+
+            if (opened && !reversible) return;
+
+            busy = true;
+
+            const errorBox = paper
+                .closest(".inventory-examine-inner")
+                ?.querySelector(".inventory-error");
+
+            if (errorBox) {
+
+                errorBox.textContent = "";
+            }
+
+            try {
+
+
+                /* =============================
+                   7. ОБРЫВКИ ТЕЛЕГРАММЫ
+                ============================= */
+
+                if (id === 7) {
+
+                    sound("letter");
+
+                    const pieces =
+                        original.querySelectorAll("img");
+
+                    const poses = [
+
+                        "translate(-13%, -12%) rotate(-13deg)",
+                        "translate(13%, -12%) rotate(16deg)",
+                        "translate(-12%, 12%) rotate(10deg)",
+                        "translate(12%, 12%) rotate(-15deg)"
+
+                    ];
+
+                    await Promise.all(
+
+                        Array.from(pieces).map(
+                            async (piece, index) => {
+
+                                const before =
+                                    getComputedStyle(
+                                        piece
+                                    ).transform;
+
+                                await animate(
+                                    piece,
+                                    [
+                                        {
+                                            transform: before
+                                        },
+                                        {
+                                            transform:
+                                                poses[index]
+                                        }
+                                    ],
+                                    400
+                                );
+
+                                piece.style.transform =
+                                    poses[index];
+                            }
+                        )
+                    );
+
+                    opened = true;
+
+                    paper.dataset.opened = "true";
+
+                    return;
+                }
+
+
+                /* ЗАГРУЗКА НОВОГО ИЗОБРАЖЕНИЯ */
+
+                const nextURL = opened
+                    ? closedURL
+                    : openedURL;
+
+                let nextImage;
+
+                if (!opened && preload) {
+
+                    nextImage = await preload;
+
+                    preload = null;
+                }
+
+                if (!nextImage) {
+
+                    nextImage = await loadImage(
+                        nextURL
+                    );
+                }
+
+                if (!paper.isConnected) return;
+
+                const img = original;
+
+                img.draggable = false;
+
+
+                /* =============================
+                   1 И 9. КОНВЕРТЫ
+                ============================= */
+
+                if (id === 1 || id === 9) {
+
+                    sound("seal");
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "scale(1) rotate(0deg)"
+                            },
+                            {
+                                transform:
+                                    "scale(.97) rotate(-2deg)"
+                            },
+                            {
+                                transform:
+                                    "scale(1.035) rotate(2deg)"
+                            },
+                            {
+                                transform:
+                                    "scale(1) rotate(0deg)"
+                            }
+                        ],
+                        280
+                    );
+
+                    if (!paper.isConnected) return;
+
+                    img.src = nextImage.src;
+
+                    sound("letter");
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                clipPath:
+                                    "inset(34% 0 0 0)",
+                                transform:
+                                    "translateY(7%)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 0 0 0)",
+                                transform:
+                                    "translateY(-3%)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 0 0 0)",
+                                transform:
+                                    "translateY(0)"
+                            }
+                        ],
+                        560
+                    );
+                }
+
+
+                /* =============================
+                   2. ЗЕЛЁНАЯ ЗАПИСКА
+                ============================= */
+
+                else if (id === 2) {
+
+                    sound("letter");
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "rotateX(0deg)"
+                            },
+                            {
+                                transform:
+                                    "rotateX(42deg) scale(.96)"
+                            }
+                        ],
+                        180
+                    );
+
+                    img.src = nextImage.src;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "rotateX(-45deg)",
+                                clipPath:
+                                    "inset(25% 0 25% 0)"
+                            },
+                            {
+                                transform:
+                                    "rotateX(4deg)",
+                                clipPath:
+                                    "inset(0 0 0 0)"
+                            },
+                            {
+                                transform:
+                                    "rotateX(0deg)"
+                            }
+                        ],
+                        460
+                    );
+                }
+
+
+                /* =============================
+                   3 И 6. ФОТО И ОТКРЫТКА
+                ============================= */
+
+                else if (id === 3 || id === 6) {
+
+                    sound("letter");
+
+                    const direction = opened ? -1 : 1;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "rotateY(0deg)",
+                                filter:
+                                    "brightness(1)"
+                            },
+                            {
+                                transform:
+                                    `rotateY(${90 * direction}deg)`,
+                                filter:
+                                    "brightness(.55)"
+                            }
+                        ],
+                        260,
+                        "ease-in"
+                    );
+
+                    if (!paper.isConnected) return;
+
+                    img.src = nextImage.src;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    `rotateY(${-90 * direction}deg)`,
+                                filter:
+                                    "brightness(.55)"
+                            },
+                            {
+                                transform:
+                                    "rotateY(0deg)",
+                                filter:
+                                    "brightness(1)"
+                            }
+                        ],
+                        260,
+                        "ease-out"
+                    );
+                }
+
+
+                /* =============================
+                   4. БОРДОВАЯ ПАПКА
+                ============================= */
+
+                else if (id === 4) {
+
+                    sound("letter");
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "translateX(0)"
+                            },
+                            {
+                                transform:
+                                    "translateX(15%) rotateY(-12deg)"
+                            }
+                        ],
+                        230
+                    );
+
+                    img.src = nextImage.src;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                clipPath:
+                                    "inset(0 0 0 49%)",
+                                transform:
+                                    "rotateY(-25deg)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 0 0 0)",
+                                transform:
+                                    "rotateY(0deg)"
+                            }
+                        ],
+                        580,
+                        "ease-out"
+                    );
+                }
+
+
+                /* =============================
+                   5. ИМПЕРАТОРСКИЙ СВИТОК
+                ============================= */
+
+                else if (id === 5) {
+
+                    sound("roll");
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "rotate(0deg)"
+                            },
+                            {
+                                transform:
+                                    "rotate(-5deg)"
+                            },
+                            {
+                                transform:
+                                    "rotate(3deg)"
+                            },
+                            {
+                                transform:
+                                    "rotate(0deg)"
+                            }
+                        ],
+                        260
+                    );
+
+                    img.src = nextImage.src;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                clipPath:
+                                    "inset(0 0 83% 0)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 0 40% 0)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 0 0 0)"
+                            }
+                        ],
+                        850
+                    );
+                }
+
+
+                /* =============================
+                   8. СМЯТАЯ БУМАГА
+                ============================= */
+
+                else if (id === 8) {
+
+                    sound("letter");
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "rotate(0deg) scale(1)"
+                            },
+                            {
+                                transform:
+                                    "rotate(-12deg) scale(.91)"
+                            },
+                            {
+                                transform:
+                                    "rotate(10deg) scale(1.04)"
+                            },
+                            {
+                                transform:
+                                    "rotate(-4deg) scale(.95)"
+                            }
+                        ],
+                        380
+                    );
+
+                    img.src = nextImage.src;
+
+                    sound("roll");
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                transform:
+                                    "rotate(-8deg) scale(.65)",
+                                clipPath:
+                                    "inset(18% 20% 18% 20% round 40%)"
+                            },
+                            {
+                                transform:
+                                    "rotate(4deg) scale(.93)",
+                                clipPath:
+                                    "inset(5% 5% 5% 5% round 10%)"
+                            },
+                            {
+                                transform:
+                                    "rotate(0deg) scale(1)",
+                                clipPath:
+                                    "inset(0 0 0 0)"
+                            }
+                        ],
+                        600
+                    );
+                }
+
+
+                /* =============================
+                   10. ГАЗЕТА
+                ============================= */
+
+                else if (id === 10) {
+
+                    sound("newspaper");
+
+                    img.src = nextImage.src;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                clipPath:
+                                    "inset(0 50% 0 0)",
+                                transform:
+                                    "translateX(22%) rotateY(25deg)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 0 0 0)",
+                                transform:
+                                    "translateX(0) rotateY(-3deg)"
+                            },
+                            {
+                                transform:
+                                    "rotateY(0deg)"
+                            }
+                        ],
+                        650
+                    );
+                }
+
+
+                /* =============================
+                   11. ЧЕК ИЗ ПЕКАРНИ
+                ============================= */
+
+                else if (id === 11) {
+
+                    sound("letter");
+
+                    img.src = nextImage.src;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                clipPath:
+                                    "inset(0 66% 0 0)",
+                                transform:
+                                    "rotateY(26deg)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 33% 0 0)",
+                                transform:
+                                    "rotateY(-12deg)"
+                            },
+                            {
+                                clipPath:
+                                    "inset(0 0 0 0)",
+                                transform:
+                                    "rotateY(5deg)"
+                            },
+                            {
+                                transform:
+                                    "rotateY(0deg)"
+                            }
+                        ],
+                        700
+                    );
+                }
+
+
+                /* =============================
+                   12. САЛФЕТКА
+                ============================= */
+
+                else if (id === 12) {
+
+                    sound("letter");
+
+                    img.src = nextImage.src;
+
+                    await animate(
+                        img,
+                        [
+                            {
+                                clipPath:
+                                    "polygon(0 0,100% 0,50% 100%,50% 100%)",
+                                transform:
+                                    "rotate(-8deg)"
+                            },
+                            {
+                                clipPath:
+                                    "polygon(0 0,100% 0,100% 100%,0 100%)",
+                                transform:
+                                    "rotate(0deg)"
+                            }
+                        ],
+                        600
+                    );
+                }
+
+
+                /* СОСТОЯНИЕ ДОКУМЕНТА */
+
+                opened = !opened;
+
+                paper.dataset.opened =
+                    String(opened);
+
+                if (reversible) {
+
+                    paper.setAttribute(
+                        "aria-label",
+                        "Перевернуть документ"
+                    );
+
+                } else {
+
+                    paper.style.cursor = "default";
+                }
+
+
+                /* ДЛЯ БУДУЩИХ ГОЛОВОЛОМОК */
+
+                paper.dispatchEvent(
+                    new CustomEvent(
+                        "empire:paper",
+                        {
+                            bubbles: true,
+                            detail: {
+                                id,
+                                opened
+                            }
+                        }
+                    )
+                );
+
+            } catch (error) {
+
+                console.warn(
+                    "Ошибка документа:",
+                    error
+                );
+
+                if (errorBox) {
+
+                    errorBox.textContent =
+                        "Документ не загрузился. Попробуйте ещё раз.";
+                }
+
+            } finally {
+
+                busy = false;
+            }
+        }
+
+
+        /* НАЖАТИЕ МЫШКОЙ ИЛИ ПАЛЬЦЕМ */
+
+        paper.addEventListener(
+            "click",
+            interact
+        );
+
+
+        /* УПРАВЛЕНИЕ КЛАВИАТУРОЙ */
+
+        paper.addEventListener(
+            "keydown",
+            event => {
+
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+
+                    event.preventDefault();
+
+                    interact();
+                }
+            }
+        );
+    }
+
+
+    /* АВТОМАТИЧЕСКОЕ ПОДКЛЮЧЕНИЕ */
+
+    function inspect() {
+
+        const paper = document.querySelector(
+            "#inventory-examine .inventory-large-paper"
+        );
+
+        if (paper) {
+
+            prepare(paper);
+        }
+    }
+
+
+    const observer = new MutationObserver(
+        inspect
+    );
+
+    observer.observe(document.body, {
+
+        childList: true,
+        subtree: true
+    });
+
+    inspect();
+
+})();
 </script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
