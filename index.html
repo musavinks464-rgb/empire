@@ -16557,83 +16557,101 @@ window.EmpireDesk = (() => {
     }
 
 
-    /* ОТОБРАЖЕНИЕ СТОЛА */
+    /* ======================================
+   ОТОБРАЖЕНИЕ СТОЛА
+   АВТОМАТИЧЕСКОЕ ЗАВЕРШЕНИЕ
+====================================== */
 
-    function render(state) {
+function render(state) {
 
-        const mine = state.mine;
-      const next = document.getElementById(
-    "inventory-next"
-);
-
-if (next) {
-
-    next.hidden = !(
-
-        mine && [
-
-            "stored",
-            "evidence",
-            "destroyed",
-            "discarded"
-
-        ].includes(mine.status)
-    );
-}
-
-        state.desk.querySelectorAll(
-            ".desk-item"
-        ).forEach(button => {
-
-            const id = Number(button.dataset.id);
-
-            button.hidden =
-                !state.available.includes(id);
-
-            button.disabled = Boolean(mine);
-        });
+    const mine = state.mine;
 
 
-        if (mine?.status === "examining") {
+    /* ПРОВЕРКА ЗАВЕРШЕНИЯ */
 
-            showDocument(state, mine.id);
-            return;
-        }
+    const completed = mine && [
+
+        "stored",
+        "evidence",
+        "destroyed",
+        "discarded"
+
+    ].includes(mine.status);
 
 
-        state.examine.hidden = true;
-        state.examine.replaceChildren();
-        state.openedId = null;
+    /* ПЕРЕХОД К ДОПУСКУ */
 
+    if (completed) {
 
-        if (mine?.status === "stored") {
+        if (state.transitioning) return;
 
-            state.message.textContent =
-                "Документ изъят для дальнейшего изучения.";
+        const next = state.root.querySelector(
+            "#inventory-next tw-link"
+        );
+
+        if (next) {
+
+            state.transitioning = true;
+
+            clearInterval(state.timer);
+
+            next.click();
 
             return;
         }
 
+        state.message.textContent =
+            "Не удалось найти переход к допуску.";
 
-        if (mine) {
-
-            state.message.textContent =
-                "Инвентаризация завершена.";
-
-            return;
-        }
-
-
-        if (Date.now() >= state.noticeUntil) {
-
-            state.message.textContent =
-                state.available.length
-                    ? ""
-                    : "Все документы временно изъяты.";
-        }
+        return;
     }
 
 
+    /* ОСТАВШИЕСЯ ПРЕДМЕТЫ */
+
+    state.desk.querySelectorAll(
+        ".desk-item"
+    ).forEach(button => {
+
+        const id = Number(button.dataset.id);
+
+        button.hidden =
+            !state.available.includes(id);
+
+        button.disabled = Boolean(mine);
+    });
+
+
+    /* ИЗУЧЕНИЕ ПРЕДМЕТА */
+
+    if (mine?.status === "examining") {
+
+        showDocument(state, mine.id);
+
+        return;
+    }
+
+
+    /* ВОЗВРАТ ДОКУМЕНТА */
+
+    state.examine.hidden = true;
+
+    state.examine.replaceChildren();
+
+    state.openedId = null;
+
+
+    if (Date.now() >= state.noticeUntil) {
+
+        state.message.textContent =
+
+            state.available.length
+
+                ? ""
+
+                : "Все документы временно изъяты.";
+    }
+}
     /* ИЗУЧЕНИЕ ДОКУМЕНТА */
 
     function showDocument(state, id) {
@@ -30217,32 +30235,9 @@ window.EmpireStoryNews.show(
 &lt;/div&gt;
 
 &lt;div id=&quot;inventory-examine&quot; hidden&gt;&lt;/div&gt;
+
 &lt;div id=&quot;inventory-next&quot; hidden&gt;
-
-&lt;div class=&quot;intro-card chapter-card&quot;&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
-&lt;p&gt;
-Инвентаризация завершена.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Канцелярия благодарит Вас за содействие.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-Количество документов до и после проверки решено не сравнивать.
-&lt;/p&gt;
-
-&lt;div class=&quot;chapter-choice&quot;&gt;
-(link: &quot;Завершить обучение&quot;)[
-(go-to: &quot;I — Допуск&quot;)
-]
-&lt;/div&gt;
-
-&lt;/div&gt;
-
+[[Продолжить-&gt;I — Допуск]]
 &lt;/div&gt;
 
 &lt;/div&gt;
