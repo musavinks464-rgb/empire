@@ -8108,6 +8108,61 @@ dialog.publish-confirm::backdrop {
         #735239,
         #412b1d
     );
+}
+/* ====================================
+   ПОДСКАЗКИ ПОСЛЕДСТВИЙ ВЫБОРА
+==================================== */
+
+.empire-choice-hints {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-right: 8px;
+    vertical-align: middle;
+    color: #e4c17f;
+
+    filter: drop-shadow(
+        0 1px 2px #190d08
+    );
+
+    pointer-events: none;
+}
+
+.empire-choice-hints .empire-stat-icon,
+.empire-choice-hints .choice-heart {
+    display: inline-block;
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #e4c17f !important;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.chapter-choice tw-link:hover
+.empire-choice-hints {
+
+    filter:
+        drop-shadow(0 0 4px #e2b76180);
+}
+
+@media (max-width: 480px) {
+
+    .empire-choice-hints {
+        margin-right: 6px;
+        gap: 4px;
+    }
+
+    .empire-choice-hints .empire-stat-icon,
+    .empire-choice-hints .choice-heart {
+
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -29579,6 +29634,32 @@ window.EmpireHouse?.attach(
 
 
                             committed = true;
+/* ПОСЛЕДСТВИЯ УНИЧТОЖЕНИЯ ДОКУМЕНТА */
+
+try {
+
+    const effect = document.querySelector(
+        "#empire-fire-effect tw-link"
+    );
+
+    if (effect) {
+
+        effect.click();
+
+    } else {
+
+        console.warn(
+            "Не найден обработчик последствий сожжения."
+        );
+    }
+
+} catch (error) {
+
+    console.warn(
+        "Последствия сожжения:",
+        error
+    );
+}
 
                             state.mine = {
 
@@ -33772,7 +33853,186 @@ window.EmpireConfirmPublish = function () {
 
         dialog.showModal();
     });
-};</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
+};
+/* ========================================
+   ЗНАЧКИ ПОСЛЕДСТВИЙ ВЫБОРА
+======================================== */
+
+(function () {
+
+    const stats = [
+
+        "power",
+        "influence",
+        "awareness",
+        "cunning",
+        "authority",
+        "resources"
+
+    ];
+
+    const labels = {
+
+        power: "Власть",
+        influence: "Влияние",
+        awareness: "Осведомлённость",
+        cunning: "Хитрость",
+        authority: "Авторитет",
+        resources: "Ресурсы",
+        friendship: "Отношения"
+    };
+
+    const heart = `
+
+        <svg
+            class="choice-heart"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+        >
+
+            <path d="
+                M12 21
+                C10 19 3 14 3 8
+                C3 3 9 2 12 6
+                C15 2 21 3 21 8
+                C21 14 14 19 12 21Z
+            "/>
+
+            <path d="
+                M6 8
+                Q7 5 10 7
+            "/>
+
+        </svg>
+
+    `;
+
+    function decorate(button, hints) {
+
+        if (!button) return;
+
+        if (
+            button.querySelector(
+                ".empire-choice-hints"
+            )
+        ) return;
+
+        const list = hints
+            .trim()
+            .split(/\s+/);
+
+        const firstStat = list.find(
+            name => stats.includes(name)
+        );
+
+        const friendship =
+            list.includes("friendship");
+
+        if (!firstStat && !friendship) return;
+
+        const icons =
+            document.createElement("span");
+
+        icons.className = "empire-choice-hints";
+
+        const names = [];
+
+        if (firstStat) {
+
+            icons.innerHTML =
+                window.EmpireIcons?.get(firstStat) || "";
+
+            names.push(labels[firstStat]);
+        }
+
+        if (friendship) {
+
+            icons.insertAdjacentHTML(
+                "beforeend",
+                heart
+            );
+
+            names.push("Отношения");
+        }
+
+        icons.setAttribute(
+            "aria-label",
+            names.join(", ")
+        );
+
+        icons.setAttribute("role", "img");
+
+        button.title = names.join(" · ");
+
+        button.prepend(icons);
+    }
+
+    function updateHints() {
+
+        if (!window.EmpireIcons) return;
+
+        /* СЮЖЕТНЫЕ ВЫБОРЫ */
+
+        document.querySelectorAll(
+            ".chapter-choice[data-hint]"
+        ).forEach(choice => {
+
+            const button = choice.querySelector(
+                "tw-link, button"
+            );
+
+            decorate(
+                button,
+                choice.dataset.hint
+            );
+        });
+
+        /* УНИЧТОЖЕНИЕ ДОКУМЕНТА */
+
+        document.querySelectorAll(
+            ".fire-button"
+        ).forEach(button => {
+
+            decorate(
+                button,
+                "cunning awareness"
+            );
+        });
+    }
+
+    let scheduled = false;
+
+    function scheduleHints() {
+
+        if (scheduled) return;
+
+        scheduled = true;
+
+        requestAnimationFrame(() => {
+
+            scheduled = false;
+
+            updateHints();
+        });
+    }
+
+    const observer = new MutationObserver(
+        scheduleHints
+    );
+
+    observer.observe(document.body, {
+
+        childList: true,
+        subtree: true
+    });
+
+    scheduleHints();
+
+})();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
 Устанавливаем связь с канцелярией…
@@ -34210,6 +34470,44 @@ window.EmpireBackup.save(
     $player
 );
 &lt;/script&gt;
+
+]
+
+]
+
+]
+
+&lt;/span&gt;
+
+]
+}
+{
+(if: $agentInterface is true)[
+
+&lt;span id=&quot;empire-fire-effect&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть уничтожение документа&quot;)[
+
+(if: $fireEffectApplied is not true)[
+
+(set: $fireEffectApplied to true)
+
+(set: $statChange to (a:0,0,-1,1,0,0))
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is false and $player is not &quot;Тест&quot;)[
+
+(if: (save-game: $sessionPrefix + $player, (passage:)&#39;s name))[
+
+&lt;script&gt;
+window.EmpireBackup.save(
+    $sessionPrefix,
+    $player
+);
+&lt;/script&gt;
+
+]
 
 ]
 
