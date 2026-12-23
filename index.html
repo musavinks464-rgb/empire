@@ -9738,7 +9738,7 @@ Empire.mountMail = async function (box) {
         <div class="dispatch-tabs">
             <button type="button" data-tab="in">Входящие</button>
             <button type="button" data-tab="out">Отправленные</button>
-            <button type="button" data-tab="saved">Улики</button>
+            <button type="button" data-tab="saved">Сохранённые</button>
         </div>
 
         <div class="dispatch-status" role="status"></div>
@@ -9854,7 +9854,7 @@ Empire.mountMail = async function (box) {
 
         if (!letters.length) {
             list.textContent = tab === "saved"
-                ? "К делу пока не приобщено ни одной телеграммы."
+                ? "Сохранённых телеграмм пока нет."
                 : tab === "out"
                 ? "Вы ещё не отправляли телеграмм."
                 : "Новых донесений нет.";
@@ -9925,8 +9925,8 @@ Empire.mountMail = async function (box) {
 
                         makeButton(
                             m.saved
-                                ? "Убрать из улик"
-                                : "Приобщить к уликам",
+                                ? "Убрать из сохранённых"
+                                : "Сохранить телеграмму",
                             () => update("save", {
                                 p_id: m.id,
                                 p_saved: !m.saved
@@ -10251,7 +10251,7 @@ Empire.readTelegram = async function (letter, mailbox) {
 
             <button type="button"
                     class="telegram-reader-save">
-                Приобщить к уликам
+                Сохранить телеграмму
             </button>
 
             <button type="button"
@@ -10301,8 +10301,8 @@ Empire.readTelegram = async function (letter, mailbox) {
     function updateSaveButton() {
 
         save.textContent = saved
-            ? "✓ Приобщено к делу"
-            : "Приобщить к уликам";
+            ? "✓ Сохранено"
+            : "Сохранить телеграмму";
 
         save.style.color =
             saved ? "#426039" : "#65412e";
@@ -16461,10 +16461,14 @@ window.EmpireDesk = (() => {
                     state.mine = null;
                 }
 
-                if (action === "keep" && state.mine) {
+               if (
+    (action === "keep" || action === "solve") &&
+    state.mine
+) {
 
-                    state.mine.status = "stored";
-                }
+    state.mine.status = "stored";
+    state.mine.solved = action === "solve";
+}
 
                 data = {
 
@@ -16481,15 +16485,26 @@ window.EmpireDesk = (() => {
 
                 const db = await Empire.connect();
 
-                const result = await db.rpc(
-                    "empire_desk",
-                    {
-                        p_session: state.session,
-                        p_character: state.player,
-                        p_action: action,
-                        p_item: item
-                    }
-                );
+                const result = action === "solve"
+
+    ? await db.rpc(
+        "empire_desk_solve",
+        {
+            p_session: state.session,
+            p_character: state.player,
+            p_item: item
+        }
+    )
+
+    : await db.rpc(
+        "empire_desk",
+        {
+            p_session: state.session,
+            p_character: state.player,
+            p_action: action,
+            p_item: item
+        }
+    );
 
                 if (result.error) {
                     throw result.error;
@@ -16563,6 +16578,11 @@ window.EmpireDesk = (() => {
 ====================================== */
 
 function render(state) {
+if (state.archiveMode) {
+
+    state.closeArchive();
+    return;
+}
 
     const mine = state.mine;
 
@@ -16745,17 +16765,454 @@ if (id >= 9 && id <= 12) {
             ".inventory-action.keep"
         ).onclick = () => {
 
-            request(state, "keep", id);
+            if (
+    id >= 1 &&
+    id <= 8 &&
+    paper.dataset.solved === "true"
+) {
+
+    request(state, "solve", id);
+
+} else {
+
+    request(state, "keep", id);
+}
         };
 
 
-        panel.hidden = false;
+       panel.hidden = false;
+}
+
+
+/* ======================================
+   ЛИЧНЫЙ АРХИВ
+====================================== */
+
+const archiveFiles = {
+
+    1: [
+        "Роман Верноподданный",
+        "Предупредил Викторию об установленной за ней слежке."
+    ],
+
+    2: [
+        "Артём Двапутин",
+        "Утвердил результаты выборов до начала голосования."
+    ],
+
+    3: [
+        "Валерий — Барон Индезит",
+        "На фотографии запечатлён момент передачи документа № 17, существование которого официально опровергнуто Министерством правды."
+    ],
+
+    4: [
+        "Алла Благонадёжная",
+        "Подготовила донос ещё до установления личности обвиняемого."
+    ],
+
+    5: [
+        "Артемий I Великий",
+        "Распорядился отменить результаты выборов в случае победы Виктории."
+    ],
+
+    6: [
+        "Мария Нескромная",
+        "Заранее знала место и время передачи документа № 17."
+    ],
+
+    7: [
+        "Ася Неприкосновенная",
+        "Подготовила согласованный план действий на случай смены власти. Мужей решено не посвящать."
+    ],
+
+    8: [
+        "Виктория СВВ",
+        "Обнаружен предположительный черновик распоряжения о приостановке следующих выборов."
+    ]
+
+};
+
+
+async function archive(container, session, player) {
+
+    if (!container) return;
+
+    container.textContent =
+        "Канцелярия проверяет материалы…";
+
+    try {
+
+        const db = await Empire.connect();
+
+        const { data, error } = await db.rpc(
+            "empire_desk",
+            {
+                p_session: session,
+                p_character: player,
+                p_action: "status",
+                p_item: null
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data?.success) {
+
+            throw new Error(
+                data?.message ||
+                "Архив недоступен."
+            );
+        }
+
+        if (!container.isConnected) return;
+
+        const mine = data.mine;
+
+        if (
+            !mine ||
+            !["stored", "evidence"].includes(mine.status)
+        ) {
+
+            container.innerHTML = `
+                <p class="agent-note">
+                    В настоящее время материалы отсутствуют.
+                </p>
+            `;
+
+            return;
+        }
+
+        const id = Number(mine.id);
+
+        const solved =
+            mine.solved === true &&
+            Boolean(archiveFiles[id]);
+
+        container.innerHTML = `
+
+            <div class="agent-folder"
+                style="padding:16px;color:#382619;">
+
+                <div style="
+                    font-size:11px;
+                    letter-spacing:2px;
+                    margin-bottom:9px;
+                ">
+                    ТАЙНАЯ КАНЦЕЛЯРИЯ
+                </div>
+
+                <div style="
+                    font-size:17px;
+                    font-weight:bold;
+                    margin-bottom:8px;
+                ">
+                    ${solved
+                        ? archiveFiles[id][0]
+                        : "Неизученный документ"}
+                </div>
+
+                <div style="
+                    font-size:13px;
+                    font-style:italic;
+                    margin-bottom:12px;
+                    color:#74372d;
+                ">
+                    ${solved
+                        ? "Совершенно секретно"
+                        : "Содержимое не установлено"}
+                </div>
+
+                <button type="button"
+                    class="dispatch-action archive-open">
+
+                    ${solved
+                        ? "Изучить документ"
+                        : "Продолжить исследование"}
+
+                </button>
+
+            </div>
+        `;
+
+        container.querySelector(
+            ".archive-open"
+        ).onclick = () => {
+
+            openArchiveDocument(
+                container,
+                session,
+                player,
+                mine
+            );
+        };
+
+    } catch (error) {
+
+        console.warn("Личный архив:", error);
+
+        container.textContent =
+            error.message ||
+            "Не удалось получить материалы.";
+    }
+}
+
+
+function openArchiveDocument(
+    container,
+    session,
+    player,
+    mine
+) {
+
+    if (document.getElementById("empire-inventory")) {
+
+        container.textContent =
+            "Сначала завершите инвентаризацию.";
+
+        return;
+    }
+
+    const id = Number(mine.id);
+
+    const root = document.createElement("div");
+
+    root.id = "empire-inventory";
+
+    root.style.cssText =
+        "position:fixed;inset:0;z-index:50000;margin:0;";
+
+    root.innerHTML = `
+        <div id="inventory-examine"></div>
+    `;
+
+    document.body.appendChild(root);
+
+    const panel = root.querySelector(
+        "#inventory-examine"
+    );
+
+    const state = {
+
+        root,
+        examine: panel,
+        message: document.createElement("div"),
+
+        session,
+        player,
+        mine,
+
+        busy: false,
+        rehearsal: false,
+        openedId: null,
+
+        archiveMode: true,
+
+        closeArchive() {
+
+            root.remove();
+
+            if (container.isConnected) {
+
+                archive(container, session, player);
+            }
+        }
+    };
+
+
+    /* УЖЕ РАЗГАДАННАЯ УЛИКА */
+
+    if (mine.solved && archiveFiles[id]) {
+
+        const file = archiveFiles[id];
+
+        panel.innerHTML = `
+
+            <div class="inventory-examine-inner">
+
+                <div class="inventory-examine-title">
+                    Материалы расследования
+                </div>
+
+                <div class="archive-solved-paper"
+                    style="
+                        background:linear-gradient(
+                            135deg,#f8eaca,#dbc18e
+                        );
+                        color:#382619;
+                        padding:24px 18px;
+                        border:4px double #927046;
+                        box-shadow:0 12px 30px #0009;
+                        margin:20px auto;
+                        line-height:1.55;
+                        box-sizing:border-box;
+                    ">
+
+                    <div style="
+                        color:#8c3328;
+                        font-size:12px;
+                        border:2px solid #8c3328;
+                        display:inline-block;
+                        padding:5px 10px;
+                        transform:rotate(-4deg);
+                        margin-bottom:18px;
+                    ">
+                        СОВЕРШЕННО СЕКРЕТНО
+                    </div>
+
+                    <div style="
+                        font-size:18px;
+                        font-weight:bold;
+                        margin-bottom:15px;
+                    ">
+                        ${file[0]}
+                    </div>
+
+                    <div style="font-size:15px;">
+                        ${file[1]}
+                    </div>
+
+                </div>
+
+                <div class="inventory-actions">
+
+                    <button type="button"
+                        class="inventory-action return">
+                        Закрыть дело
+                    </button>
+
+                </div>
+
+                <div class="inventory-error"></div>
+
+            </div>
+        `;
+
+        const paper = panel.querySelector(
+            ".archive-solved-paper"
+        );
+
+        panel.querySelector(
+            ".return"
+        ).onclick = () => {
+
+            if (!state.busy) state.closeArchive();
+        };
+
+        window.EmpireFire?.prepare(
+            paper,
+            panel,
+            id,
+            state,
+            () => state.closeArchive()
+        );
+
+        paper.dispatchEvent(
+            new CustomEvent(
+                "empire:evidence-solved",
+                {
+                    bubbles: true,
+                    detail: {
+                        id,
+                        type: "evidence"
+                    }
+                }
+            )
+        );
+
+        return;
     }
 
 
-    return {
-        start
+    /* НЕРАЗГАДАННЫЙ ДОКУМЕНТ */
+
+    showDocument(state, id);
+
+    const back = panel.querySelector(
+        ".inventory-action.return"
+    );
+
+    const keep = panel.querySelector(
+        ".inventory-action.keep"
+    );
+
+    const paper = panel.querySelector(
+        ".inventory-large-paper"
+    );
+
+    back.textContent = "Закрыть дело";
+
+    back.onclick = () => {
+
+        if (!state.busy) state.closeArchive();
     };
+
+    keep.textContent = "Разгадать позже";
+
+    keep.onclick = async () => {
+
+        if (state.busy) return;
+
+        if (
+            paper.dataset.solved !== "true" ||
+            id > 8
+        ) {
+
+            state.closeArchive();
+            return;
+        }
+
+        state.busy = true;
+
+        try {
+
+            if (window.Empire?.accessRevoked) {
+
+                throw new Error("Доступ прекращён.");
+            }
+
+            const db = await Empire.connect();
+
+            const { data, error } = await db.rpc(
+                "empire_desk_solve",
+                {
+                    p_session: session,
+                    p_character: player,
+                    p_item: id
+                }
+            );
+
+            if (error) throw error;
+
+            if (!data?.success) {
+
+                throw new Error(
+                    data?.message ||
+                    "Не удалось сохранить улику."
+                );
+            }
+
+            state.closeArchive();
+
+        } catch (error) {
+
+            panel.querySelector(
+                ".inventory-error"
+            ).textContent = error.message;
+
+        } finally {
+
+            state.busy = false;
+        }
+    };
+}
+
+
+return {
+
+    start,
+    archive
+
+};
 
 })();
 /* ======================================
@@ -28696,38 +29153,67 @@ window.EmpireBackup.save(
 &lt;div class=&quot;agent-dialog&quot;&gt;
 
 &lt;div class=&quot;agent-close&quot;&gt;
-(link: &quot;✕&quot;)[(replace: ?agentpanel)[]]
+(link: &quot;✕&quot;)[
+(replace: ?agentpanel)[]
+]
 &lt;/div&gt;
 
 &lt;h2&gt;Почта и улики&lt;/h2&gt;
 
-&lt;div class=&quot;dispatch-box&quot; data-mail-owner=&quot;player&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;dispatch-box&quot;
+data-mail-owner=&quot;player&quot;&gt;&lt;/div&gt;
 
 &lt;h3&gt;Материалы расследования&lt;/h3&gt;
 
-(if: $evidence&#39;s length is 0)[
+&lt;div id=&quot;empire-personal-archive&quot;&gt;
+Канцелярия проверяет материалы…
+&lt;/div&gt;
 
-&lt;p class=&quot;agent-note&quot;&gt;
-В настоящее время материалы отсутствуют.
-&lt;/p&gt;
+&lt;script&gt;
+(function(prefix, player) {
 
-&lt;p&gt;
-Обнаруженные в ходе расследования документы
-будут добавлены в архив.
-&lt;/p&gt;
+    const match = /^Empire-(\d+)-$/.exec(prefix);
 
-]
-(else:)[
+    const container = document.getElementById(
+        &quot;empire-personal-archive&quot;
+    );
 
-&lt;p&gt;Обнаружено материалов: (print: $evidence&#39;s length)&lt;/p&gt;
+    if (!container) return;
+
+    if (
+        !match ||
+        player === &quot;Тест&quot; ||
+        window.Empire?.rehearsal
+    ) {
+
+        container.textContent =
+            &quot;В режиме репетиции архив недоступен.&quot;;
+
+        return;
+    }
+
+    window.EmpireDesk.archive(
+        container,
+        Number(match[1]),
+        player
+    );
+
+})($sessionPrefix, $player);
+&lt;/script&gt;
+
+(if: $evidence&#39;s length &gt; 0)[
 
 (for: each _clue, ...$evidence)[
 
-&lt;div class=&quot;agent-folder&quot; style=&quot;padding: 15px; color: #382619;&quot;&gt;
+&lt;div class=&quot;agent-folder&quot;
+style=&quot;padding:15px;color:#382619;&quot;&gt;
+
 (verbatim-print: _clue)
+
 &lt;/div&gt;
 
 ]
+
 ]
 
 &lt;/div&gt;
