@@ -7332,6 +7332,541 @@ dialog.hp-vote::backdrop {
     dialog.hp-vote {
         animation: none;
     }
+}
+/* ЗАКРЫТИЕ ИЗУЧЕННОГО ДЕЛА */
+
+#empire-inventory
+.archive-solved-paper
++ .inventory-actions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+#empire-inventory
+.archive-solved-paper
++ .inventory-actions
+.inventory-action.return {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+/* ======================================
+   ВЕЩЕСТВЕННЫЕ ДОКАЗАТЕЛЬСТВА
+====================================== */
+
+.empire-exhibit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin: 12px auto 16px;
+    padding: 0;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    cursor: zoom-in;
+    font-family: Georgia, serif;
+}
+
+.empire-exhibit-object {
+    position: relative;
+
+    width: min(185px, 65%);
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: rotate(-5deg);
+
+    filter: drop-shadow(
+        3px 6px 5px #40251069
+    );
+
+    transition: transform .3s ease;
+}
+
+.empire-exhibit-object > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.empire-exhibit:hover
+.empire-exhibit-object {
+    transform: rotate(-2deg) scale(1.08);
+}
+
+.empire-exhibit-caption {
+    margin-top: 9px;
+    font-size: 12px;
+    font-style: italic;
+    color: #806344;
+    letter-spacing: .3px;
+}
+
+
+/* ПРОСМОТР ОРИГИНАЛА */
+
+dialog.exhibit-viewer {
+    position: fixed;
+
+    width: min(470px, calc(100vw - 28px));
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    overflow-y: auto;
+
+    padding: 20px 16px;
+    margin: auto;
+
+    box-sizing: border-box;
+    border: 4px double #b69864;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #4b382a,
+            #241912
+        );
+
+    color: #edd9ac;
+
+    font-family: Georgia, serif;
+
+    text-align: center;
+
+    box-shadow: 0 15px 50px #000b;
+
+    animation: hpArrival .35s ease-out;
+}
+
+dialog.exhibit-viewer::backdrop {
+    background: rgba(10,6,3,.88);
+    backdrop-filter: blur(7px);
+}
+
+.exhibit-heading {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    border-bottom: 1px solid #b69864;
+    padding-bottom: 12px;
+}
+
+.exhibit-original {
+    width: 90%;
+    height: min(230px, 30vh);
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 18px auto;
+
+    transform: rotate(-3deg);
+
+    filter: drop-shadow(
+        4px 8px 8px #0009
+    );
+}
+
+.exhibit-original > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.exhibit-transcript {
+    position: relative;
+
+    padding: 22px 18px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            #643e1905 4px
+        ),
+        linear-gradient(
+            125deg,
+            #f5e5c4,
+            #dcc397
+        );
+
+    box-shadow:
+        inset 0 0 25px #79512633,
+        3px 6px 12px #0006;
+
+    border: 1px solid #b4935c;
+
+    color: #402b1d;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-style: italic;
+
+    text-align: left;
+    white-space: pre-line;
+}
+
+.exhibit-transcript-title {
+    text-align: center;
+    text-transform: uppercase;
+
+    letter-spacing: 1.4px;
+
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+
+    border-bottom: 3px double #98734a;
+
+    color: #7e352b;
+
+    font-size: 12px;
+    font-style: normal;
+    font-weight: bold;
+}
+
+.exhibit-close {
+    width: 100%;
+    padding: 13px;
+
+    margin-top: 18px;
+
+    background: linear-gradient(
+        #795a3e,
+        #49321e
+    );
+
+    color: #ffebc0;
+
+    border: 3px double #c5a36d;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+@media (max-width: 430px) {
+
+    .empire-exhibit-object {
+        height: 100px;
+    }
+
+    .exhibit-transcript {
+        font-size: 15px;
+        padding: 18px 14px;
+    }
+
+    .exhibit-original {
+        height: 175px;
+    }
+}
+/* ======================================
+   СВОРАЧИВАНИЕ ПАРЛАМЕНТА
+   ОСОБЫЙ ДОПУСК ВИКТОРИИ
+====================================== */
+
+.hp-minimize {
+    display: block;
+
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    margin: 0 0 8px auto;
+    padding: 7px 13px;
+
+    background: linear-gradient(
+        #f3e2be,
+        #d2b88b
+    );
+
+    color: #633d70;
+
+    border: 1px solid #97734a;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    box-shadow: 1px 2px 4px #0002;
+}
+
+.hp-minimize:hover {
+    background: #f9edcf;
+}
+
+.hp-restore {
+    display: block;
+
+    position: sticky;
+    top: 6px;
+    z-index: 20;
+
+    width: 100%;
+    min-height: 47px;
+
+    margin: 14px auto;
+    padding: 11px 8px;
+
+    background: linear-gradient(
+        #80598c,
+        #583761,
+        #402648
+    );
+
+    color: #f6e2b9 !important;
+
+    border: 3px double #c2a16a;
+
+    box-shadow:
+        inset 0 0 10px #200f2944,
+        0 4px 9px #24132955;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.hp-restore:hover {
+    filter: brightness(1.15);
+}
+
+.hp-restore.finished {
+    animation: parliamentReady 2s infinite;
+}
+
+@keyframes parliamentReady {
+
+    0%, 100% {
+        box-shadow: 0 3px 8px #38204066;
+    }
+
+    50% {
+        box-shadow:
+            0 0 15px #ae814f,
+            0 0 6px #f4d5a5;
+    }
+}
+
+dialog.hp-vote:not([open]) {
+    display: none !important;
+}
+/* ======================================
+   РЕДАКЦИЯ БАРСЕЛОНСКИХ ВЕДОМОСТЕЙ
+====================================== */
+
+.press-editor {
+    margin: 15px 0 20px;
+    padding: 14px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            #643e1905 4px
+        ),
+        linear-gradient(
+            135deg,
+            #f8eaca,
+            #dfc79c
+        );
+
+    border: 3px double #956f43;
+
+    color: #402b1d;
+
+    font-family: Georgia, serif;
+    text-align: center;
+
+    box-shadow:
+        inset 0 0 18px #986d3025,
+        2px 3px 6px #0002;
+}
+
+.press-editor-title {
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #71382b;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+
+    border-bottom: 3px double #987548;
+}
+
+.press-hot {
+    padding: 12px 8px;
+    margin-bottom: 12px;
+
+    background: #8d35200b;
+    border: 1px solid #954b3b77;
+}
+
+.press-hot[hidden] {
+    display: none !important;
+}
+
+.press-stamp {
+    display: inline-block;
+
+    border: 2px solid #913b2f;
+
+    padding: 5px 10px;
+    margin: 4px auto 12px;
+
+    color: #913b2f;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    transform: rotate(-3deg);
+}
+
+.press-info {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    white-space: pre-line;
+}
+
+.press-editor details {
+    margin: 10px 0 0;
+}
+
+.press-editor summary {
+    cursor: pointer;
+    padding: 8px 0;
+
+    color: #58365f;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.press-editor select {
+    display: block;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 9px;
+    margin: 7px 0 12px;
+
+    background: #f7e9cc;
+
+    color: #402b1d;
+    border: 1px solid #977546;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.press-editor label {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    color: #745538;
+}
+
+.press-editor .press-button {
+    display: block;
+
+    width: 100%;
+    min-height: 45px;
+
+    margin-top: 10px;
+    padding: 10px 7px;
+
+    background: linear-gradient(
+        #795587,
+        #593761,
+        #402649
+    );
+
+    color: #f8e4ba;
+
+    border: 3px double #ba9761;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 5px #0003;
+}
+
+.press-editor .press-button.hot {
+    background: linear-gradient(
+        #994e39,
+        #713527,
+        #4d251d
+    );
+}
+
+.press-editor .press-button:hover {
+    filter: brightness(1.15);
+}
+
+.press-editor .press-button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.press-editor-note {
+    margin-top: 10px;
+
+    font-size: 12px;
+    font-style: italic;
+    color: #785b3e;
+
+    line-height: 1.45;
+}
+
+.press-ready {
+    color: #446039;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 9px;
+}
+
+.press-ready:empty {
+    display: none;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -17080,7 +17615,303 @@ if (id >= 9 && id <= 12) {
 /* ======================================
    ЛИЧНЫЙ АРХИВ
 ====================================== */
+/* ======================================
+   ВЕЩЕСТВЕННЫЕ ДОКАЗАТЕЛЬСТВА
+   ОРИГИНАЛЫ ДОКУМЕНТОВ
+====================================== */
 
+const exhibitTexts = {
+
+    1: {
+
+        title: "Лично. Без регистрации.",
+
+        text:
+`Роман,
+
+Я знаю, что ты получил приказ установить за мной наблюдение.
+
+Спасибо, что предупредил.
+
+В следующий раз хотя бы пришли человека, которого я не знаю лично.
+
+Целую. В.`
+
+    },
+
+
+    2: {
+
+        title: "Записка из Министерства правды",
+
+        text:
+`Итоги выборов утвердил.
+
+В пятницу — в печать.
+
+Голосование в воскресенье.
+
+А. Двапутин`
+
+    },
+
+
+    3: {
+
+        title: "Надпись на обороте фотографии",
+
+        text:
+`Валера, в следующий раз забирай документы без свидетелей.
+
+И сними уже эту шляпу.
+
+Тебя и так все узнают.
+
+◆
+
+При увеличении фотографии обнаружен документ № 17.`
+
+    },
+
+
+    4: {
+
+        title: "Донос",
+
+        text:
+`Виновность подтверждаю.
+
+Фамилию обвиняемого прошу сообщить дополнительно.
+
+Алла.`
+
+    },
+
+
+    5: {
+
+        title: "Особое распоряжение",
+
+        text:
+`Если победит Виктория, отменить итоги выборов.
+
+Артемий I Великий`
+
+    },
+
+
+    6: {
+
+        title: "Расшифрованная надпись",
+
+        text:
+`BISBE · 23:40 · № 17
+
+◆
+
+Открытка отправлена за три дня до исчезновения документа.`
+
+    },
+
+
+    7: {
+
+        title: "Срочно. Лично.",
+
+        text:
+`Девочки, в случае смены власти действуем по согласованному плану.
+
+Мужьям пока ничего не говорим.
+
+Ася.`
+
+    },
+
+
+    8: {
+
+        title: "Черновик обращения",
+
+        text:
+`ГРАЖДАНЕ БАРСЕЛОНЫ!
+
+Сегодня мы навсегда покончили с единоличной властью.
+
+В целях обеспечения стабильности проведение следующих выборов временно приостанавливается.
+
+Да здравствует демократия!
+
+Виктория`
+
+    }
+
+};
+
+
+/* СОЗДАНИЕ МИНИАТЮРЫ */
+
+window.EmpireExhibit = function(id) {
+
+    id = Number(id);
+
+    const file = exhibitTexts[id];
+
+    if (!file) return null;
+
+
+    const button =
+        document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "empire-exhibit";
+
+    button.setAttribute(
+        "aria-label",
+        "Рассмотреть улику"
+    );
+
+
+    const object =
+        document.createElement("div");
+
+    object.className =
+        "empire-exhibit-object";
+
+
+    /* ИСПОЛЬЗУЕМ ПРЕДМЕТ СО СТОЛА */
+
+    object.appendChild(
+        picture(id)
+    );
+
+
+    const caption =
+        document.createElement("span");
+
+    caption.className =
+        "empire-exhibit-caption";
+
+    caption.textContent =
+        "Рассмотреть вещественное доказательство";
+
+
+    button.append(object, caption);
+
+
+    /* ОТКРЫТИЕ ДОКУМЕНТА */
+
+    button.onclick = event => {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+
+        if (
+            document.querySelector(
+                "dialog.exhibit-viewer"
+            )
+        ) return;
+
+
+        window.EmpireSound?.letter?.();
+
+
+        const viewer =
+            document.createElement("dialog");
+
+        viewer.className = "exhibit-viewer";
+
+
+        viewer.innerHTML = `
+
+            <div class="exhibit-heading">
+                Вещественное доказательство
+            </div>
+
+            <div class="exhibit-original"></div>
+
+            <div class="exhibit-transcript">
+
+                <div class="exhibit-transcript-title"></div>
+
+                <div class="exhibit-transcript-body"></div>
+
+            </div>
+
+            <button type="button"
+                class="exhibit-close">
+
+                Вернуться к делу
+
+            </button>
+        `;
+
+
+        viewer.querySelector(
+            ".exhibit-original"
+        ).appendChild(
+            picture(id)
+        );
+
+
+        viewer.querySelector(
+            ".exhibit-transcript-title"
+        ).textContent = file.title;
+
+
+        viewer.querySelector(
+            ".exhibit-transcript-body"
+        ).textContent = file.text;
+
+
+        document.body.appendChild(viewer);
+
+
+        viewer.addEventListener(
+            "close",
+            () => viewer.remove(),
+            { once: true }
+        );
+
+
+        viewer.querySelector(
+            ".exhibit-close"
+        ).onclick = () => {
+
+            viewer.close();
+        };
+
+
+        viewer.addEventListener(
+            "click",
+            e => {
+
+                if (e.target !== viewer) return;
+
+                const rect =
+                    viewer.getBoundingClientRect();
+
+                if (
+                    e.clientX < rect.left ||
+                    e.clientX > rect.right ||
+                    e.clientY < rect.top ||
+                    e.clientY > rect.bottom
+                ) {
+
+                    viewer.close();
+                }
+            }
+        );
+
+
+        viewer.showModal();
+    };
+
+
+    return button;
+};
 const archiveFiles = {
 
     1: [
@@ -17383,6 +18214,14 @@ function openArchiveDocument(
         const paper = panel.querySelector(
             ".archive-solved-paper"
         );
+/* ОРИГИНАЛ НАЙДЕННОЙ УЛИКИ */
+
+const exhibit = window.EmpireExhibit(id);
+
+if (exhibit) {
+
+    paper.prepend(exhibit);
+}
 
         panel.querySelector(
             ".return"
@@ -28997,11 +29836,135 @@ window.EmpireHouse = (() => {
 
     /* ЗАКРЫТИЕ ОКНА */
 
-    function close() {
+   /* СВОРАЧИВАНИЕ ПАРЛАМЕНТА */
 
-        box?.remove();
-        box = null;
+let parliamentMinimized = false;
+
+let restoreButton = null;
+
+
+/* ПОЛНОЕ ЗАКРЫТИЕ */
+
+function close() {
+
+    box?.remove();
+
+    box = null;
+
+    restoreButton?.remove();
+
+    restoreButton = null;
+
+    parliamentMinimized = false;
+}
+
+
+/* КНОПКА В КАБИНЕТЕ ВИКТОРИИ */
+
+function updateRestoreButton(r) {
+
+    if (
+        !data?.admin ||
+        !parliamentMinimized
+    ) return;
+
+
+    const office = document.querySelector(
+        "#shadow-office .shadow-paper"
+    );
+
+    if (!office) return;
+
+
+    if (!restoreButton?.isConnected) {
+
+        restoreButton =
+            document.createElement("button");
+
+        restoreButton.type = "button";
+
+        restoreButton.className = "hp-restore";
+
+
+        const subtitle = office.querySelector(
+            ".shadow-subtitle"
+        );
+
+
+        if (subtitle) {
+
+            subtitle.after(restoreButton);
+
+        } else {
+
+            office.prepend(restoreButton);
+        }
+
+
+        restoreButton.onclick = () => {
+
+            if (
+                !box ||
+                !box.isConnected ||
+                !data?.admin
+            ) return;
+
+
+            parliamentMinimized = false;
+
+            restoreButton.remove();
+
+            restoreButton = null;
+
+
+            if (!box.open) {
+
+                box.showModal();
+            }
+
+
+            window.EmpireSound?.letter?.();
+
+            poll();
+        };
     }
+
+
+    /* ОБНОВЛЯЕМ СЧЁТЧИК */
+
+    if (r.status === "voting") {
+
+        restoreButton.textContent =
+
+            "◆ Парламент · " +
+
+            r.voted +
+
+            " из " +
+
+            r.required;
+
+
+        restoreButton.classList.remove(
+            "finished"
+        );
+
+    } else {
+
+        restoreButton.textContent =
+
+            r.status === "paused"
+
+                ? "◆ Парламент · Заседание приостановлено"
+
+                : "◆ Парламент · Решение принято";
+
+
+        restoreButton.classList.add(
+            "finished"
+        );
+    }
+}
 
 
     /* СОЗДАНИЕ КНОПОК */
@@ -29078,7 +30041,17 @@ window.EmpireHouse = (() => {
 
         line(el, r.title, "h3");
 
-        line(el, r.description);
+       /* ВЕЩЕСТВЕННОЕ ДОКАЗАТЕЛЬСТВО */
+
+const exhibit =
+    window.EmpireExhibit?.(r.item);
+
+if (exhibit) {
+
+    el.appendChild(exhibit);
+}
+
+line(el, r.description);
 
         line(
             el,
@@ -29570,7 +30543,14 @@ window.EmpireHouse = (() => {
 
         const key = JSON.stringify(r);
 
-        if (box._key === key) return;
+        /* ОБНОВЛЯЕМ СВЁРНУТЫЙ ПАРЛАМЕНТ */
+
+if (d.admin && parliamentMinimized) {
+
+    updateRestoreButton(r);
+}
+
+if (box._key === key) return;
 
 
         const scroll = box._id === r.id
@@ -29584,6 +30564,41 @@ window.EmpireHouse = (() => {
         box._key = key;
 
         box.replaceChildren();
+/* ОСОБЫЕ ПОЛНОМОЧИЯ ВИКТОРИИ */
+
+if (
+    d.admin &&
+    d.character === "Виктория"
+) {
+
+    const minimize =
+        document.createElement("button");
+
+    minimize.type = "button";
+
+    minimize.className = "hp-minimize";
+
+    minimize.textContent = "− Свернуть";
+
+
+    minimize.onclick = () => {
+
+        if (!box?.open) return;
+
+
+        parliamentMinimized = true;
+
+        box.close();
+
+        updateRestoreButton(r);
+
+
+        window.EmpireSound?.roll?.();
+    };
+
+
+    box.appendChild(minimize);
+}
 
 
         line(
@@ -30019,6 +31034,1204 @@ window.EmpireHouse = (() => {
 
         attach,
         apply
+
+    };
+
+})();
+/* ======================================
+   БАРСЕЛОНСКИЕ ВЕДОМОСТИ
+   РЕДАКЦИОННЫЙ АРХИВ
+====================================== */
+
+window.EmpirePressTexts = {
+
+    /* ==================================
+       ДЕЛО РОМАНА
+    ================================== */
+
+    "Роман": {
+
+        "Ася": [
+
+            "Верноподданный оказался верным. Вопрос только кому",
+
+            `Ася предоставила доказательства того, что Верховный канцлер предпочёл супружеский долг государственному.
+
+Женская часть правительства затрудняется назвать это преступлением.`
+
+        ],
+
+        "Артём": [
+
+            "Министерство правды обнаружило правду",
+
+            `Артём Двапутин передал парламенту сведения о государственной измене Верховного канцлера.
+
+Сотрудники Министерства признаются, что впервые за долгое время им ничего не пришлось придумывать.`
+
+        ],
+
+        "Алла": [
+
+            "Алла Благонадёжная вновь подтвердила свою фамилию",
+
+            `Благодаря бдительности Аллы раскрыта утечка секретной информации из Тайной канцелярии.
+
+Заявление о повышении уже лежит на столе Императора.`
+
+        ],
+
+        "Валерий": [
+
+            "В системе государственной безопасности обнаружена уязвимость",
+
+            `По заключению Барона Индезита, причиной утечки секретной информации является любовь.
+
+Специалисты рекомендуют переустановить канцлера.`
+
+        ],
+
+        "Мария": [
+
+            "Мария Нескромная не стала умалчивать",
+
+            `Мария рассказала парламенту о тайной переписке Романа с собственной супругой.
+
+На вопрос, откуда ей стало известно содержание чужой переписки, Мария предпочла проявить скромность.`
+
+        ],
+
+        "Роман": [
+
+            "Глава Тайной канцелярии арестовал самого себя",
+
+            `Роман Верноподданный добровольно предоставил доказательства собственной неблагонадёжности.
+
+В ходе допроса подозреваемый полностью согласился со следователем.`
+
+        ],
+
+        "Артемий": [
+
+            "Император обнаружил, что у его лучшего друга есть жена",
+
+            `Артемий I Великий выразил глубокое разочарование приоритетами Верховного канцлера.
+
+Рассматривается законопроект о запрете браков среди государственных служащих.`
+
+        ]
+
+    },
+
+
+    /* ==================================
+       ДЕЛО АРТЁМА ДВАПУТИНА
+    ================================== */
+
+    "Артём": {
+
+        "Ася": [
+
+            "Ася потребовала дать ей возможность хотя бы сделать вид, что она выбирает",
+
+            `Опубликованные документы свидетельствуют о досрочном утверждении результатов выборов.
+
+Министерство правды заявило, что исключительно хотело сэкономить гражданам время.`
+
+        ],
+
+        "Артём": [
+
+            "Министр правды отказался скрывать собственную честность",
+
+            `Артём Двапутин лично опубликовал результаты ещё не состоявшихся выборов.
+
+По его словам, граждане имеют право знать своё будущее.`
+
+        ],
+
+        "Алла": [
+
+            "Сенсация! Алла сдала Артёма",
+
+            `Политические обозреватели пытаются установить, что произошло между Аллой и Министром правды.
+
+По предварительным данным, цветы не помогут.
+
+Но попробовать стоит.`
+
+        ],
+
+        "Валерий": [
+
+            "Валерий обнаружил ошибку в работе избирательной системы",
+
+            `При любом варианте голосования система возвращала один и тот же результат.
+
+В Министерстве правды сообщили, что это предусмотренная функциональность.`
+
+        ],
+
+        "Мария": [
+
+            "Мария узнала результаты выборов раньше избирателей",
+
+            `Документ, опубликованный Марией Нескромной, поставил под сомнение честность предстоящего голосования.
+
+Под сомнение поставлена также необходимость его проведения.`
+
+        ],
+
+        "Роман": [
+
+            "Тайная канцелярия провела проверку Министерства правды",
+
+            `В ходе проверки обнаружены признаки фальсификации результатов выборов.
+
+Министерство правды попросило уточнить, с каких пор это считается преступлением.`
+
+        ],
+
+        "Артемий": [
+
+            "Император возмущён фальсификацией выборов",
+
+            `Артемий I Великий потребовал объяснить, почему Министр правды утвердил результаты голосования без его подписи.
+
+В государстве должен быть порядок.`
+
+        ]
+
+    },
+
+
+    /* ==================================
+       ДЕЛО ВАЛЕРИЯ
+    ================================== */
+
+    "Валерий": {
+
+        "Ася": [
+
+            "Ася предоставила парламенту фотографию подозрительного мужчины",
+
+            `Мужчина на фотографии оказался Валерием.
+
+Сам Валерий оспаривает исключительно слово «подозрительного».`
+
+        ],
+
+        "Артём": [
+
+            "Министерство правды опубликовало фотографию несуществующего документа",
+
+            `Артём Двапутин предоставил доказательства передачи документа № 17.
+
+Напомним, вчера Министерство официально отрицало его существование.
+
+Редакция просит считать вчерашний день недействительным.`
+
+        ],
+
+        "Алла": [
+
+            "Благодаря Алле установлена личность государственного преступника",
+
+            `Следствию остаётся установить, совершал ли он преступление.`
+
+        ],
+
+        "Валерий": [
+
+            "Барон Индезит опубликовал фотографию с собственного преступления",
+
+            `Валерий утверждает, что хотел показать, насколько хорошо получился на снимке.
+
+Парламент заинтересовался содержимым его рук.`
+
+        ],
+
+        "Мария": [
+
+            "Семейный фотоархив передан в парламент",
+
+            `Мария Нескромная опубликовала фотографию Валерия, сделанную при весьма сомнительных обстоятельствах.
+
+Валерий сообщил, что именно поэтому никогда не любит фотографироваться.`
+
+        ],
+
+        "Роман": [
+
+            "Тайная канцелярия раскрыла тайну документа № 17",
+
+            `Установлено, что документ существует.
+
+На данный момент это всё, что удалось установить Тайной канцелярии.`
+
+        ],
+
+        "Артемий": [
+
+            "Император лично заинтересовался деятельностью Барона Индезита",
+
+            `Артемий I Великий потребовал выяснить, кому и с какой целью Валерий передавал секретные документы.
+
+Отдельно поручено выяснить, почему государственные холодильники до сих пор никто не перенёс.`
+
+        ]
+
+    },
+
+
+    /* ==================================
+       ДЕЛО АЛЛЫ
+    ================================== */
+
+    "Алла": {
+
+        "Ася": [
+
+            "Ася предотвратила преступление, которое ещё никто не совершил",
+
+            `Обнаружен подготовленный Аллой донос с незаполненной графой «Фамилия».
+
+Ася предусмотрительно обнародовала его до появления там собственной.`
+
+        ],
+
+        "Артём": [
+
+            "Министр правды передал парламенту компромат на возлюбленную",
+
+            `В Министерстве утверждают, что личные отношения не должны мешать исполнению служебных обязанностей.
+
+Местные жители сообщают, что сегодня Министр ночует на работе.`
+
+        ],
+
+        "Алла": [
+
+            "Алла написала донос на самого активного доносчика Империи",
+
+            `В ходе расследования выяснилось, что речь идёт о ней самой.
+
+Император рассматривает возможность награждения за исключительную беспристрастность.`
+
+        ],
+
+        "Валерий": [
+
+            "Валерий обнаружил шаблон автоматического создания доносов",
+
+            `Для привлечения гражданина к уголовной ответственности требуется заполнить всего одно поле.
+
+Разработчик системы Алла Благонадёжная предложила убрать и его.`
+
+        ],
+
+        "Мария": [
+
+            "Мария выяснила, как именно Алла всё успевает",
+
+            `Благодаря заблаговременной подготовке обвинительных документов время между знакомством с человеком и его арестом удалось сократить до трёх минут.`
+
+        ],
+
+        "Роман": [
+
+            "Тайная канцелярия обеспокоена производительностью Аллы",
+
+            `Роман Верноподданный обнаружил, что Алла составляет доносы быстрее, чем его сотрудники успевают находить виновных.
+
+Ведомство просит снизить темпы.`
+
+        ],
+
+        "Артемий": [
+
+            "Император лично оценил преданность Аллы",
+
+            `Артемий I Великий высоко оценил инициативность своей подданной.
+
+Некоторое беспокойство вызвала лишь возможность вписать в пустую графу его собственное имя.`
+
+        ]
+
+    },
+
+
+    /* ==================================
+       ДЕЛО ИМПЕРАТОРА
+    ================================== */
+
+    "Артемий": {
+
+        "Ася": [
+
+            "Ася напомнила Императору, что он тоже смертный",
+
+            `В парламент передано распоряжение Артемия I об отмене нежелательных результатов выборов.
+
+По словам Аси, некоторые мужчины слишком буквально воспринимают выражение «последнее слово за мной».`
+
+        ],
+
+        "Артём": [
+
+            "Министр правды выступил против человека, утверждающего правду",
+
+            `Артём Двапутин обнародовал секретный указ Императора.
+
+В настоящий момент Министерство ожидает разъяснений, кто теперь оплачивает его работу.`
+
+        ],
+
+        "Алла": [
+
+            "В Империи закончились люди, на которых Алла ещё не написала донос",
+
+            `Сегодня очередь дошла до Его Императорского Величества.
+
+Редакция снимает шляпу перед профессионализмом Аллы.`
+
+        ],
+
+        "Валерий": [
+
+            "Барон Индезит обнаружил главную неисправность государства",
+
+            `После продолжительной диагностики Валерий установил, что проблема находится непосредственно на троне.
+
+Рекомендуется полная замена оборудования.`
+
+        ],
+
+        "Мария": [
+
+            "Мария показала всей стране то, что Император тщательно скрывал",
+
+            `Речь идёт о секретном указе.
+
+Редакция просит граждан прекратить присылать запросы на получение фотографий.`
+
+        ],
+
+        "Роман": [
+
+            "Верноподданный предал Императора",
+
+            `Верховный канцлер и многолетний друг Артемия I передал парламенту доказательства подготовки к отмене выборов.
+
+Император пока не сделал официального заявления.
+
+По свидетельствам очевидцев, он лишь несколько раз перечитал фамилию отправителя.`
+
+        ],
+
+        "Артемий": [
+
+            "Император обнародовал собственный план сохранения власти",
+
+            `На вопрос журналистов, зачем Его Величество добровольно предоставил доказательства собственной вины, Артемий I ответил:
+
+«А что вы мне сделаете?»
+
+Парламент приступил к обсуждению данного вопроса.`
+
+        ]
+
+    },
+
+
+    /* ==================================
+       ДЕЛО МАРИИ
+    ================================== */
+
+    "Мария": {
+
+        "Ася": [
+
+            "Женская солидарность дала первую трещину",
+
+            `Ася передала парламенту секретную открытку Марии.
+
+Содержание их последующей личной переписки редакция публиковать не решилась.`
+
+        ],
+
+        "Артём": [
+
+            "Министерство правды обнаружило несанкционированный источник информации",
+
+            `Выяснилось, что Мария знает о происходящем в стране больше, чем Министерство правды.
+
+Министр потребовал либо прекратить подобную деятельность, либо поделиться.`
+
+        ],
+
+        "Алла": [
+
+            "Алла выяснила, что Мария знала",
+
+            `Теперь следствию предстоит выяснить, откуда Алла узнала, что Мария знала, и знала ли Мария, что Алла узнает.`
+
+        ],
+
+        "Валерий": [
+
+            "Валерий добровольно передал парламенту переписку Марии",
+
+            `Среди предоставленных материалов обнаружена открытка с указанием места передачи документа № 17.
+
+Эксперты отмечают, что Валерий, вероятно, ещё не до конца осознал, что фигурирует в том же уголовном деле.`
+
+        ],
+
+        "Мария": [
+
+            "Мария Нескромная не смогла сохранить даже собственный секрет",
+
+            `Секретная открытка была добровольно передана парламенту самой Марией.
+
+Таким образом, круг подозреваемых удалось значительно сократить.`
+
+        ],
+
+        "Роман": [
+
+            "Тайная канцелярия расшифровала туристическую открытку",
+
+            `Роман Верноподданный заявил, что за изображением достопримечательностей Барселоны скрывалась информация государственной важности.
+
+Продажа сувениров временно приостановлена.`
+
+        ],
+
+        "Артемий": [
+
+            "Император потребовал объяснить, почему Мария знает о государственных тайнах раньше него",
+
+            `Мария Нескромная вызвана на заседание парламента.
+
+По имеющимся сведениям, о вызове она знала ещё вчера.`
+
+        ]
+
+    },
+
+
+    /* ==================================
+       ДЕЛО АСИ
+    ================================== */
+
+    "Ася": {
+
+        "Ася": [
+
+            "Ася объявила о существовании тайной женской организации",
+
+            `По её словам, скрываться больше нет необходимости.
+
+Все необходимые решения уже приняты.
+
+Мужьям сообщат дополнительно.`
+
+        ],
+
+        "Артём": [
+
+            "Министерство правды раскрыло заговор, о котором ему не рассказала Алла",
+
+            `Артём Двапутин опубликовал секретную телеграмму Аси.
+
+Особый интерес у Министра вызвало коллективное обращение «Девочки».`
+
+        ],
+
+        "Алла": [
+
+            "В женской коалиции обнаружена крыса",
+
+            `Алла Благонадёжная передала парламенту секретное обращение Аси.
+
+Заседание женской коалиции состоится сегодня вечером.
+
+Аллу не позвали.`
+
+        ],
+
+        "Валерий": [
+
+            "Валерий обнаружил секретный чат, в который его не добавили",
+
+            `Содержание переписки свидетельствует о подготовке к смене государственной власти.
+
+По словам Валерия, больше всего его беспокоит последнее предложение.`
+
+        ],
+
+        "Мария": [
+
+            "Женский заговор раскрыт изнутри",
+
+            `Мария Нескромная предоставила доказательства существования тайной организации под руководством Аси.
+
+Остальные участницы организации дружно заявили, что больше ничего Марии рассказывать не будут.`
+
+        ],
+
+        "Роман": [
+
+            "Верховный канцлер обнаружил параллельную систему управления государством",
+
+            `Выяснилось, что существует отдельная структура, принимающая решения без участия мужчин.
+
+Роман Верноподданный признался, что давно подозревал о её существовании.
+
+В том числе у себя дома.`
+
+        ],
+
+        "Артемий": [
+
+            "Император выяснил, что в его Империи есть ещё один Император",
+
+            `Артемий I Великий потребовал от Аси незамедлительно раскрыть содержание согласованного плана.
+
+Ася ответила, что они потом дома поговорят.
+
+Пресс-конференция завершена.`
+
+        ]
+
+    },
+
+
+    /* ==================================
+       ДЕЛО ВИКТОРИИ
+    ================================== */
+
+    "Виктория": {
+
+        "Ася": [
+
+            "Ася заподозрила, что после свержения диктатора придётся свергать ещё одного",
+
+            `Обнародован секретный черновик обращения Виктории к народу.
+
+Ася запросила дополнительное финансирование революции.`
+
+        ],
+
+        "Артём": [
+
+            "Министерство правды обнаружило у оппозиции собственное Министерство правды",
+
+            `Артём Двапутин сообщил, что предвыборные обещания Виктории существенно отличаются от её реальных планов.
+
+Министр выразил искреннее восхищение профессионализмом коллеги.`
+
+        ],
+
+        "Алла": [
+
+            "Алла предотвратила государственный переворот",
+
+            `В парламент переданы документы, компрометирующие лидера оппозиции.
+
+Император выразил благодарность Алле.
+
+По предварительным данным, Алла уже подготовила ответный донос.`
+
+        ],
+
+        "Валерий": [
+
+            "Валерий обнаружил, что обновление государственной системы ничего не исправит",
+
+            `После изучения программы Виктории Барон Индезит пришёл к выводу, что пользователям предлагают ту же самую диктатуру с обновлённым интерфейсом.
+
+Зато в фиолетовом цвете.`
+
+        ],
+
+        "Мария": [
+
+            "Мария Нескромная опубликовала планы Виктории на первый день президентства",
+
+            `Согласно обнаруженному документу, первым решением демократически избранного президента станет отмена следующих демократических выборов.
+
+Виктория просит не вырывать демократию из контекста.`
+
+        ],
+
+        "Роман": [
+
+            "Муж главы оппозиции передал в парламент компромат на собственную супругу",
+
+            `На вопрос корреспондента о дальнейшей судьбе брака Виктория ответила, что данный вопрос также будет вынесен на голосование.
+
+Роман права голоса лишён.`
+
+        ],
+
+        "Артемий": [
+
+            "Император обвинил оппозицию в намерении установить диктатуру",
+
+            `Артемий I Великий предоставил неопровержимые доказательства авторитарных намерений Виктории.
+
+«Барселона не потерпит двух диктаторов», — заявил Император.`
+
+        ]
+
+    }
+
+};
+/* ======================================
+   АВТОМАТИЧЕСКАЯ РЕДАКЦИЯ
+   БАРСЕЛОНСКИХ ВЕДОМОСТЕЙ
+====================================== */
+
+window.EmpirePress = (() => {
+
+    const publishers = [
+        "Ася",
+        "Артём",
+        "Алла",
+        "Валерий",
+        "Мария",
+        "Роман",
+        "Артемий"
+    ];
+
+
+    const accused = [
+        ...publishers,
+        "Виктория"
+    ];
+
+
+    let panel = null;
+    let lastKey = null;
+
+
+    /* ПОДСТАНОВКА ГОТОВОЙ СТАТЬИ */
+
+    function prepare(publisher, target) {
+
+        const file =
+            window.EmpirePressTexts?.[target]?.[publisher];
+
+        if (!file) return;
+
+
+        const headline =
+            document.getElementById("shadow-headline");
+
+        const article =
+            document.getElementById("shadow-article");
+
+        const slider =
+            document.getElementById("shadow-delta");
+
+
+        if (
+            !headline ||
+            !article ||
+            !slider ||
+            headline.disabled ||
+            article.disabled
+        ) return;
+
+
+        /* ЗАЩИТА НАЧАТОЙ СТАТЬИ */
+
+        if (
+
+            headline.value.trim() ||
+
+            article.value.trim() ||
+
+            Number(slider.value) !== 0
+
+        ) {
+
+            if (!confirm(
+
+                "В редакции уже есть черновик.\n\n" +
+
+                "Заменить его новой статьёй?"
+
+            )) return;
+        }
+
+
+        /* ЗАПОЛНЕНИЕ РЕДАКТОРА */
+
+        headline.value =
+            file[0].toUpperCase();
+
+        article.value = file[1];
+
+        slider.value = 0;
+
+
+        /* ОБНОВЛЕНИЕ ПРЕДПРОСМОТРА */
+
+        [headline, article, slider].forEach(
+            element => {
+
+                element.dispatchEvent(
+                    new Event(
+                        "input",
+                        { bubbles: true }
+                    )
+                );
+            }
+        );
+
+
+        window.EmpireSound?.letter?.();
+
+
+        const note =
+            panel?.querySelector(".press-ready");
+
+        if (note) {
+
+            note.textContent =
+                "✓ Материал передан в редакцию.";
+
+            setTimeout(() => {
+
+                if (note.isConnected) {
+
+                    note.textContent = "";
+                }
+
+            }, 4000);
+        }
+
+
+        headline.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "center"
+        });
+    }
+
+
+    /* СОЗДАНИЕ РЕДАКЦИИ */
+
+    function create() {
+
+        const office = document.querySelector(
+            "#shadow-office .shadow-paper"
+        );
+
+        if (!office) return null;
+
+
+        const existing =
+            office.querySelector(".press-editor");
+
+        if (existing) return existing;
+
+
+        const headline = office.querySelector(
+            "#shadow-headline"
+        );
+
+        if (!headline) return null;
+
+
+        const block = document.createElement("div");
+
+        block.className = "press-editor";
+
+
+        block.innerHTML = `
+
+            <div class="press-editor-title">
+
+                ✒ Редакционный отдел
+
+            </div>
+
+
+            <div class="press-hot" hidden>
+
+                <div class="press-stamp">
+
+                    Срочные сведения
+
+                </div>
+
+                <div class="press-info"></div>
+
+                <select
+                    class="press-cases"
+                    aria-label="Обнародованные дела">
+                </select>
+
+                <button
+                    type="button"
+                    class="press-button hot">
+
+                    Подготовить экстренный выпуск
+
+                </button>
+
+            </div>
+
+
+            <details>
+
+                <summary>
+
+                    Редакционный архив
+
+                </summary>
+
+
+                <label>
+
+                    Кто обнародовал компромат?
+
+                    <select class="press-publisher">
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    На кого?
+
+                    <select class="press-accused">
+                    </select>
+
+                </label>
+
+
+                <button
+                    type="button"
+                    class="press-button press-manual">
+
+                    Подготовить статью
+
+                </button>
+
+
+                <div class="press-editor-note">
+
+                    56 материалов различной степени
+                    достоверности.
+
+                </div>
+
+            </details>
+
+
+            <div class="press-ready"></div>
+
+
+            <div class="press-editor-note">
+
+                Редакция оставляет за собой право
+                иметь собственное мнение.
+
+            </div>
+        `;
+
+
+        const label = office.querySelector(
+            'label[for="shadow-headline"]'
+        );
+
+
+        if (label) {
+
+            label.before(block);
+
+        } else {
+
+            headline.before(block);
+        }
+
+
+        const publisher =
+            block.querySelector(".press-publisher");
+
+        const target =
+            block.querySelector(".press-accused");
+
+
+        publishers.forEach(name => {
+
+            publisher.add(
+                new Option(name, name)
+            );
+        });
+
+
+        accused.forEach(name => {
+
+            target.add(
+                new Option(name, name)
+            );
+        });
+
+
+        block.querySelector(
+            ".press-manual"
+        ).onclick = () => {
+
+            prepare(
+                publisher.value,
+                target.value
+            );
+        };
+
+
+        lastKey = null;
+
+        return block;
+    }
+
+
+    /* ==================================
+       ПОСТУПЛЕНИЕ НОВЫХ СВЕДЕНИЙ
+    ================================== */
+
+    function update(data) {
+
+        if (
+            !data?.admin ||
+            data.character !== "Виктория" ||
+            Empire.rehearsal
+        ) return;
+
+
+        panel = create();
+
+        if (!panel) return;
+
+
+        const cases = new Map();
+
+
+        /* УЖЕ ОТКРЫТЫЕ ДЕЛА */
+
+        for (const r of data.rounds || []) {
+
+            cases.set(r.case_id, {
+
+                id: r.case_id,
+
+                publisher: r.publisher,
+
+                accused: r.accused,
+
+                status: r.status
+            });
+        }
+
+
+        /* ДЕЛА В ОЧЕРЕДИ */
+
+        for (const r of data.queued || []) {
+
+            cases.set(r.case_id, {
+
+                id: r.case_id,
+
+                publisher: r.publisher,
+
+                accused: r.accused,
+
+                status: "queued"
+            });
+        }
+
+
+        const list = [...cases.values()]
+
+            .filter(r =>
+
+                window.EmpirePressTexts
+                    ?.[r.accused]
+                    ?.[r.publisher]
+            )
+
+            .sort((a, b) => b.id - a.id);
+
+
+        const key = JSON.stringify([
+            data.session,
+            list
+        ]);
+
+
+        if (key === lastKey) return;
+
+        lastKey = key;
+
+
+        const hot =
+            panel.querySelector(".press-hot");
+
+        const info =
+            panel.querySelector(".press-info");
+
+        const select =
+            panel.querySelector(".press-cases");
+
+        const button =
+            panel.querySelector(".press-button.hot");
+
+
+        if (!list.length) {
+
+            hot.hidden = true;
+
+            select.replaceChildren();
+
+            return;
+        }
+
+
+        hot.hidden = false;
+
+
+        /* ВЫБОР СВЕЖЕЙ НОВОСТИ */
+
+        const previous =
+            select.value;
+
+        const previousNewest =
+            select.options[0]?.value;
+
+
+        select.replaceChildren();
+
+
+        for (const r of list) {
+
+            const label =
+
+                r.publisher +
+
+                " → " +
+
+                r.accused;
+
+
+            select.add(
+
+                new Option(
+                    label,
+                    String(r.id)
+                )
+            );
+        }
+
+
+        if (
+
+            previousNewest === String(list[0].id) &&
+
+            list.some(
+                r => String(r.id) === previous
+            )
+
+        ) {
+
+            select.value = previous;
+        }
+
+
+        select.hidden = list.length === 1;
+
+
+        /* ПОДПИСЬ ПОД ДЕЛОМ */
+
+        function showInfo() {
+
+            const selected = list.find(
+
+                r => String(r.id) === select.value
+            );
+
+            if (!selected) return;
+
+
+            const statuses = {
+
+                voting: "Идёт голосование",
+
+                queued: "Ожидает рассмотрения",
+
+                paused: "Заседание приостановлено",
+
+                truth: "Сведения признаны правдой",
+
+                lie: "Сведения признаны ложью",
+
+                tie: "Решение не принято"
+            };
+
+
+            info.textContent =
+
+                "Инициатор — " +
+
+                selected.publisher +
+
+                "\nФигурант — " +
+
+                selected.accused +
+
+                "\n\n" +
+
+                (statuses[selected.status] || "");
+        }
+
+
+        select.onchange = showInfo;
+
+        showInfo();
+
+
+        /* ГОТОВИМ ЭКСТРЕННЫЙ ВЫПУСК */
+
+        button.onclick = () => {
+
+            const selected = list.find(
+
+                r => String(r.id) === select.value
+            );
+
+
+            if (!selected) return;
+
+
+            prepare(
+
+                selected.publisher,
+
+                selected.accused
+            );
+        };
+    }
+
+
+    return {
+
+        update
 
     };
 
