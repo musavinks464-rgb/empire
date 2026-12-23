@@ -9777,6 +9777,22 @@ Empire.openEditor = async function () {
             }
 
             rating = Number(data.rating);
+try {
+
+    window.EmpireNewsLibrary?.published(
+
+        headline.value,
+        article.value
+
+    );
+
+} catch (error) {
+
+    console.warn(
+        "Отметка публикации:",
+        error
+    );
+}
 
             headline.value = "";
             article.value = "";
@@ -30498,11 +30514,9 @@ line(el, r.description);
        АРХИВ ПАРЛАМЕНТА
     ================================== */
 
-  function display() {
+ function display() {
 
     const d = data;
-
-    /* СВЕДЕНИЯ ДЛЯ РЕДАКЦИИ */
 
     if (d.admin) {
 
@@ -30510,10 +30524,12 @@ line(el, r.description);
 
             window.EmpirePress?.update(d);
 
+            window.EmpireNewsLibrary?.update(d);
+
         } catch (error) {
 
             console.warn(
-                "Редакция:",
+                "Редакция ведомостей:",
                 error
             );
         }
