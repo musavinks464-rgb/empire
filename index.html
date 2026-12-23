@@ -7996,6 +7996,62 @@ dialog.hp-vote:not([open]) {
 
 .press-library [hidden] {
     display: none !important;
+}
+/* ЗАКРЫТИЕ АМНИСТИИ */
+
+.amnesty-office-close {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid #977749;
+    color: #68462d;
+    font: 15px Georgia, serif;
+    cursor: pointer;
+}
+
+.amnesty-office-close:hover {
+    background: #98734422;
+}
+
+.amnesty-fold {
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #70452d;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.amnesty-restore {
+    display: none;
+    padding: 10px 18px;
+    background: linear-gradient(#684071, #321b3c);
+    border: 3px double #c6a363;
+    color: #f1dfb8;
+    font: bold 14px Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #0008;
+}
+
+#live-amnesty.folded .live-amnesty-paper {
+    display: none !important;
+}
+
+#live-amnesty.folded {
+    width: max-content;
+    max-width: 90%;
+}
+
+#live-amnesty.folded .amnesty-restore {
+    display: block;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -33452,6 +33508,117 @@ window.EmpireNewsLibrary = (() => {
         published
 
     };
+
+})();
+/* ====================================
+   СВОРАЧИВАНИЕ АМНИСТИИ
+==================================== */
+
+(function () {
+
+    let folded = false;
+
+    function installAmnestyControls() {
+
+        /* КАБИНЕТ ВИКТОРИИ */
+
+        const office = document.querySelector(
+            ".amnesty-office"
+        );
+
+        if (
+            office &&
+            !office.querySelector(".amnesty-office-close")
+        ) {
+
+            const close = document.createElement("button");
+
+            close.type = "button";
+            close.className = "amnesty-office-close";
+            close.textContent = "Закрыть";
+
+            close.onclick = function () {
+
+                office.open = false;
+
+                office.querySelector("summary")
+                    ?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest"
+                    });
+            };
+
+            office.append(close);
+        }
+
+        /* УКАЗ У ИГРОКА */
+
+        const box = document.getElementById(
+            "live-amnesty"
+        );
+
+        if (!box) return;
+
+        const paper = box.querySelector(
+            ".live-amnesty-paper"
+        );
+
+        if (!paper) return;
+
+        if (box.querySelector(".amnesty-fold")) {
+            return;
+        }
+
+        const close = document.createElement("button");
+
+        close.type = "button";
+        close.className = "amnesty-fold";
+        close.textContent = "×";
+        close.setAttribute("aria-label", "Свернуть указ");
+
+        const restore = document.createElement("button");
+
+        restore.type = "button";
+        restore.className = "amnesty-restore";
+        restore.textContent = "§ Амнистия";
+
+        close.onclick = function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            folded = true;
+
+            box.classList.add("folded");
+        };
+
+        restore.onclick = function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            folded = false;
+
+            box.classList.remove("folded");
+        };
+
+        paper.append(close);
+
+        box.append(restore);
+
+        box.classList.toggle("folded", folded);
+    }
+
+    const observer = new MutationObserver(
+        installAmnestyControls
+    );
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    installAmnestyControls();
 
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
