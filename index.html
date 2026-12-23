@@ -8052,6 +8052,62 @@ dialog.hp-vote:not([open]) {
 
 #live-amnesty.folded .amnesty-restore {
     display: block;
+}
+/* ПОДТВЕРЖДЕНИЕ ОБНАРОДОВАНИЯ */
+
+dialog.publish-confirm {
+    box-sizing: border-box;
+    width: min(440px, calc(100vw - 32px));
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 20px;
+    margin: auto;
+    text-align: center;
+    font: 15px/1.5 Georgia, serif;
+    animation: hpArrival .4s ease-out;
+}
+
+dialog.publish-confirm:not([open]) {
+    display: none !important;
+}
+
+dialog.publish-confirm::backdrop {
+    background: rgba(15, 7, 3, .82);
+    backdrop-filter: blur(5px);
+}
+
+.publish-confirm .publish-warning {
+    color: #892e24;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.publish-confirm .publish-note {
+    font-style: italic;
+    font-size: 13px;
+    color: #785638;
+    padding: 12px 0;
+    border-top: 1px solid #aa8b58;
+}
+
+.publish-confirm .publish-yes {
+    background: linear-gradient(
+        #987333,
+        #543813
+    );
+
+    font-weight: bold;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.publish-confirm .publish-no {
+    background: linear-gradient(
+        #735239,
+        #412b1d
+    );
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -31109,19 +31165,15 @@ if (
                 ) return;
 
 
-                if (!confirm(
+                if (!(await window.EmpireConfirmPublish())) {
+    return;
+}
 
-                    "ОБНАРОДОВАНИЕ СЕКРЕТНЫХ МАТЕРИАЛОВ\n\n" +
-
-                    "Ваше имя станет известно всем " +
-                    "членам правительства.\n\n" +
-
-                    "После публикации уничтожить " +
-                    "документ будет невозможно.\n\n" +
-
-                    "Созвать Императорский парламент?"
-
-                )) return;
+if (
+    !pub.isConnected ||
+    state.busy ||
+    published()
+) return;
 
 
                 state.busy = true;
@@ -33620,7 +33672,107 @@ window.EmpireNewsLibrary = (() => {
 
     installAmnestyControls();
 
-})();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
+})();
+/* ====================================
+   ПОДТВЕРЖДЕНИЕ ОБНАРОДОВАНИЯ
+==================================== */
+
+window.EmpireConfirmPublish = function () {
+
+    return new Promise(resolve => {
+
+        const dialog = document.createElement("dialog");
+
+        dialog.className =
+            "publish-confirm hp-paper";
+
+        dialog.setAttribute(
+            "aria-labelledby",
+            "publish-confirm-title"
+        );
+
+        dialog.innerHTML = `
+
+            <h2 id="publish-confirm-title">
+                Обнародование материалов
+            </h2>
+
+            <p>
+                <strong>
+                    Вы намерены предать
+                    документ огласке?
+                </strong>
+            </p>
+
+            <p>
+                Ваше имя станет известно всем
+                членам правительства.
+            </p>
+
+            <p>
+                Документ будет передан
+                на рассмотрение
+                Императорского парламента.
+            </p>
+
+            <p class="publish-warning">
+                После обнародования уничтожить
+                документ будет невозможно.
+            </p>
+
+            <p class="publish-note">
+                Канцелярия напоминает, что некоторые
+                тайны лучше умирают вместе
+                с их обладателями.
+            </p>
+
+            <button type="button"
+                    class="hp-btn publish-yes">
+                Созвать парламент
+            </button>
+
+            <button type="button"
+                    class="hp-btn publish-no"
+                    autofocus>
+                Я ещё подумаю
+            </button>
+
+        `;
+
+        document.body.appendChild(dialog);
+
+        dialog.querySelector(
+            ".publish-yes"
+        ).onclick = () => {
+
+            dialog.close("yes");
+        };
+
+        dialog.querySelector(
+            ".publish-no"
+        ).onclick = () => {
+
+            dialog.close("no");
+        };
+
+        dialog.addEventListener(
+            "close",
+            () => {
+
+                const approved =
+                    dialog.returnValue === "yes";
+
+                dialog.remove();
+
+                resolve(approved);
+
+            },
+            { once: true }
+        );
+
+        dialog.showModal();
+    });
+};</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
 Устанавливаем связь с канцелярией…
