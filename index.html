@@ -12910,6 +12910,10 @@ document.addEventListener("click", function (event) {
             start.disabled = data.started || data.finished;
             finish.disabled = !data.started || data.finished;
             reset.disabled = data.started && !data.finished;
+window.EmpireChapterAdmin?.attach(
+    block,
+    data
+);
         }
 
         async function command(action) {
@@ -37221,6 +37225,57 @@ window.EmpireDesk.start(
 &lt;p class=&quot;chapter-note&quot;&gt;
 Теперь Вам предстоит научиться плести интриги в новом мире.
 &lt;/p&gt;
+
+(if: $rehearsal is true or $player is &quot;Тест&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Перейти ко второй главе&quot;)[
+(go-to: &quot;II — Интриги&quot;)
+]
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div id=&quot;chapter-wait&quot; class=&quot;chapter-wait&quot;&gt;
+
+&lt;div class=&quot;chapter-wait-title&quot;&gt;
+Императорская канцелярия
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-message&quot;&gt;
+Регистрируем Ваши документы…
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-seals&quot;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-count&quot;&gt;
+Проверка сведений…
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-joke&quot;&gt;
+Бюрократия требует времени.
+&lt;/div&gt;
+
+&lt;div id=&quot;chapter-next-link&quot; hidden&gt;
+
+(link: &quot;Исполнить распоряжение&quot;)[
+(go-to: &quot;II — Интриги&quot;)
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireChapterGate.start(
+    $sessionPrefix
+);
+&lt;/script&gt;
+
+]
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="43" name="II — Интриги" tags="" position="800,1000" size="100,100">{
