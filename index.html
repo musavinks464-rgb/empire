@@ -7039,6 +7039,299 @@ html body #barcelona-fm.fm-docked
         opacity: 1;
         transform: scale(1) rotate(0deg);
     }
+}
+/* ======================================
+   ИМПЕРАТОРСКИЙ ПАРЛАМЕНТ
+====================================== */
+
+.hp-paper {
+    box-sizing: border-box;
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    color: #382619;
+    line-height: 1.5;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            #643e1905 4px
+        ),
+        radial-gradient(
+            ellipse at center,
+            #fff2d6,
+            #e3cda4 78%,
+            #c5a471
+        );
+
+    border: 5px double #957045;
+
+    box-shadow:
+        inset 0 0 30px #84551d30,
+        0 12px 40px #0009;
+}
+
+dialog.hp-vote {
+    width: min(460px, calc(100vw - 28px));
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 18px;
+    margin: auto;
+    font-size: 15px;
+    animation: hpArrival .45s ease-out;
+}
+
+dialog.hp-vote::backdrop {
+    background: rgba(15, 8, 5, .86);
+    backdrop-filter: blur(5px);
+}
+
+@keyframes hpArrival {
+    from {
+        opacity: 0;
+        transform: translateY(-35px) rotate(-3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.hp-paper h2 {
+    color: #643326 !important;
+    font-family: Georgia, serif;
+    font-size: 21px !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    padding-bottom: 13px;
+    border-bottom: 4px double #967548;
+}
+
+.hp-paper h2::before {
+    content: "♛";
+    display: block;
+    font-size: 32px;
+    color: #987039;
+    margin-bottom: 5px;
+}
+
+.hp-paper h3 {
+    color: #742e25 !important;
+    font-family: Georgia, serif;
+    font-size: 18px !important;
+    line-height: 1.3;
+    margin: 15px 0 10px;
+}
+
+.hp-paper p {
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.hp-paper small {
+    display: block;
+    color: #806544;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hp-paper i {
+    display: block;
+    color: #795838;
+    font-size: 13px;
+    padding: 10px 0;
+    border-top: 1px solid #9c805066;
+    border-bottom: 1px solid #9c805066;
+    margin: 12px 0;
+}
+
+.hp-paper strong {
+    display: block;
+    color: #713e29;
+    margin-top: 15px;
+}
+
+.hp-paper > div {
+    padding: 4px 0;
+    font-size: 14px;
+    border-bottom: 1px dotted #8e704655;
+}
+
+
+/* КНОПКИ */
+
+.hp-btn,
+#empire-inventory .hp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 8px;
+    margin-top: 12px;
+
+    background: linear-gradient(
+        #795a3e,
+        #49321e
+    );
+
+    color: #ffebc0 !important;
+    border: 3px double #c5a36d;
+    box-shadow: 0 3px 6px #0004;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: filter .2s, transform .2s;
+}
+
+#empire-inventory .hp-btn {
+    grid-column: 1 / -1;
+    margin-top: 0;
+
+    background: linear-gradient(
+        #80622e,
+        #523913
+    );
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hp-btn:hover {
+    filter: brightness(1.17);
+}
+
+.hp-btn:active {
+    transform: translateY(2px);
+}
+
+.hp-btn:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+
+/* ГОЛОСОВАНИЕ */
+
+.hp-btn.truth,
+.hp-btn.lie {
+    width: 47%;
+    margin: 6px 1.5%;
+    min-height: 82px;
+    flex-direction: column;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hp-btn.truth {
+    background: linear-gradient(
+        #66704b,
+        #35432c
+    );
+}
+
+.hp-btn.lie {
+    background: linear-gradient(
+        #914639,
+        #54251f
+    );
+}
+
+.hp-btn svg {
+    width: 32px;
+    height: 32px;
+    stroke: #f2d8a0;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: #d7bc8220;
+}
+
+.hp-btn.lie svg {
+    transform: rotate(180deg);
+}
+
+
+/* АРХИВ ПАРЛАМЕНТА */
+
+.hp-log {
+    margin: 18px 0 10px;
+    padding: 12px;
+    font-size: 14px;
+    box-shadow: 2px 3px 7px #0003;
+}
+
+.hp-log summary {
+    color: #6b3027;
+    cursor: pointer;
+    padding: 8px 4px;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+}
+
+.hp-log > summary {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hp-log details {
+    border-top: 1px solid #997548;
+    margin-top: 8px;
+    padding-top: 5px;
+}
+
+.hp-log details[open] {
+    padding-bottom: 12px;
+}
+
+.hp-log details summary {
+    font-size: 13px;
+}
+
+.hp-log details div {
+    padding: 4px;
+    font-size: 13px;
+}
+
+@media (max-width: 420px) {
+
+    dialog.hp-vote {
+        padding: 16px 13px;
+        font-size: 14px;
+    }
+
+    .hp-paper h2 {
+        font-size: 18px !important;
+    }
+
+    .hp-paper p {
+        font-size: 14px;
+    }
+
+    .hp-btn.truth,
+    .hp-btn.lie {
+        min-height: 72px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    dialog.hp-vote {
+        animation: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -28020,6 +28313,15 @@ async function playFire() {
                     "СЖЕЧЬ ДОКУМЕНТ";
 
                 actions.after(button);
+                /* ОБНАРОДОВАНИЕ ДОКУМЕНТА */
+
+window.EmpireHouse?.attach(
+    state,
+    id,
+    actions,
+    button,
+    refresh
+);
 
 
                 /* ПОДТВЕРЖДЕНИЕ */
@@ -28551,6 +28853,1175 @@ previousCount = data.count;
 
     };
 
+})();
+/* ======================================
+   БАРСЕЛОНСКАЯ ИМПЕРИЯ
+   ИМПЕРАТОРСКИЙ ПАРЛАМЕНТ
+====================================== */
+
+window.EmpireHouse = (() => {
+
+    const q = s => document.querySelector(s);
+
+    const keys = [
+        "power",
+        "influence",
+        "awareness",
+        "cunning",
+        "authority",
+        "resources"
+    ];
+
+    const names = [
+        "Власть",
+        "Влияние",
+        "Осведомлённость",
+        "Хитрость",
+        "Авторитет",
+        "Ресурсы"
+    ];
+
+    let data;
+    let box;
+    let owner;
+
+    let busy = false;
+    let reading = false;
+    let revision = 0;
+
+    const sign = n =>
+        n > 0 ? "+" + n : String(n);
+
+
+    /* ОПРЕДЕЛЕНИЕ УЧАСТНИКА */
+
+    function who() {
+
+        if (
+            Empire.rehearsal ||
+            Empire.accessRevoked
+        ) return;
+
+        const m = Empire.currentMailbox();
+
+        if (!m?.db) return;
+
+        const player = m.owner === "admin"
+
+            ? "Виктория"
+
+            : q("#empire-active-player")
+                ?.textContent.trim();
+
+        if (player && player !== "Тест") {
+
+            return {
+                db: m.db,
+                player
+            };
+        }
+    }
+
+
+    /* ИЗМЕНЕНИЕ ХАРАКТЕРИСТИК */
+
+    function apply(player, prefix, seen, old) {
+
+        const values = [...old];
+        const ids = [...seen];
+
+        const match =
+            String(prefix).match(/^Empire-0*(\d+)-$/);
+
+        if (
+            data?.character === player &&
+            match?.[1] === String(data.session)
+        ) {
+
+            for (const e of data.stat_effects) {
+
+                const i = keys.indexOf(e.stat);
+
+                if (
+                    i < 0 ||
+                    ids.includes(e.round)
+                ) continue;
+
+                values[i] = Math.max(
+                    0,
+                    Math.min(
+                        10,
+                        values[i] + e.delta
+                    )
+                );
+
+                ids.push(e.round);
+            }
+        }
+
+        return {
+            dirty: ids.length !== seen.length,
+            seen: ids,
+            values,
+
+            delta: values.map(
+                (n, i) => n - old[i]
+            )
+        };
+    }
+
+
+    /* ОБРАЩЕНИЕ К SUPABASE */
+
+    async function rpc(db, name, args = {}) {
+
+        const { data: result, error } =
+            await db.rpc(
+                "empire_" + name,
+                args
+            );
+
+        if (error) throw error;
+
+        if (!result?.success) {
+
+            throw new Error(
+                result?.message ||
+                "Заседание недоступно."
+            );
+        }
+
+        return result;
+    }
+
+
+    /* ЗАКРЫТИЕ ОКНА */
+
+    function close() {
+
+        box?.remove();
+        box = null;
+    }
+
+
+    /* СОЗДАНИЕ КНОПОК */
+
+    function btn(label, fn) {
+
+        const b = document.createElement("button");
+
+        b.type = "button";
+        b.className = "hp-btn";
+        b.textContent = label;
+
+        b.onclick = async () => {
+
+            if (busy) return;
+
+            busy = true;
+            revision++;
+
+            b.disabled = true;
+
+            try {
+
+                await fn();
+
+            } catch (error) {
+
+                alert(
+                    error.message ||
+                    "Нет связи с парламентом."
+                );
+
+            } finally {
+
+                b.disabled = false;
+                busy = false;
+
+                poll();
+            }
+        };
+
+        return b;
+    }
+
+
+    /* СОЗДАНИЕ ТЕКСТА */
+
+    function line(parent, text, tag = "p") {
+
+        const el = document.createElement(tag);
+
+        el.textContent = text;
+
+        parent.append(el);
+
+        return el;
+    }
+
+
+    /* ==================================
+       ПОСТАНОВЛЕНИЕ И ПРОТОКОЛ
+    ================================== */
+
+    function protocol(el, r) {
+
+        line(
+            el,
+
+            "Глава " + r.chapter +
+            " · Заседание № " + r.id,
+
+            "small"
+        );
+
+        line(el, r.title, "h3");
+
+        line(el, r.description);
+
+        line(
+            el,
+            "Инициатор заседания — " +
+            r.publisher,
+            "i"
+        );
+
+
+        /* ПРИОСТАНОВЛЕННОЕ ЗАСЕДАНИЕ */
+
+        if (r.status === "paused") {
+
+            line(
+                el,
+                "Заседание приостановлено",
+                "h3"
+            );
+
+            line(
+                el,
+                "По техническим причинам парламент " +
+                "временно прекращает работу."
+            );
+
+            line(
+                el,
+                "Некоторые члены правительства " +
+                "оказались недостаточно доступны " +
+                "для демократии.",
+                "i"
+            );
+
+            return;
+        }
+
+
+        /* ГОЛОСОВАНИЕ */
+
+        if (r.status === "voting") {
+
+            line(
+                el,
+
+                "Проголосовало " +
+                r.voted +
+                " из " +
+                r.required
+            );
+
+            return;
+        }
+
+
+        /* ВЕРДИКТ */
+
+        const verdicts = {
+
+            truth:
+                "Сведения признаны достоверными",
+
+            lie:
+                "Сведения признаны ложными",
+
+            tie:
+                "Голоса разделились поровну"
+
+        };
+
+        line(
+            el,
+            verdicts[r.status],
+            "h3"
+        );
+
+        line(
+            el,
+
+            "Правда — " + r.truth +
+            " · Ложь — " + r.lie
+        );
+
+
+        /* ПОИМЁННОЕ ГОЛОСОВАНИЕ */
+
+        for (const v of r.ballots || []) {
+
+            const row = line(
+
+                el,
+
+                v.character +
+
+                " — " +
+
+                (v.vote === "truth"
+                    ? "Правда"
+                    : "Ложь"),
+
+                "div"
+            );
+
+            row.style.color =
+                v.vote === "truth"
+                    ? "#405534"
+                    : "#883c31";
+        }
+
+
+        /* ПОСЛЕДСТВИЯ */
+
+        const e = r.effects || {};
+
+        if (e.stat) {
+
+            line(
+                el,
+
+                "Назначено · " +
+
+                names[keys.indexOf(e.stat)] +
+
+                " " + sign(e.stat_delta),
+
+                "strong"
+            );
+        }
+
+
+        /* РЕЙТИНГ ОППОЗИЦИИ */
+
+        if (
+            r.accused === "Виктория" &&
+            e.stat
+        ) {
+
+            line(
+                el,
+
+                "Рейтинг оппозиции " +
+                sign(e.opposition_delta)
+            );
+        }
+
+
+        /* РЕЙТИНГ ИМПЕРИИ */
+
+        if (
+            r.accused === "Артемий" &&
+            e.stat
+        ) {
+
+            line(
+                el,
+
+                "Рейтинг Империи " +
+                sign(e.imperial_delta)
+            );
+        }
+
+
+        if (r.status === "truth") {
+
+            line(
+                el,
+
+                "Министерство правды приступило " +
+                "к корректировке исторических источников.",
+
+                "i"
+            );
+        }
+
+        if (r.status === "lie") {
+
+            line(
+                el,
+
+                "Репутация фигуранта восстановлена. " +
+                "По крайней мере, официально.",
+
+                "i"
+            );
+        }
+
+        if (r.status === "tie") {
+
+            line(
+                el,
+
+                r.case_status === "dismissed"
+
+                    ? "Дело закрыто за недостаточностью доказательств."
+
+                    : "До выяснения обстоятельств истина временно не установлена.",
+
+                "i"
+            );
+        }
+    }
+
+
+    /* ==================================
+       ДЕЙСТВИЯ УЧАСТНИКОВ
+    ================================== */
+
+    function command(r, action) {
+
+        const session = data.session;
+
+        const db = who().db;
+
+        const labels = {
+
+            truth: "Правда",
+
+            lie: "Ложь",
+
+            pause: "Приостановить заседание",
+
+            resume: "Возобновить голосование",
+
+            accept:
+                r.status === "paused"
+                    ? "Продолжить игру"
+                    : "Принять результаты"
+        };
+
+
+        return btn(labels[action], async () => {
+
+            if (
+                db !== who()?.db ||
+                data?.session !== session
+            ) return;
+
+
+            const args = {
+
+                p_session: session,
+                p_round: r.id
+
+            };
+
+
+            /* ПРИНЯТЬ РЕЗУЛЬТАТЫ */
+
+            if (action === "accept") {
+
+                await rpc(
+                    db,
+                    "parliament_accept",
+                    args
+                );
+
+            }
+
+
+            /* АДМИНИСТРИРОВАНИЕ */
+
+            else if (
+                action === "pause" ||
+                action === "resume"
+            ) {
+
+                const message =
+
+                    action === "pause"
+
+                    ? "Приостановить заседание без " +
+                      "подведения итогов? При возобновлении " +
+                      "все проголосуют заново."
+
+                    : "Назначить повторное голосование?";
+
+
+                if (!confirm(message)) return;
+
+
+                await rpc(
+                    db,
+                    "parliament_admin",
+                    {
+                        ...args,
+
+                        p_case: r.case_id,
+
+                        p_action: action
+                    }
+                );
+
+            }
+
+
+            /* ПРОГОЛОСОВАТЬ */
+
+            else {
+
+                await rpc(
+                    db,
+                    "parliament_vote",
+
+                    {
+                        ...args,
+
+                        p_vote: action
+                    }
+                );
+            }
+        });
+    }
+
+
+    /* ==================================
+       АРХИВ ПАРЛАМЕНТА
+    ================================== */
+
+    function display() {
+
+        const d = data;
+
+        const host = d.admin
+
+            ? q("#shadow-office .shadow-paper")
+
+            : q("#empire-personal-archive")
+                ?.parentElement;
+
+
+        if (host) {
+
+            let log = host.querySelector(".hp-log");
+
+            if (!log) {
+
+                log = document.createElement("details");
+
+                log.className = "hp-log hp-paper";
+
+                host.append(log);
+            }
+
+
+            const key = JSON.stringify([
+                d.rounds,
+                d.queued
+            ]);
+
+
+            if (log._key !== key) {
+
+                const open = [
+
+                    ...log.querySelectorAll(
+                        "details[open]"
+                    )
+
+                ].map(e => e.id);
+
+
+                log._key = key;
+
+                log.replaceChildren();
+
+
+                line(
+                    log,
+                    "Парламент · Протоколы",
+                    "summary"
+                );
+
+
+                if (
+                    !d.rounds.length &&
+                    !d.queued.length
+                ) {
+
+                    line(
+                        log,
+                        "Дел пока нет."
+                    );
+                }
+
+
+                /* ОЧЕРЕДЬ */
+
+                for (const z of d.queued) {
+
+                    line(
+                        log,
+
+                        "В очереди · " +
+                        z.title +
+                        " · " +
+                        z.publisher
+                    );
+                }
+
+
+                /* ЗАСЕДАНИЯ */
+
+                for (
+                    const r of [...d.rounds].reverse()
+                ) {
+
+                    const p =
+                        document.createElement("details");
+
+                    p.id = "hp-" + r.id;
+
+                    p.open = open.includes(p.id);
+
+                    log.append(p);
+
+
+                    line(
+                        p,
+
+                        "№ " + r.id +
+                        " · " + r.title,
+
+                        "summary"
+                    );
+
+
+                    protocol(p, r);
+
+
+                    /* ВОЗОБНОВЛЕНИЕ ВИКОЙ */
+
+                    if (
+                        d.admin &&
+
+                        r.status === "paused" &&
+
+                        r.case_status === "paused" &&
+
+                        !d.rounds.some(
+                            k =>
+                                k.case_id === r.case_id &&
+                                k.id > r.id
+                        )
+                    ) {
+
+                        p.append(
+                            command(r, "resume")
+                        );
+                    }
+                }
+            }
+        }
+
+
+        /* ==================================
+           ОЖИДАЮЩЕЕ ЗАСЕДАНИЕ
+        ================================== */
+
+        const r = d.rounds.find(
+            x => !x.accepted
+        );
+
+
+        if (!r) {
+
+            close();
+
+            return;
+        }
+
+
+        /* СОЗДАЁМ ОКНО */
+
+        if (!box) {
+
+            box = document.createElement("dialog");
+
+            box.className = "hp-paper hp-vote";
+
+            box.oncancel = event =>
+                event.preventDefault();
+
+            document.body.append(box);
+
+            box.showModal();
+
+            window.EmpireSound?.letter?.();
+        }
+
+
+        const key = JSON.stringify(r);
+
+        if (box._key === key) return;
+
+
+        const scroll = box._id === r.id
+
+            ? box.scrollTop
+
+            : 0;
+
+
+        box._id = r.id;
+        box._key = key;
+
+        box.replaceChildren();
+
+
+        line(
+            box,
+
+            "Императорский парламент",
+
+            "h2"
+        );
+
+
+        protocol(box, r);
+
+
+        /* ГОТОВЫЕ РЕЗУЛЬТАТЫ */
+
+        if (r.status !== "voting") {
+
+            box.append(
+                command(r, "accept")
+            );
+        }
+
+
+        /* АКТИВНОЕ ГОЛОСОВАНИЕ */
+
+        else {
+
+            if (!r.can_vote) {
+
+                line(
+                    box,
+
+                    "Вы являетесь фигурантом дела. " +
+                    "Ожидайте решения парламента."
+                );
+            }
+
+            else if (r.my_vote) {
+
+                line(
+                    box,
+
+                    "Ваш голос учтён. " +
+                    "Ожидайте решения парламента."
+                );
+            }
+
+            else {
+
+                line(
+                    box,
+
+                    "Считаете ли Вы представленные " +
+                    "сведения достоверными?"
+                );
+
+
+                /* ГРАВИРОВАННЫЕ ПАЛЬЦЫ */
+
+                for (const action of ["truth", "lie"]) {
+
+                    const b = command(r, action);
+
+                    b.classList.add(action);
+
+                    b.insertAdjacentHTML(
+
+                        "afterbegin",
+
+                        `
+                        <svg viewBox="0 0 24 24"
+                            aria-hidden="true">
+
+                            <path d="
+                                M2 10H6V21H2Z
+
+                                M6 11
+                                Q10 8 11 3
+                                Q15 1 14 9
+
+                                H20
+                                Q23 9 21 14
+
+                                L19 20
+                                Q18 22 7 20
+
+                                M17 12H21
+                                M17 15H20
+                                M16 18H19
+                            "/>
+
+                            <path d="
+                                M3.5 12V19
+                                M8 18L11 19
+                                M8 16L12 18
+                            " stroke-width=".6"/>
+
+                        </svg>
+                        `
+                    );
+
+                    box.append(b);
+                }
+
+
+                line(
+                    box,
+
+                    "Воздержаться от исполнения " +
+                    "гражданского долга невозможно.",
+
+                    "i"
+                );
+            }
+
+
+            /* АДМИНИСТРАТИВНАЯ КНОПКА */
+
+            if (d.admin) {
+
+                box.append(
+                    command(r, "pause")
+                );
+            }
+        }
+
+
+        box.scrollTop = scroll;
+    }
+
+
+    /* ==================================
+       СИНХРОНИЗАЦИЯ
+    ================================== */
+
+    async function poll() {
+
+        if (
+            busy ||
+            reading ||
+            document.hidden
+        ) return;
+
+
+        const w = who();
+
+
+        if (!w || owner !== w.player) {
+
+            close();
+
+            data = null;
+
+            owner = w?.player;
+        }
+
+        if (!w) return;
+
+
+        reading = true;
+
+        const rev = revision;
+
+
+        try {
+
+            const result = await w.db.rpc(
+                "empire_parliament_status"
+            );
+
+
+            if (result.error) {
+                throw result.error;
+            }
+
+
+            if (
+                rev !== revision ||
+                who()?.player !== w.player ||
+                who()?.db !== w.db
+            ) return;
+
+
+            const d = result.data;
+
+
+            if (
+                !d?.success ||
+                d.character !== w.player
+            ) {
+
+                data = null;
+
+                close();
+
+                return;
+            }
+
+
+            data = d;
+
+
+            /* СИНХРОНИЗАЦИЯ ХАРАКТЕРИСТИК */
+
+            const link = q(
+                "#parl-sync tw-link"
+            );
+
+
+            const key =
+
+                d.session +
+
+                ":" +
+
+                d.stat_effects.map(
+                    e => e.round
+                ).join(",");
+
+
+            if (
+                !d.admin &&
+                link &&
+                d.stat_effects.length &&
+                link._key !== key
+            ) {
+
+                link._key = key;
+
+                link.click();
+            }
+
+
+            display();
+
+        } catch (error) {
+
+            console.warn(
+                "Парламент:",
+                error
+            );
+
+        } finally {
+
+            reading = false;
+
+            if (rev !== revision) {
+
+                setTimeout(poll, 100);
+            }
+        }
+    }
+
+
+    /* ==================================
+       ОБНАРОДОВАНИЕ ДОКУМЕНТА
+    ================================== */
+
+    function attach(
+        state,
+        id,
+        actions,
+        fire,
+        refresh
+    ) {
+
+        if (state.rehearsal) return;
+
+
+        const published = () =>
+
+            data?.session === state.session &&
+
+            [
+                ...data.rounds,
+                ...data.queued
+            ].some(r => r.item === id);
+
+
+        const pub = btn(
+
+            "Обнародовать документ",
+
+            async () => {
+
+                if (
+                    state.busy ||
+                    published()
+                ) return;
+
+
+                if (!confirm(
+
+                    "ОБНАРОДОВАНИЕ СЕКРЕТНЫХ МАТЕРИАЛОВ\n\n" +
+
+                    "Ваше имя станет известно всем " +
+                    "членам правительства.\n\n" +
+
+                    "После публикации уничтожить " +
+                    "документ будет невозможно.\n\n" +
+
+                    "Созвать Императорский парламент?"
+
+                )) return;
+
+
+                state.busy = true;
+
+
+                const args = {
+
+                    p_session: state.session,
+
+                    p_item: id
+
+                };
+
+
+                let saved = false;
+
+
+                try {
+
+                    const db = await Empire.connect();
+
+
+                    /* СОХРАНЯЕМ РАЗГАДАННУЮ УЛИКУ */
+
+                    if (!state.mine?.solved) {
+
+                        const result = await rpc(
+
+                            db,
+
+                            "desk_solve",
+
+                            {
+                                ...args,
+
+                                p_character: state.player
+                            }
+                        );
+
+                        state.mine = result.mine;
+                    }
+
+
+                    saved = true;
+
+
+                    /* ПУБЛИКАЦИЯ */
+
+                    const result = await rpc(
+
+                        db,
+
+                        "parliament_publish",
+
+                        args
+                    );
+
+
+                    if (result.queued) {
+
+                        alert(
+                            "Дело поставлено в очередь " +
+                            "на рассмотрение парламента."
+                        );
+                    }
+
+                } finally {
+
+                    state.busy = false;
+
+                    if (saved) refresh();
+                }
+            }
+        );
+
+
+        actions.append(pub);
+
+
+        /* ПРОВЕРКА СОСТОЯНИЯ ДОКУМЕНТА */
+
+        const check = () => {
+
+            if (!pub.isConnected) return;
+
+
+            if (published()) {
+
+                pub.textContent = "Обнародовано";
+
+                pub.disabled = true;
+
+                fire.hidden = true;
+
+                return;
+            }
+
+
+            pub.disabled =
+
+                !data ||
+
+                data.session !== state.session ||
+
+                data.chapter >= 7;
+
+
+            setTimeout(check, 750);
+        };
+
+
+        check();
+    }
+
+
+    /* ПРОВЕРКА КАЖДЫЕ 3 СЕКУНДЫ */
+
+    setInterval(poll, 3000);
+
+
+    document.addEventListener(
+        "visibilitychange",
+        poll
+    );
+
+
+    return {
+
+        attach,
+        apply
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -28933,6 +30404,70 @@ window.EmpireBackup.save(
 &lt;/div&gt;
 
 &lt;/div&gt;
+
+]
+}
+{
+(if: $agentInterface is true and $rehearsal is false and $storyChapter &gt; 0)[
+
+(if: $parlSeen is 0)[
+(set: $parlSeen to (a:))
+]
+
+&lt;span id=&quot;parl-sync&quot; hidden&gt;
+
+(link-repeat: &quot;Сверить протоколы&quot;)[
+
+&lt;script&gt;
+const x = window.EmpireHouse.apply(
+    $player,
+    $sessionPrefix,
+    $parlSeen,
+    [
+        $power,
+        $influence,
+        $awareness,
+        $cunning,
+        $authority,
+        $resources
+    ]
+);
+
+$parlDirty = x.dirty;
+
+if (x.dirty) {
+
+    $power = x.values[0];
+    $influence = x.values[1];
+    $awareness = x.values[2];
+    $cunning = x.values[3];
+    $authority = x.values[4];
+    $resources = x.values[5];
+
+    $statDelta = x.delta;
+
+    $parlSeen = x.seen;
+}
+&lt;/script&gt;
+
+(if: $parlDirty)[
+
+(if: (save-game: $sessionPrefix + $player, (passage:)&#39;s name))[
+
+&lt;script&gt;
+window.EmpireBackup.save(
+    $sessionPrefix,
+    $player
+);
+&lt;/script&gt;
+
+]
+
+]
+
+]
+
+&lt;/span&gt;
 
 ]
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
