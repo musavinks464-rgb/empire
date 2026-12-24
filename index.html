@@ -10683,6 +10683,1074 @@ dialog.publish-confirm::backdrop {
         #4d3056
     );
 
+}
+/* ==========================================
+   АСЯ — ЛИЧНАЯ КОРРЕСПОНДЕНЦИЯ
+========================================== */
+
+.asya-private-letter {
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 92%;
+    max-width: 430px;
+
+    margin: 28px auto;
+
+    padding: 28px 25px 24px;
+
+    color: #463124;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 49.5%,
+            rgba(112, 78, 35, .10) 50%,
+            transparent 50.7%
+        ),
+        linear-gradient(
+            0deg,
+            transparent 49.5%,
+            rgba(112, 78, 35, .09) 50%,
+            transparent 50.7%
+        ),
+        radial-gradient(
+            ellipse at center,
+            #faefd5 0%,
+            #efdfb9 72%,
+            #d6bb88 100%
+        );
+
+    border: 1px solid #ac8f5e;
+
+    box-shadow:
+        0 9px 22px rgba(0,0,0,.4),
+        inset 0 0 22px rgba(104,67,26,.17);
+
+    transform: rotate(-1.3deg);
+
+    text-align: left;
+}
+
+.asya-private-letter::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 7px;
+
+    border: 1px solid rgba(112,73,28,.25);
+
+    pointer-events: none;
+}
+
+.asya-private-letter .asya-letter-label {
+    color: #8c4a49;
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+.asya-private-letter .asya-letter-text {
+    color: #382d36;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(16px, 4vw, 19px);
+
+    line-height: 1.65;
+
+    font-style: italic;
+
+    font-weight: normal;
+}
+
+.asya-private-letter .asya-letter-sign {
+    margin-top: 16px;
+
+    padding-right: 12px;
+
+    color: #593c59;
+
+    font-family: Georgia, serif;
+
+    font-size: 21px;
+
+    font-style: italic;
+
+    text-align: right;
+}
+
+.asya-private-letter .asya-letter-ps {
+    margin-top: 20px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(93,61,24,.25);
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    font-style: italic;
+
+    color: #664a38;
+}
+
+
+/* Личная записка Императора */
+
+.asya-husband-note {
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 94%;
+
+    max-width: 440px;
+
+    margin: 25px auto;
+
+    padding: 22px 24px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #f8ebcc,
+            #e4c995
+        );
+
+    border: 4px double #96713b;
+
+    box-shadow:
+        0 8px 19px rgba(0,0,0,.35),
+        inset 0 0 20px rgba(110,72,25,.15);
+
+    transform: rotate(1deg);
+
+    color: #402b1f;
+
+    font-family: Georgia, serif;
+
+    text-align: center;
+}
+
+.asya-husband-crown {
+    font-size: 28px;
+
+    color: #94672f;
+
+    line-height: 1;
+
+    margin-bottom: 9px;
+}
+
+.asya-husband-head {
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #75512a;
+
+    margin-bottom: 14px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 3px double #b49560;
+}
+
+.asya-husband-body {
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    font-style: italic;
+
+    color: #422e20;
+}
+
+.asya-husband-sign {
+    text-align: right;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #773627;
+
+    margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+
+    .asya-private-letter {
+        width: 96%;
+        padding: 23px 19px;
+    }
+
+    .asya-husband-note {
+        width: 96%;
+        padding: 18px 16px;
+    }
+
+    .asya-husband-body {
+        font-size: 16px;
+    }
+}
+/* ==========================================
+   АСЯ — РАССЛЕДОВАНИЕ ПОДЛОГА
+========================================== */
+
+.asya-investigation {
+    width: 100%;
+    max-width: 460px;
+    margin: 24px auto;
+    box-sizing: border-box;
+}
+
+.asya-document-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.asya-document-tab {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 6px;
+
+    color: #d7be8b;
+
+    background: linear-gradient(
+        #493528,
+        #2d211b
+    );
+
+    border: 1px solid #94784c;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.asya-document-tab.selected {
+    background: linear-gradient(
+        #96713e,
+        #644522
+    );
+
+    color: #fff0c8;
+
+    border-color: #dfc28b;
+}
+
+.asya-document-sheet {
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 25px 22px 23px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 49%,
+            rgba(116,76,32,.07) 50%,
+            transparent 51%
+        ),
+        radial-gradient(
+            ellipse at center,
+            #fbefd2,
+            #ebd5a5 80%,
+            #d3b27e
+        );
+
+    color: #39291d;
+
+    border: 1px solid #a68a58;
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,.4),
+        inset 0 0 20px rgba(94,57,20,.14);
+
+    text-align: left;
+}
+
+.asya-document-sheet[hidden] {
+    display: none !important;
+}
+
+.asya-doc-crown {
+    font-size: 25px;
+    text-align: center;
+    color: #89602c;
+}
+
+.asya-doc-ministry {
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 1.7px;
+
+    color: #775336;
+
+    margin: 5px 0 12px;
+}
+
+.asya-doc-title {
+    text-align: center;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    color: #462e20;
+
+    border-top: 3px double #ad8b59;
+    border-bottom: 3px double #ad8b59;
+
+    padding: 10px 0;
+
+    margin-bottom: 15px;
+}
+
+.asya-doc-number {
+    display: flex;
+    justify-content: space-between;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+
+    color: #795a3a;
+
+    margin-bottom: 18px;
+}
+
+.asya-doc-body {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: #38291f;
+
+    text-align: left;
+}
+
+.asya-doc-footer {
+    margin-top: 25px;
+
+    border-top: 1px solid #ab946e;
+
+    padding-top: 13px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #63472f;
+}
+
+.asya-signature {
+    position: relative;
+
+    display: block;
+
+    width: 185px;
+    max-width: 100%;
+
+    margin: 12px 0 0 auto;
+
+    padding: 8px;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    box-shadow: none !important;
+
+    cursor: pointer;
+
+    transform: rotate(-7deg);
+
+    color: #373554;
+}
+
+.asya-signature svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.asya-signature.discovered {
+    outline: 2px dashed #933926;
+    outline-offset: 3px;
+    border-radius: 50%;
+}
+
+.asya-document-seal {
+    position: absolute;
+
+    bottom: 18px;
+    left: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    border: 3px double rgba(138,40,30,.6);
+
+    color: rgba(138,40,30,.65);
+
+    font-size: 26px;
+
+    transform: rotate(-18deg);
+
+    pointer-events: none;
+}
+
+.asya-discovery {
+    margin: 20px auto;
+
+    padding: 15px 12px;
+
+    border: 1px solid #a78b59;
+
+    background: rgba(70,30,22,.55);
+
+    color: #f0d7a4;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+.asya-discovery[hidden],
+.asya-investigation-next[hidden] {
+    display: none !important;
+}
+
+.asya-discovery-title {
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+
+    color: #e4b66e;
+
+    margin-bottom: 8px;
+}
+
+.asya-signature:focus-visible,
+.asya-document-tab:focus-visible {
+    outline: 2px solid #e3b45e;
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+
+    .asya-document-sheet {
+        padding: 21px 16px;
+    }
+
+    .asya-doc-body {
+        font-size: 14px;
+    }
+
+    .asya-signature {
+        width: 150px;
+    }
+
+    .asya-document-seal {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+
+    .asya-document-tab {
+        font-size: 12px;
+    }
+}
+/* ==========================================
+   АСЯ — ИМПЕРАТОРСКИЙ УКАЗ № 18
+========================================== */
+
+.asya-decree-wrap {
+    width: 100%;
+    max-width: 470px;
+    margin: 24px auto;
+    box-sizing: border-box;
+}
+
+.asya-decree-paper {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 28px 25px 26px;
+
+    color: #38281b;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent 49.4%,
+            rgba(116,76,32,.08) 50%,
+            transparent 50.7%
+        ),
+
+        linear-gradient(
+            0deg,
+            transparent 49.5%,
+            rgba(116,76,32,.10) 50%,
+            transparent 50.8%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            rgba(93,56,19,.012) 0px,
+            transparent 2px,
+            transparent 4px
+        ),
+
+        radial-gradient(
+            ellipse at center,
+            #fff1d2 0%,
+            #f3e1b8 62%,
+            #d7b783 100%
+        );
+
+    border: 1px solid #a68a58;
+
+    box-shadow:
+        0 15px 32px rgba(0,0,0,.45),
+        inset 0 0 30px rgba(113,72,25,.2);
+
+    font-family: Georgia, serif;
+
+    text-align: left;
+}
+
+.asya-decree-paper::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 8px;
+
+    border: 3px double rgba(130,87,36,.55);
+
+    pointer-events: none;
+}
+
+.asya-decree-crown {
+
+    color: #89602c;
+
+    font-size: 32px;
+
+    text-align: center;
+
+    line-height: 1.2;
+}
+
+.asya-decree-ministry {
+
+    text-align: center;
+
+    color: #73502d;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin: 7px 0 15px;
+}
+
+.asya-decree-title {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    color: #4b2d1d;
+
+    letter-spacing: 1px;
+
+    padding: 12px 0;
+
+    border-top: 3px double #ae8a55;
+
+    border-bottom: 3px double #ae8a55;
+
+    text-align: center;
+
+    margin-bottom: 9px;
+}
+
+.asya-decree-subtitle {
+
+    text-align: center;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    color: #725333;
+
+    margin-bottom: 22px;
+}
+
+.asya-decree-clause {
+
+    margin: 21px 0;
+
+    text-align: left;
+
+    font-size: 16px;
+
+    line-height: 1.65;
+
+    color: #3d2c20;
+}
+
+.asya-decree-article {
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.4px;
+
+    color: #84562b;
+
+    margin-bottom: 5px;
+}
+
+.asya-decree-edit {
+
+    display: inline;
+
+    margin: 0;
+
+    padding: 2px 3px;
+
+    border: none;
+
+    border-bottom: 1px dotted #9e6d3e;
+
+    background: rgba(149,100,44,.075);
+
+    color: #493426;
+
+    font-family: Georgia, serif;
+
+    font-size: inherit;
+
+    line-height: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    white-space: normal;
+
+    touch-action: manipulation;
+
+    transition:
+        background .2s ease;
+}
+
+.asya-decree-edit:hover {
+
+    background: rgba(147,93,30,.18);
+}
+
+.asya-decree-edit:focus-visible {
+
+    outline: 2px solid #af7942;
+
+    outline-offset: 3px;
+}
+
+.asya-decree-edit .old-word {
+
+    position: relative;
+
+    display: inline;
+}
+
+.asya-decree-edit.changed .old-word {
+
+    color: #8e7861;
+
+    text-decoration-line: line-through;
+
+    text-decoration-color: #9c241b;
+
+    text-decoration-thickness: 2px;
+}
+
+.asya-decree-edit .new-word {
+
+    display: none;
+}
+
+.asya-decree-edit.changed .new-word {
+
+    display: block;
+
+    margin: 4px 0 3px;
+
+    font-family:
+        "Segoe Print",
+        "Bradley Hand",
+        "Comic Sans MS",
+        cursive;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    font-style: italic;
+
+    line-height: 1.45;
+
+    color: #9b281f;
+
+    transform: rotate(-1.5deg);
+
+    animation: asyaInk .35s ease both;
+}
+
+@keyframes asyaInk {
+
+    from {
+        opacity: .1;
+        transform: translateX(-6px) rotate(-2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(-1.5deg);
+    }
+}
+
+.asya-decree-bottom {
+
+    margin-top: 26px;
+
+    border-top: 1px solid #ab8a56;
+
+    padding-top: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.asya-decree-signature {
+
+    flex: 1;
+
+    font-size: 13px;
+
+    color: #5b412c;
+
+    line-height: 1.5;
+}
+
+.asya-decree-signature strong {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #50351e;
+}
+
+.asya-decree-seal {
+
+    width: 92px;
+
+    height: 92px;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 50%;
+
+    border: 2px dashed rgba(139,91,49,.46);
+
+    background: transparent;
+
+    color: rgba(120,74,40,.65);
+
+    font-family: Georgia, serif;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+.asya-decree-seal .seal-crown {
+
+    display: block;
+
+    font-size: 28px;
+
+    line-height: 1.1;
+
+    margin-bottom: 4px;
+}
+
+.asya-decree-seal:hover {
+
+    border-color: #9d3327;
+
+    color: #9d3327;
+}
+
+.asya-decree-seal.stamped {
+
+    border: 5px double #982e24;
+
+    background: rgba(160,34,26,.055);
+
+    color: #982e24;
+
+    transform: rotate(-15deg);
+
+    animation: asyaStamp .45s ease both;
+}
+
+.asya-decree-seal.stamped::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border: 1px solid #982e24;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+@keyframes asyaStamp {
+
+    0% {
+        opacity: 0;
+        transform: scale(2.2) rotate(-22deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(.91) rotate(-15deg);
+    }
+
+    100% {
+        opacity: .88;
+        transform: scale(1) rotate(-15deg);
+    }
+}
+
+.asya-decree-edit:disabled {
+
+    cursor: default;
+}
+
+.asya-decree-reset {
+
+    display: block;
+
+    width: fit-content;
+
+    margin: 17px auto 0;
+
+    padding: 8px 12px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #c9b58e;
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    cursor: pointer;
+}
+
+.asya-decree-confirm {
+
+    box-sizing: border-box;
+
+    margin: 18px 0 0;
+
+    padding: 18px 14px;
+
+    background: rgba(35,21,15,.96);
+
+    border: 3px double #b69863;
+
+    color: #ead9b5;
+
+    text-align: center;
+}
+
+.asya-decree-confirm[hidden],
+.asya-hidden-answers {
+
+    display: none !important;
+}
+
+.asya-decree-confirm-title {
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #ebd4a0;
+
+    margin-bottom: 12px;
+}
+
+.asya-decree-confirm-text {
+
+    font-size: 14px;
+
+    line-height: 1.55;
+}
+
+.asya-decree-confirm-actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 16px;
+}
+
+.asya-decree-confirm-actions button {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 12px 5px;
+
+    font-size: 14px;
+
+    font-family: Georgia, serif;
+
+    border: 3px double #ae8b53;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        #69462d,
+        #372319
+    );
+
+    color: #f1dfb8;
+}
+
+.asya-decree-confirm-actions .asya-sign-final {
+
+    background: linear-gradient(
+        #8b3c30,
+        #53201b
+    );
+}
+
+.asya-decree-confirm-actions button:disabled {
+
+    opacity: .55;
+
+    cursor: default;
+}
+
+@media (max-width: 480px) {
+
+    .asya-decree-paper {
+        padding: 22px 18px;
+    }
+
+    .asya-decree-title {
+        font-size: 17px;
+    }
+
+    .asya-decree-clause {
+        font-size: 15px;
+    }
+
+    .asya-decree-edit.changed .new-word {
+        font-size: 16px;
+    }
+
+    .asya-decree-seal {
+        width: 78px;
+        height: 78px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .asya-decree-seal.stamped,
+    .asya-decree-edit.changed .new-word {
+        animation: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -37810,7 +38878,370 @@ for (const [key, rows] of Object.entries(maria)) {
     ] = table;
 
 }
+/* ==========================================
+   АСЯ НЕПРИКОСНОВЕННАЯ
+   ГЛАВА II — РЕПЕТИЦИЯ
+========================================== */
 
+rehearsalChoices["2|Ася|asya_letter"] = {
+
+    1: {
+        outcome: "protected",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Виктория: 1
+        }
+    },
+
+    2: {
+        outcome: "reported",
+        stats: {
+            authority: -1,
+            power: -1
+        },
+        relations: {
+            Виктория: -1
+        }
+    },
+
+    3: {
+        outcome: "protected",
+        stats: {
+            awareness: 1,
+            resources: 1
+        },
+        relations: {
+            Виктория: 1
+        }
+    },
+
+    4: {
+        outcome: "reported",
+        stats: {
+            cunning: -1,
+            influence: -1
+        },
+        relations: {
+            Виктория: -1
+        }
+    },
+
+    5: {
+        outcome: "reported",
+        stats: {
+            awareness: -1,
+            resources: -1
+        },
+        relations: {
+            Виктория: -1
+        }
+    },
+
+    6: {
+        outcome: "protected",
+        stats: {
+            authority: 1,
+            power: 1
+        },
+        relations: {
+            Виктория: 1
+        }
+    }
+};
+
+
+rehearsalChoices["2|Ася|asya_husband"] = {
+
+    1: {
+        outcome: "agreed",
+        stats: {
+            power: -1,
+            authority: -1
+        },
+        relations: {
+            Артемий: 1
+        }
+    },
+
+    2: {
+        outcome: "refused",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Артемий: -1
+        }
+    },
+
+    3: {
+        outcome: "refused",
+        stats: {
+            power: 1,
+            authority: 1
+        },
+        relations: {
+            Артемий: -1
+        }
+    },
+
+    4: {
+        outcome: "agreed",
+        stats: {
+            resources: -1,
+            awareness: -1
+        },
+        relations: {
+            Артемий: 1
+        }
+    },
+
+    5: {
+        outcome: "agreed",
+        stats: {
+            cunning: -1,
+            influence: -1
+        },
+        relations: {
+            Артемий: 1
+        }
+    },
+
+    6: {
+        outcome: "refused",
+        stats: {
+            resources: 1,
+            awareness: 1
+        },
+        relations: {
+            Артемий: -1
+        }
+    }
+};
+/* ==========================================
+   АСЯ — АВТОРСКОЕ ПРАВО
+========================================== */
+
+rehearsalChoices["2|Ася|asya_forgery"] = {
+
+    1: {
+        outcome: "investigation",
+        stats: {
+            authority: 1,
+            power: 1
+        },
+        relations: {
+            Артём: -1
+        }
+    },
+
+    2: {
+        outcome: "private",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Артём: 1
+        }
+    },
+
+    3: {
+        outcome: "private",
+        stats: {
+            authority: -1,
+            power: -1
+        },
+        relations: {
+            Артём: 1
+        }
+    },
+
+    4: {
+        outcome: "investigation",
+        stats: {
+            awareness: 1,
+            resources: -1
+        },
+        relations: {
+            Артём: -1
+        }
+    },
+
+    5: {
+        outcome: "investigation",
+        stats: {
+            cunning: -1,
+            influence: -1
+        },
+        relations: {
+            Артём: -1
+        }
+    },
+
+    6: {
+        outcome: "private",
+        stats: {
+            resources: 1,
+            awareness: -1
+        },
+        relations: {
+            Артём: 1
+        }
+    }
+};
+/* ==========================================
+   АСЯ — УКАЗ № 18
+   РЕПЕТИЦИЯ
+========================================== */
+
+rehearsalChoices["2|Ася|asya_decree"] = {
+
+    1: {
+        outcome: "imperial_absolute",
+        stats: {
+            power: -1,
+            authority: -1
+        },
+        relations: {
+            Артемий: 1,
+            Виктория: -1
+        }
+    },
+
+    2: {
+        outcome: "imperial_temporary",
+        stats: {
+            awareness: 1,
+            power: -1
+        },
+        relations: {
+            Артемий: 1
+        }
+    },
+
+    3: {
+        outcome: "imperial_petition",
+        stats: {
+            influence: 1,
+            authority: -1
+        },
+        relations: {
+            Артемий: 1,
+            Виктория: 1
+        }
+    },
+
+    4: {
+        outcome: "imperial_compromise",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Виктория: 1
+        }
+    },
+
+    5: {
+        outcome: "joint_permanent",
+        stats: {
+            power: 1,
+            authority: 1
+        },
+        relations: {
+            Артемий: -1
+        }
+    },
+
+    6: {
+        outcome: "joint_temporary",
+        stats: {
+            power: 1,
+            awareness: 1
+        },
+        relations: {
+            Артемий: -1,
+            Виктория: 1
+        }
+    },
+
+    7: {
+        outcome: "joint_petition",
+        stats: {
+            authority: 1,
+            influence: 1
+        },
+        relations: {
+            Артемий: -1,
+            Виктория: 1
+        }
+    },
+
+    8: {
+        outcome: "joint_reform",
+        stats: {
+            power: 1,
+            cunning: 1
+        },
+        relations: {
+            Артемий: -1,
+            Виктория: 1
+        }
+    },
+
+    9: {
+        outcome: "citizens_controlled",
+        stats: {
+            authority: 1,
+            resources: -1
+        },
+        relations: {
+            Артемий: -1,
+            Виктория: 1
+        }
+    },
+
+    10: {
+        outcome: "citizens_temporary",
+        stats: {
+            awareness: 1,
+            influence: 1
+        },
+        relations: {
+            Артемий: -1,
+            Виктория: 1
+        }
+    },
+
+    11: {
+        outcome: "citizens_petition",
+        stats: {
+            influence: 1,
+            authority: 1
+        },
+        relations: {
+            Артемий: -1,
+            Виктория: 1
+        }
+    },
+
+    12: {
+        outcome: "free_elections",
+        stats: {
+            authority: 1,
+            power: 1
+        },
+        relations: {
+            Артемий: -1,
+            Виктория: 1
+        }
+    }
+
+};
     function start(prefix, player, chapter, key, rehearsal) {
 
         setTimeout(() => {
@@ -42700,6 +44131,891 @@ window.EmpireCCTV = (() => {
 
     setTimeout(sync, 2000);
 
+})();
+/* ==========================================
+   АСЯ — ПОДДЕЛКА ПОДПИСИ
+========================================== */
+
+window.EmpireAsyaSignature = function () {
+
+    setTimeout(() => {
+
+        const root = document.getElementById(
+            "asya-investigation"
+        );
+
+        if (!root || root.dataset.ready) return;
+
+        root.dataset.ready = "1";
+
+        const tabs = root.querySelectorAll(
+            ".asya-document-tab"
+        );
+
+        const sheets = root.querySelectorAll(
+            ".asya-document-sheet"
+        );
+
+        const signatures = root.querySelectorAll(
+            ".asya-signature"
+        );
+
+        const discovery = root.querySelector(
+            ".asya-discovery"
+        );
+
+        const next = root.querySelector(
+            ".asya-investigation-next"
+        );
+
+        const inspected = new Set();
+
+        let solved = false;
+
+        const signatureSVG = `
+
+        <svg viewBox="0 0 230 83"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+            <g fill="none"
+               stroke="#34314c"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+                <path
+                    d="M12 61
+                       C33 56 48 35 65 13
+                       C72 3 81 4 76 21
+                       C70 46 58 79 56 63
+                       C55 53 73 32 83 36
+                       C92 43 70 60 77 63
+                       C85 67 105 36 111 42
+                       C116 50 96 65 110 62
+                       C120 60 130 40 136 42
+                       C142 46 126 62 136 62
+                       C148 61 157 39 166 43
+                       C174 50 153 64 169 62
+                       C182 58 189 47 197 47"
+                    stroke-width="2.6"
+                />
+
+                <path
+                    d="M29 45
+                       C55 39 80 37 108 38"
+                    stroke-width="1.8"
+                />
+
+                <path
+                    d="M34 72
+                       C93 60 154 66 216 55
+                       C221 53 211 54 199 58"
+                    stroke-width="1.7"
+                />
+
+                <path
+                    d="M91 68
+                       C127 73 174 70 207 65"
+                    stroke-width="1"
+                />
+
+            </g>
+
+            <g fill="#34314c">
+
+                <path
+                    d="M181 22
+                       L184 25
+                       L189 23
+                       L187 28
+                       L191 31
+                       L185 31
+                       L182 36
+                       L180 31
+                       L175 29
+                       L179 27
+                       Z"
+                />
+
+                <circle cx="181" cy="28" r="4.5"/>
+
+                <circle cx="170" cy="22" r="1.5"/>
+
+                <circle cx="193" cy="19" r="1.4"/>
+
+                <circle cx="194" cy="35" r="1.1"/>
+
+                <circle cx="176" cy="37" r=".9"/>
+
+            </g>
+
+        </svg>
+
+        `;
+
+        signatures.forEach(button => {
+
+            button.innerHTML = signatureSVG;
+
+            button.addEventListener("click", () => {
+
+                if (solved) return;
+
+                const id = button.dataset.signature;
+
+                inspected.add(id);
+
+                button.classList.add("discovered");
+
+                if (inspected.size === 1) {
+
+                    discovery.hidden = false;
+
+                    discovery.innerHTML = `
+
+                        <div class="asya-discovery-title">
+                            Чернильное пятно
+                        </div>
+
+                        Странно. Вы совершенно точно помните,
+                        когда поставили эту кляксу.
+
+                    `;
+
+                    return;
+                }
+
+                solved = true;
+
+                signatures.forEach(s => {
+
+                    s.classList.add("discovered");
+
+                });
+
+                discovery.hidden = false;
+
+                discovery.innerHTML = `
+
+                    <div class="asya-discovery-title">
+                        Обнаружена подделка
+                    </div>
+
+                    Подписи совпадают до последней капли чернил.
+
+                    <br><br>
+
+                    Даже Вы не умеете так точно
+                    воспроизводить собственную подпись.
+
+                    <br><br>
+
+                    <em>
+                        Кто-то скопировал её
+                        с архивного документа.
+                    </em>
+
+                `;
+
+                next.hidden = false;
+
+                discovery.scrollIntoView({
+
+                    behavior: "smooth",
+                    block: "nearest"
+
+                });
+
+            });
+
+        });
+
+        tabs.forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                const target = tab.dataset.document;
+
+                tabs.forEach(other => {
+
+                    const selected =
+                        other.dataset.document === target;
+
+                    other.classList.toggle(
+                        "selected",
+                        selected
+                    );
+
+                    other.setAttribute(
+                        "aria-pressed",
+                        String(selected)
+                    );
+
+                });
+
+                sheets.forEach(sheet => {
+
+                    sheet.hidden =
+                        sheet.dataset.document !== target;
+
+                });
+
+            });
+
+        });
+
+    }, 60);
+};
+/* ==========================================
+   АСЯ — ИМПЕРАТОРСКИЙ УКАЗ № 18
+========================================== */
+
+window.EmpireAsyaDecree = function (
+    prefix,
+    player,
+    chapter,
+    rehearsal
+) {
+
+    setTimeout(() => {
+
+        const root = document.getElementById(
+            "asya-decree"
+        );
+
+        if (!root || root.dataset.ready) return;
+
+        root.dataset.ready = "1";
+
+        const box = root.querySelector(
+            "#story-choice"
+        );
+
+        const power = [
+            "Императору Барселонской Империи",
+            "Императору и Департаменту радфем-воительниц совместно",
+            "всем совершеннолетним гражданам Империи"
+        ];
+
+        const petition = [
+            "разрешение Тайной канцелярии",
+            "подписи десяти граждан Империи"
+        ];
+
+        const duration = [
+            "до особого распоряжения Императора",
+            "до проведения всеобщих выборов"
+        ];
+
+        const options = {
+
+            power,
+            petition,
+            duration
+
+        };
+
+        const selected = {
+
+            power: 0,
+            petition: 0,
+            duration: 0
+
+        };
+
+        const editable = root.querySelectorAll(
+            ".asya-decree-edit"
+        );
+
+        const stamp = root.querySelector(
+            ".asya-decree-seal"
+        );
+
+        const reset = root.querySelector(
+            ".asya-decree-reset"
+        );
+
+        const confirmation = root.querySelector(
+            ".asya-decree-confirm"
+        );
+
+        const cancel = root.querySelector(
+            ".asya-cancel-final"
+        );
+
+        const submit = root.querySelector(
+            ".asya-sign-final"
+        );
+
+        const status = root.querySelector(
+            ".story-choice-status"
+        );
+
+        const holder = root.querySelector(
+            ".asya-hidden-answers"
+        );
+
+        let busy = false;
+
+        /* СОЗДАЁМ 12 СИСТЕМНЫХ ВАРИАНТОВ */
+
+        for (let i = 1; i <= 12; i++) {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.dataset.answer = String(i);
+
+            button.textContent = String(i);
+
+            holder.appendChild(button);
+        }
+
+        /* ПОДКЛЮЧАЕМ ОБЩУЮ СИСТЕМУ РЕШЕНИЙ */
+
+        window.EmpireStory.start(
+            prefix,
+            player,
+            chapter,
+            "asya_decree",
+            rehearsal
+        );
+
+        /* ОТОБРАЖЕНИЕ ПОПРАВОК */
+
+        function render(button) {
+
+            const field = button.dataset.field;
+
+            const index = selected[field];
+
+            const words = options[field];
+
+            const oldWord =
+                document.createElement("span");
+
+            const newWord =
+                document.createElement("span");
+
+            oldWord.className = "old-word";
+
+            newWord.className = "new-word";
+
+            oldWord.textContent = words[0];
+
+            newWord.textContent =
+                index === 0 ? "" : words[index];
+
+            button.replaceChildren(
+                oldWord,
+                newWord
+            );
+
+            button.classList.toggle(
+                "changed",
+                index !== 0
+            );
+
+            button.setAttribute(
+                "aria-label",
+                words[index]
+            );
+
+        }
+
+        /* ИЗМЕНЕНИЕ ПОЛОЖЕНИЙ */
+
+        editable.forEach(button => {
+
+            render(button);
+
+            button.addEventListener("click", () => {
+
+                if (busy) return;
+
+                const field = button.dataset.field;
+
+                selected[field] = (
+                    selected[field] + 1
+                ) % options[field].length;
+
+                render(button);
+
+                confirmation.hidden = true;
+
+                window.EmpireSound?.letter?.();
+
+            });
+
+        });
+
+        /* ВОЗВРАТ ИСХОДНОЙ РЕДАКЦИИ */
+
+        reset.addEventListener("click", () => {
+
+            if (busy) return;
+
+            selected.power = 0;
+
+            selected.petition = 0;
+
+            selected.duration = 0;
+
+            editable.forEach(render);
+
+            confirmation.hidden = true;
+
+        });
+
+        /* ПОДГОТОВКА К ПОДПИСАНИЮ */
+
+        stamp.addEventListener("click", () => {
+
+            if (busy) return;
+
+            confirmation.hidden = false;
+
+            confirmation.scrollIntoView({
+
+                behavior: "smooth",
+                block: "nearest"
+
+            });
+
+        });
+
+        cancel.addEventListener("click", () => {
+
+            if (busy) return;
+
+            confirmation.hidden = true;
+
+        });
+
+        /* БЛОКИРОВКА ВО ВРЕМЯ ЗАПИСИ */
+
+        function lock(value) {
+
+            busy = value;
+
+            editable.forEach(button => {
+
+                button.disabled = value;
+
+            });
+
+            reset.disabled = value;
+
+            stamp.disabled = value;
+
+            cancel.disabled = value;
+
+            submit.disabled = value;
+
+        }
+
+        /* ОКОНЧАТЕЛЬНОЕ ПОДПИСАНИЕ */
+
+        submit.addEventListener("click", async () => {
+
+            if (busy) return;
+
+            const answer =
+
+                selected.power * 4 +
+
+                selected.petition * 2 +
+
+                selected.duration +
+
+                1;
+
+            const target = holder.querySelector(
+
+                'button[data-answer="' +
+                answer +
+                '"]'
+
+            );
+
+            if (
+                !target ||
+                typeof target.onclick !== "function"
+            ) {
+
+                status.textContent =
+                    "Канцелярия ещё готовит документ.";
+
+                return;
+
+            }
+
+            lock(true);
+
+            confirmation.hidden = true;
+
+            stamp.classList.add("stamped");
+
+            stamp.querySelector(
+                ".seal-caption"
+            ).textContent = "ПОДПИСАНО";
+
+            await new Promise(resolve => {
+
+                setTimeout(resolve, 750);
+
+            });
+
+            if (!root.isConnected) return;
+
+            try {
+
+                await target.onclick.call(target);
+
+                if (
+                    root.isConnected &&
+                    !target.disabled
+                ) {
+
+                    stamp.classList.remove("stamped");
+
+                    stamp.querySelector(
+                        ".seal-caption"
+                    ).textContent = "М. П.";
+
+                    lock(false);
+
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Императорский указ:",
+                    error
+                );
+
+                if (!root.isConnected) return;
+
+                stamp.classList.remove("stamped");
+
+                stamp.querySelector(
+                    ".seal-caption"
+                ).textContent = "М. П.";
+
+                status.textContent =
+                    "Не удалось зарегистрировать указ.";
+
+                lock(false);
+
+            }
+
+        });
+
+    }, 60);
+
+};
+/* ==========================================
+   АСЯ — ДОКУМЕНТ № 218
+   ПОДДЕЛКА ПОДПИСИ
+========================================== */
+
+(() => {
+
+    const previousExhibit =
+        window.EmpireExhibit;
+
+    window.EmpireExhibit = function(id) {
+
+        if (Number(id) !== 218) {
+
+            return previousExhibit?.(id) || null;
+
+        }
+
+        const button =
+            document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+            "story-exhibit-button";
+
+        const paper = `
+
+            <div style="
+                position:relative;
+                box-sizing:border-box;
+                width:100%;
+                max-width:430px;
+                margin:0 auto;
+                padding:25px 22px;
+                background:radial-gradient(
+                    ellipse at center,
+                    #f9edcf,
+                    #e1c594
+                );
+                border:4px double #947047;
+                color:#3e2b1d;
+                font-family:Georgia,serif;
+                text-align:left;
+                line-height:1.55;
+                box-shadow:0 10px 24px #0005;
+            ">
+
+                <div style="
+                    text-align:center;
+                    font-size:26px;
+                    color:#916b36;
+                ">
+                    ♛
+                </div>
+
+                <div style="
+                    text-align:center;
+                    letter-spacing:1.8px;
+                    font-size:10px;
+                    color:#76502a;
+                    margin-bottom:12px;
+                ">
+                    МИНИСТЕРСТВО ПРОПАГАНДЫ
+                </div>
+
+                <div style="
+                    font-size:17px;
+                    font-weight:bold;
+                    text-align:center;
+                    padding:10px 0;
+                    border-top:3px double #ad8b59;
+                    border-bottom:3px double #ad8b59;
+                ">
+                    ОБРАЩЕНИЕ К ЖЕНЩИНАМ ИМПЕРИИ
+                </div>
+
+                <div style="
+                    font-size:12px;
+                    margin:12px 0;
+                    color:#775435;
+                ">
+                    № 184/Б · ПРОЕКТ
+                </div>
+
+                <div style="font-size:15px;">
+
+                    Дорогие женщины Барселоны!
+
+                    <br><br>
+
+                    От имени Департамента
+                    радфем-воительниц заявляю
+                    о безоговорочной поддержке
+                    действующего Императора.
+
+                    <br><br>
+
+                    Считаю инициативу проведения
+                    всеобщих выборов необоснованной
+                    и преждевременной.
+
+                    <br><br>
+
+                    Наши права уже находятся
+                    в надёжных мужских руках.
+
+                </div>
+
+                <div style="
+                    margin-top:20px;
+                    font-size:12px;
+                    color:#664928;
+                ">
+                    Верховная предводительница
+                    Департамента радфем-воительниц
+                </div>
+
+                <div style="
+                    width:165px;
+                    max-width:90%;
+                    margin:10px 0 15px auto;
+                    border:2px dashed #982e24;
+                    border-radius:50%;
+                    transform:rotate(-6deg);
+                    padding:5px;
+                ">
+
+                    <svg viewBox="0 0 230 83"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style="display:block;width:100%;">
+
+                        <g fill="none"
+                            stroke="#34314c"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <path
+                                d="M12 61
+                                C33 56 48 35 65 13
+                                C72 3 81 4 76 21
+                                C70 46 58 79 56 63
+                                C55 53 73 32 83 36
+                                C92 43 70 60 77 63
+                                C85 67 105 36 111 42
+                                C116 50 96 65 110 62
+                                C120 60 130 40 136 42
+                                C142 46 126 62 136 62
+                                C148 61 157 39 166 43
+                                C174 50 153 64 169 62
+                                C182 58 189 47 197 47"
+                                stroke-width="2.6"
+                            />
+
+                            <path
+                                d="M29 45 C55 39 80 37 108 38"
+                                stroke-width="1.8"
+                            />
+
+                            <path
+                                d="M34 72
+                                C93 60 154 66 216 55
+                                C221 53 211 54 199 58"
+                                stroke-width="1.7"
+                            />
+
+                            <path
+                                d="M91 68 C127 73 174 70 207 65"
+                                stroke-width="1"
+                            />
+
+                        </g>
+
+                        <g fill="#34314c">
+
+                            <path d="M181 22 L184 25 L189 23
+                                L187 28 L191 31 L185 31
+                                L182 36 L180 31 L175 29
+                                L179 27 Z"/>
+
+                            <circle cx="181" cy="28" r="4.5"/>
+                            <circle cx="170" cy="22" r="1.5"/>
+                            <circle cx="193" cy="19" r="1.4"/>
+                            <circle cx="194" cy="35" r="1.1"/>
+                            <circle cx="176" cy="37" r=".9"/>
+
+                        </g>
+
+                    </svg>
+
+                </div>
+
+                <div style="
+                    border-top:1px solid #ab8b59;
+                    padding-top:12px;
+                    font-size:13px;
+                    color:#892d24;
+                    font-style:italic;
+                ">
+                    Подпись совпадает с подписью
+                    на архивном распоряжении № 016/А,
+                    включая случайное чернильное пятно.
+                </div>
+
+            </div>
+
+        `;
+
+        button.innerHTML = `
+
+            <div class="story-exhibit-preview">
+                ${paper}
+            </div>
+
+            <span class="story-exhibit-caption">
+                Рассмотреть документ
+            </span>
+
+        `;
+
+        button.onclick = event => {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+
+            if (
+                document.querySelector(
+                    "dialog.story-document-viewer"
+                )
+            ) return;
+
+            const dialog =
+                document.createElement("dialog");
+
+            dialog.className =
+                "story-document-viewer";
+
+            dialog.style.cssText = `
+                width:min(94vw,480px);
+                max-height:88dvh;
+                padding:12px;
+                box-sizing:border-box;
+                background:#291d16;
+                border:2px solid #aa8959;
+                overflow:auto;
+            `;
+
+            dialog.innerHTML = `
+
+                ${paper}
+
+                <button type="button"
+                    class="asya-close-document"
+                    style="
+                        display:block;
+                        width:100%;
+                        padding:13px;
+                        margin-top:15px;
+                        background:linear-gradient(
+                            #775036,
+                            #40271c
+                        );
+                        color:#efdbad;
+                        border:3px double #b79865;
+                        font-family:Georgia,serif;
+                        font-size:16px;
+                        cursor:pointer;
+                    ">
+                    Закрыть документ
+                </button>
+
+            `;
+
+            document.body.appendChild(dialog);
+
+            dialog.querySelector(
+                ".asya-close-document"
+            ).onclick = () => {
+
+                dialog.close();
+
+            };
+
+            dialog.addEventListener(
+                "close",
+                () => dialog.remove(),
+                { once: true }
+            );
+
+            dialog.showModal();
+
+            window.EmpireSound?.letter?.();
+
+        };
+
+        return button;
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -42988,6 +45304,25 @@ window.EmpireCCTV = (() => {
 
 (set: $mDecisionKey to &quot;&quot;)
 (set: $mNextPassage to &quot;&quot;)
+(set: $asyaLetterAnswer to 0)
+(set: $asyaLetterOutcome to &quot;&quot;)
+
+(set: $asyaHusbandAnswer to 0)
+(set: $asyaHusbandOutcome to &quot;&quot;)
+
+(set: $asyaMeetingAnswer to 0)
+(set: $asyaMeetingOutcome to &quot;&quot;)
+
+(set: $asyaDecreeAnswer to 0)
+(set: $asyaDecreeOutcome to &quot;&quot;)
+
+(set: $asyaVetoUsed to false)
+(set: $asyaForgeryAnswer to 0)
+(set: $asyaForgeryOutcome to &quot;&quot;)
+(set: $asyaVetoProgress to false)
+(set: $asyaDecreePower to 0)
+(set: $asyaDecreePetition to 0)
+(set: $asyaDecreeDuration to 0)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -45504,7 +47839,175 @@ window.EmpireChapterGate.start(
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="44" name="Ася — Глава 2" tags="" position="425,1125" size="100,100"></tw-passagedata><tw-passagedata pid="45" name="Артём — Глава 2" tags="" position="550,1125" size="100,100"></tw-passagedata><tw-passagedata pid="46" name="Алла — Глава 2" tags="" position="675,1125" size="100,100"></tw-passagedata><tw-passagedata pid="47" name="Валерий — Глава 2" tags="" position="1050,1125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="44" name="Ася — Глава 2" tags="" position="425,1125" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:35 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Неприкосновенность
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+За время своего пребывания во дворце Вы усвоили два правила.
+&lt;/p&gt;
+
+&lt;p&gt;
+Первое. Вся корреспонденция проходит через Тайную канцелярию.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Второе. Не вся.
+&lt;/p&gt;
+
+&lt;p&gt;
+Между страницами очередного проекта закона о защите семьи Вы обнаруживаете сложенную вчетверо записку.
+&lt;/p&gt;
+
+&lt;div class=&quot;asya-private-letter&quot;&gt;
+
+&lt;div class=&quot;asya-letter-label&quot;&gt;
+ЛИЧНО В РУКИ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-text&quot;&gt;
+
+Асий, привет.
+&lt;br&gt;&lt;br&gt;
+Сегодня в 23:30 мы встречаемся на Бисбе.
+&lt;br&gt;&lt;br&gt;
+Собираем подписи за проведение всеобщих выборов.
+&lt;br&gt;&lt;br&gt;
+Несколько сотрудниц твоего Департамента уже согласились.
+&lt;br&gt;&lt;br&gt;
+Если Роман запросит их имена, очень прошу тебя не выдавать список.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-sign&quot;&gt;
+Вискас
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-ps&quot;&gt;
+P. S. Помни, чем для тебя в прошлый раз закончилась политическая активность.
+&lt;/div&gt;
+
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p&gt;
+Согласно действующему законодательству, Вы обязаны сообщить о подозрительной деятельности оппозиции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Согласно действующему законодательству, Вы также не подлежите привлечению к ответственности.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что прикажете делать с запиской?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Вложить записку обратно в законопроект. Его всё равно никто не читает.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Передать записку супругу. Его Величество сам решит, как поступить.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Спрятать оригинал и через своих людей выяснить, что происходит на Бисбе.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Пообещать Виктории помощь, а копию записки незаметно оставить на столе Императора.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Поручить дворцовой охране установить отправителя и передать результаты Артемию.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Моя личная переписка не касается ни Канцелярии, ни моего мужа.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$asyaLetterAnswer = r.answer;
+$asyaLetterOutcome = r.outcome;
+
+$decisionDelta = r.delta;
+$decisionFriendship = r.friendship;
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+(set: $demoEvent to &quot;choice&quot;)
+(display: &quot;Репетиция — Дружба&quot;)
+]
+
+]
+
+(go-to: &quot;Ася — Супружеские обязанности&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireStory.start(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    &quot;asya_letter&quot;,
+    $rehearsal
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="45" name="Артём — Глава 2" tags="" position="550,1125" size="100,100"></tw-passagedata><tw-passagedata pid="46" name="Алла — Глава 2" tags="" position="675,1125" size="100,100"></tw-passagedata><tw-passagedata pid="47" name="Валерий — Глава 2" tags="" position="1050,1125" size="100,100">{
 (set: $storyChapter to 2)
 
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -48691,6 +51194,1385 @@ data-hint=&quot;cunning friendship&quot;&gt;
 
 &lt;p class=&quot;chapter-note&quot;&gt;
 Внимательно осмотрев содержимое, Вы обнаруживаете обстоятельство, способное поставить под угрозу существование действующего политического режима.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="65" name="Ася — Супружеские обязанности" tags="" position="425,1250" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:45 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Супружеские обязанности
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $asyaLetterAnswer is 1)[
+
+&lt;p&gt;
+Записка надёжно спрятана между положениями о государственной поддержке материнства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Здесь её действительно никто не найдёт.
+&lt;/p&gt;
+
+](else-if: $asyaLetterAnswer is 2)[
+
+&lt;p&gt;
+Записка передана в личную канцелярию Императора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Семейное доверие укреплено. Чужое — несколько меньше.
+&lt;/p&gt;
+
+](else-if: $asyaLetterAnswer is 3)[
+
+&lt;p&gt;
+Ваши люди сообщают, что на Бисбе сегодня усилены патрули.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Приказ поступил непосредственно из дворца.
+&lt;/p&gt;
+
+](else-if: $asyaLetterAnswer is 4)[
+
+&lt;p&gt;
+Виктория благодарит Вас за понимание.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Император пока не знает, за что ему Вас благодарить.
+&lt;/p&gt;
+
+](else-if: $asyaLetterAnswer is 5)[
+
+&lt;p&gt;
+Дворцовая охрана успешно установила личность отправителя.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Подпись «Вика» существенно ускорила расследование.
+&lt;/p&gt;
+
+](else-if: $asyaLetterAnswer is 6)[
+
+&lt;p&gt;
+Вы напоминаете секретарю об императорском указе № 2.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Секретарь внезапно перестаёт интересоваться Вашей перепиской.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Через несколько минут Вам приносят ещё одну записку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+На этот раз в совершенно законном порядке.
+&lt;/p&gt;
+
+&lt;div class=&quot;asya-husband-note&quot;&gt;
+
+&lt;div class=&quot;asya-husband-crown&quot;&gt;
+♛
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-husband-head&quot;&gt;
+ИЗ ЛИЧНОГО КАБИНЕТА ИМПЕРАТОРА
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-husband-body&quot;&gt;
+
+Ась, любимая.
+&lt;br&gt;&lt;br&gt;
+
+(if: $asyaLetterOutcome is &quot;reported&quot;)[
+
+Спасибо, что предупредила о собрании.
+&lt;br&gt;&lt;br&gt;
+
+](else:)[
+
+Мне доложили, что Виктория собирает подписи за проведение выборов.
+&lt;br&gt;&lt;br&gt;
+
+]
+
+Я бы очень хотел, чтобы твой Департамент официально отказался от участия в этой инициативе.
+&lt;br&gt;&lt;br&gt;
+Кстати, я распорядился увеличить вам финансирование. Это никак не связано.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-husband-sign&quot;&gt;
+Целую. Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете записку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Особенно последнее предложение.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что ответите супругу?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Издать распоряжение о временном ограничении деятельности Департамента.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Пообещать, что никуда их не выпущу. Забыть уточнить, что они уже вышли.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Напомнить супругу, кто именно командует моим Департаментом.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Передать дворцовой охране списки сотрудниц и поручить контролировать их передвижения.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Устроить обязательное внеплановое собрание до полуночи. Муж будет доволен.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Организовать собственное сопровождение для сотрудниц. Без участия дворцовой охраны.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$asyaHusbandAnswer = r.answer;
+$asyaHusbandOutcome = r.outcome;
+
+$decisionDelta = r.delta;
+$decisionFriendship = r.friendship;
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+(set: $demoEvent to &quot;choice&quot;)
+(display: &quot;Репетиция — Дружба&quot;)
+]
+
+]
+
+(go-to: &quot;Ася — Женская солидарность&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireStory.start(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    &quot;asya_husband&quot;,
+    $rehearsal
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="66" name="Ася — Женская солидарность" tags="" position="425,1375" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:00 · ДЕПАРТАМЕНТ РАДФЕМ-ВОИТЕЛЬНИЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Женская солидарность
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $asyaHusbandAnswer is 1)[
+
+&lt;p&gt;
+Официальный отказ подписан.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вопрос о финансировании решён положительно.
+&lt;/p&gt;
+
+](else-if: $asyaHusbandAnswer is 2)[
+
+&lt;p&gt;
+Император благодарит Вас за понимание.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Видимо, каждый понял что-то своё.
+&lt;/p&gt;
+
+](else-if: $asyaHusbandAnswer is 3)[
+
+&lt;p&gt;
+Из кабинета Императора некоторое время не поступает никаких распоряжений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Наконец-то.
+&lt;/p&gt;
+
+](else-if: $asyaHusbandAnswer is 4)[
+
+&lt;p&gt;
+Средства выделены.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Политическая независимость оказалась несколько дешевле, чем Вы предполагали.
+&lt;/p&gt;
+
+](else-if: $asyaHusbandAnswer is 5)[
+
+&lt;p&gt;
+Сотрудницы согласились временно воздержаться от участия в инициативе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Слово «временно» пришлось повторить трижды.
+&lt;/p&gt;
+
+](else-if: $asyaHusbandAnswer is 6)[
+
+&lt;p&gt;
+Департамент переходит на независимое финансирование.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые супруг не знает, сколько у Вас денег.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь приносит проект завтрашнего выпуска «Барселонских ведомостей».
+&lt;/p&gt;
+
+&lt;p&gt;
+На первой полосе опубликовано Ваше обращение к женщинам Империи.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы его не писали.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из архива запрашивают последний подписанный Вами документ.
+&lt;/p&gt;
+
+&lt;div id=&quot;asya-investigation&quot;
+class=&quot;asya-investigation&quot;&gt;
+
+&lt;div class=&quot;asya-document-tabs&quot;&gt;
+
+&lt;button
+type=&quot;button&quot;
+class=&quot;asya-document-tab selected&quot;
+data-document=&quot;new&quot;
+aria-pressed=&quot;true&quot;&gt;
+Обращение
+&lt;/button&gt;
+
+&lt;button
+type=&quot;button&quot;
+class=&quot;asya-document-tab&quot;
+data-document=&quot;old&quot;
+aria-pressed=&quot;false&quot;&gt;
+Архивный документ
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-document-sheet&quot;
+data-document=&quot;new&quot;&gt;
+
+&lt;div class=&quot;asya-doc-crown&quot;&gt;
+♛
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-ministry&quot;&gt;
+МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-title&quot;&gt;
+ОБРАЩЕНИЕ К ЖЕНЩИНАМ ИМПЕРИИ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-number&quot;&gt;
+&lt;span&gt;№ 184/Б&lt;/span&gt;
+&lt;span&gt;ПРОЕКТ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-body&quot;&gt;
+
+Дорогие женщины Барселоны!
+
+&lt;br&gt;&lt;br&gt;
+
+От имени Департамента радфем-воительниц заявляю о безоговорочной поддержке действующего Императора.
+
+&lt;br&gt;&lt;br&gt;
+
+Считаю инициативу проведения всеобщих выборов необоснованной и преждевременной.
+
+&lt;br&gt;&lt;br&gt;
+
+Наши права уже находятся в надёжных мужских руках.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-footer&quot;&gt;
+
+Верховная предводительница
+&lt;br&gt;
+Департамента радфем-воительниц
+
+&lt;/div&gt;
+
+&lt;button
+type=&quot;button&quot;
+class=&quot;asya-signature&quot;
+data-signature=&quot;new&quot;
+aria-label=&quot;Подпись на обращении&quot;&gt;
+&lt;/button&gt;
+
+&lt;div class=&quot;asya-document-seal&quot;&gt;
+♛
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-document-sheet&quot;
+data-document=&quot;old&quot;
+hidden&gt;
+
+&lt;div class=&quot;asya-doc-crown&quot;&gt;
+♛
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-ministry&quot;&gt;
+ДЕПАРТАМЕНТ РАДФЕМ-ВОИТЕЛЬНИЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-title&quot;&gt;
+СЛУЖЕБНОЕ РАСПОРЯЖЕНИЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-number&quot;&gt;
+&lt;span&gt;№ 016/А&lt;/span&gt;
+&lt;span&gt;АРХИВ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-body&quot;&gt;
+
+В связи с неоднократными обращениями сотрудниц Департамента постановляю:
+
+&lt;br&gt;&lt;br&gt;
+
+Исключить из перечня обязательных мероприятий празднование Международного женского дня посредством вручения одной розы на весь отдел.
+
+&lt;br&gt;&lt;br&gt;
+
+Средства направить на индексацию заработной платы.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-footer&quot;&gt;
+
+Верховная предводительница
+&lt;br&gt;
+Департамента радфем-воительниц
+
+&lt;/div&gt;
+
+&lt;button
+type=&quot;button&quot;
+class=&quot;asya-signature&quot;
+data-signature=&quot;old&quot;
+aria-label=&quot;Подпись на архивном документе&quot;&gt;
+&lt;/button&gt;
+
+&lt;div class=&quot;asya-document-seal&quot;&gt;
+♛
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-discovery&quot;
+hidden
+role=&quot;status&quot;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-investigation-next&quot;
+hidden&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Выяснить, кто за этим стоит&quot;)[
+(go-to: &quot;Ася — Авторское право&quot;)
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireAsyaSignature();
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="67" name="Ася — Авторское право" tags="" position="425,1500" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:08 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Авторское право
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Документ поступил из Министерства пропаганды.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответственный за подготовку публикации — Артём.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете предоставить ему возможность объясниться.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 052&lt;/span&gt;
+&lt;span&gt;23:08&lt;/span&gt;
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ОТ КОГО — АРТЁМ
+&lt;br&gt;
+КОМУ — АСЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Ась, это просто предварительный макет.
+&lt;br&gt;&lt;br&gt;
+Мы ещё ничего не опубликовали.
+&lt;br&gt;&lt;br&gt;
+Если тебе что-то не нравится, можем поменять формулировку.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артём
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вас несколько смущает, что из всего произошедшего Артёма беспокоит исключительно формулировка.
+&lt;/p&gt;
+
+(if: $asyaHusbandOutcome is &quot;agreed&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы действительно согласились отказаться от участия в выборах. Право говорить от Вашего имени Вы никому не предоставляли.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Особенно учитывая, что десять минут назад Вы сообщили Императору прямо противоположное.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Как поступите?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Потребовать официального расследования по факту подделки государственной документации.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Сохранить копию обращения. Объяснить Артёму, что однажды мне понадобится ответная услуга.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Поверить объяснениям Артёма и попросить впредь согласовывать подобные публикации.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+За свой счёт заказать экспертизу подписи и передать заключение в Тайную канцелярию.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Разослать копии документа всему правительству с вопросом, кто ещё умеет за меня расписываться.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Предложить Артёму оплатить из бюджета Министерства новую типографию для моего Департамента.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$asyaForgeryAnswer = r.answer;
+$asyaForgeryOutcome = r.outcome;
+
+$decisionDelta = r.delta;
+$decisionFriendship = r.friendship;
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+(set: $demoEvent to &quot;choice&quot;)
+(display: &quot;Репетиция — Дружба&quot;)
+]
+
+]
+
+(go-to: &quot;Ася — Законодательная инициатива&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireStory.start(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    &quot;asya_forgery&quot;,
+    $rehearsal
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="68" name="Ася — Законодательная инициатива" tags="" position="425,1625" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:15 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Законодательная инициатива
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $asyaForgeryAnswer is 1)[
+
+&lt;p&gt;
+Заявление принято к рассмотрению.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Министерство пропаганды уже отрицает факт существования заявления.
+&lt;/p&gt;
+
+](else-if: $asyaForgeryAnswer is 2)[
+
+&lt;p&gt;
+Артём согласился.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы обзавелись собственным министром пропаганды.
+&lt;/p&gt;
+
+](else-if: $asyaForgeryAnswer is 3)[
+
+&lt;p&gt;
+Артём заверил Вас, что подобное больше не повторится.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Подпись под заверением выглядит подозрительно знакомой.
+&lt;/p&gt;
+
+](else-if: $asyaForgeryAnswer is 4)[
+
+&lt;p&gt;
+Экспертиза подтвердила факт подделки.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь об этом официально знает Роман.
+&lt;/p&gt;
+
+](else-if: $asyaForgeryAnswer is 5)[
+
+&lt;p&gt;
+На Ваше сообщение ответили шестеро.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Трое попросили проверить и их подписи.
+&lt;/p&gt;
+
+](else-if: $asyaForgeryAnswer is 6)[
+
+&lt;p&gt;
+Средства на приобретение типографии согласованы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Свобода печати стала немного доступнее.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В кабинет входит личный секретарь Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вам передают проект нового указа, требующий Вашего согласования до полуночи.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 18&lt;/span&gt;
+&lt;span&gt;23:15&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В целях обеспечения политической стабильности Барселонской Империи предлагается временно приостановить рассмотрение общественных инициатив о проведении всеобщих выборов.
+&lt;br&gt;&lt;br&gt;
+До особого распоряжения Императора.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+НА СОГЛАСОВАНИЕ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы уже собираетесь отложить документ, когда замечаете небольшую приписку внизу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Допускается внесение поправок».
+&lt;/p&gt;
+
+&lt;p&gt;
+Какая неосторожность.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div id=&quot;asya-decree&quot;
+class=&quot;asya-decree-wrap&quot;&gt;
+
+&lt;div class=&quot;asya-decree-paper&quot;&gt;
+
+&lt;div class=&quot;asya-decree-crown&quot;&gt;
+♛
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-ministry&quot;&gt;
+БАРСЕЛОНСКАЯ ИМПЕРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-title&quot;&gt;
+ИМПЕРАТОРСКИЙ УКАЗ № 18
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-subtitle&quot;&gt;
+О порядке рассмотрения общественных инициатив
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-clause&quot;&gt;
+
+&lt;div class=&quot;asya-decree-article&quot;&gt;
+СТАТЬЯ I
+&lt;/div&gt;
+
+Право принятия окончательного решения
+по вопросу проведения всеобщих выборов принадлежит
+
+&lt;button type=&quot;button&quot;
+class=&quot;asya-decree-edit&quot;
+data-field=&quot;power&quot;&gt;
+Императору Барселонской Империи
+&lt;/button&gt;.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-clause&quot;&gt;
+
+&lt;div class=&quot;asya-decree-article&quot;&gt;
+СТАТЬЯ II
+&lt;/div&gt;
+
+Для регистрации общественной инициативы требуется
+
+&lt;button type=&quot;button&quot;
+class=&quot;asya-decree-edit&quot;
+data-field=&quot;petition&quot;&gt;
+разрешение Тайной канцелярии
+&lt;/button&gt;.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-clause&quot;&gt;
+
+&lt;div class=&quot;asya-decree-article&quot;&gt;
+СТАТЬЯ III
+&lt;/div&gt;
+
+Настоящий указ вступает в силу после утверждения и действует
+
+&lt;button type=&quot;button&quot;
+class=&quot;asya-decree-edit&quot;
+data-field=&quot;duration&quot;&gt;
+до особого распоряжения Императора
+&lt;/button&gt;.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-bottom&quot;&gt;
+
+&lt;div class=&quot;asya-decree-signature&quot;&gt;
+
+&lt;strong&gt;
+СОГЛАСОВАНО
+&lt;/strong&gt;
+
+Ася Неприкосновенная
+&lt;br&gt;
+Верховная предводительница Департамента
+
+&lt;/div&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;asya-decree-seal&quot;
+aria-label=&quot;Поставить печать&quot;&gt;
+
+&lt;span class=&quot;seal-crown&quot;&gt;
+♛
+&lt;/span&gt;
+
+&lt;span class=&quot;seal-caption&quot;&gt;
+М. П.
+&lt;/span&gt;
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;asya-decree-reset&quot;&gt;
+Запросить чистый экземпляр
+&lt;/button&gt;
+
+&lt;div class=&quot;asya-decree-confirm&quot; hidden&gt;
+
+&lt;div class=&quot;asya-decree-confirm-title&quot;&gt;
+Утвердить редакцию указа?
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-confirm-text&quot;&gt;
+После передачи документа Императору внесение дополнительных поправок станет невозможным.
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-decree-confirm-actions&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;asya-cancel-final&quot;&gt;
+Вернуться
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;asya-sign-final&quot;&gt;
+Поставить печать
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;asya-hidden-answers&quot; hidden&gt;&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$asyaDecreeAnswer = r.answer;
+
+$asyaDecreeOutcome = r.outcome;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+const n = Number(r.answer) - 1;
+
+$asyaDecreePower = Math.floor(n / 4);
+
+$asyaDecreePetition = Math.floor(
+    (n % 4) / 2
+);
+
+$asyaDecreeDuration = n % 2;
+
+$asyaVetoProgress =
+    $asyaDecreePower === 1;
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+&lt;script&gt;
+const changes = {
+
+    1: 10,
+    2: 5,
+    3: 5,
+    4: 5,
+
+    5: 5,
+    6: -5,
+    7: -5,
+    8: -5,
+
+    9: -5,
+    10: -5,
+    11: -5,
+    12: -10
+
+};
+
+const before = Number($imperialRating);
+
+const delta = changes[$asyaDecreeAnswer] || 0;
+
+const after = Math.max(
+    0,
+    Math.min(
+        100,
+        before + delta
+    )
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+const time = new Date().toLocaleTimeString(
+    &quot;ru-RU&quot;,
+    {
+        timeZone: &quot;Europe/Madrid&quot;,
+        hour: &quot;2-digit&quot;,
+        minute: &quot;2-digit&quot;,
+        second: &quot;2-digit&quot;
+    }
+);
+
+if (after !== before) {
+
+    $ratingLog = [
+        ...$ratingLog,
+        [
+            time +
+            &quot; · Глава II · А &quot; +
+            after +
+            &quot;% · В &quot; +
+            (100 - after) +
+            &quot;%&quot;,
+            after - before
+        ]
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        2
+    );
+
+}
+&lt;/script&gt;
+
+]
+
+]
+
+(go-to: &quot;Ася — Семейный совет&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireAsyaDecree(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    $rehearsal
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="69" name="Ася — Семейный совет" tags="" position="425,1750" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:22 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейный совет
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Артемий берёт документ.
+&lt;/p&gt;
+
+(if: $asyaDecreeAnswer is 1)[
+
+&lt;p&gt;
+Он пробегает глазами текст и удовлетворённо кивает.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Спасибо, любимая. Я знал, что могу на тебя рассчитывать.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы тоже это знали. И именно это Вас немного беспокоит.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 2)[
+
+&lt;p&gt;
+— До проведения выборов?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Да.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А если я их не проведу?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы смотрите друг на друга с профессиональным интересом.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 3)[
+
+&lt;p&gt;
+— Всего десять подписей?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Тебе напомнить, сколько человек избрали тебя?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Артемий переходит к следующей статье.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 4)[
+
+&lt;p&gt;
+— Ась, ты уверена, что этот указ ещё защищает мои интересы?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Твои — да.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А остальные?
+&lt;/p&gt;
+
+&lt;p&gt;
+— А остальные я тоже прочитала.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 5)[
+
+&lt;p&gt;
+Артемий дважды перечитывает первую статью.
+&lt;/p&gt;
+
+&lt;p&gt;
+— То есть теперь мне нужно будет спрашивать твоего разрешения?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Теперь это будет официально.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 6)[
+
+&lt;p&gt;
+— И долго мы будем управлять государством вдвоём?
+&lt;/p&gt;
+
+&lt;p&gt;
+— До выборов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за сегодняшний вечер Император проявляет искреннюю заинтересованность в их проведении.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 7)[
+
+&lt;p&gt;
+— Любимая, здесь написано, что я больше не могу единолично принимать решения.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Да.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А где срок действия этой поправки?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я тоже тебя люблю.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 8)[
+
+&lt;p&gt;
+— Ты понимаешь, что я фактически делюсь с тобой властью?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артемий, мы вообще-то в браке.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Это совместно нажитое имущество.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 9)[
+
+&lt;p&gt;
+— И кто, по-твоему, должен решать судьбу государства?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Граждане.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Какие?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы понимаете, что разговор предстоит долгий.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 10)[
+
+&lt;p&gt;
+— То есть народ будет решать, нужны ли ему выборы?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Именно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Артемий на всякий случай проверяет, не подменили ли ему жену.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 11)[
+
+&lt;p&gt;
+— А если они соберут десять подписей против меня?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Тогда у тебя будет прекрасная возможность собрать одиннадцать за.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Император выглядит оскорблённым самой необходимостью участвовать.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 12)[
+
+&lt;p&gt;
+Артемий кладёт документ на стол.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ась.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Что?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ты сейчас моей же печатью согласовала проведение выборов?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Нет, дорогой.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Своей.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $asyaVetoProgress is true)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+В проект государственного указа впервые внесено положение об обязательном согласовании политических решений с Вашим Департаментом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Осталось добиться его утверждения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Право на внеочередное возмущение сохранено.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;p&gt;
+Артемий убирает документ в папку.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Мы ещё вернёмся к этому разговору.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Конечно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Нам ещё ужин обсуждать.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+До начала операции остаётся восемь минут.
+&lt;/p&gt;
+
+(if: $asyaLetterOutcome is &quot;protected&quot;)[
+
+&lt;p&gt;
+Виктория присылает короткую записку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Спасибо. Я знала, что могу тебе доверять».
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+От Виктории больше не поступает никаких сообщений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, она уже что-то знает.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В соседней комнате Император запрашивает экземпляр брачного договора.
 &lt;/p&gt;
 
 &lt;/div&gt;
