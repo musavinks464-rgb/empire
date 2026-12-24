@@ -35258,7 +35258,17 @@ window.EmpireStory = (() => {
 (set: $storyChapter to 1)
 (set: $chapterIntro to &quot;Если Вам уже известно содержание настоящей инструкции, просим пока не распространять его среди остальных.&quot;)
 (display: &quot;I — Адаптация&quot;)
-}</tw-passagedata><tw-passagedata pid="14" name="Валерий — Глава 1" tags="valera" position="1050,750" size="100,100">
+}</tw-passagedata><tw-passagedata pid="14" name="Валерий — Глава 1" tags="valera" position="1050,750" size="100,100">(if: $rehearsal is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;⚙ Репетиция второй главы&quot;)[
+(go-to: &quot;II — Интриги&quot;)
+]
+
+&lt;/div&gt;
+
+]
 {
 (set: $agentInterface to true)
 (set: $storyChapter to 1)
@@ -37107,28 +37117,28 @@ if (icons &amp;&amp; window.EmpireIcons) {
 Что вы отправили?
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-choice&quot;&gt;
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;friendship&quot;&gt;
 (link: &quot;Любовное письмо&quot;)[
 (set: $telegramAnswer to 1)
 (go-to: &quot;I — Тайна переписки&quot;)
 ]
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-choice&quot;&gt;
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;friendship&quot;&gt;
 (link: &quot;Тайный шифр&quot;)[
 (set: $telegramAnswer to 2)
 (go-to: &quot;I — Тайна переписки&quot;)
 ]
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-choice&quot;&gt;
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;friendship&quot;&gt;
 (link: &quot;Угрожающее послание&quot;)[
 (set: $telegramAnswer to 3)
 (go-to: &quot;I — Тайна переписки&quot;)
 ]
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-choice joke&quot;&gt;
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;friendship&quot;&gt;
 (link: &quot;Товарищ майор, ну сами прочитайте.&quot;)[
 (set: $telegramAnswer to 4)
 (go-to: &quot;I — Тайна переписки&quot;)
