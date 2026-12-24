@@ -13384,6 +13384,495 @@ dialog.publish-confirm::backdrop {
 
         animation: none;
     }
+}
+/* ==========================================
+   АЛЛА БЛАГОНАДЁЖНАЯ
+   БЮРО НАРОДНЫХ ИНИЦИАТИВ
+========================================== */
+
+.alla-document {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 96%;
+
+    max-width: 470px;
+
+    margin: 24px auto;
+
+    padding: 23px 20px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent 49%,
+            #8b6a3510 50%,
+            transparent 51%
+        ),
+
+        radial-gradient(
+            ellipse at center,
+            #f7ebcd,
+            #e5cfa0
+        );
+
+    color: #38281a;
+
+    border: 1px solid #aa8b59;
+
+    box-shadow:
+
+        0 9px 18px #0005,
+
+        inset 0 0 30px #87663a18;
+
+    font-family:
+        "Courier New", monospace;
+
+    font-size: 15px;
+
+    line-height: 1.55;
+
+    text-align: left;
+}
+
+.alla-document-title {
+
+    font-family: Georgia, serif;
+
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+
+    color: #59351d;
+
+    padding-bottom: 11px;
+
+    margin-bottom: 12px;
+
+    border-bottom: 3px double #967a4d;
+}
+
+.alla-document-subtitle {
+
+    text-align: center;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 18px;
+}
+
+.alla-document-row {
+
+    padding: 10px 0;
+
+    border-bottom:
+        1px dotted #947a52;
+}
+
+.alla-document-note {
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    color: #735633;
+
+    margin-top: 15px;
+}
+
+.alla-red-stamp {
+
+    display: inline-block;
+
+    border: 3px double #932f25;
+
+    padding: 4px 9px;
+
+    color: #932f25;
+
+    font-family:
+        "Courier New", monospace;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    transform: rotate(-5deg);
+
+    margin: 15px 0 3px;
+}
+
+
+/* БЮЛЛЕТЕНИ */
+
+.alla-ballot-box {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0,1fr));
+
+    gap: 12px;
+
+    margin: 17px 0;
+}
+
+.alla-ballot-paper {
+
+    position: relative;
+
+    display: block;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    width: 100%;
+
+    padding: 16px 6px;
+
+    background: #f8edcf;
+
+    color: #432d1b;
+
+    border: 1px solid #b39a69;
+
+    box-shadow:
+        2px 4px 6px #0003;
+
+    font-family: Georgia, serif;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease;
+}
+
+.alla-ballot-paper:first-child {
+
+    transform: rotate(-3deg);
+}
+
+.alla-ballot-paper:last-child {
+
+    transform: rotate(3deg);
+}
+
+.alla-ballot-paper:active {
+
+    transform: scale(.96);
+}
+
+.alla-ballot-label {
+
+    display: block;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 9px;
+}
+
+.alla-ballot-question {
+
+    display: block;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    min-height: 54px;
+}
+
+.alla-square {
+
+    display: inline-flex;
+
+    width: 25px;
+
+    height: 25px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1.5px solid #655134;
+
+    margin: 8px auto;
+
+    position: relative;
+
+    transform: rotate(-2deg);
+}
+
+.alla-ballot-paper.marked
+.alla-square::after {
+
+    content: "✓";
+
+    position: absolute;
+
+    font-family: Georgia, serif;
+
+    color: #273f72;
+
+    font-size: 35px;
+
+    font-weight: bold;
+
+    transform:
+        translate(3px,-4px)
+        rotate(-10deg);
+
+    animation:
+        allaInk .25s ease both;
+}
+
+.alla-tally {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin: 15px 0;
+}
+
+.alla-tally div {
+
+    border: 1px solid #b29a6e;
+
+    padding: 10px 5px;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+.alla-tally strong {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 32px;
+
+    margin-top: 5px;
+}
+
+.alla-tally div:first-child strong {
+
+    color: #75447f;
+}
+
+.alla-tally div:last-child strong {
+
+    color: #925f1c;
+}
+
+
+/* СПИСОК ДОНОСОВ */
+
+.alla-target {
+
+    display: grid;
+
+    grid-template-columns: 29px 1fr;
+
+    gap: 12px;
+
+    align-items: start;
+
+    padding: 13px 0;
+
+    border-bottom:
+        1px dotted #9e865d;
+
+    cursor: pointer;
+}
+
+.alla-target input {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    box-sizing: border-box;
+
+    width: 23px;
+
+    height: 23px;
+
+    margin: 3px 0 0;
+
+    background: transparent;
+
+    border: 1.5px solid #684b2d;
+
+    border-radius: 0;
+
+    position: relative;
+
+    cursor: pointer;
+}
+
+.alla-target input:checked::after {
+
+    content: "✓";
+
+    position: absolute;
+
+    top: -13px;
+
+    left: 1px;
+
+    color: #273c70;
+
+    font: bold 34px Georgia, serif;
+
+    transform: rotate(-12deg);
+
+    animation:
+        allaInk .25s ease both;
+}
+
+.alla-target input:focus-visible,
+.alla-ballot-paper:focus-visible {
+
+    outline: 2px solid #30477a;
+
+    outline-offset: 3px;
+}
+
+.alla-target-name {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    margin-bottom: 4px;
+}
+
+.alla-target-reason {
+
+    display: block;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.alla-counter {
+
+    font-weight: bold;
+
+    margin-top: 18px;
+
+    text-align: right;
+}
+
+.alla-seal-button {
+
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    margin: 16px auto 0;
+
+    padding: 15px 10px;
+
+    border: 4px double #d7b477;
+
+    background:
+        linear-gradient(
+            #874231,
+            #4e2118
+        );
+
+    color: #f6e3ba;
+
+    font-family: Georgia, serif;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.alla-seal-button:disabled {
+
+    opacity: .48;
+
+    cursor: default;
+}
+
+.alla-role-hidden {
+
+    display: none !important;
+}
+
+@keyframes allaInk {
+
+    from {
+
+        opacity: 0;
+
+        scale: 1.7;
+    }
+
+    to {
+
+        opacity: 1;
+
+        scale: 1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .alla-document {
+
+        width: 100%;
+
+        padding: 18px 14px;
+
+        font-size: 14px;
+    }
+
+    .alla-document-title {
+
+        font-size: 16px;
+    }
+
+    .alla-ballot-question {
+
+        font-size: 12px;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -20374,6 +20863,7 @@ if (
             }
 
             FM.enabled = true;
+FM.syncProgram?.();
 
             notify("Поиск сигнала…");
 
@@ -20384,6 +20874,17 @@ if (
             if (FM.enabled) {
 
                 FM.load("victoria").catch(console.warn);
+if (
+
+    FM.storyChapter === 2 ||
+
+    FM.storyChapter === 3
+
+) {
+
+    FM.load("emperorOriginal")
+        .catch(console.warn);
+}
 
                 update();
             }
@@ -42277,6 +42778,206 @@ rehearsalChoices["2|Артём|artem_original"] = {
     }
 
 };
+/* ==========================================
+   АЛЛА — РЕПЕТИЦИЯ
+========================================== */
+
+const allaOptions = {
+
+    alla_cover: [
+
+        ["official",
+            {authority:1,awareness:1},
+            {Роман:1}],
+
+        ["volunteer",
+            {influence:1,resources:-1},
+            {Виктория:1}],
+
+        ["official",
+            {power:1,cunning:-1},
+            {Роман:1}],
+
+        ["volunteer",
+            {cunning:1,awareness:1},
+            {Виктория:1}],
+
+        ["official",
+            {resources:1,influence:-1},
+            {Роман:-1}],
+
+        ["volunteer",
+            {awareness:1,authority:-1},
+            {Виктория:1}]
+    ],
+
+    alla_artem: [
+
+        ["secret",
+            {cunning:1,awareness:1},
+            {Артём:-1}],
+
+        ["warned",
+            {authority:1,cunning:-1},
+            {Артём:1,Роман:-1}],
+
+        ["secret",
+            {resources:-1,influence:1},
+            {Артём:-1}],
+
+        ["warned",
+            {awareness:1,power:1},
+            {Артём:1,Роман:-1}],
+
+        ["secret",
+            {power:1,authority:1},
+            {Роман:1,Артём:-1}],
+
+        ["warned",
+            {influence:1,resources:-1},
+            {Артём:1,Роман:-1}]
+    ],
+
+    alla_identify: [
+
+        ["verified",
+            {awareness:2,authority:1},
+            {}],
+
+        ["partial",
+            {cunning:1,awareness:-1},
+            {}],
+
+        ["partial",
+            {resources:-1,influence:1},
+            {}]
+    ],
+
+    alla_ballot: [
+
+        ["honest",
+            {authority:1,awareness:1},
+            {Виктория:1,Артемий:-1}],
+
+        ["challenged",
+            {power:1,resources:-1},
+            {Артемий:1,Виктория:-1}],
+
+        ["interference",
+            {power:2,authority:1},
+            {Артемий:2,Виктория:-2}]
+    ],
+
+    alla_report: [
+
+        ["full",
+            {authority:1,power:1},
+            {Роман:1}],
+
+        ["anonymous",
+            {cunning:1,authority:-1},
+            {Роман:-1}],
+
+        ["full",
+            {awareness:1,resources:-1},
+            {Роман:1}],
+
+        ["anonymous",
+            {influence:1,power:-1},
+            {Виктория:1,Роман:-1}],
+
+        ["full",
+            {resources:1,influence:-1},
+            {Роман:1}],
+
+        ["anonymous",
+            {cunning:1,awareness:1},
+            {Роман:-1}]
+    ]
+};
+
+Object.entries(allaOptions).forEach(
+    ([key, options]) => {
+
+        const result = {};
+
+        options.forEach(
+            ([outcome,stats,relations],i) => {
+
+                result[i+1] = {
+                    outcome,
+                    stats,
+                    relations
+                };
+            }
+        );
+
+        rehearsalChoices[
+            "2|Алла|" + key
+        ] = result;
+    }
+);
+
+
+/* ВСЕ КОМБИНАЦИИ ДОНОСОВ */
+
+const allaTargets = [
+
+    "Ася",
+
+    "Артём",
+
+    "Мария",
+
+    "Валерий",
+
+    "Роман"
+];
+
+const allaDenunciationStats = [
+
+    {authority:1,awareness:1},
+
+    {influence:1,awareness:1},
+
+    {power:1,cunning:1},
+
+    {power:1,resources:1},
+
+    {power:2,authority:-1},
+
+    {power:2,authority:-2}
+];
+
+rehearsalChoices["2|Алла|alla_denounce"] = {};
+
+for (let mask = 0; mask < 32; mask++) {
+
+    const relations = {};
+
+    let count = 0;
+
+    allaTargets.forEach((name,index) => {
+
+        if (mask & (1 << index)) {
+
+            relations[name] = -1;
+
+            count++;
+        }
+    });
+
+    rehearsalChoices[
+        "2|Алла|alla_denounce"
+    ][mask+1] = {
+
+        outcome: "denunciation_" + mask,
+
+        stats: allaDenunciationStats[count],
+
+        relations
+    };
+}
     function start(prefix, player, chapter, key, rehearsal) {
 
         setTimeout(() => {
@@ -51380,6 +52081,377 @@ window.EmpireRadioPress = (() => {
         close
     };
 
+})();
+/* ==========================================
+   АЛЛА — БЮРО НАРОДНЫХ ИНИЦИАТИВ
+========================================== */
+
+window.EmpireAlla = (() => {
+
+    const suspects = [
+
+        {
+
+            name: "Ася Неприкосновенная",
+
+            reason:
+                "Сотрудницы вверенного ей " +
+                "Департамента замечены среди " +
+                "участников собрания."
+
+        },
+
+        {
+
+            name: "Артём Двапутин",
+
+            reason:
+                "Требуется проверка расходов " +
+                "Министерства пропаганды на " +
+                "организацию массовых мероприятий."
+
+        },
+
+        {
+
+            name: "Мария Нескромная",
+
+            reason:
+                "Собирает сведения о деятельности " +
+                "членов правительства без " +
+                "поручения Канцелярии."
+
+        },
+
+        {
+
+            name: "Валерий, барон Индезит",
+
+            reason:
+                "Необходимо проверить возможное " +
+                "вмешательство в работу системы " +
+                "городского видеонаблюдения."
+
+        },
+
+        {
+
+            name: "Роман, Верховный канцлер",
+
+            reason:
+                "Поддерживает устойчивые связи " +
+                "с руководителем оппозиции. " +
+                "В том числе в ночное время."
+
+        }
+    ];
+
+
+    /* ПОДСЧЁТ ГОЛОСОВ */
+
+    function ballots() {
+
+        setTimeout(() => {
+
+            const root =
+                document.getElementById(
+                    "alla-ballots"
+                );
+
+            if (!root || root.dataset.ready) return;
+
+            root.dataset.ready = "1";
+
+            const ballots = Array.from(
+
+                root.querySelectorAll(
+                    ".alla-ballot-paper"
+                )
+            );
+
+            const number =
+                root.querySelector(
+                    "#alla-against"
+                );
+
+            const status =
+                root.querySelector(
+                    "#alla-ballot-status"
+                );
+
+            const submit =
+                root.querySelector(
+                    "#alla-fraud-submit"
+                );
+
+            if (!submit) return;
+
+            function render() {
+
+                const total = ballots.filter(
+                    b => b.classList.contains(
+                        "marked"
+                    )
+                ).length;
+
+                number.textContent =
+                    String(3 + total);
+
+                submit.disabled = total !== 2;
+
+                if (total === 0) {
+
+                    status.textContent =
+                        "В наличии два чистых бюллетеня.";
+
+                } else if (total === 1) {
+
+                    status.textContent =
+                        "Голоса разделились поровну.";
+
+                } else {
+
+                    status.textContent =
+                        "Зарегистрировано участников: 7. " +
+                        "Обнаружено бюллетеней: 9.";
+                }
+            }
+
+            ballots.forEach(button => {
+
+                button.onclick = () => {
+
+                    button.classList.toggle(
+                        "marked"
+                    );
+
+                    button.setAttribute(
+
+                        "aria-pressed",
+
+                        String(
+                            button.classList.contains(
+                                "marked"
+                            )
+                        )
+                    );
+
+                    render();
+                };
+            });
+
+            submit.onclick = () => {
+
+                const marked = ballots.filter(
+                    b => b.classList.contains("marked")
+                ).length;
+
+                if (marked !== 2) return;
+
+                const target =
+                    document.querySelector(
+                        '#story-choice button[data-answer="3"]'
+                    );
+
+                if (
+                    target &&
+                    typeof target.onclick === "function"
+                ) {
+
+                    target.click();
+                }
+            };
+
+            render();
+
+        }, 120);
+    }
+
+
+    /* КНИГА ДОНОСОВ */
+
+    function denunciations() {
+
+        const root =
+            document.getElementById(
+                "alla-denunciations"
+            );
+
+        const story =
+            document.getElementById(
+                "story-choice"
+            );
+
+        if (!root || !story) return;
+
+        if (root.dataset.ready) return;
+
+        root.dataset.ready = "1";
+
+        const list =
+            root.querySelector(
+                "#alla-targets"
+            );
+
+        const count =
+            root.querySelector(
+                "#alla-count"
+            );
+
+        const note =
+            root.querySelector(
+                "#alla-count-note"
+            );
+
+        const submit =
+            root.querySelector(
+                "#alla-submit-names"
+            );
+
+        const hidden =
+            root.querySelector(
+                "#alla-denounce-options"
+            );
+
+        /* Создаём варианты до вызова EmpireStory.start */
+
+        for (let n = 1; n <= 32; n++) {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.dataset.answer = String(n);
+
+            button.textContent = String(n);
+
+            hidden.appendChild(button);
+        }
+
+        const inputs = [];
+
+        suspects.forEach((suspect,index) => {
+
+            const row =
+                document.createElement("label");
+
+            row.className = "alla-target";
+
+            const input =
+                document.createElement("input");
+
+            input.type = "checkbox";
+
+            input.value = String(1 << index);
+
+            inputs.push(input);
+
+            const text =
+                document.createElement("span");
+
+            const name =
+                document.createElement("span");
+
+            name.className = "alla-target-name";
+
+            name.textContent = suspect.name;
+
+            const reason =
+                document.createElement("span");
+
+            reason.className =
+                "alla-target-reason";
+
+            reason.textContent =
+                suspect.reason;
+
+            text.append(name,reason);
+
+            row.append(input,text);
+
+            list.appendChild(row);
+
+            input.onchange = render;
+        });
+
+        function render() {
+
+            const selected =
+                inputs.filter(i => i.checked);
+
+            const n = selected.length;
+
+            count.textContent =
+
+                "Подозреваемых: " + n;
+
+            const hints = [
+
+                "Нарушений не обнаружено.",
+
+                "Материалов достаточно для проверки.",
+
+                "Предположительно действовали сообща.",
+
+                "Обнаружены признаки организованной группы.",
+
+                "Работа правительства может быть затруднена.",
+
+                "Для продолжения работы правительства " +
+                "потребуется новое правительство."
+            ];
+
+            note.textContent = hints[n];
+
+            submit.textContent = n
+
+                ? "♡ ПРИОБЩИТЬ К РАПОРТУ"
+
+                : "ПОДТВЕРДИТЬ ОТСУТСТВИЕ НАРУШЕНИЙ";
+        }
+
+        submit.onclick = () => {
+
+            const mask = inputs.reduce(
+
+                (sum,input) =>
+
+                    sum + (
+                        input.checked
+                            ? Number(input.value)
+                            : 0
+                    ),
+
+                0
+            );
+
+            const target = hidden.querySelector(
+
+                '[data-answer="' +
+                (mask+1) +
+                '"]'
+            );
+
+            if (
+                !target ||
+                typeof target.onclick !== "function" ||
+                target.disabled
+            ) return;
+
+            target.click();
+        };
+
+        render();
+    }
+
+    return {
+
+        ballots,
+
+        denunciations
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -51710,6 +52782,28 @@ window.EmpireRadioPress = (() => {
 (set: $personalGoals to (a:))
 
 (set: $personalGoalsFinished to false)
+(set: $allaDecisionKey to &quot;&quot;)
+(set: $allaNextPassage to &quot;&quot;)
+
+(set: $allaCoverAnswer to 0)
+(set: $allaCoverOutcome to &quot;&quot;)
+
+(set: $allaArtemAnswer to 0)
+(set: $allaArtemOutcome to &quot;&quot;)
+
+(set: $allaIdentifyAnswer to 0)
+(set: $allaIdentifyOutcome to &quot;&quot;)
+
+(set: $allaBallotAnswer to 0)
+(set: $allaBallotOutcome to &quot;&quot;)
+
+(set: $allaDenounceAnswer to 0)
+(set: $allaDenounceMask to 0)
+(set: $allaDenounceCount to 0)
+(set: $allaDenounceNames to &quot;&quot;)
+
+(set: $allaReportAnswer to 0)
+(set: $allaReportOutcome to &quot;&quot;)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -54564,7 +55658,140 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="46" name="Алла — Глава 2" tags="" position="675,1125" size="100,100"></tw-passagedata><tw-passagedata pid="47" name="Валерий — Глава 2" tags="" position="1050,1125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="46" name="Алла — Глава 2" tags="" position="675,1125" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 2)
+
+(set: $allaDecisionKey to &quot;alla_cover&quot;)
+(set: $allaNextPassage to &quot;Алла — Личная жизнь&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+21:40 · БЮРО НАРОДНЫХ ИНИЦИАТИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Скромный государственный служащий
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+За сегодняшний день в Бюро поступило
+триста семьдесят четыре обращения граждан.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из них триста семьдесят три содержат просьбу оставить Артемия у власти.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Последнее Вы ещё не дописали.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 071&lt;/span&gt;
+&lt;span&gt;21:40&lt;/span&gt;
+&lt;span&gt;СЕКРЕТНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ОТ КОГО — РОМАН
+&lt;br&gt;
+КОМУ — АЛЛА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Алла, необходимо установить личности участников сегодняшнего собрания на Бисбе.
+&lt;br&gt;&lt;br&gt;
+По возможности выясни, кто из членов правительства поддерживает Викторию.
+&lt;br&gt;&lt;br&gt;
+О результатах доложи лично мне.
+&lt;br&gt;&lt;br&gt;
+Артёма в известность не ставь.
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Роман
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Приглашение на собрание у Вас уже есть.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория лично попросила Вас помочь
+с регистрацией участников.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как приятно, когда тебе доверяют.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Обе стороны.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Как Вы попадёте на собрание?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Оформить служебное поручение на наблюдение за общественной инициативой.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Предложить Виктории привезти бумагу, ручки и всё необходимое для регистрации.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Запросить у Романа полномочия официального наблюдателя.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Написать Виктории, что давно хотела помочь, просто стеснялась предложить.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Уточнить, оплачивается ли работа после окончания рабочего дня.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Прийти пораньше. Пока все будут искать, кто здесь главный, занять место за столом.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Алла — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="47" name="Валерий — Глава 2" tags="" position="1050,1125" size="100,100">{
 (set: $storyChapter to 2)
 
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -60270,10 +61497,33 @@ hidden&gt;
 &lt;script&gt;
 window.EmpireArtemStudio.start();
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="75" name="Личные цели" tags="" position="200,375" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="75" name="Личные цели" tags="" position="550,125" size="100,100">{
 (if: $rehearsal is true)[
 
 (set: _completedGoals to $personalGoals)
+(if: $player is &quot;Алла&quot;)[
+
+(if: $allaIdentifyOutcome is &quot;verified&quot; and $allaReportOutcome is &quot;full&quot;)[
+
+(unless: _completedGoals contains 1)[
+
+(set: _completedGoals to it + (a: 1))
+
+]
+
+]
+
+(if: $allaBallotOutcome is &quot;interference&quot;)[
+
+(unless: _completedGoals contains 2)[
+
+(set: _completedGoals to it + (a: 2))
+
+]
+
+]
+
+]
 
 (if: $player is &quot;Ася&quot;)[
 
@@ -60652,6 +61902,1410 @@ data-hint=&quot;authority&quot;&gt;
 &lt;p class=&quot;chapter-gold&quot;&gt;
 Министерство пропаганды желает Вам счастливого Нового года.
 &lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="78" name="Алла — Обработка решения" tags="" position="675,1000" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($allaDecisionKey) {
+
+    case &quot;alla_cover&quot;:
+
+        $allaCoverAnswer = r.answer;
+
+        $allaCoverOutcome = r.outcome;
+
+        break;
+
+    case &quot;alla_artem&quot;:
+
+        $allaArtemAnswer = r.answer;
+
+        $allaArtemOutcome = r.outcome;
+
+        break;
+
+    case &quot;alla_identify&quot;:
+
+        $allaIdentifyAnswer = r.answer;
+
+        $allaIdentifyOutcome = r.outcome;
+
+        break;
+
+    case &quot;alla_ballot&quot;:
+
+        $allaBallotAnswer = r.answer;
+
+        $allaBallotOutcome = r.outcome;
+
+        break;
+
+    case &quot;alla_denounce&quot;:
+
+        $allaDenounceAnswer = r.answer;
+
+        $allaDenounceMask = r.answer - 1;
+
+        const names = [
+            &quot;Ася&quot;,
+            &quot;Артём&quot;,
+            &quot;Мария&quot;,
+            &quot;Валерий&quot;,
+            &quot;Роман&quot;
+        ];
+
+        const selected = names.filter(
+            (name,i) =&gt;
+                (r.answer - 1) &amp; (1 &lt;&lt; i)
+        );
+
+        $allaDenounceCount = selected.length;
+
+        $allaDenounceNames =
+            selected.join(&quot;, &quot;);
+
+        break;
+
+    case &quot;alla_report&quot;:
+
+        $allaReportAnswer = r.answer;
+
+        $allaReportOutcome = r.outcome;
+
+        break;
+}
+
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $allaDecisionKey is &quot;alla_ballot&quot; and $allaBallotAnswer is 3)[
+
+(set: $abilityUsed to true)
+
+]
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+(if: $allaDecisionKey is &quot;alla_ballot&quot;)[
+
+&lt;script&gt;
+
+const delta =
+
+    $allaBallotAnswer === 3
+
+        ? 10
+
+        : $allaBallotAnswer === 1
+
+            ? -5
+
+            : 0;
+
+const before = Number($imperialRating);
+
+const after = Math.max(
+    0,
+    Math.min(100,before + delta)
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+if (after !== before) {
+
+    const time =
+        new Date().toLocaleTimeString(
+            &quot;ru-RU&quot;,
+            {
+                timeZone:&quot;Europe/Madrid&quot;
+            }
+        );
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+            &quot; · Глава II · А &quot; +
+            after +
+            &quot;% · В &quot; +
+            (100-after) +
+            &quot;%&quot;,
+
+            after-before
+
+        ]
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        2
+    );
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+]
+
+(go-to: $allaNextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    $storyChapter,
+
+    $allaDecisionKey,
+
+    $rehearsal
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="79" name="Алла — Личная жизнь" tags="" position="675,1250" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $allaDecisionKey to &quot;alla_artem&quot;)
+(set: $allaNextPassage to &quot;Алла — Глас народа&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:35 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Личная жизнь
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $allaCoverAnswer is 1)[
+&lt;p&gt;
+Служебное поручение зарегистрировано.
+&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Причина наблюдения — наличие наблюдаемого мероприятия.
+&lt;/p&gt;
+]
+(else-if: $allaCoverAnswer is 2)[
+&lt;p&gt;
+Виктория благодарит Вас за помощь.
+&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Бюро народных инициатив впервые обеспечило граждан средствами для проявления инициативы.
+&lt;/p&gt;
+]
+(else-if: $allaCoverAnswer is 3)[
+&lt;p&gt;
+Роман выдаёт Вам удостоверение наблюдателя.
+&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В графе «Полномочия» указано «Наблюдать».
+&lt;/p&gt;
+]
+(else-if: $allaCoverAnswer is 4)[
+&lt;p&gt;
+Виктория отвечает почти сразу.
+&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Аллочка, конечно! Я так рада, что ты с нами!»
+&lt;/p&gt;
+]
+(else-if: $allaCoverAnswer is 5)[
+&lt;p&gt;
+Вам согласовали командировочные.
+&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Расстояние до места командировки составляет четыреста метров.
+&lt;/p&gt;
+]
+(else:)[
+&lt;p&gt;
+Виктория сообщает, что оставит Вам ключи от помещения.
+&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вопрос проникновения решён.
+&lt;/p&gt;
+]
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 083&lt;/span&gt;
+&lt;span&gt;22:35&lt;/span&gt;
+&lt;span&gt;ЛИЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Алл, я сегодня задержусь.
+&lt;br&gt;&lt;br&gt;
+Надо закончить новогоднее обращение Артемия.
+&lt;br&gt;&lt;br&gt;
+Ты как? Уже дома?
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артём
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Полчаса назад Вы сообщили Артёму,
+что сегодня собираетесь лечь пораньше.
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно поручению Верховного канцлера,
+Артём не должен знать о Вашем задании.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Согласно Артёму, Вы вообще никуда не должны были идти.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что ответите?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+«Уже почти сплю. Не переживай ♥»
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Рассказать о поручении Романа. В конце концов, Вы друг другу доверяете.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Заказать Артёму ужин с доставкой в Министерство. Пусть работает спокойно.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Предупредить о собрании и попросить проверить, кто ещё получил приглашение.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Оставить телеграмму без ответа. У Вас тоже государственные дела.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+«Если тебе сегодня сообщат, что я свергаю власть, пожалуйста, сначала спроси у меня».
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Алла — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="80" name="Алла — Глас народа" tags="" position="675,1375" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $allaDecisionKey to &quot;alla_identify&quot;)
+(set: $allaNextPassage to &quot;Алла — Народное волеизъявление&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:30 · CARRER DEL BISBE
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Глас народа
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $allaArtemOutcome is &quot;secret&quot;)[
+
+&lt;p&gt;
+Артём желает Вам спокойной ночи.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы отправляетесь свергать его работодателя.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы отправляете Артёму предупреждение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь у Вас одна государственная тайна на двоих.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+— Алла! Наконец-то! Садись сюда, пожалуйста.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория вручает Вам регистрационную ведомость.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Только, пожалуйста, без настоящих имён.
+Мало ли к кому попадёт список.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы понимающе киваете.
+&lt;/p&gt;
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+РЕГИСТРАЦИЯ УЧАСТНИКОВ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-subtitle&quot;&gt;
+СОБРАНИЕ ГРАЖДАН · 23:30
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+01. Вискас
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+02. Свободная гражданка
+&lt;br&gt;
+Пропуск № 184
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+03. Независимая женщина
+&lt;br&gt;
+Пропуск № 207
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+04. Народ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+05. Ещё народ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+06. Неравнодушный
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+07. Александр
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-note&quot;&gt;
+Последний участник не понял задания.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Две участницы по привычке предъявили служебные пропуска.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы достаёте справочник государственных служащих.
+&lt;/p&gt;
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ДЕПАРТАМЕНТ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-subtitle&quot;&gt;
+ВЫПИСКА ИЗ КАДРОВОГО РЕЕСТРА
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+№ 148 — Елена Коста
+&lt;br&gt;
+Секретарь
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+№ 184 — Инесе Рока
+&lt;br&gt;
+Старший инспектор
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+№ 207 — Клара Видаль
+&lt;br&gt;
+Помощник руководителя
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+№ 270 — Лусия Серра
+&lt;br&gt;
+Делопроизводитель
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-red-stamp&quot;&gt;
+ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Обе сотрудницы находятся в непосредственном подчинении Аси.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Присутствие сотрудниц ещё не доказывает осведомлённость руководителя.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Кого внесёте в служебные записи?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Елену Коста и Клару Видаль.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Инесe Рока и Клару Видаль.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Клару Видаль и Лусию Серра.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Алла — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="81" name="Алла — Народное волеизъявление" tags="" position="675,1500" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $allaDecisionKey to &quot;alla_ballot&quot;)
+(set: $allaNextPassage to &quot;Алла — Гражданская сознательность&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:37 · СОБРАНИЕ ГРАЖДАН
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Народное волеизъявление
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $allaIdentifyOutcome is &quot;verified&quot;)[
+
+&lt;p&gt;
+Номера пропусков совпадают.
+Обе личности установлены.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+При повторной сверке один из номеров не совпадает.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вам удалось достоверно установить личность Клары Видаль.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+Виктория предлагает участникам решить,
+стоит ли включать в петицию требование
+о временном отстранении Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Аллочка, ты у нас самая спокойная.
+Посчитаешь голоса?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы всю жизнь ждали этого вопроса.
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div id=&quot;alla-ballots&quot;&gt;
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ПРОТОКОЛ ГОЛОСОВАНИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-subtitle&quot;&gt;
+ПРЕДВАРИТЕЛЬНЫЙ ПОДСЧЁТ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Временно отстранить Артемия I
+от исполнения обязанностей
+до проведения всеобщих выборов.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-tally&quot;&gt;
+
+&lt;div&gt;
+ЗА ОТСТРАНЕНИЕ
+&lt;strong&gt;4&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div&gt;
+ПРОТИВ
+&lt;strong id=&quot;alla-against&quot;&gt;3&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Зарегистрировано участников — 7.
+&lt;/div&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;div class=&quot;alla-document-note&quot;&gt;
+Между страницами Вашего блокнота
+обнаруживаются два чистых бюллетеня.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-ballot-box&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;alla-ballot-paper&quot;
+aria-pressed=&quot;false&quot;&gt;
+
+&lt;span class=&quot;alla-ballot-label&quot;&gt;
+БЮЛЛЕТЕНЬ
+&lt;/span&gt;
+
+&lt;span class=&quot;alla-ballot-question&quot;&gt;
+ПРОТИВ&lt;br&gt;ОТСТРАНЕНИЯ
+&lt;/span&gt;
+
+&lt;span class=&quot;alla-square&quot;&gt;&lt;/span&gt;
+
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;alla-ballot-paper&quot;
+aria-pressed=&quot;false&quot;&gt;
+
+&lt;span class=&quot;alla-ballot-label&quot;&gt;
+БЮЛЛЕТЕНЬ
+&lt;/span&gt;
+
+&lt;span class=&quot;alla-ballot-question&quot;&gt;
+ПРОТИВ&lt;br&gt;ОТСТРАНЕНИЯ
+&lt;/span&gt;
+
+&lt;span class=&quot;alla-square&quot;&gt;&lt;/span&gt;
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-note&quot;
+id=&quot;alla-ballot-status&quot;&gt;
+В наличии два чистых бюллетеня.
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✦ По многочисленным просьбам трудящихся
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Поставьте отметки на двух дополнительных бюллетенях, чтобы изменить исход голосования.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Способность можно использовать только один раз за игру.
+&lt;/p&gt;
+
+&lt;button type=&quot;button&quot;
+id=&quot;alla-fraud-submit&quot;
+class=&quot;alla-seal-button&quot;
+disabled&gt;
+УТВЕРДИТЬ ИСПРАВЛЕННЫЙ ПРОТОКОЛ
+&lt;/button&gt;
+
+&lt;div class=&quot;alla-role-hidden&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Применить способность
+&lt;/button&gt;
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Передать Виктории действительные результаты. Четыре голоса против трёх.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Потребовать повторного голосования. Александр поставил крестик вместо галочки.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Алла — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireAlla.ballots();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="82" name="Алла — Гражданская сознательность" tags="" position="675,1625" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $allaDecisionKey to &quot;alla_denounce&quot;)
+(set: $allaNextPassage to &quot;Алла — Служебный рапорт&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:42 · CARRER DEL BISBE
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Гражданская сознательность
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $allaBallotAnswer is 3)[
+
+&lt;p&gt;
+— Пять против четырёх.
+Требование об отстранении Императора отклонено.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория пересчитывает присутствующих.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Алл, а нас разве не семеро?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Двое уже ушли.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Уходить никто не собирался.
+&lt;/p&gt;
+
+]
+(else-if: $allaBallotAnswer is 2)[
+
+&lt;p&gt;
+Александр требует объяснить,
+почему его голос признан недействительным.
+&lt;/p&gt;
+
+&lt;p&gt;
+Обсуждение затягивается.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Александр впервые в жизни почувствовал,
+что его голос действительно важен.
+&lt;/p&gt;
+
+]
+(else:)[
+
+&lt;p&gt;
+Виктория включает требование
+об отстранении Императора в текст петиции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за сегодняшний день Вы честно выполнили свою работу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+К сожалению.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Пока участники обсуждают дальнейший порядок действий,
+Вы открываете служебную папку.
+&lt;/p&gt;
+
+&lt;p&gt;
+Роман просил установить возможных сторонников Виктории среди членов правительства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Собственно, зачем ограничиваться сторонниками Виктории?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div id=&quot;alla-denunciations&quot;&gt;
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+СЛУЖЕБНОЕ ПРИЛОЖЕНИЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-subtitle&quot;&gt;
+ФОРМА № 6-Б · КОНФИДЕНЦИАЛЬНО
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Прошу провести проверку деятельности
+нижеперечисленных должностных лиц.
+&lt;/div&gt;
+
+&lt;div id=&quot;alla-targets&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;alla-counter&quot; id=&quot;alla-count&quot;&gt;
+Подозреваемых: 0
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-note&quot;
+id=&quot;alla-count-note&quot;&gt;
+Нарушений не обнаружено.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-red-stamp&quot;&gt;
+ЛИЧНО КАНЦЛЕРУ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Можно отметить любое количество лиц.
+Достоверность подозрений установит Тайная канцелярия.
+&lt;/p&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;alla-seal-button&quot;
+id=&quot;alla-submit-names&quot;&gt;
+ПОДТВЕРДИТЬ ОТСУТСТВИЕ НАРУШЕНИЙ
+&lt;/button&gt;
+
+&lt;div class=&quot;alla-role-hidden&quot;
+id=&quot;alla-denounce-options&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireAlla.denunciations();
+&lt;/script&gt;
+
+(display: &quot;Алла — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="83" name="Алла — Служебный рапорт" tags="" position="675,1750" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $allaDecisionKey to &quot;alla_report&quot;)
+(set: $allaNextPassage to &quot;Алла — Совершенно секретно&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:47 · БЮРО НАРОДНЫХ ИНИЦИАТИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Служебный рапорт
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $allaDenounceCount is 0)[
+
+&lt;p&gt;
+Приложение к рапорту осталось пустым.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, сегодня Вы просто устали.
+&lt;/p&gt;
+
+]
+(else-if: $allaDenounceCount is 5)[
+
+&lt;p&gt;
+В список подозреваемых попали все доступные члены правительства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+За исключением Вас.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Таким образом, после проведения проверки
+Вы можете существенно продвинуться по службе.
+&lt;/p&gt;
+
+]
+(else:)[
+
+&lt;p&gt;
+Вы аккуратно подшиваете приложение к основному документу.
+&lt;/p&gt;
+
+]
+
+(if: $allaDenounceNames contains &quot;Артём&quot;)[
+
+&lt;p&gt;
+На фамилии Артёма ручка на секунду задерживается.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Потом Вы ставите точку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Завтрак всё ещё в силе.
+&lt;/p&gt;
+
+]
+
+(if: $allaDenounceNames contains &quot;Роман&quot;)[
+
+&lt;p&gt;
+Один из экземпляров доноса на Верховного канцлера необходимо передать Верховному канцлеру.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Согласно установленному порядку.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+РАПОРТ № 071
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-subtitle&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Кому: Верховному канцлеру
+&lt;br&gt;
+От кого: Аллы Благонадёжной
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Место проведения: Carrer del Bisbe
+&lt;br&gt;
+Время начала: 23:30
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Цель собрания:
+&lt;br&gt;
+Сбор подписей за проведение всеобщих выборов.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Установленные участники:
+&lt;br&gt;
+
+(if: $allaIdentifyOutcome is &quot;verified&quot;)[
+
+Инесе Рока
+&lt;br&gt;
+Клара Видаль
+
+](else:)[
+
+Клара Видаль
+&lt;br&gt;
+Вторая личность не подтверждена
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Результаты голосования:
+&lt;br&gt;
+
+(if: $allaBallotAnswer is 3)[
+
+Требование отклонено.
+&lt;br&gt;
+4 голоса за, 5 против.
+
+]
+(else-if: $allaBallotAnswer is 2)[
+
+Результаты оспорены.
+&lt;br&gt;
+Назначен повторный подсчёт.
+
+]
+(else:)[
+
+Требование принято.
+&lt;br&gt;
+4 голоса за, 3 против.
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+К дополнительной проверке:
+
+&lt;br&gt;
+
+(if: $allaDenounceCount &gt; 0)[
+
+(print: $allaDenounceNames)
+
+](else:)[
+
+Оснований не установлено.
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-note&quot;&gt;
+Документ подготовлен в одном экземпляре.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-red-stamp&quot;&gt;
+ПРОЕКТ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы вспоминаете просьбу Виктории
+не указывать настоящие имена участников.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Она ведь действительно Вам доверяет.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+В каком виде отправить рапорт?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Подписать рапорт со всеми установленными именами. Поручение выполнено.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Заменить имена участниц их псевдонимами. Именно так они и зарегистрировались.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Приложить к рапорту заверенную выписку из кадрового реестра.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Исключить имена сотрудниц. Их присутствие ещё ничего не доказывает.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Передать имена лично Роману и заодно обсудить возможность повышения.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Пролить чай непосредственно на список участниц. Приложение с доносами отодвинуть.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Алла — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="84" name="Алла — Совершенно секретно" tags="" position="675,1875" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:50 · ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Совершенно секретно
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $allaReportAnswer is 1)[
+
+&lt;p&gt;
+Служебный рапорт подписан и передан курьеру.
+&lt;/p&gt;
+
+]
+(else-if: $allaReportAnswer is 2)[
+
+&lt;p&gt;
+В графе «Установленные личности» теперь значатся Свободная гражданка и Независимая женщина.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Ориентировки получатся исчерпывающими.
+&lt;/p&gt;
+
+]
+(else-if: $allaReportAnswer is 3)[
+
+&lt;p&gt;
+Кадровые сведения заверены печатью Бюро.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+У Вас хорошие отношения с делопроизводителем.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы и есть делопроизводитель.
+&lt;/p&gt;
+
+]
+(else-if: $allaReportAnswer is 4)[
+
+&lt;p&gt;
+Имена сотрудниц исключены из рапорта.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Иногда государство может обойтись без некоторых подробностей.
+&lt;/p&gt;
+
+]
+(else-if: $allaReportAnswer is 5)[
+
+&lt;p&gt;
+К рапорту приложено заявление
+о пересмотре должностного оклада.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Государственная преданность должна поощряться.
+&lt;/p&gt;
+
+]
+(else:)[
+
+&lt;p&gt;
+Чай уничтожил сведения об участницах собрания.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Остальные документы чудом уцелели.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+УВЕДОМЛЕНИЕ О ДОСТАВКЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Документ № 071
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Получатель:
+&lt;br&gt;
+Верховный канцлер
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Приложено материалов
+на должностных лиц:
+&lt;br&gt;
+(print: $allaDenounceCount)
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Статус:
+&lt;br&gt;
+Включено в утреннюю сводку.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-red-stamp&quot;&gt;
+ЗАРЕГИСТРИРОВАНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $allaIdentifyOutcome is &quot;verified&quot; and $allaReportOutcome is &quot;full&quot;)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Участницы собрания установлены.
+Сведения переданы властям.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Первый пункт Вашего плана выполнен.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $allaBallotAnswer is 3)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Требование об отстранении Императора отклонено.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Народ сделал правильный выбор.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+При Вашем непосредственном участии.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Возвращаясь домой, Вы обнаруживаете
+в кармане записку.
+&lt;/p&gt;
+
+&lt;div class=&quot;asya-private-letter&quot;&gt;
+
+&lt;div class=&quot;asya-letter-label&quot;&gt;
+ЛИЧНОЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-text&quot;&gt;
+
+(if: $allaArtemOutcome is &quot;secret&quot;)[
+
+Алл, я освободился.
+&lt;br&gt;&lt;br&gt;
+Ты точно дома?
+&lt;br&gt;&lt;br&gt;
+А то мне тут кое-что рассказали.
+
+](else:)[
+
+Алл, я закончил с обращением.
+&lt;br&gt;&lt;br&gt;
+Нам с тобой надо поговорить.
+&lt;br&gt;&lt;br&gt;
+Только давай сначала договоримся,
+что никто ни на кого не обижается.
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-sign&quot;&gt;
+Артём
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $allaDenounceNames contains &quot;Артём&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы надеетесь, что речь идёт об обращении.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы тоже хотели с ним поговорить.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Тайная канцелярия получила Ваш рапорт.
+&lt;/p&gt;
+
+(if: $allaDenounceCount is 5)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Завтра в правительстве может освободиться сразу несколько должностей.
+&lt;/p&gt;
+
+]
+(else-if: $allaDenounceCount is 0)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня благодаря Вам никто не пострадал от персональных доносов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+День ещё не закончился.
+&lt;/p&gt;
+
+]
+(else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы сделали всё, что могли.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Некоторым этого будет достаточно.
+&lt;/p&gt;
+
+]
+
+(if: $allaBallotAnswer is 3)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Тем временем Виктория в третий раз
+пересчитывает присутствующих.
+&lt;/p&gt;
+
+]
 
 &lt;/div&gt;
 
