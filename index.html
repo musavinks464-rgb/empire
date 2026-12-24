@@ -42914,18 +42914,7 @@ window.EmpireCCTV = (() => {
 (set: $storyChapter to 1)
 (set: $chapterIntro to &quot;Если Вам уже известно содержание настоящей инструкции, просим пока не распространять его среди остальных.&quot;)
 (display: &quot;I — Адаптация&quot;)
-}</tw-passagedata><tw-passagedata pid="14" name="Валерий — Глава 1" tags="valera" position="1050,750" size="100,100">(if: $rehearsal is true)[
-
-&lt;div class=&quot;chapter-choice&quot;&gt;
-
-(link: &quot;⚙ Репетиция второй главы&quot;)[
-(go-to: &quot;II — Интриги&quot;)
-]
-
-&lt;/div&gt;
-
-]
-{
+}</tw-passagedata><tw-passagedata pid="14" name="Валерий — Глава 1" tags="valera" position="1050,750" size="100,100">{
 (set: $agentInterface to true)
 (set: $storyChapter to 1)
 (set: $chapterIntro to &quot;На время прохождения курса Вы освобождаетесь от обязанности переносить холодильники государственного значения.&quot;)
@@ -44494,7 +44483,17 @@ window.EmpireStats.show($statDelta);
 ]
 
 &lt;/div&gt;
+(if: $rehearsal is true)[
 
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;⚙ Репетиция второй главы&quot;)[
+(go-to: &quot;II — Интриги&quot;)
+]
+
+&lt;/div&gt;
+
+]
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="35" name="I — Радио" tags="" position="400,875" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -47354,7 +47353,7 @@ window.EmpireReport17.open(
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="58" name="Мария — Обработка решения" tags="" position="925,1000" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="58" name="Мария — Обработка решения" tags="" position="950,1000" size="100,100">{
 &lt;div class=&quot;chapter-note story-choice-status&quot;
 role=&quot;status&quot;&gt;&lt;/div&gt;
 
