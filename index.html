@@ -35491,6 +35491,76 @@ window.EmpireStory = (() => {
     /* Решения для режима репетиции */
 
     const rehearsalChoices = {
+"2|Валерий|fridge_purchase": {
+
+    1: {
+        outcome: "approved",
+        stats: {
+            authority: -1,
+            power: -1
+        },
+        relations: {
+            Артём: 1
+        }
+    },
+
+    2: {
+        outcome: "approved",
+        stats: {
+            influence: 1,
+            cunning: 1
+        },
+        relations: {
+            Артём: 1
+        }
+    },
+
+    3: {
+        outcome: "stolen",
+        stats: {
+            resources: 2,
+            cunning: 1
+        },
+        relations: {
+            Артём: -1
+        }
+    },
+
+    4: {
+        outcome: "stolen",
+        stats: {
+            power: 1,
+            resources: 1
+        },
+        relations: {
+            Артём: -1
+        }
+    },
+
+    5: {
+        outcome: "investigated",
+        stats: {
+            awareness: 1,
+            authority: 1
+        },
+        relations: {
+            Артём: -1
+        }
+    },
+
+    6: {
+        outcome: "investigated",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Виктория: 1,
+            Артём: -2
+        }
+    }
+
+},
 "2|Валерий|maria_archive": {
 
     1: {
@@ -36039,7 +36109,127 @@ repeated: !!data.repeated
     /* БИБЛИОТЕКА ДОКУМЕНТОВ */
 
     const documents = {
+102: `
 
+<div class="story-printout"
+style="
+    background:linear-gradient(
+        130deg,
+        #dfcc9e,
+        #f7edcf,
+        #e7d4a9
+    );
+">
+
+    <div style="
+        text-align:center;
+        font-size:30px;
+        color:#755126;
+    ">
+        ♛
+    </div>
+
+    <div class="story-printout-head">
+        БАРСЕЛОНСКАЯ ИМПЕРИЯ<br>
+        МИНИСТЕРСТВО ПРОПАГАНДЫ
+    </div>
+
+    <div class="story-printout-line"></div>
+
+    <div style="
+        font-weight:bold;
+        text-align:center;
+        font-size:16px;
+        margin:12px 0;
+    ">
+        СЧЁТ № 00048
+    </div>
+
+    ЗАКАЗЧИК:<br>
+    Министерство пропаганды
+
+    <br><br>
+
+    ПОЛУЧАТЕЛЬ:<br>
+    Imperial Cold Solutions S.L.
+
+    <div class="story-printout-line"></div>
+
+    <div style="
+        display:grid;
+        grid-template-columns:1fr auto;
+        gap:8px;
+        font-size:12px;
+    ">
+
+        <b>Товар</b>
+        <b>Стоимость</b>
+
+        <span>Холодильник<br>бытовой</span>
+        <span>48 000 €</span>
+
+        <span>Количество</span>
+        <span>1 шт.</span>
+
+        <span>Доставка</span>
+        <span>0 €</span>
+
+    </div>
+
+    <div class="story-printout-line"></div>
+
+    <div style="
+        text-align:right;
+        font-size:18px;
+        font-weight:bold;
+        color:#78291e;
+    ">
+        ИТОГО 48 000 €
+    </div>
+
+    <div class="story-printout-line"></div>
+
+    ЦЕЛЬ ЗАКУПКИ:<br>
+
+    Обеспечение информационной
+    безопасности государства.
+
+    <br><br>
+
+    ИСТОЧНИК ФИНАНСИРОВАНИЯ:<br>
+
+    Государственная казна.
+
+    <br><br>
+
+    Ответственное лицо:
+
+    <div style="
+        font-family:Georgia,serif;
+        font-style:italic;
+        font-size:21px;
+        color:#273a58;
+        transform:rotate(-5deg);
+        text-align:right;
+        margin:16px 0;
+    ">
+        А. Двапутин
+    </div>
+
+    <div class="story-printout-alert">
+        ЭЛЕКТРОННАЯ ПОДПИСЬ<br>
+        ПОДТВЕРЖДЕНА
+    </div>
+
+    <div class="story-printout-barcode"></div>
+
+    <div class="story-printout-code">
+        MP-048-BCN-01
+    </div>
+
+</div>
+
+`,
         101: `
 
         <div class="story-printout">
@@ -36448,6 +36638,8 @@ repeated: !!data.repeated
 (set: $demoEvent to &quot;&quot;)
 (set: $demoArrows to (dm:))
 (set: $demoTelegramDone to false)
+(set: $fridgeAnswer to 0)
+(set: $fridgeOutcome to &quot;&quot;)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -39646,7 +39838,104 @@ if (preview &amp;&amp; exhibit) {
 &lt;p class=&quot;chapter-gold&quot;&gt;
 Вы достаточно долго работали с холодильниками, чтобы заподозрить неладное.
 &lt;/p&gt;
+&lt;p&gt;
+Впрочем, впервые в жизни холодильник представляется Вам источником дохода, не требующим физических усилий.
+&lt;/p&gt;
 
+&lt;div class=&quot;chapter-question&quot;&gt;
+Как распорядитесь государственными средствами?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Раз министр подписал, значит, ему виднее. Согласовать закупку.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Ускорить согласование. Напомнить Артёму, что теперь он мне должен.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Купить холодильник за 480 евро. Остальное считать премией за экономию бюджета.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Перенаправить финансирование на развитие собственного управления. Мне нужнее.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Потребовать финансовую отчётность Министерства пропаганды.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Передать сведения Виктории, а оригинал заявки предусмотрительно оставить себе.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+$fridgeAnswer = r.answer;
+$fridgeOutcome = r.outcome;
+$decisionDelta = r.delta;
+$decisionFriendship = r.friendship;
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+]
+
+]
+
+(go-to: &quot;Валерий — Предложение&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireStory.start(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    &quot;fridge_purchase&quot;,
+    $rehearsal
+);
+&lt;/script&gt;
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="54" name="Репетиция — Дружба" tags="" position="550,0" size="100,100">{
 (if: $rehearsal is true)[
@@ -39797,6 +40086,240 @@ $decisionFriendship = lines.join(&quot; · &quot;);
 &lt;/script&gt;
 
 ]
+}</tw-passagedata><tw-passagedata pid="55" name="Валерий — Предложение" tags="" position="1050,1625" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:09 · БАРСЕЛОНА
+&lt;/div&gt;
+
+(if: $fridgeAnswer is 1)[
+
+&lt;p&gt;
+Заявка успешно согласована.
+&lt;/p&gt;
+
+&lt;p&gt;
+Государственная казна стала беднее на 48 000 евро.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Зато Вы остались очень удобным сотрудником.
+&lt;/p&gt;
+
+]
+
+(else-if: $fridgeAnswer is 2)[
+
+&lt;p&gt;
+Вы согласовали закупку и отправили Артёму короткую телеграмму.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 00431&lt;/span&gt;
+&lt;span&gt;23:09&lt;/span&gt;
+&lt;span&gt;ИСХОДЯЩАЯ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Тём, вопрос с холодильником решил.&lt;br&gt;&lt;br&gt;
+Сочтёмся.
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Валера
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы всегда считали взаимопомощь основой здоровых государственных отношений.
+&lt;/p&gt;
+
+]
+
+(else-if: $fridgeAnswer is 3)[
+
+&lt;p&gt;
+Холодильник приобретён.
+&lt;/p&gt;
+
+&lt;p&gt;
+Государство сэкономило 47 520 евро.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы предусмотрительно взяли эти сбережения на ответственное хранение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Впервые холодильник обеспечил Вам финансовую стабильность.
+&lt;/p&gt;
+
+]
+
+(else-if: $fridgeAnswer is 4)[
+
+&lt;p&gt;
+Ваше управление получило дополнительное финансирование.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь в Вашем распоряжении три новых сервера, два сотрудника и собственный кабинет.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Холодильник в кабинет Вы тоже заказали.
+&lt;/p&gt;
+
+]
+
+(else-if: $fridgeAnswer is 5)[
+
+&lt;p&gt;
+Запрос на предоставление финансовой отчётности зарегистрирован.
+&lt;/p&gt;
+
+&lt;p&gt;
+Спустя две минуты Вам поступило предложение отозвать запрос.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Спустя ещё одну — предложение с указанием суммы.
+&lt;/p&gt;
+
+]
+
+(else-if: $fridgeAnswer is 6)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 00432&lt;/span&gt;
+&lt;span&gt;23:09&lt;/span&gt;
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Валер, я правильно понимаю, что за эти деньги он должен ещё и готовить?
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Получена новая улика
+&lt;/div&gt;
+
+&lt;div id=&quot;fridge-evidence-preview&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const preview = document.getElementById(
+    &quot;fridge-evidence-preview&quot;
+);
+
+const exhibit = window.EmpireExhibit?.(102);
+
+if (preview &amp;&amp; exhibit) {
+
+    const caption = exhibit.querySelector(
+        &quot;.story-exhibit-caption&quot;
+    );
+
+    if (caption) {
+        caption.style.color = &quot;#d7bc82&quot;;
+    }
+
+    preview.appendChild(exhibit);
+}
+&lt;/script&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Дело № 102 · Государственная закупка
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $rehearsal is true and $decisionFriendship is not &quot;&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+♥ (print: $decisionFriendship)
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:15 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Карьерный рост
+&lt;/div&gt;
+
+&lt;p&gt;
+Вас вызывает Император.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Лично.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы пытаетесь вспомнить, какие из сегодняшних действий могут послужить основанием для столь высокой чести.
+&lt;/p&gt;
+
+(if: $fridgeOutcome is &quot;stolen&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+На всякий случай Вы проверяете стоимость ближайших билетов в Андорру.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+Артемий предлагает Вам присесть.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Валер, мы ведь давно знакомы. И я прекрасно знаю, что ты обо мне думаешь.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он выдерживает паузу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Сколько ты хочешь за то, чтобы думать иначе?
+&lt;/p&gt;
+
+&lt;/div&gt;
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
