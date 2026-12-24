@@ -8382,6 +8382,492 @@ dialog.publish-confirm::backdrop {
         height: 25px;
         font-size: 14px;
     }
+}
+/* ======================================
+   ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+====================================== */
+
+.imperial-telegram {
+    position: relative;
+
+    width: 96%;
+    max-width: 430px;
+
+    margin: 26px auto;
+    padding: 21px 25px;
+
+    box-sizing: border-box;
+
+    color: #382d20;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 49%,
+            #76512612 50%,
+            transparent 51%
+        ),
+        linear-gradient(
+            180deg,
+            transparent 49%,
+            #76512619 50%,
+            #fff9db55 51%,
+            transparent 52%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            #70481704 0px,
+            #70481704 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(
+            120deg,
+            #d7bb88,
+            #f5e6bf 25%,
+            #eee0b9 70%,
+            #d6ba88
+        );
+
+    border: 1px solid #aa8959;
+
+    box-shadow:
+        0 12px 23px #0006,
+        inset 0 0 28px #82501d22;
+
+    transform: rotate(-1deg);
+
+    text-align: left;
+    line-height: 1.45;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    animation: telegram-arrival .45s ease both;
+}
+
+.imperial-telegram::before,
+.imperial-telegram::after {
+    content: "";
+
+    position: absolute;
+
+    top: 5px;
+    bottom: 5px;
+
+    width: 10px;
+
+    background:
+        radial-gradient(
+            circle,
+            #795d3980 2px,
+            transparent 2.6px
+        );
+
+    background-size: 10px 15px;
+
+    pointer-events: none;
+}
+
+.imperial-telegram::before {
+    left: 3px;
+}
+
+.imperial-telegram::after {
+    right: 3px;
+}
+
+.telegram-paper-head {
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    color: #654623;
+
+    padding-bottom: 10px;
+
+    border-bottom: 3px double #8e724b;
+}
+
+.telegram-paper-number {
+    display: flex;
+
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    padding: 9px 0;
+
+    font-size: 11px;
+
+    color: #746043;
+
+    border-bottom: 1px dashed #997d55;
+}
+
+.telegram-paper-address {
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    margin: 12px 0;
+
+    color: #5e4930;
+
+    text-transform: uppercase;
+}
+
+.telegram-paper-body {
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 16px;
+    font-weight: normal;
+
+    line-height: 1.5;
+
+    color: #2e281f;
+
+    padding: 12px 0;
+
+    border-top: 1px dashed #ae9160;
+
+    text-align: left;
+}
+
+.telegram-paper-sign {
+    margin-top: 10px;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+
+    text-align: right;
+
+    color: #46321f;
+}
+
+.telegram-paper-stamp {
+    display: inline-block;
+
+    margin-top: 12px;
+    padding: 4px 10px;
+
+    border: 2px solid #923929b8;
+
+    color: #923929;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    transform: rotate(-6deg);
+
+    opacity: .8;
+}
+
+.imperial-telegram.official {
+    transform: rotate(.7deg);
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 49%,
+            #76512618 50%,
+            transparent 51%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            #00000004 0px,
+            #00000004 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        linear-gradient(
+            120deg,
+            #d2c8a9,
+            #f3eedb 40%,
+            #e0d4b5
+        );
+}
+
+.imperial-telegram.official
+.telegram-paper-head {
+    color: #732f25;
+}
+
+.telegram-paper-danger {
+    color: #852f24;
+
+    font-weight: bold;
+    font-size: 17px;
+
+    margin: 10px 0;
+}
+
+.telegram-paper-small {
+    font-size: 12px;
+
+    color: #675a42;
+
+    margin-top: 12px;
+
+    line-height: 1.5;
+}
+
+@keyframes telegram-arrival {
+
+    from {
+        opacity: 0;
+        translate: 0 14px;
+        scale: .96;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .imperial-telegram {
+        width: 98%;
+
+        padding: 17px 19px;
+
+        margin: 22px auto;
+    }
+
+    .telegram-paper-body {
+        font-size: 14px;
+    }
+
+    .telegram-paper-head {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .telegram-paper-number {
+        font-size: 10px;
+    }
+
+    .telegram-paper-address {
+        font-size: 11px;
+    }
+
+    .telegram-paper-danger {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .imperial-telegram {
+        animation: none;
+    }
+}
+/* ======================================
+   НЕПРОЧИТАННАЯ КОРРЕСПОНДЕНЦИЯ
+====================================== */
+
+.secret-envelope {
+    display: block;
+
+    position: relative;
+
+    width: 156px;
+    height: 100px;
+
+    margin: 28px auto 24px;
+
+    transform: rotate(-6deg);
+
+    transition: transform .3s ease;
+
+    filter: drop-shadow(
+        0 12px 12px #0008
+    );
+}
+
+.secret-envelope:hover {
+    transform: rotate(0deg) scale(1.07);
+}
+
+.secret-envelope tw-link {
+    display: block !important;
+
+    position: relative !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 1px solid #a68a58 !important;
+
+    border-radius: 3px !important;
+
+    background:
+        linear-gradient(
+            34deg,
+            #c2a371 49%,
+            #e8d1a3 50%
+        )
+        left bottom / 50% 100% no-repeat,
+
+        linear-gradient(
+            -34deg,
+            #c2a371 49%,
+            #e8d1a3 50%
+        )
+        right bottom / 50% 100% no-repeat,
+
+        #e6ce9b !important;
+
+    box-shadow:
+        inset 0 0 18px #83521f45 !important;
+
+    color: transparent !important;
+
+    font-size: 0 !important;
+
+    cursor: pointer !important;
+
+    overflow: visible !important;
+}
+
+.secret-envelope tw-link::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            165deg,
+            #f8e6bf,
+            #c7a773
+        );
+
+    clip-path:
+        polygon(
+            0% 0%,
+            100% 0%,
+            50% 62%
+        );
+
+    filter: drop-shadow(
+        0 3px 3px #0005
+    );
+}
+
+.secret-envelope tw-link::after {
+    content: "♛";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+
+    left: 50%;
+    top: 55%;
+
+    transform: translate(-50%, -50%);
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 46% 52% 47% 54%;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #b44736,
+            #7d211b 55%,
+            #480e0c
+        );
+
+    border: 2px solid #671c12;
+
+    box-shadow:
+        0 4px 5px #0007,
+        inset 0 0 0 3px #c46c4355,
+        inset 0 0 0 5px #4e0e0b66;
+
+    font-size: 22px;
+
+    color: #e0ae62;
+
+    text-shadow: 0 2px 2px #360a06;
+}
+
+.secret-envelope:has(tw-link)::after {
+    content: "1";
+
+    position: absolute;
+
+    top: -10px;
+    right: -10px;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 50%;
+
+    background: #972b25;
+
+    border: 2px solid #e3bf7b;
+
+    color: #fff0cf;
+
+    font: bold 14px Georgia, serif;
+
+    text-align: center;
+    line-height: 24px;
+
+    box-shadow: 0 3px 9px #0009;
+
+    pointer-events: none;
+
+    animation: envelope-notice 2.5s infinite;
+}
+
+.secret-envelope:not(:has(tw-link)) {
+    display: none;
+}
+
+@keyframes envelope-notice {
+
+    0%, 100% {
+        box-shadow: 0 3px 9px #0009;
+    }
+
+    50% {
+        box-shadow:
+            0 3px 9px #0009,
+            0 0 16px #db5b36aa;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .secret-envelope:has(tw-link)::after {
+        animation: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -35298,7 +35784,11 @@ window.EmpireStory = (() => {
 
                             friendship,
 
-                            repeated: !!data.repeated
+relations: {
+    ...(data.relations || {})
+},
+
+repeated: !!data.repeated
                         };
 
                         next.click();
@@ -35941,6 +36431,23 @@ window.EmpireStory = (() => {
 (set: $sessionError to false)
 (set: $freshStart to false)
 (set: $gateNumber to 0)
+(set: $storyApplied to (a:))
+
+(set: $decisionId to &quot;&quot;)
+(set: $decisionDelta to (a:0,0,0,0,0,0))
+(set: $decisionFriendship to &quot;&quot;)
+
+(set: $cameraAnswer to 0)
+(set: $cameraOutcome to &quot;&quot;)
+
+(set: $mariaArchiveAnswer to 0)
+(set: $mariaArchiveOutcome to &quot;&quot;)
+
+(set: $burnedItem to 0)
+(set: $burnedDocuments to (a:))
+(set: $demoEvent to &quot;&quot;)
+(set: $demoArrows to (dm:))
+(set: $demoTelegramDone to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -36383,7 +36890,35 @@ window.EmpireBackup.save(
 (if: (_relation&#39;s 1st) is not $player)[
 &lt;div class=&quot;agent-stat agent-relation&quot;&gt;
 &lt;div class=&quot;agent-stat-label&quot;&gt;
+
 (print: _relation&#39;s 1st) — (print: _relation&#39;s 2nd)/10
+
+(if: $rehearsal is true)[
+
+(set: _person to _relation&#39;s 1st)
+
+(if: (datanames: $demoArrows) contains _person)[
+
+(set: _change to $demoArrows&#39;s (_person))
+
+(if: _change &gt; 0)[
+
+&lt;span class=&quot;agent-stat-up&quot;&gt;
++(print: _change)
+&lt;/span&gt;
+
+](else-if: _change &lt; 0)[
+
+&lt;span class=&quot;agent-stat-down&quot;&gt;
+(print: _change)
+&lt;/span&gt;
+
+]
+
+]
+
+]
+
 &lt;/div&gt;
 &lt;div class=&quot;agent-stat-cells&quot;&gt;
 (for: each _n, ...(range: 1, 10))[
@@ -36794,6 +37329,11 @@ font-size:17px;
 &lt;/button&gt;
 }</tw-passagedata><tw-passagedata pid="26" name="Продолжение игры" tags="" position="925,125" size="100,100">{
 (if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;start&quot;)
+(set: $demoTelegramDone to false)
+
+(display: &quot;Репетиция — Дружба&quot;)
 
 (display: &quot;Архив прохождения&quot;)
 
@@ -37928,6 +38468,24 @@ if (icons &amp;&amp; window.EmpireIcons) {
 
 ]
 
+(if: $rehearsal is true)[
+
+(unless: $demoTelegramDone is true)[
+
+(set: $demoEvent to &quot;telegram&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+(set: $demoTelegramDone to true)
+
+]
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+♥ (print: $decisionFriendship)
+&lt;/p&gt;
+
+](else:)[
+
 &lt;div id=&quot;telegram-lesson-status&quot;
 class=&quot;chapter-note chapter-choice&quot;&gt;
 &lt;/div&gt;
@@ -37939,6 +38497,8 @@ window.EmpireTelegramLesson(
     $player
 );
 &lt;/script&gt;
+
+]
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
@@ -38361,27 +38921,32 @@ window.EmpireChapterGate.start(
 Вы даже немного растрогались.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
+&lt;div class=&quot;imperial-telegram&quot;&gt;
 
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-Входящая телеграмма
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
 &lt;/div&gt;
 
-&lt;p&gt;
-Валер, привет.
-&lt;/p&gt;
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 00417&lt;/span&gt;
+&lt;span&gt;22:40&lt;/span&gt;
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
+&lt;/div&gt;
 
-&lt;p&gt;
-Можешь сделать так, чтобы камеры на Бисбе с 23:30 до 23:50 ничего не видели?
-&lt;/p&gt;
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ОТ КОГО — ВИКТОРИЯ СВВ&lt;br&gt;
+КОМУ — БАРОН ИНДЕЗИТ
+&lt;/div&gt;
 
-&lt;p&gt;
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Валер, привет.&lt;br&gt;&lt;br&gt;
+Можешь сделать так, чтобы камеры на Бисбе с 23:30 до 23:50 ничего не видели?&lt;br&gt;&lt;br&gt;
 Очень надо.
-&lt;/p&gt;
+&lt;/div&gt;
 
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Вика
-&lt;/p&gt;
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
 
 &lt;/div&gt;
 
@@ -38390,14 +38955,12 @@ window.EmpireChapterGate.start(
 &lt;/p&gt;
 
 &lt;p&gt;
-Ваша учётная запись позволяет просматривать исключительно камеры склада бытовой техники.
+Вам доступны исключительно камеры склада бытовой техники.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-note&quot;&gt;
 Государство последовательно в своей кадровой политике.
 &lt;/p&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;div class=&quot;chapter-question&quot;&gt;
 Что предпримете, барон?
@@ -38407,13 +38970,13 @@ window.EmpireChapterGate.start(
 
 &lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
 &lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
-Убедить дежурного, что плановое отключение камер было согласовано ещё вчера.
+Убедить дежурного, что отключение камер согласовали ещё вчера.
 &lt;/button&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
 &lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
-Задействовать собственные технические ресурсы и устроить профилактические работы.
+Задействовать собственные ресурсы и устроить профилактические работы.
 &lt;/button&gt;
 &lt;/div&gt;
 
@@ -38431,7 +38994,7 @@ window.EmpireChapterGate.start(
 
 &lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
 &lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
-Сослаться на отсутствие технических возможностей и необходимых прав доступа.
+Сослаться на отсутствие технических возможностей и прав доступа.
 &lt;/button&gt;
 &lt;/div&gt;
 
@@ -38458,10 +39021,6 @@ $decisionDelta = r.delta;
 $decisionFriendship = r.friendship;
 &lt;/script&gt;
 
-(if: $storyApplied is 0)[
-(set: $storyApplied to (a:))
-]
-
 (unless: $storyApplied contains $decisionId)[
 
 (set: $storyApplied to it + (a: $decisionId))
@@ -38469,6 +39028,14 @@ $decisionFriendship = r.friendship;
 (set: $statChange to $decisionDelta)
 
 (display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+]
 
 ]
 
@@ -38498,20 +39065,10 @@ window.EmpireStory.start(
 22:47 · БАРСЕЛОНА
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-title&quot;&gt;
-Вопрос решён
-&lt;/div&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
 (if: $cameraAnswer is 1)[
 
 &lt;p&gt;
-Дежурный извинился за собственную невнимательность.
-&lt;/p&gt;
-
-&lt;p&gt;
-Обещал отключить камеры в указанное время и никому не рассказывать о допущенной ошибке.
+Дежурный извинился за собственную невнимательность и обещал отключить камеры.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
@@ -38527,11 +39084,7 @@ window.EmpireStory.start(
 (else-if: $cameraAnswer is 2)[
 
 &lt;p&gt;
-Система уведомила Вас об успешном назначении профилактических работ.
-&lt;/p&gt;
-
-&lt;p&gt;
-На выполнение задачи потребовалось четыре минуты.
+Профилактические работы успешно запланированы.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
@@ -38547,11 +39100,7 @@ window.EmpireStory.start(
 (else-if: $cameraAnswer is 3)[
 
 &lt;p&gt;
-На другом конце провода несколько секунд молчали.
-&lt;/p&gt;
-
-&lt;p&gt;
-Затем уточнили Вашу фамилию, должность и основание для распоряжения.
+Вас попросили уточнить должность и основание для распоряжения.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
@@ -38566,23 +39115,30 @@ window.EmpireStory.start(
 
 (else-if: $cameraAnswer is 4)[
 
-&lt;div class=&quot;chapter-task&quot;&gt;
+&lt;div class=&quot;imperial-telegram&quot;&gt;
 
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-Входящая телеграмма
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
 &lt;/div&gt;
 
-&lt;p&gt;
-Спасибо огромное!
-&lt;/p&gt;
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 00421&lt;/span&gt;
+&lt;span&gt;22:47&lt;/span&gt;
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
+&lt;/div&gt;
 
-&lt;p&gt;
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Спасибо огромное!&lt;br&gt;&lt;br&gt;
 Я знала, что на тебя можно положиться.
-&lt;/p&gt;
+&lt;/div&gt;
 
-&lt;p class=&quot;chapter-gold&quot;&gt;
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
 Вика
-&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
 
 &lt;/div&gt;
 
@@ -38590,35 +39146,34 @@ window.EmpireStory.start(
 Вы закрыли переписку.
 &lt;/p&gt;
 
-&lt;p class=&quot;chapter-note&quot;&gt;
-Камеры продолжали работать.
-&lt;/p&gt;
-
 ]
 
 (else-if: $cameraAnswer is 5)[
 
 &lt;p&gt;
-На всякий случай Вы направили официальный запрос на расширение полномочий.
+На всякий случай Вы направили запрос на расширение полномочий.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
 
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-Ответ технической службы
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТЕХНИЧЕСКАЯ СЛУЖБА
 &lt;/div&gt;
 
-&lt;p&gt;
-Ваш запрос на предоставление административных прав рассмотрен.
-&lt;/p&gt;
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;ЗАЯВКА № 404&lt;/span&gt;
+&lt;span&gt;22:47&lt;/span&gt;
+&lt;/div&gt;
 
-&lt;p&gt;
-Вам предоставлены административные права на управление холодильником.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Ваш запрос рассмотрен.&lt;br&gt;&lt;br&gt;
+Вам предоставлены административные права на управление холодильником.&lt;br&gt;&lt;br&gt;
 Температуру теперь можно менять самостоятельно.
-&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ОДОБРЕНО
+&lt;/div&gt;
 
 &lt;/div&gt;
 
@@ -38648,17 +39203,15 @@ window.EmpireStory.start(
 
 ]
 
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
 (if: $cameraOutcome is &quot;disabled&quot;)[
 
-&lt;p class=&quot;chapter-gold&quot;&gt;
+&lt;p class=&quot;chapter-note&quot;&gt;
 Отключение камер запланировано.
 &lt;/p&gt;
 
-](else:)[
+](else-if: $cameraOutcome is &quot;active&quot;)[
 
-&lt;p class=&quot;chapter-gold&quot;&gt;
+&lt;p class=&quot;chapter-note&quot;&gt;
 Камеры продолжают работу в штатном режиме.
 &lt;/p&gt;
 
@@ -38672,72 +39225,80 @@ window.EmpireStory.start(
 
 ]
 
-(if: $rehearsal is true)[
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-Репетиция · Изменения отношений условные
-&lt;/p&gt;
-
-]
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-Вы уже собирались закрыть программу, когда заметили непрочитанное уведомление.
+Вы замечаете вчерашнее непрочитанное уведомление.
 &lt;/p&gt;
 
-&lt;p class=&quot;chapter-note&quot;&gt;
-Получено вчера в 23:41.
-&lt;/p&gt;
+&lt;div class=&quot;secret-envelope&quot;&gt;
 
-&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Открыть служебное уведомление&quot;)[
 
-(link: &quot;Открыть уведомление&quot;)[
-(go-to: &quot;Валерий — Семейные обстоятельства&quot;)
+&lt;script&gt;
+window.EmpireSound?.letter?.();
+&lt;/script&gt;
+
+(replace: ?archiveletter)[
+(display: &quot;Валерий — Семейные обстоятельства&quot;)
+]
+
 ]
 
 &lt;/div&gt;
+
+|archiveletter&gt;[]
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="52" name="Валерий — Семейные обстоятельства" tags="" position="1050,1375" size="100,100">{
-&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
 
-&lt;div class=&quot;chapter-number&quot;&gt;
-22:49 · БАРСЕЛОНА
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+СЛУЖБА БЕЗОПАСНОСТИ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 17-041&lt;/span&gt;
+&lt;span&gt;ВЧЕРА · 23:41&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+КОМУ — ВАЛЕРИЙ&lt;br&gt;
+ОТДЕЛ — ТЕХНИЧЕСКОЕ ОБЕСПЕЧЕНИЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Обнаружено несанкционированное копирование материалов государственного архива.
+
+&lt;br&gt;&lt;br&gt;
+
+ОБЪЕКТ — CARRER DEL BISBE&lt;br&gt;
+КАМЕРА — № 17&lt;br&gt;
+ВРЕМЯ — 23:41
+
+&lt;br&gt;&lt;br&gt;
+
+ПОЛЬЗОВАТЕЛЬ
+
+&lt;div class=&quot;telegram-paper-danger&quot;&gt;
+МАРИЯ НЕСКРОМНАЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-small&quot;&gt;
+Для получения доступа использована Ваша учётная запись.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ТРЕБУЕТ ПРОВЕРКИ
+&lt;/div&gt;
+
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-title&quot;&gt;
 Семейные обстоятельства
-&lt;/div&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-Служебное уведомление
-&lt;/div&gt;
-
-&lt;p&gt;
-Обнаружено несанкционированное копирование материалов государственного архива.
-&lt;/p&gt;
-
-&lt;p&gt;
-Камера № 17.&lt;br&gt;
-Улица Бисбе.&lt;br&gt;
-Вчера, 23:41.
-&lt;/p&gt;
-
-&lt;p&gt;
-Пользователь:
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Мария Нескромная
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-Для получения доступа использована Ваша учётная запись.
-&lt;/p&gt;
-
 &lt;/div&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
@@ -38751,8 +39312,6 @@ window.EmpireStory.start(
 &lt;p&gt;
 Согласно жизненному опыту, Вам ещё сегодня ложиться с этим нарушением в одну кровать.
 &lt;/p&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;div class=&quot;chapter-question&quot;&gt;
 Ваши действия, барон?
@@ -38813,10 +39372,6 @@ $decisionDelta = r.delta;
 $decisionFriendship = r.friendship;
 &lt;/script&gt;
 
-(if: $storyApplied is 0)[
-(set: $storyApplied to (a:))
-]
-
 (unless: $storyApplied contains $decisionId)[
 
 (set: $storyApplied to it + (a: $decisionId))
@@ -38825,6 +39380,14 @@ $decisionFriendship = r.friendship;
 
 (display: &quot;Изменение характеристик&quot;)
 
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+]
+
 ]
 
 (go-to: &quot;Валерий — Семейное положение&quot;)
@@ -38832,8 +39395,6 @@ $decisionFriendship = r.friendship;
 ]
 
 &lt;/span&gt;
-
-&lt;/div&gt;
 
 &lt;/div&gt;
 
@@ -38853,20 +39414,10 @@ window.EmpireStory.start(
 22:54 · БАРСЕЛОНА
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-title&quot;&gt;
-Семейное положение
-&lt;/div&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
 (if: $mariaArchiveAnswer is 1)[
 
 &lt;p&gt;
 Запись успешно удалена.
-&lt;/p&gt;
-
-&lt;p&gt;
-Теперь доказать присутствие Марии в государственном архиве практически невозможно.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
@@ -38878,7 +39429,7 @@ window.EmpireStory.start(
 (else-if: $mariaArchiveAnswer is 2)[
 
 &lt;p&gt;
-В результате непродолжительного технического сбоя государственный архив потерял сведения о 347 посещениях.
+Государственный архив потерял сведения о 347 посещениях.
 &lt;/p&gt;
 
 &lt;p&gt;
@@ -38894,15 +39445,7 @@ window.EmpireStory.start(
 (else-if: $mariaArchiveAnswer is 3)[
 
 &lt;p&gt;
-Вы сохранили копию журнала в надёжном месте.
-&lt;/p&gt;
-
-&lt;p&gt;
-Затем создали резервную копию.
-&lt;/p&gt;
-
-&lt;p&gt;
-Затем резервную копию резервной копии.
+Вы сохранили копию журнала. Затем резервную копию. Затем резервную копию резервной копии.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
@@ -38913,27 +39456,33 @@ window.EmpireStory.start(
 
 (else-if: $mariaArchiveAnswer is 4)[
 
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-Исходящая телеграмма
-&lt;/div&gt;
-
 &lt;p&gt;
-Маш, а сколько бы ты заплатила за то, чтобы я кое о чём забыл?
+Вы поинтересовались у жены, сколько она готова заплатить за Ваше молчание.
 &lt;/p&gt;
 
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-Входящая телеграмма
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 00426&lt;/span&gt;
+&lt;span&gt;22:54&lt;/span&gt;
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
 &lt;/div&gt;
 
-&lt;p&gt;
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
 Валера, у нас общий бюджет.
-&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Маша
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
 
 &lt;/div&gt;
 
@@ -38962,7 +39511,7 @@ window.EmpireStory.start(
 (else-if: $mariaArchiveAnswer is 6)[
 
 &lt;p&gt;
-Ваше донесение зарегистрировано и передано Верховному канцлеру.
+Ваше донесение зарегистрировано.
 &lt;/p&gt;
 
 &lt;p&gt;
@@ -38975,8 +39524,6 @@ window.EmpireStory.start(
 
 ]
 
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
 (if: $mariaArchiveOutcome is &quot;saved&quot;)[
 
 &lt;div class=&quot;chapter-task&quot;&gt;
@@ -38984,10 +39531,6 @@ window.EmpireStory.start(
 &lt;div class=&quot;chapter-task-title&quot;&gt;
 Получена новая улика
 &lt;/div&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Дело № 101
-&lt;/p&gt;
 
 &lt;div id=&quot;valery-evidence-preview&quot;&gt;&lt;/div&gt;
 
@@ -39012,23 +39555,9 @@ if (preview &amp;&amp; exhibit) {
 }
 &lt;/script&gt;
 
-&lt;p&gt;
-Журнал доступа к государственному архиву.
-&lt;/p&gt;
-
-(if: $rehearsal is false)[
-
 &lt;p class=&quot;chapter-note&quot;&gt;
-Документ помещён в материалы расследования. Вы можете вернуться к нему во вкладке «Почта».
+Дело № 101 · Журнал доступа к государственному архиву
 &lt;/p&gt;
-
-](else:)[
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-Репетиция · Предварительный просмотр улики.
-&lt;/p&gt;
-
-]
 
 &lt;/div&gt;
 
@@ -39058,15 +39587,216 @@ if (preview &amp;&amp; exhibit) {
 
 ]
 
-(if: $rehearsal is true)[
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
-&lt;p class=&quot;chapter-note&quot;&gt;
-Репетиция · Изменения отношений условные.
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:02 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Государственные закупки
+&lt;/div&gt;
+
+&lt;p&gt;
+Из Министерства пропаганды поступила срочная заявка на приобретение оборудования.
 &lt;/p&gt;
 
-]
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЗАЯВКА НА ЗАКУПКУ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 00048&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ЗАКАЗЧИК — МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Наименование товара:&lt;br&gt;
+&lt;b&gt;Холодильник&lt;/b&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Количество — 1 шт.
+
+&lt;br&gt;&lt;br&gt;
+
+Стоимость:
+
+&lt;div class=&quot;telegram-paper-danger&quot;&gt;
+48 000,00 €
+&lt;/div&gt;
+
+Назначение — обеспечение информационной безопасности государства.
 
 &lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+К ИСПОЛНЕНИЮ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы достаточно долго работали с холодильниками, чтобы заподозрить неладное.
+&lt;/p&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="54" name="Репетиция — Дружба" tags="" position="550,0" size="100,100">{
+(if: $rehearsal is true)[
+
+&lt;script&gt;
+const names = [
+    &quot;Ася&quot;,
+    &quot;Артём&quot;,
+    &quot;Алла&quot;,
+    &quot;Мария&quot;,
+    &quot;Валерий&quot;,
+    &quot;Роман&quot;,
+    &quot;Артемий&quot;,
+    &quot;Виктория&quot;
+];
+
+const base = [
+
+    /* АСЯ */
+    [0,4,2,7,4,6,10,4],
+
+    /* АРТЁМ */
+    [4,0,10,4,2,7,6,3],
+
+    /* АЛЛА */
+    [2,10,0,4,2,3,8,5],
+
+    /* МАРИЯ */
+    [7,4,4,0,10,6,5,5],
+
+    /* ВАЛЕРИЙ */
+    [4,2,2,10,0,3,1,6],
+
+    /* РОМАН */
+    [6,7,3,6,3,0,6,10],
+
+    /* АРТЕМИЙ */
+    [10,6,8,5,1,6,0,0],
+
+    /* ВИКТОРИЯ */
+    [4,3,5,5,6,10,0,0]
+
+];
+
+const start = $demoEvent === &quot;start&quot;;
+
+const values = start
+    ? base[names.indexOf($player)].slice()
+    : [
+        $relationAsya,
+        $relationArtem,
+        $relationAlla,
+        $relationMaria,
+        $relationValera,
+        $relationRoman,
+        $relationImperator,
+        $relationVictoria
+    ];
+
+const arrows = start
+    ? new Map(names.map(n =&gt; [n,0]))
+    : $demoArrows;
+
+let changes = {};
+
+
+/* УРОК ПЕРЕПИСКИ */
+
+if ($demoEvent === &quot;telegram&quot;) {
+
+    const major = $telegramAnswer === 4;
+
+    const emperor = $player === &quot;Артемий&quot;;
+
+    const target = major &amp;&amp; !emperor
+        ? &quot;Артемий&quot;
+        : &quot;Виктория&quot;;
+
+    changes[target] =
+        emperor &amp;&amp; !major ? 1 : -1;
+}
+
+
+/* СЮЖЕТНЫЕ РЕШЕНИЯ */
+
+if ($demoEvent === &quot;choice&quot;) {
+
+    changes = window.EmpireStory.read().relations;
+}
+
+
+/* ИЗМЕНЕНИЕ ДРУЖБЫ */
+
+const lines = [];
+
+for (const [name, step] of Object.entries(changes)) {
+
+    const i = names.indexOf(name);
+
+    if (i &lt; 0 || name === $player) continue;
+
+    const old = values[i];
+
+    values[i] = Math.max(
+        0,
+        Math.min(10, old + step)
+    );
+
+    const diff = values[i] - old;
+
+    arrows.set(name, step);
+
+    lines.push(
+        name + &quot; &quot; +
+        (step &gt; 0 ? &quot;+&quot; : &quot;&quot;) +
+        step +
+        (
+            diff !== step
+            ? &quot; (предел &quot; + values[i] + &quot;/10)&quot;
+            : &quot;&quot;
+        )
+    );
+}
+
+
+/* СОХРАНЕНИЕ В TWINE */
+
+$relationAsya = values[0];
+
+$relationArtem = values[1];
+
+$relationAlla = values[2];
+
+$relationMaria = values[3];
+
+$relationValera = values[4];
+
+$relationRoman = values[5];
+
+$relationImperator = values[6];
+
+$relationVictoria = values[7];
+
+$demoArrows = arrows;
+
+$decisionFriendship = lines.join(&quot; · &quot;);
+
+&lt;/script&gt;
+
+]
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
