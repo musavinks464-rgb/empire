@@ -8868,6 +8868,1322 @@ dialog.publish-confirm::backdrop {
     .secret-envelope:has(tw-link)::after {
         animation: none;
     }
+}
+/* ======================================
+   ПАНЕЛЬ УПРАВЛЕНИЯ РЕПЕТИЦИЕЙ
+====================================== */
+
+.rehearsal-indicator {
+
+    position: fixed !important;
+
+    top: 0 !important;
+    left: 50% !important;
+
+    transform: translateX(-50%) !important;
+
+    display: flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: max-content;
+    max-width: 95vw;
+
+    box-sizing: border-box;
+
+    padding: 5px 15px !important;
+
+    background: linear-gradient(
+        180deg,
+        #673e75,
+        #452150
+    ) !important;
+
+    border: 1px solid #c9ab7a !important;
+    border-top: none !important;
+
+    border-radius: 0 0 5px 5px;
+
+    box-shadow:
+        0 5px 15px #0007,
+        inset 0 -2px 6px #0002;
+
+    color: #f3dfb9 !important;
+
+    z-index: 1900 !important;
+
+    pointer-events: auto !important;
+
+    white-space: nowrap;
+}
+
+.rehearsal-caption {
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    letter-spacing: 1.4px;
+
+    color: #f3dfb9;
+
+    pointer-events: none;
+}
+
+.rehearsal-line {
+
+    display: inline-block;
+
+    width: 1px;
+    height: 17px;
+
+    background: #d3b68688;
+}
+
+.rehearsal-back {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.rehearsal-back tw-link {
+
+    display: inline-flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 28px;
+
+    padding: 2px 5px !important;
+
+    margin: 0 !important;
+
+    border: none !important;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+    font-family: Georgia, serif !important;
+
+    font-size: 12px !important;
+    font-weight: bold !important;
+
+    letter-spacing: 1px;
+
+    color: #ffe3a2 !important;
+
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+
+    pointer-events: auto !important;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+.rehearsal-back tw-link:hover {
+
+    color: #fff !important;
+
+    transform: translateX(-3px);
+
+    text-shadow:
+        0 0 8px #f4ce8399;
+}
+
+.rehearsal-back tw-link:active {
+
+    transform: scale(.93);
+}
+
+@media (max-width: 480px) {
+
+    .rehearsal-indicator {
+
+        padding: 4px 10px !important;
+
+        gap: 8px;
+    }
+
+    .rehearsal-caption {
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+    .rehearsal-back tw-link {
+
+        font-size: 11px !important;
+
+        min-height: 31px;
+
+        letter-spacing: .5px;
+    }
+}
+/* ==========================================
+   ИМПЕРАТОРСКИЙ ОТЧЁТ № 17
+========================================== */
+
+#report17-document {
+
+    width: 100%;
+
+    max-width: 470px;
+
+    margin: 30px auto 20px;
+
+    box-sizing: border-box;
+
+}
+
+.report17-paper {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 25px 26px 18px;
+
+    color: #493522;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent 49.4%,
+            rgba(90, 50, 15, .065) 50%,
+            transparent 50.7%
+        ),
+
+        linear-gradient(
+            180deg,
+            transparent 49.4%,
+            rgba(90, 50, 15, .075) 50%,
+            transparent 50.7%
+        ),
+
+        radial-gradient(
+            ellipse at center,
+            #faebc8 0%,
+            #eddbb1 74%,
+            #d3b783 100%
+        );
+
+    border: 1px solid #a68b60;
+
+    outline: 1px solid rgba(95, 63, 23, .35);
+
+    outline-offset: -9px;
+
+    box-shadow:
+
+        0 18px 35px rgba(0, 0, 0, .48),
+
+        inset 0 0 45px rgba(112, 67, 21, .19);
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 15px;
+
+    font-weight: normal;
+
+    line-height: 1.5;
+
+    text-align: left;
+
+    transform: rotate(-.65deg);
+
+    text-shadow: none;
+
+}
+
+.report17-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    color: #796448;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+}
+
+.report17-crown {
+
+    text-align: center;
+
+    color: #76552a;
+
+    font-family: Georgia, serif;
+
+    font-size: 31px;
+
+    line-height: 1.2;
+
+    margin-top: 12px;
+
+}
+
+.report17-office {
+
+    font-family: Georgia, serif;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    letter-spacing: 1.5px;
+
+    margin-top: 6px;
+
+}
+
+.report17-department {
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    letter-spacing: .8px;
+
+    border-bottom: 3px double #967e54;
+
+    padding: 6px 0 13px;
+
+}
+
+.report17-secret {
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    margin: 21px auto;
+
+    padding: 6px 10px;
+
+    border: 2px solid #9a3e30;
+
+    color: #9a3e30;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    letter-spacing: .9px;
+
+    text-align: center;
+
+    transform: rotate(-5deg);
+
+    opacity: .85;
+
+}
+
+.report17-title {
+
+    font-size: 20px;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 5px;
+
+}
+
+.report17-subtitle {
+
+    text-align: center;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    margin-bottom: 19px;
+
+}
+
+.report17-meta {
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    border-top: 1px solid #a9936e;
+
+    border-bottom: 1px solid #a9936e;
+
+    padding: 11px 0;
+
+}
+
+.report17-meta div {
+
+    margin: 4px 0;
+
+}
+
+.report17-instruction {
+
+    margin: 19px 0 10px;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    color: #665030;
+
+    line-height: 1.5;
+
+}
+
+.report17-names {
+
+    margin: 12px 0 25px;
+
+}
+
+#report17-document .report17-person {
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 52px;
+
+    box-sizing: border-box;
+
+    padding: 10px 3px;
+
+    margin: 0;
+
+    gap: 10px;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 1px dotted #967e57;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    color: #38291b;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 16px;
+
+    text-transform: none;
+
+    font-weight: bold;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+.report17-number {
+
+    color: #8d7956;
+
+    font-size: 13px;
+
+    flex-shrink: 0;
+
+}
+
+.report17-name {
+
+    position: relative;
+
+    display: inline-block;
+
+    line-height: 1.4;
+
+}
+
+.report17-name::after,
+
+.report17-name::before {
+
+    content: "";
+
+    position: absolute;
+
+    height: 2px;
+
+    left: -3%;
+
+    top: 50%;
+
+    width: 106%;
+
+    border-radius: 50%;
+
+    background: #a02118;
+
+    pointer-events: none;
+
+    transform-origin: left center;
+
+    transform: rotate(-4deg) scaleX(0);
+
+    transition: transform .24s ease;
+
+    opacity: .90;
+
+}
+
+.report17-name::after {
+
+    top: 55%;
+
+    height: 1px;
+
+    transform: rotate(2deg) scaleX(0);
+
+    transition-delay: .08s;
+
+}
+
+.report17-person.crossed
+.report17-name::before {
+
+    transform: rotate(-4deg) scaleX(1);
+
+}
+
+.report17-person.crossed
+.report17-name::after {
+
+    transform: rotate(2deg) scaleX(1);
+
+}
+
+#report17-document
+.report17-person.crossed {
+
+    color: #846b4d;
+
+}
+
+#report17-document
+.report17-person:focus-visible {
+
+    outline: 2px solid #9a3e30;
+
+    outline-offset: 3px;
+
+}
+
+@media (hover: hover) {
+
+    #report17-document
+    .report17-person:hover {
+
+        background: rgba(139, 82, 30, .08);
+
+    }
+
+}
+
+.report17-signature {
+
+    text-align: right;
+
+    font-size: 11px;
+
+    color: #765e3e;
+
+    margin-bottom: 20px;
+
+}
+
+.report17-signature div {
+
+    color: #263d5a;
+
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+
+    font-style: italic;
+
+    transform: rotate(-4deg);
+
+    margin-top: 5px;
+
+}
+
+.report17-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #a9936e;
+
+}
+
+.report17-legal {
+
+    flex: 1;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    color: #766044;
+
+}
+
+#report17-document
+.report17-seal {
+
+    position: relative;
+
+    width: 85px;
+
+    height: 85px;
+
+    min-width: 85px;
+
+    padding: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 25%,
+            #b94a36,
+            #8f231e 60%,
+            #55100c
+        );
+
+    border: 4px double #d88a64;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 5px 8px rgba(49, 13, 0, .45),
+
+        inset 0 0 12px rgba(35, 0, 0, .48);
+
+    color: #efbd87;
+
+    cursor: pointer;
+
+    transform: rotate(-11deg);
+
+    transition: transform .2s ease;
+
+    touch-action: manipulation;
+
+}
+
+.report17-seal span {
+
+    font-family: Georgia, serif;
+
+    font-size: 35px;
+
+    line-height: 1;
+
+}
+
+.report17-seal small {
+
+    font-family: Georgia, serif;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    margin-top: 4px;
+
+}
+
+.report17-seal.pressed {
+
+    animation: report17Stamp .55s both;
+
+}
+
+@keyframes report17Stamp {
+
+    0% {
+        transform: scale(1) rotate(-11deg);
+    }
+
+    35% {
+        transform: scale(1.25) rotate(-6deg);
+    }
+
+    60% {
+        transform: scale(.85) rotate(-9deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(-11deg);
+    }
+
+}
+
+.report17-page {
+
+    margin-top: 14px;
+
+    text-align: center;
+
+    color: #897454;
+
+    font-size: 10px;
+
+}
+
+#report17-document
+.report17-submit {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 15px 12px;
+
+    margin: 27px auto 0;
+
+    color: #f1dfb8;
+
+    background: linear-gradient(
+        #803a2c,
+        #4d211d
+    );
+
+    border: 4px double #bc9961;
+
+    box-shadow: 0 5px 12px #0005;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: .7px;
+
+    cursor: pointer;
+
+}
+
+#report17-document
+.report17-submit:disabled {
+
+    opacity: .65;
+
+    cursor: wait;
+
+}
+
+@media (max-width: 500px) {
+
+    .report17-paper {
+
+        padding: 21px 17px 15px;
+
+        transform: none;
+
+    }
+
+    .report17-office {
+
+        font-size: 14px;
+
+    }
+
+    .report17-title {
+
+        font-size: 17px;
+
+    }
+
+    #report17-document
+    .report17-person {
+
+        font-size: 14px;
+
+        gap: 6px;
+
+    }
+
+    #report17-document
+    .report17-seal {
+
+        width: 72px;
+
+        height: 72px;
+
+        min-width: 72px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .report17-name::before,
+    .report17-name::after {
+
+        transition: none;
+
+    }
+
+    .report17-seal.pressed {
+
+        animation: none;
+
+    }
+
+}
+/* ==========================================
+   ПОЛИТИЧЕСКАЯ ОБСТАНОВКА
+========================================== */
+
+#empire-politics-popup {
+
+    position: fixed;
+
+    top: max(
+        20px,
+        env(safe-area-inset-top)
+    );
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 2147483000;
+
+    width: min(
+        420px,
+        calc(100vw - 28px)
+    );
+
+    box-sizing: border-box;
+
+    padding: 15px 22px 17px;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            #49382d,
+            #251b18 90%
+        );
+
+    border: 4px double #bfa172;
+
+    box-shadow:
+
+        0 12px 35px #0009,
+
+        inset 0 0 20px #0005;
+
+    color: #edd9ac;
+
+    font-family: Georgia, serif;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    animation: politicsAppear .45s both;
+
+}
+
+.politics-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    font-size: 13px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+
+    color: #e4c487;
+
+}
+
+.politics-heading svg {
+
+    flex-shrink: 0;
+
+}
+
+.politics-numbers {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin: 13px 0 8px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+}
+
+.politics-numbers strong {
+
+    font-size: 23px;
+
+    margin: 0 4px;
+
+}
+
+.politics-imperial {
+
+    color: #e7ba65;
+
+}
+
+.politics-opposition {
+
+    color: #d7a1ee;
+
+}
+
+.politics-up {
+
+    color: #8fbd83;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+}
+
+.politics-down {
+
+    color: #ec8b7b;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+}
+
+.politics-track {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 12px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border: 1px solid #9f8157;
+
+    background: linear-gradient(
+        #a170b9,
+        #64377b
+    );
+
+    box-shadow: inset 0 1px 5px #0004;
+
+}
+
+.politics-track::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    bottom: 0;
+
+    left: 50%;
+
+    width: 1px;
+
+    background: #fff9;
+
+}
+
+.politics-fill {
+
+    height: 100%;
+
+    background: linear-gradient(
+        #e7bb67,
+        #a66c20
+    );
+
+    transition: width .85s ease;
+
+}
+
+.politics-comment {
+
+    margin-top: 11px;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    line-height: 1.4;
+
+    color: #d2bf9e;
+
+}
+
+#empire-politics-popup.politics-leaving {
+
+    animation: politicsDisappear .5s both;
+
+}
+
+@keyframes politicsAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -35px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+
+    }
+
+}
+
+@keyframes politicsDisappear {
+
+    from {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+
+    }
+
+    to {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -25px);
+
+    }
+
+}
+
+
+/* ИСТОРИЯ ВО ВКЛАДКЕ РЕЙТИНГА */
+
+.politics-history {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 15px 0 22px;
+
+    border-top: 1px solid #a7895e;
+
+    border-bottom: 1px solid #a7895e;
+
+    font-family: Georgia, serif;
+
+    color: #543c25;
+
+}
+
+.politics-history summary {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 13px 5px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    color: #72522b;
+
+}
+
+.politics-history summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.politics-history summary::after {
+
+    content: "⌄";
+
+    margin-left: 4px;
+
+}
+
+.politics-history[open] summary::after {
+
+    content: "⌃";
+
+}
+
+.politics-history summary svg {
+
+    width: 20px;
+
+    height: 20px;
+
+    flex-shrink: 0;
+
+}
+
+.politics-history-list {
+
+    max-height: 300px;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding-bottom: 10px;
+
+}
+
+.politics-history-row {
+
+    padding: 13px 9px;
+
+    border-top: 1px solid #95784b55;
+
+}
+
+.politics-history-time {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    color: #806541;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    margin-bottom: 8px;
+
+}
+
+.politics-history-score {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    gap: 7px;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+}
+
+.politics-history .politics-imperial {
+
+    color: #8e5c1e;
+
+}
+
+.politics-history .politics-opposition {
+
+    color: #733c85;
+
+}
+
+.politics-history .politics-up {
+
+    color: #3c742e;
+
+}
+
+.politics-history .politics-down {
+
+    color: #a3352c;
+
+}
+
+.politics-history .politics-track {
+
+    height: 7px;
+
+}
+
+.politics-history-empty {
+
+    padding: 13px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    color: #806541;
+
+}
+
+@media (max-width: 420px) {
+
+    #empire-politics-popup {
+
+        padding: 13px 14px;
+
+    }
+
+    .politics-heading {
+
+        font-size: 11px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .politics-numbers {
+
+        font-size: 16px;
+
+    }
+
+    .politics-numbers strong {
+
+        font-size: 20px;
+
+    }
+
+    .politics-history-score {
+
+        font-size: 12px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #empire-politics-popup,
+
+    #empire-politics-popup.politics-leaving {
+
+        animation: none;
+
+    }
+
+    .politics-fill {
+
+        transition: none;
+
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -16031,7 +17347,7 @@ body:has(.empire-bulletin) #imperial-bond {display:none!important}
         queue.length = 0;
         dismiss();
 
-    }, 7500);
+    }, 5500);
 }
 
 
@@ -16411,6 +17727,17 @@ arrow.textContent = delta > 0
 
         busy: false,
 
+        clearRehearsal() {
+
+            if (!window.Empire?.rehearsal) return;
+
+            queue.length = 0;
+
+            dismiss();
+
+            window.EmpireStats.busy = false;
+        },
+
         show: function (values) {
 
             const changes = [];
@@ -16579,7 +17906,7 @@ arrow.textContent = delta > 0
         document.body.appendChild(notice);
 
 
-        /* ПРОДОЛЖИТЕЛЬНОСТЬ — 8 СЕКУНД */
+        /* ПРОДОЛЖИТЕЛЬНОСТЬ — 5.5 СЕКУНД */
 
         timer = setTimeout(function () {
 
@@ -16589,7 +17916,7 @@ arrow.textContent = delta > 0
 
             showNext();
 
-        }, 8000);
+        }, 5500);
     }
 
 
@@ -35670,6 +36997,84 @@ window.EmpireStory = (() => {
             }
         }
     };
+/* ======================================
+   ВАЛЕРИЙ — ИМПЕРАТОРСКИЙ ОТЧЁТ
+   РЕЖИМ РЕПЕТИЦИИ
+====================================== */
+
+const choices17 = {};
+
+for (let a = 1; a <= 12; a++) {
+
+    const victoria = a % 2 === 0;
+
+    const mariaExists = a <= 8;
+
+    const maria =
+        mariaExists &&
+        ((a - 1) & 2) !== 0;
+
+    const valery =
+        mariaExists
+            ? a >= 5
+            : a >= 11;
+
+    const stats = {
+
+        power:
+
+            Number(victoria)
+            - Number(valery),
+
+        cunning:
+
+            Number(!victoria)
+
+            + Number(
+                mariaExists && !maria
+            )
+
+            + Number(!valery),
+
+        authority:
+
+            Number(maria)
+
+            + (valery ? 1 : -1)
+
+    };
+
+    const relations = {};
+
+    if (mariaExists) {
+
+        relations["Мария"] =
+            maria ? -2 : 1;
+    }
+
+    if (valery) {
+
+        relations["Артемий"] = 1;
+    }
+
+    choices17[a] = {
+
+        outcome:
+
+            victoria
+                ? "named"
+                : "covered",
+
+        stats,
+
+        relations
+
+    };
+}
+
+rehearsalChoices[
+    "2|Валерий|bisbe_report"
+] = choices17;
 
     function start(prefix, player, chapter, key, rehearsal) {
 
@@ -35679,14 +37084,109 @@ window.EmpireStory = (() => {
                 "story-choice"
             );
 
-            if (!box || box.dataset.ready) return;
+           if (!box || box.dataset.ready) return;
 
-            box.dataset.ready = "1";
+box.dataset.ready = "1";
 
-            const buttons = box.querySelectorAll(
-                "button[data-answer]"
+
+/* ======================================
+   ПОРЯДОК СЮЖЕТНЫХ ВАРИАНТОВ
+====================================== */
+
+const choiceOrders = {
+
+    /* ВАЛЕРИЙ */
+
+    "2|Валерий|cameras":
+        [2, 4, 6, 1, 5, 3],
+
+    "2|Валерий|maria_archive":
+        [5, 1, 3, 6, 2, 4],
+
+    "2|Валерий|fridge_purchase":
+        [3, 6, 1, 4, 2, 5]
+
+};
+
+const choiceOrder = choiceOrders[
+    chapter + "|" + player + "|" + key
+];
+
+if (choiceOrder) {
+
+    const rows = Array.from(
+
+        box.querySelectorAll(
+            ".chapter-choice"
+        )
+
+    ).filter(row =>
+
+        row.querySelector(
+            "button[data-answer]"
+        )
+
+    );
+
+    const byAnswer = new Map();
+
+    rows.forEach(row => {
+
+        const button = row.querySelector(
+            "button[data-answer]"
+        );
+
+        byAnswer.set(
+
+            Number(button.dataset.answer),
+
+            row
+        );
+
+    });
+
+    if (
+
+        rows.length === choiceOrder.length &&
+
+        choiceOrder.every(
+            n => byAnswer.has(n)
+        ) &&
+
+        new Set(choiceOrder).size === rows.length &&
+
+        rows.every(
+            row => row.parentElement === rows[0].parentElement
+        )
+
+    ) {
+
+        const marker =
+            document.createComment(
+                "Порядок сюжетных решений"
             );
 
+        rows[0].before(marker);
+
+        const fragment =
+            document.createDocumentFragment();
+
+        choiceOrder.forEach(n => {
+
+            fragment.appendChild(
+                byAnswer.get(n)
+            );
+
+        });
+
+        marker.replaceWith(fragment);
+    }
+}
+
+
+const buttons = box.querySelectorAll(
+    "button[data-answer]"
+);
             const status = box.querySelector(
                 ".story-choice-status"
             );
@@ -36357,6 +37857,1433 @@ style="
         return button;
     };
 
+})();
+/* ==========================================
+   ИМПЕРАТОРСКИЙ ОТЧЁТ № 17
+========================================== */
+
+window.EmpireReport17 = (() => {
+
+    let audioContext = null;
+
+    /* ЗВУК КАРАНДАША И ПЕЧАТИ */
+
+    function sound(type) {
+
+        try {
+
+            const Audio =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (!Audio) return;
+
+            audioContext ||= new Audio();
+
+            const ctx = audioContext;
+
+            if (ctx.state === "suspended") {
+                ctx.resume().catch(() => {});
+            }
+
+            const duration =
+                type === "stamp" ? 0.19 : 0.24;
+
+            const buffer = ctx.createBuffer(
+
+                1,
+
+                Math.floor(
+                    ctx.sampleRate * duration
+                ),
+
+                ctx.sampleRate
+            );
+
+            const samples =
+                buffer.getChannelData(0);
+
+            for (let i = 0; i < samples.length; i++) {
+
+                samples[i] =
+                    Math.random() * 2 - 1;
+            }
+
+            const source =
+                ctx.createBufferSource();
+
+            const filter =
+                ctx.createBiquadFilter();
+
+            const gain = ctx.createGain();
+
+            source.buffer = buffer;
+
+            filter.type =
+                type === "stamp"
+                    ? "lowpass"
+                    : "bandpass";
+
+            filter.frequency.value =
+                type === "stamp"
+                    ? 450
+                    : 3400;
+
+            const now = ctx.currentTime;
+
+            gain.gain.setValueAtTime(
+
+                type === "stamp"
+                    ? 0.8
+                    : 0.11,
+
+                now
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+
+                0.001,
+
+                now + duration
+            );
+
+            source.connect(filter);
+
+            filter.connect(gain);
+
+            gain.connect(ctx.destination);
+
+            source.start(now);
+
+            if (type === "stamp") {
+
+                const hit =
+                    ctx.createOscillator();
+
+                const volume =
+                    ctx.createGain();
+
+                hit.type = "sine";
+
+                hit.frequency.setValueAtTime(
+                    130,
+                    now
+                );
+
+                hit.frequency.exponentialRampToValueAtTime(
+                    45,
+                    now + 0.12
+                );
+
+                volume.gain.setValueAtTime(
+                    0.24,
+                    now
+                );
+
+                volume.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    now + 0.16
+                );
+
+                hit.connect(volume);
+
+                volume.connect(
+                    ctx.destination
+                );
+
+                hit.start(now);
+
+                hit.stop(now + 0.17);
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "Звук документа:",
+                error
+            );
+        }
+    }
+
+
+    /* СОЗДАНИЕ ДОКУМЕНТА */
+
+    function open(
+        prefix,
+        player,
+        chapter,
+        mariaOutcome,
+        rehearsal
+    ) {
+
+        const root =
+            document.getElementById(
+                "report17-document"
+            );
+
+        if (!root || root.dataset.mounted) {
+            return;
+        }
+
+        root.dataset.mounted = "1";
+
+        const box =
+            root.closest("#story-choice");
+
+        const status =
+            box.querySelector(
+                ".story-choice-status"
+            );
+
+        if (
+
+            player !== "Валерий" ||
+
+            Number(chapter) !== 2 ||
+
+            ![
+                "deleted",
+                "saved",
+                "reported"
+            ].includes(mariaOutcome)
+
+        ) {
+
+            status.textContent =
+                "Для составления отчёта необходимо завершить предыдущие задания.";
+
+            return;
+        }
+
+        const hasMaria =
+            mariaOutcome !== "deleted";
+
+        const people = [
+
+            {
+                key: "victoria",
+                name: "Виктория СВВ"
+            },
+
+            ...(
+
+                hasMaria
+
+                ? [{
+
+                    key: "maria",
+
+                    name: "Мария Нескромная"
+
+                }]
+
+                : []
+
+            ),
+
+            {
+                key: "valery",
+                name: "Валерий — Барон Индезит"
+            }
+
+        ];
+
+        root.innerHTML = `
+
+            <div class="report17-paper">
+
+                <div class="report17-top">
+
+                    <span>ФОРМА № 17-Б</span>
+
+                    <span>ЭКЗ. № 1</span>
+
+                </div>
+
+                <div class="report17-crown">
+                    ♛
+                </div>
+
+                <div class="report17-office">
+                    БАРСЕЛОНСКАЯ ИМПЕРИЯ
+                </div>
+
+                <div class="report17-department">
+                    УПРАВЛЕНИЕ ТЕХНИЧЕСКОГО ОБЕСПЕЧЕНИЯ
+                </div>
+
+                <div class="report17-secret">
+                    СОВЕРШЕННО СЕКРЕТНО
+                </div>
+
+                <div class="report17-title">
+                    СЛУЖЕБНЫЙ ОТЧЁТ
+                </div>
+
+                <div class="report17-subtitle">
+                    о лицах, проявивших интерес
+                    к материалам видеонаблюдения
+                </div>
+
+                <div class="report17-meta">
+
+                    <div>
+                        Объект — Carrer del Bisbe
+                    </div>
+
+                    <div>
+                        Камера № 17
+                    </div>
+
+                    <div>
+                        Основание — личное распоряжение
+                        Его Императорского Величества
+                    </div>
+
+                </div>
+
+                <div class="report17-instruction">
+
+                    Проверьте достоверность представленных
+                    сведений. При необходимости внесите
+                    исправления.
+
+                </div>
+
+                <div class="report17-names"></div>
+
+                <div class="report17-signature">
+
+                    Ответственное лицо
+
+                    <div>
+                        В. Индезит
+                    </div>
+
+                </div>
+
+                <div class="report17-bottom">
+
+                    <div class="report17-legal">
+
+                        Достоверность представленных
+                        сведений подтверждаю.
+                        Об ответственности за предоставление
+                        заведомо ложной информации
+                        уведомлён.
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="report17-seal"
+                        aria-label="Подписать и передать отчёт"
+                    >
+
+                        <span>♛</span>
+
+                        <small>ИМПЕРИЯ</small>
+
+                    </button>
+
+                </div>
+
+                <div class="report17-page">
+                    Лист 1 из 1
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="report17-submit"
+            >
+                Подписать и передать отчёт
+            </button>
+
+        `;
+
+        const names =
+            root.querySelector(
+                ".report17-names"
+            );
+
+        const seal =
+            root.querySelector(
+                ".report17-seal"
+            );
+
+        const submit =
+            root.querySelector(
+                ".report17-submit"
+            );
+
+        const paper =
+            root.querySelector(
+                ".report17-paper"
+            );
+
+        const crossed = new Set();
+
+        let busy = false;
+
+        people.forEach((person, index) => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+            button.type = "button";
+
+            button.className =
+                "report17-person";
+
+            button.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
+            button.innerHTML = `
+
+                <span class="report17-number">
+                    ${String(index + 1).padStart(2, "0")}.
+                </span>
+
+                <span class="report17-name">
+                    ${person.name}
+                </span>
+
+            `;
+
+            button.onclick = () => {
+
+                if (busy) return;
+
+                sound("pencil");
+
+                if (crossed.has(person.key)) {
+
+                    crossed.delete(person.key);
+
+                } else {
+
+                    crossed.add(person.key);
+                }
+
+                const removed =
+                    crossed.has(person.key);
+
+                button.classList.toggle(
+                    "crossed",
+                    removed
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(removed)
+                );
+
+                button.setAttribute(
+                    "aria-label",
+                    person.name +
+                    (
+                        removed
+                            ? " — вычеркнуто"
+                            : " — оставлено"
+                    )
+                );
+            };
+
+            names.appendChild(button);
+
+        });
+
+
+        /* СКРЫТЫЕ ВАРИАНТЫ РЕШЕНИЯ */
+
+        const hidden =
+            document.createElement("div");
+
+        hidden.hidden = true;
+
+        hidden.style.display = "none";
+
+        for (let i = 1; i <= 12; i++) {
+
+            const b =
+                document.createElement("button");
+
+            b.type = "button";
+
+            b.dataset.answer = String(i);
+
+            hidden.appendChild(b);
+        }
+
+        box.appendChild(hidden);
+
+
+        /* ИСПОЛЬЗУЕМ СУЩЕСТВУЮЩУЮ СИСТЕМУ */
+
+        window.EmpireStory.start(
+
+            prefix,
+
+            player,
+
+            chapter,
+
+            "bisbe_report",
+
+            rehearsal
+
+        );
+
+
+        /* ВЫЧИСЛЕНИЕ НОМЕРА РЕШЕНИЯ */
+
+        function getAnswer() {
+
+            const victoria =
+                !crossed.has("victoria");
+
+            const maria =
+                !crossed.has("maria");
+
+            const valery =
+                !crossed.has("valery");
+
+            if (hasMaria) {
+
+                return 1
+
+                    + Number(victoria)
+
+                    + Number(maria) * 2
+
+                    + Number(valery) * 4;
+            }
+
+            return 9
+
+                + Number(victoria)
+
+                + Number(valery) * 2;
+        }
+
+
+        /* ПОДПИСАНИЕ */
+
+        async function sign() {
+
+            if (busy) return;
+
+            const answer = getAnswer();
+
+            const target =
+                hidden.querySelector(
+                    `[data-answer="${answer}"]`
+                );
+
+            if (!target || !target.onclick) {
+
+                status.textContent =
+                    "Канцелярия готовит документы. Повторите попытку.";
+
+                return;
+            }
+
+            busy = true;
+
+            submit.disabled = true;
+
+            seal.disabled = true;
+
+            names.querySelectorAll(
+                "button"
+            ).forEach(b => {
+
+                b.disabled = true;
+            });
+
+            sound("stamp");
+
+            seal.classList.add("pressed");
+
+            paper.classList.add("signed");
+
+            submit.textContent =
+                "Передача документа…";
+
+            await new Promise(
+                resolve => setTimeout(resolve, 650)
+            );
+
+            if (!box.isConnected) return;
+
+            try {
+
+                await target.onclick();
+
+            } catch (error) {
+
+                console.warn(
+                    "Отчёт № 17:",
+                    error
+                );
+
+                status.textContent =
+                    "Ошибка передачи документа.";
+
+            }
+
+            if (!box.isConnected) return;
+
+            if (!target.disabled) {
+
+                busy = false;
+
+                submit.disabled = false;
+
+                seal.disabled = false;
+
+                names.querySelectorAll(
+                    "button"
+                ).forEach(b => {
+
+                    b.disabled = false;
+                });
+
+                seal.classList.remove(
+                    "pressed"
+                );
+
+                paper.classList.remove(
+                    "signed"
+                );
+
+                submit.textContent =
+                    "Подписать и передать отчёт";
+            }
+        }
+
+        seal.onclick = sign;
+
+        submit.onclick = sign;
+    }
+
+    return {
+
+        open
+
+    };
+
+})();
+/* ==========================================
+   ПОЛИТИЧЕСКАЯ ОБСТАНОВКА
+========================================== */
+
+window.EmpirePolitics = (() => {
+
+    const queue = [];
+
+    let showing = false;
+
+    let loading = false;
+
+    let session = null;
+
+    let latest = null;
+
+    let history = [];
+
+    let activeOwner = null;
+
+    let errorText = "";
+
+    const parliament = `
+
+        <svg
+            viewBox="0 0 24 24"
+            width="25"
+            height="25"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+        >
+
+            <path d="M2 8L12 3L22 8Z"/>
+
+            <path d="M3 10H21"/>
+
+            <path d="M5 11V18"/>
+
+            <path d="M10 11V18"/>
+
+            <path d="M14 11V18"/>
+
+            <path d="M19 11V18"/>
+
+            <path d="M3 19H21"/>
+
+            <path d="M2 21H22"/>
+
+            <circle cx="12" cy="6.4" r=".65"/>
+
+        </svg>
+
+    `;
+
+    const comments = [
+
+        "Министерство правды воздерживается от комментариев.",
+
+        "Причины произошедшего устанавливаются.",
+
+        "Оснований для беспокойства пока не обнаружено.",
+
+        "Общественное мнение изменилось самостоятельно.",
+
+        "Источники информации пожелали остаться живыми.",
+
+        "Совпадение с недавними событиями случайно.",
+
+        "Ответственные лица пока не назначены."
+
+    ];
+
+
+    function timeLabel(value) {
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "—";
+        }
+
+        return date.toLocaleString(
+
+            "ru-RU",
+
+            {
+
+                timeZone: "Europe/Madrid",
+
+                day: "2-digit",
+
+                month: "2-digit",
+
+                hour: "2-digit",
+
+                minute: "2-digit",
+
+                second: "2-digit"
+
+            }
+        );
+    }
+
+
+    function chapterLabel(n) {
+
+        return [
+
+            "",
+
+            "I",
+
+            "II",
+
+            "III",
+
+            "IV",
+
+            "V",
+
+            "VI",
+
+            "VII"
+
+        ][Number(n)] || String(Number(n));
+    }
+
+
+    function arrow(value) {
+
+        if (value > 0) {
+
+            return `<span class="politics-up">
+                ▲ ${value}
+            </span>`;
+        }
+
+        if (value < 0) {
+
+            return `<span class="politics-down">
+                ▼ ${Math.abs(value)}
+            </span>`;
+        }
+
+        return "";
+    }
+
+
+    /* ОЧЕРЕДЬ УВЕДОМЛЕНИЙ */
+
+    function enqueue(event) {
+
+        queue.push(event);
+
+        showNext();
+    }
+
+
+    function showNext() {
+
+        if (showing || !queue.length) {
+            return;
+        }
+
+        if (
+
+            document.hidden ||
+
+            document.getElementById(
+                "imperial-bond"
+            ) ||
+
+            document.querySelector(
+                ".empire-bulletin"
+            ) ||
+
+            window.EmpireStats?.busy ||
+
+            window.Empire?.newsShowing
+
+        ) {
+
+            return;
+        }
+
+        const event = queue.shift();
+
+        const demoMode =
+            !!document.getElementById(
+                "empire-rehearsal-mode"
+            ) || !!window.Empire?.rehearsal;
+
+        if (
+
+            event.demo !== demoMode ||
+
+            (!event.demo && (
+
+                event.session !== session ||
+
+                window.Empire?.accessRevoked
+
+            ))
+
+        ) {
+
+            return;
+        }
+
+        showing = true;
+
+        const before = Number(event.before);
+
+        const after = Number(event.after);
+
+        const delta = after - before;
+
+        const popup =
+            document.createElement("div");
+
+        popup.id = "empire-politics-popup";
+
+        popup.setAttribute("role", "status");
+
+        popup.setAttribute("aria-live", "polite");
+
+        const comment =
+            comments[
+                Math.floor(
+                    Math.random() * comments.length
+                )
+            ];
+
+        popup.innerHTML = `
+
+            <div class="politics-heading">
+
+                ${parliament}
+
+                <span>
+                    ПОЛИТИЧЕСКАЯ ОБСТАНОВКА
+                </span>
+
+            </div>
+
+            <div class="politics-numbers">
+
+                <div class="politics-imperial">
+
+                    А
+
+                    <strong class="politics-a">
+                        ${before}%
+                    </strong>
+
+                    ${arrow(delta)}
+
+                </div>
+
+                <div class="politics-opposition">
+
+                    В
+
+                    <strong class="politics-v">
+                        ${100 - before}%
+                    </strong>
+
+                    ${arrow(-delta)}
+
+                </div>
+
+            </div>
+
+            <div class="politics-track">
+
+                <div
+                    class="politics-fill"
+                    style="width:${before}%"
+                ></div>
+
+            </div>
+
+            <div class="politics-comment">
+                ${comment}
+            </div>
+
+        `;
+
+        document.body.appendChild(popup);
+
+        const a =
+            popup.querySelector(".politics-a");
+
+        const v =
+            popup.querySelector(".politics-v");
+
+        const fill =
+            popup.querySelector(".politics-fill");
+
+        setTimeout(() => {
+
+            if (!popup.isConnected) return;
+
+            fill.style.width = after + "%";
+
+            const started = performance.now();
+
+            function animate(now) {
+
+                if (!popup.isConnected) return;
+
+                const progress =
+                    Math.min(
+                        1,
+                        (now - started) / 850
+                    );
+
+                const current =
+                    Math.round(
+                        before + delta * progress
+                    );
+
+                a.textContent = current + "%";
+
+                v.textContent =
+                    (100 - current) + "%";
+
+                if (progress < 1) {
+
+                    requestAnimationFrame(
+                        animate
+                    );
+                }
+            }
+
+            requestAnimationFrame(animate);
+
+        }, 350);
+
+        setTimeout(() => {
+
+            popup.classList.add(
+                "politics-leaving"
+            );
+
+        }, 5000);
+
+        setTimeout(() => {
+
+            popup.remove();
+
+            showing = false;
+
+            showNext();
+
+        }, 5500);
+    }
+
+
+    /* ИСТОРИЯ РЕЙТИНГА */
+
+    function renderHistory() {
+
+        const targets = [
+
+            document.getElementById(
+                "live-rating-status"
+            ),
+
+            document.querySelector(
+                "#shadow-office .shadow-track"
+            )
+
+        ].filter(Boolean);
+
+        targets.forEach(target => {
+
+            let panel =
+                target.nextElementSibling;
+
+            if (
+
+                !panel ||
+
+                !panel.classList.contains(
+                    "politics-history"
+                )
+
+            ) {
+
+                panel =
+                    document.createElement(
+                        "details"
+                    );
+
+                panel.className =
+                    "politics-history";
+
+                target.after(panel);
+            }
+
+            const signature = JSON.stringify([
+
+                session,
+
+                history.length,
+
+                history.at(-1)?.id,
+
+                errorText
+
+            ]);
+
+            if (
+                panel.dataset.signature ===
+                signature
+            ) {
+
+                return;
+            }
+
+            panel.dataset.signature =
+                signature;
+
+            const opened = panel.open;
+
+            panel.replaceChildren();
+
+            const summary =
+                document.createElement(
+                    "summary"
+                );
+
+            summary.innerHTML = `
+
+                ${parliament}
+
+                История изменения рейтинга
+
+                <span>
+                    (${history.length})
+                </span>
+
+            `;
+
+            panel.appendChild(summary);
+
+            const list =
+                document.createElement("div");
+
+            list.className =
+                "politics-history-list";
+
+            if (errorText || !history.length) {
+
+                const empty =
+                    document.createElement(
+                        "div"
+                    );
+
+                empty.className =
+                    "politics-history-empty";
+
+                empty.textContent =
+
+                    errorText ||
+
+                    "Политическая обстановка остаётся подозрительно стабильной.";
+
+                list.appendChild(empty);
+            }
+
+            [...history].reverse().forEach(e => {
+
+                const before = Number(e.before);
+
+                const after = Number(e.after);
+
+                const delta = after - before;
+
+                const row =
+                    document.createElement("div");
+
+                row.className =
+                    "politics-history-row";
+
+                row.innerHTML = `
+
+                    <div class="politics-history-time">
+
+                        <span>
+                            ${timeLabel(e.time)}
+                        </span>
+
+                        <span>
+                            Глава ${chapterLabel(e.chapter)}
+                        </span>
+
+                    </div>
+
+                    <div class="politics-history-score">
+
+                        <span class="politics-imperial">
+
+                            А ${before}% → ${after}%
+
+                            ${arrow(delta)}
+
+                        </span>
+
+                        <span class="politics-opposition">
+
+                            В ${100 - before}% →
+                            ${100 - after}%
+
+                            ${arrow(-delta)}
+
+                        </span>
+
+                    </div>
+
+                    <div class="politics-track">
+
+                        <div
+                            class="politics-fill"
+                            style="width:${after}%"
+                        ></div>
+
+                    </div>
+
+                `;
+
+                list.appendChild(row);
+            });
+
+            panel.appendChild(list);
+
+            panel.open = opened;
+        });
+    }
+
+
+    /* ПОЛУЧЕНИЕ ДАННЫХ ИЗ SUPABASE */
+
+    async function sync() {
+
+        if (
+
+            loading ||
+
+            document.hidden ||
+
+            !window.Empire ||
+
+            Empire.rehearsal ||
+
+            Empire.accessRevoked ||
+
+            document.getElementById(
+                "empire-rehearsal-mode"
+            )
+
+        ) {
+
+            return;
+        }
+
+        const mailbox =
+            Empire.currentMailbox?.();
+
+        if (!mailbox?.db) return;
+
+        const owner =
+
+            mailbox.owner === "admin"
+
+                ? "Виктория"
+
+                : Empire.identity?.character;
+
+        if (!owner || owner === "Тест") {
+            return;
+        }
+
+        if (activeOwner !== owner) {
+
+            activeOwner = owner;
+
+            latest = null;
+
+            session = null;
+
+            history = [];
+
+            queue.length = 0;
+        }
+
+        loading = true;
+
+        try {
+
+            const result =
+                await mailbox.db.rpc(
+                    "empire_rating_history"
+                );
+
+            if (result.error) {
+                throw result.error;
+            }
+
+            const d = result.data;
+
+            if (!d?.success) {
+
+                throw new Error(
+                    d?.message ||
+                    "История рейтинга недоступна."
+                );
+            }
+
+            if (
+
+                Empire.rehearsal ||
+
+                Empire.accessRevoked ||
+
+                document.getElementById(
+                    "empire-rehearsal-mode"
+                ) ||
+
+                Empire.currentMailbox?.()?.db !==
+                    mailbox.db
+
+            ) {
+
+                return;
+            }
+
+            const currentSession =
+                Number(d.session);
+
+            if (!Number.isInteger(currentSession)) {
+                return;
+            }
+
+            const rows =
+
+                Array.isArray(d.history)
+
+                ? d.history.filter(e =>
+
+                    Number.isFinite(Number(e.id)) &&
+
+                    Number.isFinite(Number(e.before)) &&
+
+                    Number.isFinite(Number(e.after))
+
+                ).sort(
+
+                    (a, b) =>
+                        Number(a.id) - Number(b.id)
+
+                )
+
+                : [];
+
+            if (
+
+                session !== currentSession ||
+
+                latest === null
+
+            ) {
+
+                session = currentSession;
+
+                latest = Number(
+                    rows.at(-1)?.id || 0
+                );
+
+                queue.length = 0;
+
+            } else {
+
+                for (const e of rows) {
+
+                    if (Number(e.id) <= latest) {
+                        continue;
+                    }
+
+                    latest = Number(e.id);
+
+                    enqueue({
+
+                        before: Number(e.before),
+
+                        after: Number(e.after),
+
+                        chapter: Number(e.chapter),
+
+                        session,
+
+                        demo: false
+
+                    });
+                }
+            }
+
+            history = rows;
+
+            errorText = "";
+
+            renderHistory();
+
+        } catch (error) {
+
+            console.warn(
+                "Политическая сводка:",
+                error
+            );
+
+            errorText =
+                "Связь с Министерством правды временно отсутствует.";
+
+            renderHistory();
+
+        } finally {
+
+            loading = false;
+        }
+    }
+
+
+    /* РЕПЕТИЦИЯ */
+
+    function demo(before, after, chapter) {
+
+        if (before === after) return;
+
+        queue.push({
+
+            before,
+
+            after,
+
+            chapter,
+
+            demo: true
+
+        });
+
+        setTimeout(showNext, 900);
+    }
+
+
+    setInterval(sync, 4000);
+
+    setInterval(() => {
+
+        showNext();
+
+        if (
+
+            !document.getElementById(
+                "empire-rehearsal-mode"
+            ) &&
+
+            !window.Empire?.rehearsal
+
+        ) {
+
+            renderHistory();
+        }
+
+    }, 700);
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+            if (!document.hidden) {
+                sync();
+            }
+
+        }
+    );
+
+    setTimeout(sync, 1500);
+
+
+    return {
+
+        demo,
+
+        sync
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -36640,6 +39567,8 @@ style="
 (set: $demoTelegramDone to false)
 (set: $fridgeAnswer to 0)
 (set: $fridgeOutcome to &quot;&quot;)
+(set: $reportAnswer to 0)
+(set: $reportOutcome to &quot;&quot;)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -36662,12 +39591,37 @@ style="
 }
 {
 (if: $rehearsal is true)[
+
 &lt;div class=&quot;rehearsal-indicator&quot;&gt;
+
+(if: (history:) contains &quot;Репетиция&quot;)[
+
+&lt;span class=&quot;rehearsal-back&quot;&gt;
+
+(link: &quot;← НАЗАД&quot;)[
+
+&lt;script&gt;
+window.EmpireStats?.clearRehearsal?.();
+&lt;/script&gt;
+
+(undo:)
+
+]
+
+&lt;/span&gt;
+
+&lt;span class=&quot;rehearsal-line&quot;&gt;&lt;/span&gt;
+
+]
+
+&lt;span class=&quot;rehearsal-caption&quot;&gt;
 ✦ РЕЖИМ РЕПЕТИЦИИ ✦
+&lt;/span&gt;
+
 &lt;/div&gt;
+
 ]
 }
-
 (if: $agentInterface is true)[
 
 &lt;div class=&quot;agent-space&quot;&gt;&lt;/div&gt;
@@ -40318,6 +43272,463 @@ if (preview &amp;&amp; exhibit) {
 &lt;p class=&quot;chapter-gold&quot;&gt;
 — Сколько ты хочешь за то, чтобы думать иначе?
 &lt;/p&gt;
+
+&lt;p&gt;
+Вы задумываетесь.
+&lt;/p&gt;
+
+&lt;p&gt;
+Впервые за сегодняшний день перед Вами поставили задачу, для решения которой действительно требуется квалифицированный специалист.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А сколько предлагаете?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Переговоры начались исключительно успешно.
+&lt;/p&gt;
+
+&lt;p&gt;
+Артемий достаёт из ящика стола папку и кладёт её перед Вами.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Для начала я могу дать тебе то, чего тебе всегда не хватало.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Административные права?
+&lt;/p&gt;
+
+&lt;p&gt;
+Император некоторое время молчит.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Власть, Валера.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В целом Вы имели в виду одно и то же.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В папке находится предварительный отчёт о лицах, проявлявших интерес к городской системе видеонаблюдения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Особое внимание Императора привлекла одна из камер на улице Бисбе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Камера № 17.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Мне нужны имена. Проверь список и оставь тех, кто действительно имеет к этому отношение.
+&lt;/p&gt;
+
+&lt;p&gt;
+Артемий протягивает Вам красный карандаш.
+&lt;/p&gt;
+
+(if: $mariaArchiveOutcome is &quot;deleted&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы с удовлетворением отмечаете, что сегодняшняя профилактика государственного архива прошла успешно.
+&lt;/p&gt;
+
+](else-if: $mariaArchiveOutcome is &quot;reported&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Некоторые из присутствующих в списке лиц уже доставили Вам достаточно семейных хлопот.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+На второй строчке Вы обнаруживаете человека, с которым ещё утром обсуждали, что приготовить на ужин.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+В конце списка Вы обнаруживаете собственное имя.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Приятно, когда руководство замечает Вашу работу.
+&lt;/p&gt;
+
+(display: &quot;Валерий — Отчёт № 17&quot;)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="56" name="Валерий — Отчёт № 17" tags="" position="1050,1750" size="100,100">{
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div id=&quot;report17-document&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$reportAnswer = r.answer;
+
+$reportOutcome = r.outcome;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+&lt;script&gt;
+const before = Number($imperialRating);
+
+const change =
+    $reportOutcome === &quot;named&quot;
+        ? 10
+        : -5;
+
+const after = Math.max(
+    0,
+    Math.min(
+        100,
+        before + change
+    )
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+const time = new Date().toLocaleTimeString(
+    &quot;ru-RU&quot;,
+    {
+        timeZone: &quot;Europe/Madrid&quot;,
+        hour: &quot;2-digit&quot;,
+        minute: &quot;2-digit&quot;,
+        second: &quot;2-digit&quot;
+    }
+);
+
+if (after !== before) {
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+
+            &quot; · Глава II · А &quot; +
+
+            after +
+
+            &quot;% · В &quot; +
+
+            (100 - after) +
+
+            &quot;%&quot;,
+
+            after - before
+
+        ]
+
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        2
+    );
+}
+&lt;/script&gt;
+
+]
+
+]
+
+(go-to: &quot;Валерий — Особое доверие&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireReport17.open(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    $mariaArchiveOutcome,
+    $rehearsal
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="57" name="Валерий — Особое доверие" tags="" position="1050,1875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-seal&quot;&gt;
+ЗАРЕГИСТРИРОВАНО
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:21 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Особое доверие
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Документ передан Его Императорскому Величеству.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Канцелярия напоминает, что исправления в официальных документах также являются источником информации.
+&lt;/p&gt;
+
+(if: $reportAnswer is 1 or $reportAnswer is 9)[
+
+&lt;p&gt;
+Артемий внимательно изучает представленный Вами документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем переворачивает его.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем переворачивает обратно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Валер, ты мне пустой лист принёс?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Согласно результатам проведённой проверки, заинтересованных лиц не обнаружено.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Заинтересованные лица исключительно признательны результатам проведённой проверки.
+&lt;/p&gt;
+
+](else-if: $reportAnswer is 8)[
+
+&lt;p&gt;
+Артемий несколько раз перечитывает список.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ты сдал мне Викторию, собственную жену и самого себя?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы просили полный отчёт.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Впервые в этом государстве кто-то прочитал техническое задание.
+&lt;/p&gt;
+
+](else-if: $reportAnswer is 5 or $reportAnswer is 11)[
+
+&lt;p&gt;
+Император задерживает взгляд на единственной оставшейся фамилии.
+&lt;/p&gt;
+
+&lt;p&gt;
+— То есть во всём виноват ты?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Если это упростит документооборот.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Ваша готовность взять на себя ответственность вызывает у Артемия искреннее подозрение.
+&lt;/p&gt;
+
+](else-if: $reportAnswer is 3)[
+
+&lt;p&gt;
+Артемий смотрит на документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем на Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Только Мария?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Согласно имеющимся данным.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вы хоть дома сегодня ужинать вместе собираетесь?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+До настоящего момента Вы рассчитывали именно на это.
+&lt;/p&gt;
+
+](else-if: $reportAnswer is 2 or $reportAnswer is 10)[
+
+&lt;p&gt;
+Артемий медленно проводит пальцем по оставшемуся имени.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Виктория.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы киваете.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я всегда считал тебя разумным человеком, Валера.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+До сегодняшнего дня Император успешно скрывал это мнение.
+&lt;/p&gt;
+
+](else-if: $reportAnswer is 4)[
+
+&lt;p&gt;
+— Виктория и Мария?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Совершенно верно.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А ты, значит, никакого отношения к происходящему не имеешь?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы выражаете уверенность в объективности составленного Вами отчёта.
+&lt;/p&gt;
+
+](else-if: $reportAnswer is 7)[
+
+&lt;p&gt;
+— Ты и Мария?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Семейное предприятие.
+&lt;/p&gt;
+
+&lt;p&gt;
+Император откладывает документ.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А я ведь всегда поддерживал малый бизнес.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Артемий внимательно изучает документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Любопытно.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы решаете не уточнять, какая именно часть Вашего отчёта вызвала столь неподдельный интерес.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Иногда профессиональная этика требует своевременно заткнуться.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Император убирает документ в ящик стола.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Спасибо, Валер. Ты мне очень помог.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А как же мои полномочия?
+&lt;/p&gt;
+
+&lt;p&gt;
+Артемий улыбается.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Мы обязательно вернёмся к этому вопросу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+За годы государственной службы Вы прекрасно изучили значение этой фразы.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы покидаете Императорский дворец.
+&lt;/p&gt;
+
+&lt;p&gt;
+До начала операции остаётся девять минут.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Где-то в Барселоне уже режут лук.
+&lt;/p&gt;
+
+&lt;/div&gt;
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
