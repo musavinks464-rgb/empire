@@ -35005,6 +35005,75 @@ window.EmpireStory = (() => {
     /* Решения для режима репетиции */
 
     const rehearsalChoices = {
+"2|Валерий|maria_archive": {
+
+    1: {
+        outcome: "deleted",
+        stats: {
+            cunning: 1,
+            awareness: 1
+        },
+        relations: {
+            Мария: 1
+        }
+    },
+
+    2: {
+        outcome: "deleted",
+        stats: {
+            resources: 1,
+            cunning: 1
+        },
+        relations: {
+            Мария: 1
+        }
+    },
+
+    3: {
+        outcome: "saved",
+        stats: {
+            awareness: 1,
+            power: 1
+        },
+        relations: {}
+    },
+
+    4: {
+        outcome: "saved",
+        stats: {
+            influence: 1,
+            power: 1
+        },
+        relations: {
+            Мария: -1
+        }
+    },
+
+    5: {
+        outcome: "reported",
+        stats: {
+            authority: -1,
+            influence: -1
+        },
+        relations: {
+            Мария: -1,
+            Роман: 1
+        }
+    },
+
+    6: {
+        outcome: "reported",
+        stats: {
+            power: -1,
+            cunning: -1
+        },
+        relations: {
+            Мария: -2,
+            Роман: 1
+        }
+    }
+
+},
 
         "2|Валерий|cameras": {
 
@@ -35266,6 +35335,346 @@ window.EmpireStory = (() => {
         read() {
             return last;
         }
+    };
+
+})();
+/* ======================================
+   СЮЖЕТНЫЕ ВЕЩЕСТВЕННЫЕ ДОКАЗАТЕЛЬСТВА
+====================================== */
+
+(() => {
+
+    const originalExhibit = window.EmpireExhibit;
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+
+    .story-exhibit-button {
+        display:block;
+        width:100%;
+        max-width:320px;
+        margin:15px auto 22px;
+        padding:0;
+        border:none;
+        background:transparent;
+        cursor:pointer;
+        font-family:inherit;
+    }
+
+    .story-exhibit-preview {
+        transform:rotate(-2deg);
+        transition:transform .25s ease;
+        width:150px;
+        margin:10px auto;
+        pointer-events:none;
+    }
+
+    .story-exhibit-button:hover
+    .story-exhibit-preview {
+        transform:rotate(0deg) scale(1.05);
+    }
+
+    .story-exhibit-caption {
+        display:block;
+        color:#79542d;
+        font-size:13px;
+        font-style:italic;
+        margin-top:14px;
+    }
+
+    .story-printout {
+        position:relative;
+        background:
+            repeating-linear-gradient(
+                0deg,
+                #00000003 0px,
+                #00000003 1px,
+                transparent 1px,
+                transparent 4px
+            ),
+            linear-gradient(
+                110deg,
+                #e8e4d5,
+                #faf6e9 55%,
+                #e4dfcd
+            );
+
+        color:#292a24;
+        padding:25px 22px;
+        box-sizing:border-box;
+        text-align:left;
+        font-family:"Courier New",monospace;
+        font-size:13px;
+        line-height:1.55;
+        box-shadow:0 10px 24px #0005;
+        border:1px solid #b5ad99;
+        overflow-wrap:anywhere;
+    }
+
+    .story-printout::before,
+    .story-printout::after {
+        content:"";
+        position:absolute;
+        top:0;
+        bottom:0;
+        width:9px;
+        background:radial-gradient(
+            circle,
+            #807967 2px,
+            transparent 2.5px
+        );
+        background-size:9px 16px;
+        opacity:.45;
+    }
+
+    .story-printout::before {
+        left:2px;
+    }
+
+    .story-printout::after {
+        right:2px;
+    }
+
+    .story-printout-head {
+        text-align:center;
+        font-weight:bold;
+        letter-spacing:1px;
+        margin-bottom:15px;
+        font-size:12px;
+    }
+
+    .story-printout-line {
+        border-top:1px dashed #5e594d;
+        margin:13px 0;
+    }
+
+    .story-printout-alert {
+        border:2px solid #933d32;
+        color:#933d32;
+        padding:6px;
+        text-align:center;
+        transform:rotate(-3deg);
+        font-weight:bold;
+        margin:20px auto;
+    }
+
+    .story-printout-barcode {
+        height:28px;
+        width:65%;
+        margin:18px auto 5px;
+        background:repeating-linear-gradient(
+            90deg,
+            #25241f 0px 2px,
+            transparent 2px 4px,
+            #25241f 4px 5px,
+            transparent 5px 8px,
+            #25241f 8px 11px,
+            transparent 11px 13px
+        );
+    }
+
+    .story-printout-code {
+        text-align:center;
+        font-size:10px;
+        letter-spacing:2px;
+    }
+
+    .story-exhibit-preview .story-printout {
+        font-size:5px;
+        padding:10px 14px;
+        line-height:1.35;
+    }
+
+    .story-exhibit-preview .story-printout-head {
+        font-size:5px;
+        margin-bottom:5px;
+    }
+
+    .story-exhibit-preview .story-printout-line {
+        margin:5px 0;
+    }
+
+    .story-exhibit-preview .story-printout-alert {
+        margin:7px auto;
+        padding:3px;
+        border-width:1px;
+    }
+
+    .story-exhibit-preview .story-printout-barcode {
+        height:12px;
+        margin:6px auto;
+    }
+
+    .story-exhibit-preview .story-printout-code {
+        font-size:4px;
+    }
+
+    .story-document-viewer {
+        background:transparent;
+        border:none;
+        padding:15px;
+        width:min(440px,94vw);
+        max-height:92dvh;
+        overflow:auto;
+        box-sizing:border-box;
+    }
+
+    .story-document-viewer::backdrop {
+        background:#0c0705e8;
+        backdrop-filter:blur(7px);
+    }
+
+    .story-document-close {
+        display:block;
+        width:100%;
+        margin-top:20px;
+        padding:15px;
+        background:linear-gradient(
+            #60412c,
+            #352117
+        );
+        border:3px double #c9a96f;
+        color:#f0d9aa;
+        font-family:Georgia,serif;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    /* БИБЛИОТЕКА ДОКУМЕНТОВ */
+
+    const documents = {
+
+        101: `
+
+        <div class="story-printout">
+
+            <div class="story-printout-head">
+                BARCELONA IMPERIAL<br>
+                SISTEMA DE VIGILANCIA<br>
+                ARCHIVO CENTRAL
+            </div>
+
+            <div class="story-printout-line"></div>
+
+            ЖУРНАЛ ДОСТУПА<br>
+            ВЫПИСКА № 000101
+
+            <div class="story-printout-line"></div>
+
+            ОБЪЕКТ: CARRER DEL BISBE<br>
+            КАМЕРА: BCN-017<br>
+            ВРЕМЯ: 23:41:08<br>
+            ОПЕРАЦИЯ: EXPORT VIDEO
+
+            <div class="story-printout-line"></div>
+
+            ВЛАДЕЛЕЦ УЧЁТНОЙ ЗАПИСИ<br>
+            <b>ВАЛЕРИЙ / INDESIT</b>
+
+            <br><br>
+
+            ИДЕНТИФИЦИРОВАННЫЙ ПОЛЬЗОВАТЕЛЬ<br>
+            <b>МАРИЯ НЕСКРОМНАЯ</b>
+
+            <div class="story-printout-line"></div>
+
+            РАЗРЕШЕНИЕ: ОТСУТСТВУЕТ<br>
+            КОПИРОВАНИЕ: ЗАВЕРШЕНО<br>
+            ЭКЗЕМПЛЯРОВ: 01
+
+            <div class="story-printout-alert">
+                НАРУШЕНИЕ РЕЖИМА ДОСТУПА
+            </div>
+
+            <div class="story-printout-barcode"></div>
+
+            <div class="story-printout-code">
+                BCN-017-234108-01
+            </div>
+
+        </div>
+
+        `
+    };
+
+
+    window.EmpireExhibit = function(id) {
+
+        id = Number(id);
+
+        if (!documents[id]) {
+
+            return originalExhibit?.(id) || null;
+        }
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "story-exhibit-button";
+
+        button.innerHTML = `
+
+            <div class="story-exhibit-preview">
+                ${documents[id]}
+            </div>
+
+            <span class="story-exhibit-caption">
+                Рассмотреть документ
+            </span>
+
+        `;
+
+        button.onclick = event => {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (
+                document.querySelector(
+                    "dialog.story-document-viewer"
+                )
+            ) return;
+
+            window.EmpireSound?.letter?.();
+
+            const dialog = document.createElement("dialog");
+
+            dialog.className = "story-document-viewer";
+
+            dialog.innerHTML = `
+
+                ${documents[id]}
+
+                <button type="button"
+                    class="story-document-close">
+                    Закрыть документ
+                </button>
+
+            `;
+
+            document.body.appendChild(dialog);
+
+            dialog.querySelector(
+                ".story-document-close"
+            ).onclick = () => dialog.close();
+
+            dialog.addEventListener(
+                "close",
+                () => dialog.remove(),
+                { once: true }
+            );
+
+            dialog.showModal();
+        };
+
+        return button;
     };
 
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
@@ -38267,6 +38676,392 @@ window.EmpireStory.start(
 
 &lt;p class=&quot;chapter-note&quot;&gt;
 Репетиция · Изменения отношений условные
+&lt;/p&gt;
+
+]
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы уже собирались закрыть программу, когда заметили непрочитанное уведомление.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Получено вчера в 23:41.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Открыть уведомление&quot;)[
+(go-to: &quot;Валерий — Семейные обстоятельства&quot;)
+]
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="52" name="Валерий — Семейные обстоятельства" tags="" position="1050,1375" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:49 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейные обстоятельства
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Служебное уведомление
+&lt;/div&gt;
+
+&lt;p&gt;
+Обнаружено несанкционированное копирование материалов государственного архива.
+&lt;/p&gt;
+
+&lt;p&gt;
+Камера № 17.&lt;br&gt;
+Улица Бисбе.&lt;br&gt;
+Вчера, 23:41.
+&lt;/p&gt;
+
+&lt;p&gt;
+Пользователь:
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Мария Нескромная
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Для получения доступа использована Ваша учётная запись.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как хорошо, когда работа объединяет семью.
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно должностной инструкции, Вы обязаны сообщить о нарушении в Тайную канцелярию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно жизненному опыту, Вам ещё сегодня ложиться с этим нарушением в одну кровать.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Ваши действия, барон?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Подчистить журнал посещений. Марии здесь никогда не было.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Устроить технический сбой. Заодно удалить историю за весь день.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Сохранить копию журнала себе. Вдруг пригодится.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Поинтересоваться у жены, сколько стоит моё молчание.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Сообщить Роману. Попросить разобраться без лишнего шума.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Составить официальный донос. Закон един для всех. Даже для тех, с кем я сплю.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+$mariaArchiveAnswer = r.answer;
+$mariaArchiveOutcome = r.outcome;
+$decisionDelta = r.delta;
+$decisionFriendship = r.friendship;
+&lt;/script&gt;
+
+(if: $storyApplied is 0)[
+(set: $storyApplied to (a:))
+]
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+]
+
+(go-to: &quot;Валерий — Семейное положение&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireStory.start(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    &quot;maria_archive&quot;,
+    $rehearsal
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="53" name="Валерий — Семейное положение" tags="" position="1050,1500" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:54 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейное положение
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $mariaArchiveAnswer is 1)[
+
+&lt;p&gt;
+Запись успешно удалена.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь доказать присутствие Марии в государственном архиве практически невозможно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за долгое время Вы удалили историю браузера в интересах жены.
+&lt;/p&gt;
+
+]
+
+(else-if: $mariaArchiveAnswer is 2)[
+
+&lt;p&gt;
+В результате непродолжительного технического сбоя государственный архив потерял сведения о 347 посещениях.
+&lt;/p&gt;
+
+&lt;p&gt;
+Включая одно действительно интересующее Вас.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Остальные 346 граждан никогда не узнают, насколько им сегодня повезло.
+&lt;/p&gt;
+
+]
+
+(else-if: $mariaArchiveAnswer is 3)[
+
+&lt;p&gt;
+Вы сохранили копию журнала в надёжном месте.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем создали резервную копию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем резервную копию резервной копии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В конце концов, Вы профессионал.
+&lt;/p&gt;
+
+]
+
+(else-if: $mariaArchiveAnswer is 4)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Исходящая телеграмма
+&lt;/div&gt;
+
+&lt;p&gt;
+Маш, а сколько бы ты заплатила за то, чтобы я кое о чём забыл?
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Входящая телеграмма
+&lt;/div&gt;
+
+&lt;p&gt;
+Валера, у нас общий бюджет.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Переговоры зашли в тупик.
+&lt;/p&gt;
+
+]
+
+(else-if: $mariaArchiveAnswer is 5)[
+
+&lt;p&gt;
+Вы попросили Романа разобраться в произошедшем исключительно по-дружески.
+&lt;/p&gt;
+
+&lt;p&gt;
+Роман возглавляет Тайную канцелярию.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Остаётся надеяться, что Вы одинаково понимаете значение слова «по-дружески».
+&lt;/p&gt;
+
+]
+
+(else-if: $mariaArchiveAnswer is 6)[
+
+&lt;p&gt;
+Ваше донесение зарегистрировано и передано Верховному канцлеру.
+&lt;/p&gt;
+
+&lt;p&gt;
+В графе «Степень родства с подозреваемой» Вы указали:
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Пока муж.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $mariaArchiveOutcome is &quot;saved&quot;)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+Получена новая улика
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Дело № 101
+&lt;/p&gt;
+
+&lt;div id=&quot;valery-evidence-preview&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const preview = document.getElementById(
+    &quot;valery-evidence-preview&quot;
+);
+
+const exhibit = window.EmpireExhibit?.(101);
+
+if (preview &amp;&amp; exhibit) {
+
+    const caption = exhibit.querySelector(
+        &quot;.story-exhibit-caption&quot;
+    );
+
+    if (caption) {
+        caption.style.color = &quot;#d7bc82&quot;;
+    }
+
+    preview.appendChild(exhibit);
+}
+&lt;/script&gt;
+
+&lt;p&gt;
+Журнал доступа к государственному архиву.
+&lt;/p&gt;
+
+(if: $rehearsal is false)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Документ помещён в материалы расследования. Вы можете вернуться к нему во вкладке «Почта».
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Репетиция · Предварительный просмотр улики.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $mariaArchiveOutcome is &quot;reported&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Донесение направлено в Тайную канцелярию.
+&lt;/p&gt;
+
+]
+
+(if: $mariaArchiveOutcome is &quot;deleted&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Сведения о нарушении удалены.
+&lt;/p&gt;
+
+]
+
+(if: $decisionFriendship is not &quot;&quot;)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+♥ (print: $decisionFriendship)
+&lt;/p&gt;
+
+]
+
+(if: $rehearsal is true)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Репетиция · Изменения отношений условные.
 &lt;/p&gt;
 
 ]
