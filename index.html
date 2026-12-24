@@ -13146,6 +13146,244 @@ dialog.publish-confirm::backdrop {
     line-height: 1.4;
 
     text-align: center;
+}
+/* ==========================================
+   ЭКСТРЕННЫЙ ВЫПУСК
+========================================== */
+
+#imperial-radio-newspaper {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2147483000;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    background: rgba(15, 8, 3, 0.90);
+
+    backdrop-filter: blur(5px);
+
+    -webkit-backdrop-filter: blur(5px);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding: 28px 14px 40px;
+
+    box-sizing: border-box;
+
+    animation:
+        imperialRadioFade 0.35s ease both;
+}
+
+.imperial-radio-publication {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    margin: auto;
+
+    animation:
+        imperialRadioPaper 0.6s ease both;
+}
+
+.imperial-radio-close {
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: 10px;
+
+    right: 10px;
+
+    width: 36px;
+
+    height: 36px;
+
+    min-width: 36px;
+
+    padding: 0;
+
+    background: #e9d8b3;
+
+    border: 1px solid #977546;
+
+    color: #71351f;
+
+    font: 20px Georgia, serif;
+
+    cursor: pointer;
+}
+
+.imperial-radio-read {
+
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    margin: 14px auto 0;
+
+    padding: 15px;
+
+    border: 4px double #c2a16b;
+
+    background:
+        linear-gradient(
+            #633d28,
+            #351d13
+        );
+
+    color: #f3dfae;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+.imperial-radio-read:active {
+
+    transform: translateY(2px);
+}
+
+#imperial-radio-archive {
+
+    box-sizing: border-box;
+
+    margin: 14px auto;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    background: #ead9b5;
+
+    border: 1px solid #987448;
+
+    border-top: 3px double #853829;
+
+    color: #41291d;
+}
+
+#imperial-radio-archive summary {
+
+    padding: 15px 12px;
+
+    cursor: pointer;
+
+    font-family: Georgia, serif;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+#imperial-radio-archive[open] summary {
+
+    border-bottom: 1px solid #987448;
+}
+
+#imperial-radio-archive
+.imperial-broadcast-paper {
+
+    box-shadow: none;
+
+    border: none;
+
+    width: 100%;
+}
+
+@keyframes imperialRadioFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes imperialRadioPaper {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            rotate(-3deg)
+            scale(0.94);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+@media (max-width: 550px) {
+
+    #imperial-radio-newspaper {
+
+        padding:
+            max(12px, env(safe-area-inset-top))
+            10px
+            max(24px, env(safe-area-inset-bottom));
+    }
+
+    .imperial-radio-publication
+    .imperial-broadcast-paper {
+
+        padding: 25px 15px 18px;
+    }
+
+    .imperial-radio-close {
+
+        width: 32px;
+
+        height: 32px;
+
+        min-width: 32px;
+
+        top: 7px;
+
+        right: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #imperial-radio-newspaper,
+    .imperial-radio-publication {
+
+        animation: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -18562,39 +18800,148 @@ FM.files = files;
    НОВАЯ ПРОГРАММА ВТОРОЙ ГЛАВЫ
 ========================================== */
 
-files.freedomChapter2 =
-    "104.7 - efir_under_25mb.mp3";
+/* ==========================================
+   ГЛАВА II — НОВАЯ ПРОГРАММА ВЕЩАНИЯ
+========================================== */
+
+Object.assign(files, {
+
+    chapter2radio88:
+        "radio glava 2-1.m4a",
+
+    chapter2radio92:
+        "radio glava 2-2.m4a",
+
+    chapter2radio96:
+        "radio glava 2-3.ogg",
+
+    chapter2radio100:
+        "radio glava 2-4.mp3",
+
+    freedomChapter2:
+        "104.7 - efir_under_25mb.mp3",
+
+    emperorOriginal:
+        "Обращение Артемия I.wav"
+
+});
+
+const chapterTwoStations = {
+
+    88: {
+        file: "chapter2radio88",
+        title: "Императорский салон"
+    },
+
+    92: {
+        file: "chapter2radio92",
+        title: "Тайная канцелярия"
+    },
+
+    96: {
+        file: "chapter2radio96",
+        title: "Городское радио"
+    },
+
+    100: {
+        file: "chapter2radio100",
+        title: "Радио Грасия"
+    },
+
+    104.7: {
+        file: "freedomChapter2",
+        title: "Свободная волна · Особое мнение"
+    }
+
+};
+
+/* ==========================================
+   ОБЩАЯ ПРОГРАММА РАДИОВЕЩАНИЯ
+========================================== */
 
 FM.storyChapter = 1;
 
-FM.changeChapter = function(chapter) {
+FM.program = null;
+
+FM.programOffset = 0;
+
+FM.rehearsal = false;
+
+let rehearsalChapterStart =
+    performance.now() / 1000;
+
+let rehearsalEdition = 0;
+
+let programLoading = false;
+
+let programMonitoring = false;
+
+let lastProgramSync = 0;
+
+FM.programNow = function () {
+
+    if (FM.rehearsal) {
+
+        return performance.now() / 1000;
+    }
+
+    return performance.now() / 1000
+        + FM.programOffset;
+};
+
+FM.changeChapter = function (
+    chapter,
+    rehearsal = false,
+    edition = 0
+) {
 
     const next = Number(chapter);
 
     if (
         !Number.isInteger(next) ||
         next < 1 ||
-        next > 7 ||
-        FM.storyChapter === next
+        next > 7
     ) return;
+
+    const demo = rehearsal === true;
+
+    const changed =
+        FM.storyChapter !== next ||
+        FM.rehearsal !== demo;
+
+    FM.rehearsal = demo;
+
+    if (!demo) {
+        programMonitoring = true;
+    }
+
+    if (!changed) return;
 
     FM.storyChapter = next;
 
-    if (
-        FM.enabled &&
-        currentKey !== "victoria"
-    ) {
+    FM.program = null;
 
+    lastProgramSync = 0;
+
+    rehearsalChapterStart =
+        performance.now() / 1000;
+
+    rehearsalEdition = Number(edition) || 0;
+
+    if (currentKey !== "victoria") {
         silence();
-
-        notify("Смена программы вещания…");
-
-        update();
-
     }
 
-    FM.render();
+    if (FM.enabled) {
 
+        FM.hiss(0.35);
+
+        notify("Смена программы вещания…");
+    }
+
+    FM.syncProgram?.();
+
+    FM.render();
 };
 
     FM.stations = [
@@ -18724,24 +19071,765 @@ FM.changeChapter = function(chapter) {
         }
     };
 
+/* ==========================================
+   МИНИСТЕРСТВО ПРОПАГАНДЫ
+   МОНТАЖ НОВОГОДНЕГО ОБРАЩЕНИЯ
+========================================== */
 
-    /* ОСТАНОВКА ТЕКУЩЕЙ ЗАПИСИ */
+const emperorCuts = {
 
-    function silence() {
+    /* Абсолютная власть */
 
-        if (source) {
+    1: [
 
-            try {
-                source.stop();
-            } catch (error) {}
+        [0.10, 7.35],
 
-            source.disconnect();
-        }
+        [13.80, 31.30],
 
-        source = null;
-        currentKey = "";
+        [98.40, 102.54]
+
+    ],
+
+    /* Политические реформы */
+
+    2: [
+
+        [0.10, 2.95],
+
+        [7.35, 22.22],
+
+        [31.30, 44.12],
+
+        [98.40, 102.54]
+
+    ],
+
+    /* Поддержка Виктории */
+
+    3: [
+
+        [0.10, 2.95],
+
+        [37.36, 58.55],
+
+        [84.90, 95.60],
+
+        [98.40, 102.54]
+
+    ],
+
+    /* Добровольное отречение */
+
+    4: [
+
+        [0.10, 2.95],
+
+        [13.80, 18.42],
+
+        [63.65, 76.63],
+
+        [84.90, 95.60]
+
+    ]
+
+};
+
+const emperorDurations = {
+
+    1: 28.89,
+
+    2: 34.68,
+
+    3: 38.88,
+
+    4: 31.15
+
+};
+
+const emperorBuffers = new Map();
+
+async function assembleEmperorSpeech(edition) {
+
+    edition = Number(edition);
+
+    if (emperorBuffers.has(edition)) {
+
+        return emperorBuffers.get(edition);
     }
 
+    const cuts = emperorCuts[edition];
+
+    if (!cuts) {
+
+        throw new Error(
+            "Неизвестная редакция обращения"
+        );
+    }
+
+    const original =
+        await FM.load("emperorOriginal");
+
+    if (original.duration < 102.50) {
+
+        throw new Error(
+            "Неполная запись обращения"
+        );
+    }
+
+    const rate = original.sampleRate;
+
+    const channels =
+        original.numberOfChannels;
+
+    const sections = cuts.map(
+        ([start, end]) => ({
+
+            start: Math.round(start * rate),
+
+            end: Math.min(
+                original.length,
+                Math.round(end * rate)
+            )
+
+        })
+    );
+
+    const totalLength = sections.reduce(
+
+        (sum, section) =>
+
+            sum + section.end - section.start,
+
+        0
+    );
+
+    const result = ctx.createBuffer(
+
+        channels,
+
+        totalLength,
+
+        rate
+    );
+
+    /* Короткое сглаживание склеек */
+
+    const fadeLength =
+        Math.round(rate * 0.008);
+
+    for (
+        let channel = 0;
+        channel < channels;
+        channel++
+    ) {
+
+        const input =
+            original.getChannelData(channel);
+
+        const output =
+            result.getChannelData(channel);
+
+        let cursor = 0;
+
+        for (const section of sections) {
+
+            const fragment = input.subarray(
+
+                section.start,
+
+                section.end
+            );
+
+            output.set(fragment, cursor);
+
+            const fade = Math.min(
+
+                fadeLength,
+
+                Math.floor(fragment.length / 2)
+            );
+
+            for (let i = 0; i < fade; i++) {
+
+                const gain = i / fade;
+
+                output[cursor + i] *= gain;
+
+                output[
+                    cursor + fragment.length - 1 - i
+                ] *= gain;
+            }
+
+            cursor += fragment.length;
+        }
+    }
+
+    emperorBuffers.set(edition, result);
+
+    return result;
+}
+/* ==========================================
+   СЕРВЕРНОЕ ВРЕМЯ ПРОГРАММЫ
+========================================== */
+
+FM.syncProgram = async function () {
+
+    if (programLoading) return;
+
+    /* РЕПЕТИЦИЯ */
+
+    if (FM.rehearsal) {
+
+        const chapter = FM.storyChapter;
+
+        const edition =
+            chapter === 3
+                ? rehearsalEdition
+                : 0;
+
+        const start = rehearsalChapterStart;
+
+        const speechAt = edition
+            ? start + 20
+            : null;
+
+        const speechEnd = edition
+            ? speechAt + emperorDurations[edition]
+            : null;
+
+        const now = FM.programNow();
+
+        FM.program = {
+
+            active: true,
+
+            session: "rehearsal",
+
+            chapter,
+
+            chapter_start: start,
+
+            scheduled: Boolean(edition),
+
+            speech_at: speechAt,
+
+            speech_end: speechEnd,
+
+            edition:
+                edition && now >= speechAt
+                    ? edition
+                    : null,
+
+            published:
+                Boolean(edition && now >= speechEnd),
+
+            news_edition:
+                edition && now >= speechEnd
+                    ? edition
+                    : null,
+
+            news_time: speechEnd
+
+        };
+
+        lastProgramSync = performance.now();
+
+        window.EmpireRadioPress?.update(
+            FM.program,
+            true
+        );
+
+        return;
+    }
+
+    if (!programMonitoring) return;
+
+    programLoading = true;
+
+    try {
+
+        await Empire.connect();
+
+        const before =
+            performance.now() / 1000;
+
+        const { data, error } =
+            await Empire.db.rpc(
+                "empire_radio_program"
+            );
+
+        const after =
+            performance.now() / 1000;
+
+        if (error) throw error;
+
+        if (FM.rehearsal) return;
+
+        if (!data || !data.active) {
+
+            FM.program = null;
+
+            return;
+        }
+
+        if (
+            FM.state?.session != null &&
+            Number(data.session) !==
+                Number(FM.state.session)
+        ) {
+
+            FM.program = null;
+
+            return;
+        }
+
+        FM.programOffset =
+
+            Number(data.server_time) -
+
+            (before + after) / 2;
+
+        const oldChapter =
+            FM.program?.chapter;
+
+        FM.program = data;
+
+        lastProgramSync =
+            performance.now();
+
+        if (
+            oldChapter != null &&
+            Number(oldChapter) !==
+                Number(data.chapter)
+        ) {
+
+            if (currentKey !== "victoria") {
+
+                silence();
+            }
+        }
+
+        /* Заблаговременная загрузка речи */
+
+        if (
+
+            Number(data.chapter) === 3 &&
+
+            data.scheduled &&
+
+            FM.enabled &&
+
+            FM.programNow() <
+                Number(data.speech_end)
+
+        ) {
+
+            FM.load("emperorOriginal")
+                .catch(console.warn);
+        }
+
+        window.EmpireRadioPress?.update(
+            data,
+            false
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Программа государственного радио:",
+            error
+        );
+
+    } finally {
+
+        programLoading = false;
+    }
+};
+
+
+/* Радио и газета обновляются даже при
+   выключенном приёмнике */
+
+setInterval(function () {
+
+    if (document.hidden) return;
+
+    if (
+        !programMonitoring &&
+        !FM.rehearsal
+    ) return;
+
+    FM.syncProgram();
+
+}, 2000);
+
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    function () {
+
+        if (!document.hidden) {
+
+            FM.syncProgram();
+        }
+    }
+);
+/* ==========================================
+   НАРУШЕНИЕ ГОСУДАРСТВЕННОГО ВЕЩАНИЯ
+========================================== */
+
+let politicalNoise = null;
+
+let politicalNoiseGain = null;
+
+function stopPoliticalNoise() {
+
+    if (politicalNoise) {
+
+        try {
+            politicalNoise.stop();
+        } catch (error) {}
+
+        politicalNoise.disconnect();
+
+        politicalNoise = null;
+    }
+
+    if (politicalNoiseGain) {
+
+        politicalNoiseGain.disconnect();
+
+        politicalNoiseGain = null;
+    }
+}
+
+function startPoliticalNoise() {
+
+    if (
+        politicalNoise ||
+        !ctx ||
+        !FM.enabled ||
+        document.hidden
+    ) return;
+
+    const length =
+        Math.floor(ctx.sampleRate * 3);
+
+    const buffer =
+        ctx.createBuffer(1, length, ctx.sampleRate);
+
+    const samples =
+        buffer.getChannelData(0);
+
+    for (
+        let i = 0;
+        i < samples.length;
+        i++
+    ) {
+
+        samples[i] = Math.random() * 2 - 1;
+    }
+
+    const noise =
+        ctx.createBufferSource();
+
+    const filter =
+        ctx.createBiquadFilter();
+
+    const gain =
+        ctx.createGain();
+
+    noise.buffer = buffer;
+
+    noise.loop = true;
+
+    filter.type = "bandpass";
+
+    filter.frequency.value = 1650;
+
+    filter.Q.value = 0.7;
+
+    gain.gain.value = 0.13;
+
+    noise.connect(filter);
+
+    filter.connect(gain);
+
+    gain.connect(master);
+
+    noise.start();
+
+    politicalNoise = noise;
+
+    politicalNoiseGain = gain;
+}
+
+
+/* ==========================================
+   НОВАЯ ПРОГРАММА ВТОРОЙ ГЛАВЫ
+========================================== */
+
+async function playIntrigueStation(
+    frequency,
+    program,
+    valid
+) {
+
+    const station =
+        chapterTwoStations[frequency];
+
+    if (!station) {
+
+        throw new Error(
+            "Нет программы для этой частоты"
+        );
+    }
+
+    const key =
+        "chapter2-" +
+        program.session +
+        "-" +
+        frequency;
+
+    if (currentKey !== key) {
+
+        if (currentKey) silence();
+
+        notify("Настройка частоты…");
+    }
+
+    const audio =
+        await FM.load(station.file);
+
+    if (
+        !valid() ||
+        document.hidden ||
+        Number(FM.program?.chapter) !==
+            Number(program.chapter) ||
+        FM.program?.session !== program.session
+    ) return;
+
+    const elapsed =
+
+        FM.programNow() -
+
+        Number(program.chapter_start);
+
+    if (
+        !Number.isFinite(elapsed) ||
+        !audio.duration
+    ) return;
+
+    const position =
+
+        Math.max(0, elapsed) % audio.duration;
+
+    notify(station.title);
+
+    playAt(
+
+        key,
+
+        audio,
+
+        position
+    );
+}
+
+
+/* ==========================================
+   ОБРАЩЕНИЕ АРТЕМИЯ I
+========================================== */
+
+async function playImperialBroadcast(
+    program,
+    valid
+) {
+
+    if (
+        !program ||
+        Number(program.chapter) !== 3 ||
+        !program.scheduled ||
+        program.speech_at == null ||
+        program.speech_end == null
+    ) {
+
+        stopPoliticalNoise();
+
+        return false;
+    }
+
+    const now = FM.programNow();
+
+    const start = Number(program.speech_at);
+
+    const end = Number(program.speech_end);
+
+    const edition = Number(program.edition);
+
+    /* Заблаговременная загрузка */
+
+    if (now < start) {
+
+        FM.load("emperorOriginal")
+            .catch(console.warn);
+
+        if (start - now <= 1.2) {
+
+            if (currentKey) silence();
+
+            if (
+                lastNoise !==
+                "emperor-intro-" + program.session
+            ) {
+
+                lastNoise =
+                    "emperor-intro-" + program.session;
+
+                FM.hiss(
+                    Math.max(0.05, start - now)
+                );
+            }
+
+            notify("Внимание! Говорит дворец.");
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /* Ждём выдачи редакции сервером */
+
+    if (!edition) {
+
+        if (currentKey) silence();
+
+        notify("Соединение с дворцом…");
+
+        await FM.syncProgram();
+
+        return true;
+    }
+
+    /* Прямой эфир */
+
+    if (now < end) {
+
+        stopPoliticalNoise();
+
+        const key =
+            "emperor-" +
+            program.session +
+            "-" +
+            edition;
+
+        if (currentKey !== key) {
+
+            silence();
+        }
+
+        const recording =
+            await assembleEmperorSpeech(
+                edition
+            );
+
+        if (
+            !valid() ||
+            document.hidden ||
+            FM.program?.session !== program.session ||
+            Number(FM.program?.chapter) !== 3
+        ) return true;
+
+        const position =
+            FM.programNow() - start;
+
+        if (
+
+            position >= 0 &&
+
+            position < recording.duration
+
+        ) {
+
+            notify(
+                "ОБРАЩЕНИЕ АРТЕМИЯ I"
+            );
+
+            playAt(
+
+                key,
+
+                recording,
+
+                position
+            );
+        }
+
+        return true;
+    }
+
+    /* Конец обращения */
+
+    if (currentKey.startsWith("emperor-")) {
+
+        silence();
+    }
+
+    const interruption =
+        edition === 3 ||
+        edition === 4;
+
+    if (interruption) {
+
+        if (currentKey) silence();
+
+        const noiseId =
+            "emperor-break-" + program.session;
+
+        if (lastNoise !== noiseId) {
+
+            lastNoise = noiseId;
+
+            FM.hiss(0.35);
+        }
+
+        startPoliticalNoise();
+
+        notify("Сигнал временно отсутствует");
+
+        return true;
+    }
+
+    stopPoliticalNoise();
+
+    return false;
+}
+    /* ОСТАНОВКА ТЕКУЩЕЙ ЗАПИСИ */
+
+   function silence() {
+
+    stopPoliticalNoise();
+
+    if (source) {
+
+        try {
+            source.stop();
+        } catch (error) {}
+
+        source.disconnect();
+    }
+
+    source = null;
+
+    currentKey = "";
+
+    currentOffset = 0;
+
+    currentStart = 0;
+}
 
     /* РАДИОПОМЕХИ */
 
@@ -19007,6 +20095,44 @@ FM.changeChapter = function(chapter) {
         try {
 
             const now = serverNow();
+/* ==========================================
+   ОБЩЕГОСУДАРСТВЕННЫЙ ЭФИР
+========================================== */
+
+if (
+    FM.storyChapter >= 2 &&
+    !FM.program
+) {
+
+    await FM.syncProgram();
+
+    if (!valid()) return;
+}
+
+const program = FM.program;
+
+if (
+
+    program &&
+
+    Number(program.chapter) === 3
+
+) {
+
+    const occupied =
+        await playImperialBroadcast(
+
+            program,
+
+            valid
+        );
+
+    if (occupied) return;
+
+} else {
+
+    stopPoliticalNoise();
+}
 
             /* ПЕРЕХВАТ ВИКТОРИИ */
 
@@ -19097,112 +20223,46 @@ FM.changeChapter = function(chapter) {
    ГЛАВА II — ПОЛИТИЧЕСКИЕ ИНТРИГИ
 ========================================== */
 
-if (FM.storyChapter === 2) {
+const radioChapter =
 
-    const chapterTwoKey =
-        "chapter2-" + frequency;
+    Number(FM.program?.chapter) ||
+
+    FM.storyChapter;
+
+if (
+    radioChapter === 2 ||
+    radioChapter === 3
+) {
+
+    if (!FM.program) {
+
+        notify("Ожидание программы вещания…");
+
+        return;
+    }
 
     if (
-        currentKey &&
-        currentKey !== chapterTwoKey
+        performance.now() -
+        lastProgramSync > 12000
     ) {
 
         silence();
 
+        notify("Нет связи с передатчиком");
+
+        return;
     }
 
-    let audio;
+    await playIntrigueStation(
 
-    let stationTitle;
+        frequency,
 
-    /* СВОБОДНАЯ ВОЛНА */
+        FM.program,
 
-    if (frequency === 104.7) {
-
-        stationTitle =
-            "Свободная волна · Особое мнение";
-
-        if (currentKey !== chapterTwoKey) {
-
-            notify(
-                "Подключаемся к свободной волне…"
-            );
-
-        }
-
-        audio = await FM.load(
-            "freedomChapter2"
-        );
-
-    } else {
-
-        const program =
-            window.EmpireIntrigueMusic
-                .scores[frequency];
-
-        if (!program) {
-
-            throw new Error(
-                "Программа недоступна."
-            );
-
-        }
-
-        stationTitle = program.subtitle;
-
-        if (currentKey !== chapterTwoKey) {
-
-            notify("Настройка частоты…");
-
-        }
-
-        audio =
-            await window.EmpireIntrigueMusic.load(
-                frequency
-            );
-
-    }
-
-    if (
-        !valid() ||
-        FM.storyChapter !== 2 ||
-        document.hidden
-    ) return;
-
-    const broadcast =
-        Number(state.broadcast);
-
-    if (
-        !Number.isFinite(broadcast) ||
-        !audio ||
-        !audio.duration
-    ) return;
-
-    const elapsed =
-        serverNow() - broadcast;
-
-    const position = (
-
-        (elapsed % audio.duration) +
-
-        audio.duration
-
-    ) % audio.duration;
-
-    notify(stationTitle);
-
-    playAt(
-
-        chapterTwoKey,
-
-        audio,
-
-        position
-
+        valid
     );
 
     return;
-
 }
 
             /* СЕКРЕТНАЯ ЧАСТОТА */
@@ -19351,30 +20411,44 @@ if (FM.storyChapter === 2) {
 
     /* ПЕРЕКЛЮЧЕНИЕ ЧАСТОТ */
 
-    FM.tune = function (index) {
+   FM.tune = function (index) {
 
-        const next = Math.max(
-            0,
-            Math.min(4, Math.round(index))
-        );
+    const next = Math.max(
 
-        if (FM.station === next) return;
+        0,
 
-        FM.station = next;
+        Math.min(
+            4,
+            Math.round(index)
+        )
+    );
 
-        if (FM.enabled && currentKey !== "victoria") {
+    if (FM.station === next) return;
 
-            silence();
+    FM.station = next;
 
-            FM.hiss(0.3);
+    const specialBroadcast =
 
-            notify("Настройка частоты…");
+        currentKey === "victoria" ||
 
-            update();
-        }
+        currentKey.startsWith("emperor-") ||
 
-        FM.render();
-    };
+        Boolean(politicalNoise);
+
+    if (
+        FM.enabled &&
+        !specialBroadcast
+    ) {
+
+        silence();
+
+        FM.hiss(0.3);
+
+        update();
+    }
+
+    FM.render();
+};
 
 
     /* ГРОМКОСТЬ */
@@ -50020,6 +51094,292 @@ window.EmpireBroadcastNews = (() => {
 
     };
 
+})();
+/* ==========================================
+   БАРСЕЛОНСКИЕ ВЕДОМОСТИ
+   СПЕЦВЫПУСК ПОСЛЕ ОБРАЩЕНИЯ
+========================================== */
+
+window.EmpireRadioPress = (() => {
+
+    let current = null;
+
+    let demo = false;
+
+    const shown = new Set();
+
+    function close() {
+
+        document.getElementById(
+            "imperial-radio-newspaper"
+        )?.remove();
+    }
+
+    function createPaper(edition) {
+
+        return window.EmpireBroadcastNews
+            ?.build(Number(edition));
+    }
+
+    function open(edition) {
+
+        const paper =
+            createPaper(edition);
+
+        if (!paper) return;
+
+        close();
+
+        const overlay =
+            document.createElement("div");
+
+        overlay.id =
+            "imperial-radio-newspaper";
+
+        overlay.setAttribute(
+            "role",
+            "dialog"
+        );
+
+        overlay.setAttribute(
+            "aria-modal",
+            "true"
+        );
+
+        const wrapper =
+            document.createElement("div");
+
+        wrapper.className =
+            "imperial-radio-publication";
+
+        const closeButton =
+            document.createElement("button");
+
+        closeButton.type = "button";
+
+        closeButton.className =
+            "imperial-radio-close";
+
+        closeButton.textContent = "✕";
+
+        closeButton.setAttribute(
+            "aria-label",
+            "Закрыть газету"
+        );
+
+        closeButton.onclick = close;
+
+        const bottom =
+            document.createElement("button");
+
+        bottom.type = "button";
+
+        bottom.className =
+            "imperial-radio-read";
+
+        bottom.textContent =
+            "ПРИНЯТЬ К СВЕДЕНИЮ";
+
+        bottom.onclick = close;
+
+        wrapper.appendChild(closeButton);
+
+        wrapper.appendChild(paper);
+
+        wrapper.appendChild(bottom);
+
+        overlay.appendChild(wrapper);
+
+        document.body.appendChild(overlay);
+
+        closeButton.focus();
+    }
+
+    function archive() {
+
+        const anchor =
+
+            document.querySelector(
+                "#empire-news-archive"
+            ) ||
+
+            document.querySelector(
+                "#shadow-office .shadow-track"
+            ) ||
+
+            document.querySelector(
+                ".agent-dialog .rating-candidates"
+            );
+
+        if (!anchor) return;
+
+        const old = document.getElementById(
+            "imperial-radio-archive"
+        );
+
+        if (
+            !current ||
+            !current.published ||
+            !current.news_edition
+        ) {
+
+            old?.remove();
+
+            return;
+        }
+
+        const key =
+            current.session +
+            "-" +
+            current.news_edition;
+
+        if (
+
+            old &&
+
+            old.dataset.issue === key &&
+
+            old.parentElement ===
+                anchor.parentElement
+
+        ) return;
+
+        old?.remove();
+
+        const issue =
+            window.EmpireBroadcastNews?.get(
+                current.news_edition
+            );
+
+        if (!issue) return;
+
+        const details =
+            document.createElement("details");
+
+        details.id =
+            "imperial-radio-archive";
+
+        details.dataset.issue = key;
+
+        const summary =
+            document.createElement("summary");
+
+        summary.textContent =
+            "ЭКСТРЕННЫЙ ВЫПУСК · " +
+            issue.title;
+
+        details.appendChild(summary);
+
+        const paper =
+            createPaper(current.news_edition);
+
+        if (paper) {
+
+            details.appendChild(paper);
+        }
+
+        anchor.before(details);
+    }
+
+    function update(data, rehearsal = false) {
+
+        current = data;
+
+        demo = rehearsal;
+
+        archive();
+
+        if (
+
+            !data?.published ||
+
+            !data.news_edition ||
+
+            document.hidden
+
+        ) return;
+
+        const key =
+
+            "EmpireRadioNews-" +
+
+            (demo ? "demo-" : "game-") +
+
+            data.session +
+
+            "-" +
+
+            data.news_edition +
+
+            "-" +
+
+            data.news_time;
+
+        if (shown.has(key)) return;
+
+        if (!demo) {
+
+            try {
+
+                if (
+                    localStorage.getItem(key)
+                    === "read"
+                ) return;
+
+            } catch (error) {}
+        }
+
+        if (!window.EmpireBroadcastNews) {
+
+            return;
+        }
+
+        shown.add(key);
+
+        open(data.news_edition);
+
+        if (!demo) {
+
+            try {
+
+                localStorage.setItem(
+                    key,
+                    "read"
+                );
+
+            } catch (error) {}
+        }
+    }
+
+    setInterval(function () {
+
+        if (!document.hidden) {
+
+            archive();
+        }
+
+    }, 1000);
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Escape") {
+
+                close();
+            }
+        }
+    );
+
+    return {
+
+        update,
+
+        open,
+
+        close
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -50677,13 +52037,19 @@ window.EmpireStoryInbox?.stop();
 }
 {
 &lt;script&gt;
+
 if (window.BarcelonaFM) {
 
     window.BarcelonaFM.changeChapter(
-        $storyChapter
-    );
 
+        $storyChapter,
+
+        $rehearsal,
+
+        $artemSpeechAnswer
+    );
 }
+
 &lt;/script&gt;
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
 &lt;div class=&quot;agent-dialog&quot;&gt;
@@ -58327,7 +59693,7 @@ window.EmpireStory.start(
 &lt;/p&gt;
 
 &lt;p&gt;
-Первую фамилию Вы узнаёте сразу.
+Первое имя Вы узнаёте сразу.
 &lt;/p&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
