@@ -11751,6 +11751,158 @@ dialog.publish-confirm::backdrop {
     .asya-decree-edit.changed .new-word {
         animation: none;
     }
+}
+/* ==========================================
+   УВЕДОМЛЕНИЕ О ПОЛУЧЕНИИ УЛИКИ
+========================================== */
+
+.empire-evidence-notice {
+
+    position: fixed;
+
+    top: calc(
+        105px + env(safe-area-inset-top, 0px)
+    );
+
+    left: 50%;
+
+    z-index: 999990;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    width: calc(100vw - 32px);
+
+    max-width: 380px;
+
+    box-sizing: border-box;
+
+    padding: 15px 19px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(69,45,29,.99),
+            rgba(31,20,16,.99)
+        );
+
+    border: 4px double #b99b62;
+
+    box-shadow:
+
+        0 12px 30px rgba(0,0,0,.5),
+
+        inset 0 0 17px rgba(185,144,72,.12);
+
+    color: #ead9b4;
+
+    font-family: Georgia, serif;
+
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        translateY(-18px);
+
+    transition:
+        transform .4s ease,
+        opacity .4s ease;
+
+    pointer-events: none;
+}
+
+.empire-evidence-notice.visible {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+}
+
+.evidence-notice-icon {
+
+    flex-shrink: 0;
+
+    width: 43px;
+
+    text-align: center;
+
+    font-size: 34px;
+
+    color: #d7b674;
+
+    line-height: 1;
+}
+
+.evidence-notice-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+    text-align: left;
+}
+
+.evidence-notice-heading {
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #d7b674;
+
+    margin-bottom: 5px;
+}
+
+.evidence-notice-number {
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    margin-bottom: 3px;
+
+    color: #f1dfb8;
+}
+
+.evidence-notice-title {
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-style: italic;
+
+    color: #d6c3a0;
+}
+
+@media (max-width: 480px) {
+
+    .empire-evidence-notice {
+
+        top: calc(
+            100px + env(safe-area-inset-top, 0px)
+        );
+
+        padding: 13px;
+
+        gap: 10px;
+    }
+
+    .evidence-notice-icon {
+
+        width: 32px;
+
+        font-size: 27px;
+
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -45016,6 +45168,114 @@ window.EmpireAsyaDecree = function (
 
     };
 
+})();
+/* ==========================================
+   СЮЖЕТНЫЕ УЛИКИ
+   УВЕДОМЛЕНИЕ О ПОЛУЧЕНИИ
+========================================== */
+
+window.EmpireEvidenceNotice = (() => {
+
+    const queue = [];
+
+    let active = false;
+
+    function showNext() {
+
+        if (active || !queue.length) return;
+
+        active = true;
+
+        const item = queue.shift();
+
+        const notice =
+            document.createElement("div");
+
+        notice.className =
+            "empire-evidence-notice";
+
+        notice.setAttribute(
+            "role",
+            "status"
+        );
+
+        notice.innerHTML = `
+
+            <div class="evidence-notice-icon">
+                ✉
+            </div>
+
+            <div class="evidence-notice-content">
+
+                <div class="evidence-notice-heading">
+                    В ЛИЧНЫЙ АРХИВ
+                </div>
+
+                <div class="evidence-notice-number">
+                </div>
+
+                <div class="evidence-notice-title">
+                </div>
+
+            </div>
+
+        `;
+
+        notice.querySelector(
+            ".evidence-notice-number"
+        ).textContent =
+            "Дело № " + item.id;
+
+        notice.querySelector(
+            ".evidence-notice-title"
+        ).textContent = item.title;
+
+        document.body.appendChild(notice);
+
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                notice.classList.add("visible");
+
+            });
+
+        });
+
+        window.EmpireSound?.letter?.();
+
+        setTimeout(() => {
+
+            notice.classList.remove("visible");
+
+            setTimeout(() => {
+
+                notice.remove();
+
+                active = false;
+
+                showNext();
+
+            }, 450);
+
+        }, 6000);
+
+    }
+
+    return function(id, title) {
+
+        queue.push({
+
+            id: Number(id),
+
+            title: String(title)
+
+        });
+
+        showNext();
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -51805,7 +52065,7 @@ window.EmpireAsyaSignature();
 
 &lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
 &lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
-Разослать копии документа всему правительству с вопросом, кто ещё умеет за меня расписываться.
+Поинтересоваться у членов правительства, у кого ещё обнаружились документы с поддельными подписями. Оригинал оставить у себя.
 &lt;/button&gt;
 &lt;/div&gt;
 
@@ -51843,8 +52103,33 @@ $decisionFriendship = r.friendship;
 (display: &quot;Изменение характеристик&quot;)
 
 (if: $rehearsal is true)[
+
 (set: $demoEvent to &quot;choice&quot;)
+
 (display: &quot;Репетиция — Дружба&quot;)
+
+]
+
+(if: (a: 1, 2, 4, 5) contains $asyaForgeryAnswer)[
+
+&lt;script&gt;
+const demo = $rehearsal;
+
+setTimeout(() =&gt; {
+
+    window.EmpireEvidenceNotice?.(
+
+        218,
+
+        demo
+            ? &quot;Подделка подписи · Репетиция&quot;
+            : &quot;Подделка подписи&quot;
+
+    );
+
+}, 1100);
+&lt;/script&gt;
+
 ]
 
 ]
