@@ -18492,7 +18492,223 @@ const archiveFiles = {
 };
 
 
+/* ======================================
+   ОБЪЕДИНЁННЫЙ АРХИВ УЛИК
+====================================== */
+
 async function archive(container, session, player) {
+
+    if (!container) return;
+
+    container.innerHTML = `
+        <div class="empire-original-archive"></div>
+        <div class="empire-story-archive"></div>
+    `;
+
+    const original = container.querySelector(
+        ".empire-original-archive"
+    );
+
+    const story = container.querySelector(
+        ".empire-story-archive"
+    );
+
+    archiveOriginal(original, session, player);
+
+    try {
+
+        const db = await Empire.connect();
+
+        const { data, error } = await db.rpc(
+            "empire_story_archive",
+            {
+                p_session: session,
+                p_character: player
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data?.success) {
+
+            throw new Error(
+                data?.message ||
+                "Архив недоступен."
+            );
+        }
+
+        if (!story.isConnected) return;
+
+        /* СЮЖЕТНЫЕ ДОКУМЕНТЫ */
+
+        for (const doc of data.documents || []) {
+
+            const id = Number(doc.id);
+
+            archiveFiles[id] = [
+                doc.title,
+                doc.description
+            ];
+
+            const card = document.createElement("div");
+
+            card.style.cssText = `
+                margin:16px 0;
+                padding:20px 14px;
+                background:linear-gradient(
+                    135deg,#f5e5c4,#dac093
+                );
+                border:4px double #947047;
+                color:#382619;
+                text-align:center;
+                box-shadow:0 6px 16px #0005;
+            `;
+
+            card.innerHTML = `
+
+                <div style="
+                    color:#8c3328;
+                    font-size:12px;
+                    letter-spacing:2px;
+                    margin-bottom:12px;
+                ">
+                    ДЕЛО № ${id}
+                </div>
+
+                <div class="story-file-title"
+                style="
+                    font-size:18px;
+                    font-weight:bold;
+                    margin-bottom:10px;
+                "></div>
+
+                <div style="
+                    font-size:13px;
+                    font-style:italic;
+                    color:#74372d;
+                    margin-bottom:14px;
+                ">
+                    ${doc.status === "published"
+                        ? "Обнародовано"
+                        : "Совершенно секретно"}
+                </div>
+
+                <button type="button"
+                    class="dispatch-action">
+                    Изучить документ
+                </button>
+
+            `;
+
+            card.querySelector(
+                ".story-file-title"
+            ).textContent = doc.title;
+
+            card.querySelector(
+                "button"
+            ).onclick = () => {
+
+                openArchiveDocument(
+                    container,
+                    session,
+                    player,
+                    {
+                        id,
+                        status: doc.status,
+                        solved: true
+                    }
+                );
+            };
+
+            story.appendChild(card);
+        }
+
+
+        /* СЛУЖЕБНЫЕ ДОНЕСЕНИЯ */
+
+        for (const report of data.reports || []) {
+
+            const card = document.createElement("div");
+
+            card.style.cssText = `
+                margin:16px 0;
+                padding:20px 16px;
+                background:#eee0bd;
+                color:#382619;
+                border:4px double #8e7048;
+                line-height:1.55;
+                text-align:center;
+            `;
+
+            card.innerHTML = `
+
+                <div style="
+                    color:#792d25;
+                    letter-spacing:2px;
+                    font-size:12px;
+                    margin-bottom:14px;
+                ">
+                    СЛУЖЕБНОЕ ДОНЕСЕНИЕ
+                </div>
+
+                <div class="report-title"
+                style="
+                    font-weight:bold;
+                    margin-bottom:12px;
+                "></div>
+
+                <div class="report-body"
+                style="
+                    font-size:15px;
+                    text-align:left;
+                    white-space:pre-wrap;
+                "></div>
+
+                <div class="report-sender"
+                style="
+                    margin-top:16px;
+                    text-align:right;
+                    font-style:italic;
+                "></div>
+            `;
+
+            card.querySelector(
+                ".report-title"
+            ).textContent = report.title;
+
+            card.querySelector(
+                ".report-body"
+            ).textContent = report.description;
+
+            card.querySelector(
+                ".report-sender"
+            ).textContent = report.sender;
+
+            story.appendChild(card);
+        }
+
+        if (story.children.length) {
+
+            const empty = original.querySelector(
+                ".agent-note"
+            );
+
+            if (empty) empty.remove();
+        }
+
+    } catch (error) {
+
+        console.warn("Сюжетный архив:", error);
+
+        story.textContent =
+            "Не удалось получить сюжетные материалы.";
+    }
+}
+
+
+/* СТАРЫЕ УЛИКИ СО СТОЛА */
+
+async function archiveOriginal(container, session, player) {
 
     if (!container) return;
 
@@ -29644,10 +29860,15 @@ async function playFire() {
             event => {
 
                 if (
-                    event.detail.type !== "evidence" ||
-                    event.detail.id !== id ||
-                    id < 1 ||
-                    id > 8
+                  event.detail.type !== "evidence" ||
+
+event.detail.id !== id ||
+
+id < 1 ||
+
+(id > 8 && id < 101) ||
+
+state.mine?.status === "published"
                 ) return;
 
                 if (
@@ -29827,7 +30048,9 @@ window.EmpireHouse?.attach(
                                 const { data, error } =
                                     await db.rpc(
 
-                                        "empire_desk_burn",
+                                        id >= 101
+    ? "empire_story_burn"
+    : "empire_desk_burn",
 
                                         {
 
@@ -29865,11 +30088,13 @@ try {
         "#empire-fire-effect tw-link"
     );
 
-    if (effect) {
+   if (effect) {
 
-        effect.click();
+    window.EmpireBurnedItem = Number(id);
 
-    } else {
+    effect.click();
+} 
+else {
 
         console.warn(
             "Не найден обработчик последствий сожжения."
@@ -31527,13 +31752,12 @@ if (
                     /* ПУБЛИКАЦИЯ */
 
                     const result = await rpc(
-
-                        db,
-
-                        "parliament_publish",
-
-                        args
-                    );
+    db,
+    id >= 101
+        ? "story_publish"
+        : "parliament_publish",
+    args
+);
 
 
                     if (result.queued) {
@@ -35511,9 +35735,21 @@ window.EmpireBackup.save(
 
 (link-repeat: &quot;Учесть уничтожение документа&quot;)[
 
-(if: $fireEffectApplied is not true)[
+&lt;script&gt;
+$burnedItem = window.EmpireBurnedItem;
+&lt;/script&gt;
 
-(set: $fireEffectApplied to true)
+(if: $burnedDocuments is 0)[
+(set: $burnedDocuments to (a:))
+
+(if: $fireEffectApplied is true and $burnedItem &lt; 101)[
+(set: $burnedDocuments to (a: $burnedItem))
+]
+]
+
+(unless: $burnedDocuments contains $burnedItem)[
+
+(set: $burnedDocuments to it + (a: $burnedItem))
 
 (set: $statChange to (a:0,0,-1,1,0,0))
 
