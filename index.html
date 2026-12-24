@@ -42978,6 +42978,172 @@ for (let mask = 0; mask < 32; mask++) {
         relations
     };
 }
+/* ==========================================
+   РОМАН ВЕРНОПОДДАННЫЙ
+========================================== */
+
+const romanOptions = {
+
+    roman_order: [
+
+        ["strict",
+        {power:1,authority:1},
+        {Артемий:1}],
+
+        ["careful",
+        {awareness:1,cunning:1},
+        {Виктория:1}],
+
+        ["careful",
+        {authority:1,power:-1},
+        {Артемий:-1}],
+
+        ["strict",
+        {resources:1,influence:1},
+        {Артемий:1}],
+
+        ["careful",
+        {influence:1,resources:-1},
+        {Виктория:1}],
+
+        ["strict",
+        {cunning:1,awareness:1},
+        {Артемий:1}]
+    ],
+
+    roman_agents: [
+
+        ["street_archive",
+        {awareness:1,resources:-1},
+        {}],
+
+        ["street_press",
+        {power:1,influence:1},
+        {}],
+
+        ["archive_press",
+        {cunning:1,awareness:1},
+        {Алла:1}]
+    ],
+
+    roman_inquiry: [
+
+        ["investigate",
+        {authority:1,awareness:1},
+        {Мария:-1}],
+
+        ["conceal",
+        {cunning:1,influence:1},
+        {Валерий:1}],
+
+        ["investigate",
+        {power:1,resources:-1},
+        {Артём:-1}],
+
+        ["conceal",
+        {resources:1,authority:-1},
+        {Артём:1}],
+
+        ["investigate",
+        {awareness:1,cunning:1},
+        {Алла:-1}],
+
+        ["conceal",
+        {influence:1,awareness:-1},
+        {Ася:1}]
+    ],
+
+    roman_warning: [
+
+        ["warned",
+        {cunning:1,power:-1},
+        {Виктория:1}],
+
+        ["silent",
+        {authority:1,power:1},
+        {Артемий:1,Виктория:-1}],
+
+        ["warned",
+        {resources:-1,influence:1},
+        {Виктория:1}],
+
+        ["silent",
+        {awareness:1,cunning:1},
+        {Виктория:-1}],
+
+        ["silent",
+        {power:1,influence:-1},
+        {Артемий:1}],
+
+        ["warned",
+        {influence:1,authority:-1},
+        {Виктория:2}]
+    ],
+
+    roman_arrest: [
+
+        ["arrest",
+        {authority:1,power:1},
+        {Виктория:-2,Артемий:1}],
+
+        ["release",
+        {cunning:1,awareness:1},
+        {Виктория:1,Артемий:-1}],
+
+        ["protective",
+        {resources:-1,influence:1},
+        {Виктория:1}],
+
+        ["arrest",
+        {power:1,influence:-1},
+        {Виктория:-1,Артемий:1}],
+
+        ["release",
+        {awareness:1,authority:-1},
+        {Виктория:2,Артемий:-1}],
+
+        ["protective",
+        {cunning:1,authority:1},
+        {Виктория:1}]
+    ],
+
+    roman_decree: [
+
+        ["protect_victoria",
+        {authority:1,influence:1},
+        {Виктория:2,Артемий:-1}],
+
+        ["reserve",
+        {awareness:1,resources:1},
+        {}],
+
+        ["protect_emperor",
+        {power:1,cunning:1},
+        {Артемий:2,Виктория:-1}]
+    ]
+};
+
+Object.entries(romanOptions).forEach(
+    ([key,options]) => {
+
+        const table = {};
+
+        options.forEach(
+            ([outcome,stats,relations],i) => {
+
+                table[i+1] = {
+                    outcome,
+                    stats,
+                    relations
+                };
+            }
+        );
+
+        rehearsalChoices[
+            "2|Роман|" + key
+        ] = table;
+    }
+);
     function start(prefix, player, chapter, key, rehearsal) {
 
         setTimeout(() => {
@@ -52804,6 +52970,26 @@ window.EmpireAlla = (() => {
 
 (set: $allaReportAnswer to 0)
 (set: $allaReportOutcome to &quot;&quot;)
+(set: $romanDecisionKey to &quot;&quot;)
+(set: $romanNextPassage to &quot;&quot;)
+
+(set: $romanOrderAnswer to 0)
+(set: $romanOrderOutcome to &quot;&quot;)
+
+(set: $romanAgentsAnswer to 0)
+(set: $romanAgentsOutcome to &quot;&quot;)
+
+(set: $romanInquiryAnswer to 0)
+(set: $romanInquiryOutcome to &quot;&quot;)
+
+(set: $romanWarningAnswer to 0)
+(set: $romanWarningOutcome to &quot;&quot;)
+
+(set: $romanArrestAnswer to 0)
+(set: $romanArrestOutcome to &quot;&quot;)
+
+(set: $romanDecreeAnswer to 0)
+(set: $romanDecreeOutcome to &quot;&quot;)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -56113,7 +56299,163 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="49" name="Артемий — Глава 2" tags="" position="800,1125" size="100,100"></tw-passagedata><tw-passagedata pid="50" name="Роман — Глава 2" tags="" position="1175,1125" size="100,100"></tw-passagedata><tw-passagedata pid="51" name="Валерий — Связь" tags="" position="1050,1250" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="49" name="Артемий — Глава 2" tags="" position="800,1125" size="100,100"></tw-passagedata><tw-passagedata pid="50" name="Роман — Глава 2" tags="" position="1175,1125" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 2)
+
+(set: $romanDecisionKey to &quot;roman_order&quot;)
+(set: $romanNextPassage to &quot;Роман — Расстановка сил&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+21:35 · ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Конфликт интересов
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+За двадцать пять минут до окончания рабочего дня
+в Ваш кабинет входит личный секретарь Императора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Рабочий день продлевается.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 070&lt;/span&gt;
+&lt;span&gt;21:35&lt;/span&gt;
+&lt;span&gt;СЕКРЕТНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ВЕРХОВНОМУ КАНЦЛЕРУ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Получены сведения о подготовке
+несанкционированного собрания.
+
+&lt;br&gt;&lt;br&gt;
+
+Поручаю установить организаторов,
+предотвратить распространение
+антигосударственных материалов
+и обеспечить задержание руководителя оппозиции
+в случае попытки отстранения Императора от власти.
+
+&lt;br&gt;&lt;br&gt;
+
+Рома, я серьёзно.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+К ИСПОЛНЕНИЮ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы открываете личное дело руководителя оппозиции.
+&lt;/p&gt;
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ВИКТОРИЯ СВВ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Степень угрозы — высокая.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Семейное положение — замужем.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Супруг — Вы.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Адрес проживания — Ваш.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Рекомендуемый способ установления местонахождения —
+уточнить у супруга.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы закрываете личное дело.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что прикажете, господин канцлер?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Привести сотрудников Канцелярии в полную готовность. Приказ должен быть исполнен.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Сначала установить, что именно собирается делать Виктория.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Запросить письменное обоснование для задержания гражданки Империи.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Потребовать дополнительного финансирования операции и привлечения дворцовой охраны.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Убедить дежурного офицера, что семейные вопросы Вы решите самостоятельно.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Распорядиться о негласном наблюдении. В официальных документах указать, что Вы ничего не знаете.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Роман — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="51" name="Валерий — Связь" tags="" position="1050,1250" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -61501,6 +61843,20 @@ window.EmpireArtemStudio.start();
 (if: $rehearsal is true)[
 
 (set: _completedGoals to $personalGoals)
+
+(if: $player is &quot;Роман&quot;)[
+
+(if: $romanDecreeOutcome is &quot;protect_victoria&quot; or $romanDecreeOutcome is &quot;protect_emperor&quot;)[
+
+(unless: _completedGoals contains 1)[
+
+(set: _completedGoals to it + (a: 1))
+
+]
+
+]
+
+]
 (if: $player is &quot;Алла&quot;)[
 
 (if: $allaIdentifyOutcome is &quot;verified&quot; and $allaReportOutcome is &quot;full&quot;)[
@@ -63306,6 +63662,1085 @@ window.EmpireAlla.denunciations();
 &lt;/p&gt;
 
 ]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="85" name="Роман — Обработка решения" tags="" position="1175,1250" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($romanDecisionKey) {
+
+    case &quot;roman_order&quot;:
+
+        $romanOrderAnswer = r.answer;
+        $romanOrderOutcome = r.outcome;
+
+        break;
+
+    case &quot;roman_agents&quot;:
+
+        $romanAgentsAnswer = r.answer;
+        $romanAgentsOutcome = r.outcome;
+
+        break;
+
+    case &quot;roman_inquiry&quot;:
+
+        $romanInquiryAnswer = r.answer;
+        $romanInquiryOutcome = r.outcome;
+
+        break;
+
+    case &quot;roman_warning&quot;:
+
+        $romanWarningAnswer = r.answer;
+        $romanWarningOutcome = r.outcome;
+
+        break;
+
+    case &quot;roman_arrest&quot;:
+
+        $romanArrestAnswer = r.answer;
+        $romanArrestOutcome = r.outcome;
+
+        break;
+
+    case &quot;roman_decree&quot;:
+
+        $romanDecreeAnswer = r.answer;
+        $romanDecreeOutcome = r.outcome;
+
+        break;
+}
+
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $romanDecisionKey is &quot;roman_decree&quot; and $romanDecreeOutcome is not &quot;reserve&quot;)[
+
+(set: $abilityUsed to true)
+
+]
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+(if: $romanDecisionKey is &quot;roman_arrest&quot;)[
+
+&lt;script&gt;
+
+const delta =
+
+    $romanArrestOutcome === &quot;arrest&quot;
+
+        ? 10
+
+        : $romanArrestOutcome === &quot;release&quot;
+
+            ? -10
+
+            : 0;
+
+const before = Number($imperialRating);
+
+const after = Math.max(
+    0,
+    Math.min(100,before + delta)
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after-before;
+
+if (after !== before) {
+
+    const time =
+        new Date().toLocaleTimeString(
+            &quot;ru-RU&quot;,
+            {timeZone:&quot;Europe/Madrid&quot;}
+        );
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+            &quot; · Глава II · А &quot; +
+            after +
+            &quot;% · В &quot; +
+            (100-after) +
+            &quot;%&quot;,
+
+            after-before
+
+        ]
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        2
+    );
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+]
+
+(go-to: $romanNextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    $storyChapter,
+
+    $romanDecisionKey,
+
+    $rehearsal
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="86" name="Роман — Особое внимание" tags="" position="1175,1500" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $romanDecisionKey to &quot;roman_inquiry&quot;)
+(set: $romanNextPassage to &quot;Роман — Семейные обстоятельства&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:30 · ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Особое внимание
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Поступают первые донесения.
+&lt;/p&gt;
+
+(if: $romanAgentsAnswer is 1 or $romanAgentsAnswer is 2)[
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ОБЪЕКТ № 1 · БИСБЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+У входа в помещение замечен мужчина,
+предположительно осуществляющий наблюдение.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+При попытке установить личность
+предъявил удостоверение
+Тайной канцелярии.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-note&quot;&gt;
+Оказался сотрудником соседнего отдела.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $romanAgentsAnswer is 1 or $romanAgentsAnswer is 3)[
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ОБЪЕКТ № 2 · АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Вчера в 23:41 зафиксировано
+копирование материалов камеры № 17.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Учётная запись — Валерий.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Предполагаемый пользователь — Мария.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-note&quot;&gt;
+Супруги пользуются общим паролем.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $romanAgentsAnswer is 2 or $romanAgentsAnswer is 3)[
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ОБЪЕКТ № 3 · ПРОПАГАНДА
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+В бухгалтерии обнаружены две ведомости оплаты демонстрантов.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Одна — за поддержку Императора.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Вторая — за его отставку.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-note&quot;&gt;
+Получатели совпадают.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $romanAgentsAnswer is 3)[
+
+&lt;p&gt;
+С Бисбе сведений пока нет.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы доверяете Алле.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+Секретарь напоминает, что времени
+на полноценное расследование осталось мало.
+&lt;/p&gt;
+
+&lt;p&gt;
+Зарегистрировать можно одно первоочередное поручение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Дополнительные донесения других членов правительства доступны в разделе «Почта».
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Чему уделить особое внимание?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Истребовать у Марии все имеющиеся копии архивных материалов.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Распорядиться считать возможные неполадки камер техническим обслуживанием. Валерий разберётся.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Начать внеплановую проверку расходов Министерства пропаганды.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Освободить Министерство пропаганды от проверок до окончания новогоднего обращения.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Установить дополнительное наблюдение за Аллой. Доверяй, но проверяй.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Исключить из проверки Департамент Аси. Портить отношения с супругой Императора сегодня излишне.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Роман — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="87" name="Роман — Семейные обстоятельства" tags="" position="1175,1625" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $romanDecisionKey to &quot;roman_warning&quot;)
+(set: $romanNextPassage to &quot;Роман — Задержание&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:05 · ЛИЧНАЯ КОРРЕСПОНДЕНЦИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейные обстоятельства
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $romanInquiryAnswer is 1)[
+&lt;p&gt;Подготовлен запрос на имя Марии.&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;Секретарь уточняет, достаточно ли одного экземпляра или сразу отправить второй её мужу.&lt;/p&gt;
+]
+(else-if: $romanInquiryAnswer is 2)[
+&lt;p&gt;Возможное вмешательство в работу камер отнесено к плановым мероприятиям.&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;Осталось уведомить об этом технический отдел.&lt;/p&gt;
+]
+(else-if: $romanInquiryAnswer is 3)[
+&lt;p&gt;Распоряжение о проверке Министерства пропаганды зарегистрировано.&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;Артём будет рад узнать, что его работой заинтересовались.&lt;/p&gt;
+]
+(else-if: $romanInquiryAnswer is 4)[
+&lt;p&gt;Министерство пропаганды освобождено от проверки.&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;Ничто не должно помешать новогоднему обращению.&lt;/p&gt;
+]
+(else-if: $romanInquiryAnswer is 5)[
+&lt;p&gt;За Вашим осведомителем установлено наблюдение.&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;Для этого пришлось привлечь сотрудника, ведущего наблюдение за наблюдателями.&lt;/p&gt;
+]
+(else:)[
+&lt;p&gt;Департамент Аси исключён из списка проверяемых учреждений.&lt;/p&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;Иногда предусмотрительность важнее профессионализма.&lt;/p&gt;
+]
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 112&lt;/span&gt;
+&lt;span&gt;23:05&lt;/span&gt;
+&lt;span&gt;ДОМОЙ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Ром, ты сегодня во сколько?
+
+&lt;br&gt;&lt;br&gt;
+
+Я немного задержусь, у нас тут
+небольшая встреча.
+
+&lt;br&gt;&lt;br&gt;
+
+Кстати, ты хлеб купил?
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+На Вашем столе лежат два документа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Распоряжение о возможном задержании супруги
+и список покупок.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оба подписаны людьми, которым Вы обещали не отказывать.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что ответить Виктории?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+«Хлеб куплю. Только с Бисбе сегодня лучше выходить через другой вход».
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Не отвечать. Служебная информация не подлежит разглашению.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Отправить доверенного курьера с предупреждением об усиленных патрулях.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+«А что за встреча? Кто ещё будет?»
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Передать начальнику охраны подтверждение, что встреча состоится.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;influence friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+«Вик, если ты сегодня планируешь государственный переворот, скажи хотя бы, на сколько человек покупать хлеб».
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Роман — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="88" name="Роман — Задержание" tags="" position="1175,1750" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $romanDecisionKey to &quot;roman_arrest&quot;)
+(set: $romanNextPassage to &quot;Роман — Именем Императора&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:35 · ОПЕРАЦИЯ «ТИШИНА»
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Особо опасная гражданка
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $romanWarningAnswer is 6)[
+
+&lt;p&gt;
+Ответ приходит через минуту.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«На восемь. Александр тоже будет».
+&lt;/p&gt;
+
+]
+(else-if: $romanWarningOutcome is &quot;warned&quot;)[
+
+&lt;p&gt;
+Виктория отвечает коротко.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Поняла. Спасибо. Люблю».
+&lt;/p&gt;
+
+]
+(else:)[
+
+&lt;p&gt;
+Новых сообщений от Виктории нет.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ДВОРЦОВАЯ ГВАРДИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 127&lt;/span&gt;
+&lt;span&gt;23:35&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Подтверждено обсуждение требования
+об отстранении Его Величества.
+
+&lt;br&gt;&lt;br&gt;
+
+Руководитель оппозиции находится
+внутри помещения.
+
+&lt;br&gt;&lt;br&gt;
+
+Оба выхода под наблюдением.
+
+&lt;br&gt;&lt;br&gt;
+
+Ожидаем Вашего распоряжения
+на момент окончания собрания.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Начальник караула
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Дежурный офицер смотрит на Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Господин канцлер, в случае сопротивления
+разрешено применение силы?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы вспоминаете последнюю семейную ссору.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я бы на вашем месте не рисковал.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Какой приказ передать караулу?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Задержать Викторию после собрания и доставить во дворец согласно приказу Императора.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Передать караулу устаревшие приметы подозреваемой.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Направить собственный экипаж и взять Викторию под охрану Тайной канцелярии.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Передать полномочия по задержанию командующему дворцовой гвардией.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Отменить задержание. Обсуждение отстранения ещё не является попыткой его осуществить.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Распорядиться о домашнем аресте. Местом исполнения назначить собственную квартиру.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Роман — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="89" name="Роман — Именем Императора" tags="" position="1175,1875" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $romanDecisionKey to &quot;roman_decree&quot;)
+(set: $romanNextPassage to &quot;Роман — Государственная тайна&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:45 · КАБИНЕТ ВЕРХОВНОГО КАНЦЛЕРА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Именем Императора
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $romanArrestOutcome is &quot;arrest&quot;)[
+
+&lt;p&gt;
+Приказ о задержании передан дворцовой гвардии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы несколько секунд смотрите на собственную подпись.
+&lt;/p&gt;
+
+]
+(else-if: $romanArrestOutcome is &quot;release&quot;)[
+
+&lt;p&gt;
+Распоряжение о задержании фактически отменено.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Артемию предстоит объяснить,
+почему его лучший друг не смог найти собственную жену.
+&lt;/p&gt;
+
+]
+(else:)[
+
+&lt;p&gt;
+Сотрудники Канцелярии получили распоряжение обеспечить Виктории личную охрану.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вопрос о том, от кого именно её охранять, остался открытым.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В нижнем ящике письменного стола лежит императорская печать.
+&lt;/p&gt;
+
+&lt;p&gt;
+Когда Артемий передал её Вам,
+он сказал всего одну вещь.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Ром, я тебе доверяю».
+&lt;/p&gt;
+
+&lt;p&gt;
+Сегодня Вы уже слышали нечто подобное.
+&lt;/p&gt;
+
+&lt;p&gt;
+От другого человека.
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Именем Императора
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы можете издать один государственный указ
+без предварительного согласования с Артемием.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Использование печати необратимо
+в рамках текущей партии.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document&quot; id=&quot;roman-decree&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ИМПЕРАТОРСКИЙ УКАЗ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-subtitle&quot;&gt;
+О ГАРАНТИЯХ ПОЛИТИЧЕСКОЙ БЕЗОПАСНОСТИ
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+В целях предотвращения преследования
+участников политического противостояния
+постановляю:
+&lt;/div&gt;
+
+&lt;label class=&quot;alla-target&quot;&gt;
+
+&lt;input type=&quot;radio&quot;
+name=&quot;roman-protection&quot;
+value=&quot;1&quot;&gt;
+
+&lt;span&gt;
+
+&lt;span class=&quot;alla-target-name&quot;&gt;
+Гарантии Виктории
+&lt;/span&gt;
+
+&lt;span class=&quot;alla-target-reason&quot;&gt;
+Поддержать сохранение действующей власти.
+Исключить уголовное преследование Виктории
+за участие в политической деятельности.
+&lt;/span&gt;
+
+&lt;/span&gt;
+
+&lt;/label&gt;
+
+&lt;label class=&quot;alla-target&quot;&gt;
+
+&lt;input type=&quot;radio&quot;
+name=&quot;roman-protection&quot;
+value=&quot;3&quot;&gt;
+
+&lt;span&gt;
+
+&lt;span class=&quot;alla-target-name&quot;&gt;
+Гарантии Артемию
+&lt;/span&gt;
+
+&lt;span class=&quot;alla-target-reason&quot;&gt;
+Обеспечить мирную передачу власти
+в случае победы Виктории.
+Исключить преследование бывшего Императора.
+&lt;/span&gt;
+
+&lt;/span&gt;
+
+&lt;/label&gt;
+
+&lt;div class=&quot;alla-document-note&quot;
+id=&quot;roman-decree-preview&quot;&gt;
+Выберите содержание указа.
+&lt;/div&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;roman-seal&quot;
+aria-label=&quot;Скрепить указ императорской печатью&quot;
+disabled&gt;
+♛
+&lt;/button&gt;
+
+&lt;div class=&quot;alla-document-subtitle&quot;&gt;
+НАЖМИТЕ НА ПЕЧАТЬ ДЛЯ УТВЕРЖДЕНИЯ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-role-hidden&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Гарантии Виктории
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Гарантии Артемию
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireRoman.decree();
+&lt;/script&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Убрать печать обратно в ящик. Возможно, она понадобится мне позднее.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Роман — Обработка решения&quot;)
+
+&lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="90" name="Роман — Государственная тайна" tags="" position="1175,2000" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:55 · ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Государственная тайна
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $romanDecreeOutcome is &quot;protect_victoria&quot;)[
+
+&lt;p&gt;
+Вы ставите печать.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь даже Императору придётся учитывать
+подписанный от его имени указ.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Виктории предоставлены гарантии
+личной неприкосновенности.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Осталось сохранить власть за Артемием.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+(else-if: $romanDecreeOutcome is &quot;protect_emperor&quot;)[
+
+&lt;p&gt;
+Вы ставите печать.
+&lt;/p&gt;
+
+&lt;p&gt;
+Впервые в истории Империи утверждено положение
+о безопасности бывшего Императора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Действующего Императора об этом пока не уведомляли.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Артемию предоставлены гарантии
+личной неприкосновенности.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Осталось обеспечить победу Виктории.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+(else:)[
+
+&lt;p&gt;
+Вы запираете ящик стола.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня Вы ещё никого окончательно не предали.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Возможно, завтра придётся.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;alla-document&quot;&gt;
+
+&lt;div class=&quot;alla-document-title&quot;&gt;
+ОПЕРАТИВНАЯ СВОДКА
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Операция «Тишина»
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+
+Наблюдение на Бисбе:
+&lt;br&gt;
+
+(if: $romanAgentsAnswer is 3)[
+Внештатный осведомитель.
+](else:)[
+Агент Канцелярии и внештатный осведомитель.
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+
+Государственный архив:
+&lt;br&gt;
+
+(if: $romanAgentsAnswer is 2)[
+Наблюдение не установлено.
+](else:)[
+Материалы ожидаются.
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+
+Министерство пропаганды:
+&lt;br&gt;
+
+(if: $romanAgentsAnswer is 1)[
+Наблюдение не установлено.
+](else:)[
+Материалы ожидаются.
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+
+Руководитель оппозиции:
+&lt;br&gt;
+
+(if: $romanArrestOutcome is &quot;arrest&quot;)[
+Отдан приказ о задержании.
+]
+(else-if: $romanArrestOutcome is &quot;release&quot;)[
+Задержание не предусмотрено.
+]
+(else:)[
+Передана под личную ответственность Верховного канцлера.
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+Рапорт агента Благонадёжной:
+&lt;br&gt;
+Подлежит включению в утреннюю сводку.
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-red-stamp&quot;&gt;
+СОВЕРШЕННО СЕКРЕТНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы выключаете настольную лампу.
+&lt;/p&gt;
+
+&lt;p&gt;
+На столе остаётся ещё один
+неисполненный документ.
+&lt;/p&gt;
+
+&lt;div class=&quot;asya-private-letter&quot;&gt;
+
+&lt;div class=&quot;asya-letter-label&quot;&gt;
+СПИСОК ПОКУПОК
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-text&quot;&gt;
+
+Хлеб.
+&lt;br&gt;
+Картошка.
+&lt;br&gt;
+Огурцы.
+&lt;br&gt;
+Свёкла.
+&lt;br&gt;&lt;br&gt;
+
+И пожалуйста, не бери больше лук.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Хлеб.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы забыли купить хлеб.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Результаты операции будут представлены
+Вам в следующей главе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Исполнение семейных обязанностей
+признано неудовлетворительным.
+&lt;/p&gt;
 
 &lt;/div&gt;
 
