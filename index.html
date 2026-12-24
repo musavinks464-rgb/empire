@@ -12493,6 +12493,659 @@ dialog.publish-confirm::backdrop {
         font-size: 14px;
     }
 
+}
+/* ==========================================
+   АРТЁМ — СТУДИЯ РАДИОВЕЩАНИЯ
+========================================== */
+
+.artem-studio {
+
+    width: 100%;
+
+    max-width: 470px;
+
+    box-sizing: border-box;
+
+    margin: 20px auto;
+}
+
+.artem-recorder {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 2;
+
+    overflow: hidden;
+
+    border: 1px solid #977144;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 10px 24px #0007;
+
+    background: #21150e;
+}
+
+.artem-recorder > img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* КАТУШКИ */
+
+.artem-reel {
+
+    position: absolute;
+
+    width: 26.4%;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    top: 31.1%;
+
+    translate: -50% -50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            transparent 0%,
+            transparent 9%,
+            #4b3420 10%,
+            #a27b48 12%,
+            #d3a66a 14%,
+            transparent 15%
+        ),
+
+        repeating-conic-gradient(
+            from 0deg,
+            #b58a54 0deg,
+            #e3c28d 13deg,
+            #98703e 29deg,
+            transparent 30deg,
+            transparent 120deg
+        ),
+
+        radial-gradient(
+            circle,
+            #1a100c 0%,
+            #382319 55%,
+            #22150f 64%,
+            #b8905a 65%,
+            #d4ae73 69%,
+            #72502d 71%
+        );
+
+    border: 2px solid #a87c48;
+
+    box-sizing: border-box;
+
+    box-shadow:
+
+        0 4px 8px #0009,
+
+        inset 0 0 8px #0008;
+}
+
+.artem-reel::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 36%;
+
+    border-radius: 50%;
+
+    border: 2px solid #b98e54;
+
+    background: radial-gradient(
+        circle,
+        #29190e,
+        #724c2a 32%,
+        #e2bc82 38%,
+        #604522 68%
+    );
+}
+
+.artem-reel.left {
+
+    left: 31.7%;
+}
+
+.artem-reel.right {
+
+    left: 68.3%;
+}
+
+.artem-recorder.running
+.artem-reel.left {
+
+    animation: artemReelSpin 1.25s linear infinite;
+}
+
+.artem-recorder.running
+.artem-reel.right {
+
+    animation: artemReelSpin .89s linear infinite;
+}
+
+@keyframes artemReelSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* СТАТУС */
+
+.artem-studio-status {
+
+    margin: 12px auto 20px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    color: #d3b480;
+
+    text-align: center;
+}
+
+
+/* МОНТАЖНЫЙ ЛИСТ */
+
+.artem-edit-paper {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 23px 18px;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 26px,
+            rgba(114,83,35,.07) 27px
+        ),
+
+        radial-gradient(
+            ellipse,
+            #f8ebca,
+            #e5cda0
+        );
+
+    color: #3e2d20;
+
+    border: 1px solid #a48657;
+
+    box-shadow:
+
+        0 8px 20px #0005,
+
+        inset 0 0 22px #85532424;
+
+    font-family: "Courier New", monospace;
+
+    text-align: left;
+}
+
+.artem-edit-title {
+
+    text-align: center;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 3px double #ae8b55;
+}
+
+.artem-edit-number {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 11px;
+
+    color: #795a36;
+
+    margin: 12px 0 18px;
+}
+
+.artem-fragment {
+
+    position: relative;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin: 11px 0;
+
+    transition:
+        color .25s,
+        opacity .25s;
+}
+
+.artem-fragment.removed {
+
+    color: #8c765e;
+
+    text-decoration: line-through;
+
+    text-decoration-color: #9d241d;
+
+    text-decoration-thickness: 1.8px;
+
+    opacity: .7;
+}
+
+.artem-fragment.kept {
+
+    color: #302316;
+
+    font-weight: bold;
+}
+
+
+/* РЕДАКЦИИ */
+
+.artem-editions {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 7px;
+
+    margin: 17px 0;
+}
+
+.artem-edition {
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    padding: 13px 3px;
+
+    cursor: pointer;
+
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+
+    color: #e7d0a6;
+
+    border: 3px double #98774c;
+
+    background: linear-gradient(
+        #563d2b,
+        #2a1c15
+    );
+}
+
+.artem-edition.selected {
+
+    color: #fff0c8;
+
+    border-color: #dfc28c;
+
+    background: linear-gradient(
+        #a17b44,
+        #674722
+    );
+}
+
+.artem-mode-switch {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 12px 6px;
+
+    margin: 12px auto;
+
+    background: transparent;
+
+    border: 1px solid #95774b;
+
+    color: #dac298;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.artem-edit-paper.clean
+.artem-fragment.removed {
+
+    display: none;
+}
+
+.artem-edit-paper.clean
+.artem-fragment.kept {
+
+    font-weight: normal;
+}
+
+.artem-submit {
+
+    width: 100%;
+
+    padding: 15px 8px;
+
+    margin-top: 15px;
+
+    background: linear-gradient(
+        #956c34,
+        #513513
+    );
+
+    color: #f2dfb6;
+
+    border: 4px double #c5a36d;
+
+    text-transform: uppercase;
+
+    font-size: 14px;
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+}
+
+.artem-submit:disabled {
+
+    opacity: .45;
+
+    cursor: default;
+}
+
+.artem-studio-confirm {
+
+    padding: 18px 14px;
+
+    margin-top: 18px;
+
+    border: 3px double #b99b63;
+
+    background: #291d17;
+
+    text-align: center;
+
+    color: #e7d3ad;
+
+    font-size: 15px;
+}
+
+.artem-studio-confirm[hidden],
+.artem-system-answers {
+
+    display: none !important;
+}
+
+.artem-studio-confirm-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+.artem-studio-confirm-actions button {
+
+    flex: 1;
+
+    padding: 12px 5px;
+
+    border: 3px double #b19260;
+
+    background: linear-gradient(
+        #694933,
+        #38251a
+    );
+
+    color: #efdcb4;
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+}
+
+.artem-studio-confirm-actions
+.artem-confirm-yes {
+
+    background: linear-gradient(
+        #8b4035,
+        #4d211b
+    );
+}
+
+@media (max-width: 480px) {
+
+    .artem-edit-paper {
+
+        padding: 18px 13px;
+    }
+
+    .artem-fragment {
+
+        font-size: 13px;
+    }
+
+    .artem-edit-title {
+
+        font-size: 15px;
+    }
+
+    .artem-edition {
+
+        font-size: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .artem-recorder.running
+    .artem-reel {
+
+        animation: none !important;
+    }
+}
+/* ==========================================
+   ГАЗЕТА ПОСЛЕ ОБРАЩЕНИЯ ИМПЕРАТОРА
+========================================== */
+
+.imperial-broadcast-paper {
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    padding: 24px 20px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #f7ebd0,
+        #e2c99e
+    );
+
+    border: 4px double #87643b;
+
+    box-shadow:
+
+        0 16px 35px #0008,
+
+        inset 0 0 22px #70451f24;
+
+    color: #30241b;
+
+    font-family: Georgia, serif;
+
+    text-align: left;
+}
+
+.ibp-special {
+
+    color: #8f3023;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    letter-spacing: 2.5px;
+
+    font-weight: bold;
+}
+
+.ibp-name {
+
+    font-size: clamp(22px,6vw,32px);
+
+    font-weight: bold;
+
+    text-align: center;
+
+    border-bottom: 4px double #796044;
+
+    padding: 9px 0 13px;
+
+    margin-bottom: 18px;
+}
+
+.ibp-headline {
+
+    font-size: clamp(19px,5vw,25px);
+
+    text-align: center;
+
+    font-weight: bold;
+
+    line-height: 1.2;
+
+    color: #3a241c;
+}
+
+.ibp-subtitle {
+
+    text-align: center;
+
+    font-size: 15px;
+
+    line-height: 1.45;
+
+    font-style: italic;
+
+    margin: 12px 0 17px;
+
+    color: #735136;
+}
+
+.ibp-photo {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    box-sizing: border-box;
+
+    padding: 4px;
+
+    background: #ecddbd;
+
+    border: 1px solid #8e7857;
+}
+
+.ibp-caption {
+
+    margin: 8px 0 18px;
+
+    color: #62482f;
+
+    font-size: 12px;
+
+    line-height: 1.45;
+
+    text-align: center;
+
+    font-style: italic;
+}
+
+.imperial-broadcast-paper .ibp-paragraph {
+
+    color: #30241b;
+
+    text-align: left;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    font-weight: normal;
+
+    line-height: 1.55;
+
+    margin: 12px 0;
+}
+
+.ibp-footer {
+
+    margin-top: 20px;
+
+    border-top: 3px double #96744b;
+
+    padding-top: 13px;
+
+    color: #792d21;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    line-height: 1.4;
+
+    text-align: center;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -17008,6 +17661,9 @@ document.addEventListener("click", function (event) {
 
             find(".control-chapter").textContent =
                 data.chapter;
+window.BarcelonaFM?.changeChapter?.(
+    Number(data.chapter)
+);
 
             find(".control-imperial").textContent =
                 data.rating + "%";
@@ -17902,6 +18558,44 @@ window.EmpireChapterAdmin?.attach(
 });
 
 FM.files = files;
+/* ==========================================
+   НОВАЯ ПРОГРАММА ВТОРОЙ ГЛАВЫ
+========================================== */
+
+files.freedomChapter2 =
+    "104.7 - efir_under_25mb.mp3";
+
+FM.storyChapter = 1;
+
+FM.changeChapter = function(chapter) {
+
+    const next = Number(chapter);
+
+    if (
+        !Number.isInteger(next) ||
+        next < 1 ||
+        next > 7 ||
+        FM.storyChapter === next
+    ) return;
+
+    FM.storyChapter = next;
+
+    if (
+        FM.enabled &&
+        currentKey !== "victoria"
+    ) {
+
+        silence();
+
+        notify("Смена программы вещания…");
+
+        update();
+
+    }
+
+    FM.render();
+
+};
 
     FM.stations = [
         { frequency: 88, name: "Императорский салон" },
@@ -18399,7 +19093,117 @@ FM.files = files;
             const selected = FM.stations[station];
 
             const frequency = selected.frequency;
+/* ==========================================
+   ГЛАВА II — ПОЛИТИЧЕСКИЕ ИНТРИГИ
+========================================== */
 
+if (FM.storyChapter === 2) {
+
+    const chapterTwoKey =
+        "chapter2-" + frequency;
+
+    if (
+        currentKey &&
+        currentKey !== chapterTwoKey
+    ) {
+
+        silence();
+
+    }
+
+    let audio;
+
+    let stationTitle;
+
+    /* СВОБОДНАЯ ВОЛНА */
+
+    if (frequency === 104.7) {
+
+        stationTitle =
+            "Свободная волна · Особое мнение";
+
+        if (currentKey !== chapterTwoKey) {
+
+            notify(
+                "Подключаемся к свободной волне…"
+            );
+
+        }
+
+        audio = await FM.load(
+            "freedomChapter2"
+        );
+
+    } else {
+
+        const program =
+            window.EmpireIntrigueMusic
+                .scores[frequency];
+
+        if (!program) {
+
+            throw new Error(
+                "Программа недоступна."
+            );
+
+        }
+
+        stationTitle = program.subtitle;
+
+        if (currentKey !== chapterTwoKey) {
+
+            notify("Настройка частоты…");
+
+        }
+
+        audio =
+            await window.EmpireIntrigueMusic.load(
+                frequency
+            );
+
+    }
+
+    if (
+        !valid() ||
+        FM.storyChapter !== 2 ||
+        document.hidden
+    ) return;
+
+    const broadcast =
+        Number(state.broadcast);
+
+    if (
+        !Number.isFinite(broadcast) ||
+        !audio ||
+        !audio.duration
+    ) return;
+
+    const elapsed =
+        serverNow() - broadcast;
+
+    const position = (
+
+        (elapsed % audio.duration) +
+
+        audio.duration
+
+    ) % audio.duration;
+
+    notify(stationTitle);
+
+    playAt(
+
+        chapterTwoKey,
+
+        audio,
+
+        position
+
+    );
+
+    return;
+
+}
 
             /* СЕКРЕТНАЯ ЧАСТОТА */
 
@@ -40275,6 +41079,130 @@ rehearsalChoices["2|Артём|artem_alla"] = {
     }
 
 };
+/* ==========================================
+   АРТЁМ — МОНТАЖ ОБРАЩЕНИЯ
+========================================== */
+
+rehearsalChoices["2|Артём|artem_speech"] = {
+
+    1: {
+
+        outcome: "absolute",
+
+        stats: {
+            power: 1,
+            influence: 1
+        },
+
+        relations: {}
+
+    },
+
+    2: {
+
+        outcome: "reform",
+
+        stats: {
+            authority: 1,
+            awareness: 1
+        },
+
+        relations: {}
+
+    },
+
+    3: {
+
+        outcome: "elections",
+
+        stats: {
+            influence: 1,
+            authority: 1
+        },
+
+        relations: {}
+
+    },
+
+    4: {
+
+        outcome: "abdication",
+
+        stats: {
+            cunning: 1,
+            power: -1
+        },
+
+        relations: {}
+
+    }
+
+};
+
+
+/* ==========================================
+   СУДЬБА ОРИГИНАЛА
+========================================== */
+
+rehearsalChoices["2|Артём|artem_original"] = {
+
+    1: {
+        outcome: "saved",
+        stats: {
+            awareness: 1,
+            resources: 1
+        },
+        relations: {}
+    },
+
+    2: {
+        outcome: "destroyed",
+        stats: {
+            cunning: 1,
+            authority: -1
+        },
+        relations: {}
+    },
+
+    3: {
+        outcome: "saved",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Алла: 1
+        }
+    },
+
+    4: {
+        outcome: "destroyed",
+        stats: {
+            resources: -1,
+            power: 1
+        },
+        relations: {}
+    },
+
+    5: {
+        outcome: "destroyed",
+        stats: {
+            awareness: -1,
+            resources: 1
+        },
+        relations: {}
+    },
+
+    6: {
+        outcome: "saved",
+        stats: {
+            authority: 1,
+            power: -1
+        },
+        relations: {}
+    }
+
+};
     function start(prefix, player, chapter, key, rehearsal) {
 
         setTimeout(() => {
@@ -47551,6 +48479,1547 @@ window.EmpirePersonalGoals = (() => {
 
     };
 
+})();
+/* ==========================================
+   РАДИО — ГЛАВА II
+   ПОЛИТИЧЕСКИЕ ИНТРИГИ
+========================================== */
+
+window.EmpireIntrigueMusic = (() => {
+
+    const cache = new Map();
+
+    const scores = {
+
+        88: {
+
+            tempo: 156,
+
+            beats: 3,
+
+            type: "waltz",
+
+            title: "Императорский салон",
+
+            subtitle: "Полночный вальс",
+
+            chords: [
+
+                [50,53,57,62],
+                [50,53,57,62],
+                [43,46,50,55],
+                [45,49,52,55],
+
+                [50,53,57,62],
+                [46,50,53,58],
+                [43,46,50,55],
+                [45,49,52,55],
+
+                [53,57,60,65],
+                [48,52,55,60],
+                [46,50,53,58],
+                [45,49,52,55],
+
+                [43,46,50,55],
+                [50,53,57,62],
+                [45,49,52,55],
+                [50,53,57,62]
+
+            ],
+
+            melody: [
+
+                69,74,77,76,74,72,
+                70,69,67,64,69,73,
+
+                74,77,81,79,77,74,
+                70,67,65,64,69,73,
+
+                77,81,84,83,79,76,
+                77,74,70,69,73,76,
+
+                79,77,74,69,65,62,
+                64,69,73,74,69,65
+
+            ]
+
+        },
+
+        92: {
+
+            tempo: 118,
+
+            beats: 4,
+
+            type: "spy",
+
+            title: "Тайная канцелярия",
+
+            subtitle: "За Вами наблюдают",
+
+            chords: [
+
+                [40,43,47,50],
+                [40,43,47,50],
+                [41,45,48,52],
+                [40,43,47,50],
+
+                [45,48,52,55],
+                [43,47,50,53],
+                [41,45,48,52],
+                [47,51,54,57],
+
+                [40,43,47,50],
+                [41,45,48,52],
+                [40,43,47,50],
+                [43,47,50,53],
+
+                [45,48,52,55],
+                [41,45,48,52],
+                [47,51,54,57],
+                [40,43,47,50]
+
+            ],
+
+            melody: [
+
+                64,67,71,70,71,67,64,0,
+                65,69,72,71,67,64,0,0,
+
+                69,72,76,75,74,71,67,0,
+                65,64,62,60,59,63,66,0,
+
+                64,0,67,71,72,71,67,0,
+                64,67,70,71,74,71,67,0,
+
+                69,72,76,72,65,69,72,0,
+                71,66,63,59,64,0,0,0
+
+            ]
+
+        },
+
+        96: {
+
+            tempo: 144,
+
+            beats: 4,
+
+            type: "jazz",
+
+            title: "Городское радио",
+
+            subtitle: "Барселона не спит",
+
+            chords: [
+
+                [48,52,55,59],
+                [45,48,52,55],
+                [50,53,57,60],
+                [43,47,50,53],
+
+                [48,52,55,59],
+                [45,48,52,55],
+                [50,53,57,60],
+                [43,47,50,53],
+
+                [53,57,60,64],
+                [53,56,60,63],
+                [48,52,55,59],
+                [45,49,52,55],
+
+                [50,53,57,60],
+                [43,47,50,53],
+                [48,52,55,59],
+                [43,47,50,53]
+
+            ],
+
+            melody: [
+
+                72,76,79,81,79,76,72,69,
+                74,77,81,79,74,71,67,0,
+
+                76,79,83,84,81,79,76,72,
+                74,77,81,84,83,79,74,0,
+
+                81,84,88,84,80,84,87,84,
+                79,76,72,67,69,73,76,79,
+
+                77,81,84,81,79,74,71,67,
+                72,76,79,76,74,71,67,0
+
+            ]
+
+        },
+
+        100: {
+
+            tempo: 132,
+
+            beats: 4,
+
+            type: "spanish",
+
+            title: "Радио Грасия",
+
+            subtitle: "Ночь на площади",
+
+            chords: [
+
+                [45,48,52,57],
+                [43,47,50,55],
+                [41,45,48,53],
+                [40,44,47,52],
+
+                [45,48,52,57],
+                [43,47,50,55],
+                [41,45,48,53],
+                [40,44,47,52],
+
+                [50,53,57,62],
+                [45,48,52,57],
+                [41,45,48,53],
+                [40,44,47,52],
+
+                [45,48,52,57],
+                [43,47,50,55],
+                [41,45,48,53],
+                [40,44,47,52]
+
+            ],
+
+            melody: [
+
+                69,72,76,77,76,74,72,71,
+                69,65,64,65,68,71,76,0,
+
+                76,77,81,79,77,76,74,71,
+                72,69,65,64,68,71,76,0,
+
+                74,77,81,84,81,76,72,69,
+                65,69,72,77,76,71,68,64,
+
+                69,72,76,81,79,74,71,67,
+                65,69,72,69,68,64,68,71
+
+            ]
+
+        }
+
+    };
+
+
+    function frequency(note) {
+
+        return 440 * Math.pow(
+            2,
+            (note - 69) / 12
+        );
+
+    }
+
+
+    async function compose(station) {
+
+        const score = scores[station];
+
+        if (!score) {
+            throw new Error(
+                "Музыкальная программа не найдена."
+            );
+        }
+
+        const beat = 60 / score.tempo;
+
+        const bars = 64;
+
+        const duration =
+            bars * score.beats * beat;
+
+        const sampleRate = 22050;
+
+        const Context =
+            window.OfflineAudioContext ||
+            window.webkitOfflineAudioContext;
+
+        const audio = new Context(
+
+            1,
+
+            Math.ceil(duration * sampleRate),
+
+            sampleRate
+
+        );
+
+        const master = audio.createGain();
+
+        master.gain.value = 0.72;
+
+        const compressor =
+            audio.createDynamicsCompressor();
+
+        compressor.threshold.value = -17;
+
+        compressor.ratio.value = 4;
+
+        master.connect(compressor);
+
+        compressor.connect(audio.destination);
+
+
+        /* ИНСТРУМЕНТЫ */
+
+        function note(
+            midi,
+            time,
+            length,
+            volume,
+            type = "triangle",
+            attack = 0.012
+        ) {
+
+            if (
+                !midi ||
+                time >= duration ||
+                time < 0
+            ) return;
+
+            const osc = audio.createOscillator();
+
+            const gain = audio.createGain();
+
+            osc.type = type;
+
+            osc.frequency.value =
+                frequency(midi);
+
+            gain.gain.setValueAtTime(
+                0.0001,
+                time
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                volume,
+                time + attack
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                time + Math.max(
+                    length,
+                    attack + 0.02
+                )
+            );
+
+            osc.connect(gain);
+
+            gain.connect(master);
+
+            osc.start(time);
+
+            osc.stop(time + length + 0.05);
+
+        }
+
+
+        /* ЩИПКОВЫЕ СТРУННЫЕ */
+
+        function pluck(midi, time, length, volume) {
+
+            if (!midi) return;
+
+            note(
+                midi,
+                time,
+                length,
+                volume,
+                "triangle",
+                0.005
+            );
+
+            note(
+                midi + 12,
+                time,
+                length * 0.55,
+                volume * 0.26,
+                "sine",
+                0.003
+            );
+
+            note(
+                midi + 19,
+                time,
+                length * 0.33,
+                volume * 0.08,
+                "sine",
+                0.003
+            );
+
+        }
+
+
+        /* КОНТРАБАС */
+
+        function bass(midi, time, length = 0.48) {
+
+            note(
+                midi,
+                time,
+                length,
+                0.24,
+                "sine",
+                0.012
+            );
+
+            note(
+                midi + 12,
+                time,
+                length * 0.58,
+                0.07,
+                "triangle",
+                0.01
+            );
+
+        }
+
+
+        /* УДАРНЫЕ */
+
+        const noiseBuffer = audio.createBuffer(
+            1,
+            Math.ceil(sampleRate * 0.2),
+            sampleRate
+        );
+
+        const noiseData =
+            noiseBuffer.getChannelData(0);
+
+        let seed = 7241;
+
+        for (let i = 0; i < noiseData.length; i++) {
+
+            seed = (seed * 16807) % 2147483647;
+
+            noiseData[i] =
+                seed / 1073741824 - 1;
+
+        }
+
+        function percussion(
+            time,
+            volume,
+            cutoff = 4200,
+            length = 0.07
+        ) {
+
+            if (time >= duration) return;
+
+            const source =
+                audio.createBufferSource();
+
+            const filter =
+                audio.createBiquadFilter();
+
+            const gain = audio.createGain();
+
+            source.buffer = noiseBuffer;
+
+            filter.type = "highpass";
+
+            filter.frequency.value = cutoff;
+
+            gain.gain.setValueAtTime(
+                volume,
+                time
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                time + length
+            );
+
+            source.connect(filter);
+
+            filter.connect(gain);
+
+            gain.connect(master);
+
+            source.start(time);
+
+            source.stop(time + length);
+
+        }
+
+
+        /* АРАНЖИРОВКА */
+
+        for (let bar = 0; bar < bars; bar++) {
+
+            const chord =
+                score.chords[bar % 16];
+
+            const start =
+                bar * score.beats * beat;
+
+            const part = Math.floor(bar / 16);
+
+            const variation =
+                part === 2 ? -12 : 0;
+
+            const melodyStart =
+                (bar % 16) * score.beats;
+
+
+            /* ИМПЕРАТОРСКИЙ ВАЛЬС */
+
+            if (score.type === "waltz") {
+
+                bass(
+                    chord[0] - 12,
+                    start,
+                    beat * 1.6
+                );
+
+                for (const step of [1, 2]) {
+
+                    chord.slice(1).forEach(n => {
+
+                        note(
+                            n,
+                            start + beat * step,
+                            beat * 0.9,
+                            0.056
+                        );
+
+                    });
+
+                }
+
+                for (let j = 0; j < 3; j++) {
+
+                    const m =
+                        score.melody[melodyStart + j];
+
+                    note(
+                        m + variation,
+                        start + beat * j,
+                        beat * 1.9,
+                        0.115,
+                        "triangle",
+                        0.055
+                    );
+
+                }
+
+                if (part === 1 || part === 3) {
+
+                    for (let j = 0; j < 6; j++) {
+
+                        pluck(
+                            chord[j % 4] + 12,
+                            start + j * beat / 2,
+                            beat * 0.65,
+                            0.045
+                        );
+
+                    }
+
+                }
+
+            }
+
+
+            /* ШПИОНСКАЯ ТЕМА */
+
+            if (score.type === "spy") {
+
+                for (let j = 0; j < 8; j++) {
+
+                    const t = start + j * beat / 2;
+
+                    if ([0, 3, 4, 6].includes(j)) {
+
+                        bass(
+
+                            chord[
+                                j === 6 ? 2 : 0
+                            ],
+
+                            t,
+
+                            beat * 0.55
+
+                        );
+
+                    }
+
+                    percussion(t, 0.026);
+
+                }
+
+                for (const j of [1, 3]) {
+
+                    percussion(
+                        start + beat * j,
+                        0.09,
+                        1300,
+                        0.105
+                    );
+
+                }
+
+                for (let j = 0; j < 4; j++) {
+
+                    const m =
+                        score.melody[melodyStart + j];
+
+                    if (m && part !== 2) {
+
+                        pluck(
+
+                            m,
+
+                            start + j * beat,
+
+                            beat * 0.85,
+
+                            0.11
+
+                        );
+
+                    }
+
+                }
+
+                if (bar % 2 === 0) {
+
+                    chord.slice(1).forEach(n => {
+
+                        note(
+                            n + 12,
+                            start + beat * 1.5,
+                            beat * 2.2,
+                            0.04,
+                            "sine",
+                            0.12
+                        );
+
+                    });
+
+                }
+
+            }
+
+
+            /* ГОРОДСКОЙ ДЖАЗ */
+
+            if (score.type === "jazz") {
+
+                for (let j = 0; j < 4; j++) {
+
+                    const t = start + j * beat;
+
+                    bass(
+                        chord[j] - 12,
+                        t,
+                        beat * 0.94
+                    );
+
+                    percussion(t, 0.035);
+
+                    percussion(
+                        t + beat * 0.66,
+                        0.025
+                    );
+
+                    if (j === 1 || j === 3) {
+
+                        percussion(
+                            t,
+                            0.075,
+                            1600,
+                            0.1
+                        );
+
+                    }
+
+                    const m =
+                        score.melody[melodyStart + j];
+
+                    if (m && part !== 2) {
+
+                        note(
+                            m,
+                            t,
+                            beat * 1.15,
+                            0.105
+                        );
+
+                    }
+
+                }
+
+                for (const j of [0.66, 2.66]) {
+
+                    chord.slice(1).forEach(n => {
+
+                        note(
+                            n + 12,
+                            start + beat * j,
+                            beat * 0.55,
+                            0.053
+                        );
+
+                    });
+
+                }
+
+            }
+
+
+            /* ИСПАНСКАЯ ТЕМА */
+
+            if (score.type === "spanish") {
+
+                bass(
+                    chord[0] - 12,
+                    start
+                );
+
+                bass(
+                    chord[2] - 12,
+                    start + beat * 2
+                );
+
+                for (const j of [0, 1.5, 2, 3.5]) {
+
+                    chord.forEach((n, k) => {
+
+                        pluck(
+
+                            n + 12,
+
+                            start + beat * j +
+                                k * 0.012,
+
+                            beat * 0.75,
+
+                            0.047
+
+                        );
+
+                    });
+
+                }
+
+                for (let j = 0; j < 4; j++) {
+
+                    const m =
+                        score.melody[melodyStart + j];
+
+                    if (m) {
+
+                        pluck(
+                            m + variation,
+                            start + j * beat,
+                            beat * 1.45,
+                            0.125
+                        );
+
+                    }
+
+                }
+
+                for (const j of [1, 2.5, 3]) {
+
+                    percussion(
+                        start + beat * j,
+                        0.11,
+                        2300,
+                        0.075
+                    );
+
+                }
+
+            }
+
+        }
+
+        return await audio.startRendering();
+
+    }
+
+
+    async function load(station) {
+
+        if (!cache.has(station)) {
+
+            cache.set(
+                station,
+                compose(station)
+            );
+
+        }
+
+        try {
+
+            return await cache.get(station);
+
+        } catch (error) {
+
+            cache.delete(station);
+
+            throw error;
+
+        }
+
+    }
+
+    return {
+
+        load,
+
+        scores,
+
+        clear() {
+            cache.clear();
+        }
+
+    };
+
+})();
+/* ==========================================
+   АРТЁМ — МОНТАЖ ОБРАЩЕНИЯ
+========================================== */
+
+window.EmpireArtemStudio = (() => {
+
+    const speech = {
+
+        1: "Дорогие граждане Барселонской Империи!",
+
+        2: "Сегодня я обращаюсь к вам в непростое для нашего государства время.",
+
+        3: "В последнее время в обществе всё чаще поднимается вопрос о необходимости политических перемен.",
+
+        4: "Я внимательно выслушал мнение каждого из вас.",
+
+        5: "И принял решение.",
+
+        6: "Власть в Барселонской Империи принадлежит мне.",
+
+        7: "Именно я буду определять дальнейшую судьбу нашего государства.",
+
+        8: "И никаких выборов в ближайшее время не предвидится.",
+
+        9: "Однако я прекрасно понимаю, что даже самый выдающийся правитель иногда может ошибаться.",
+
+        10: "Возможно, пришло время пересмотреть некоторые мои решения.",
+
+        11: "Я готов предоставить гражданам больше свободы.",
+
+        12: "И провести всеобщие выборы.",
+
+        13: "Виктория неоднократно высказывала предложения, заслуживающие нашего внимания.",
+
+        14: "Я считаю её достойным кандидатом на пост главы государства.",
+
+        15: "И готов предоставить ей возможность доказать это.",
+
+        16: "Некоторые представители оппозиции хотели бы услышать от меня следующие слова.",
+
+        17: "Я добровольно отказываюсь от своих полномочий.",
+
+        18: "И передаю всю полноту государственной власти Виктории.",
+
+        19: "С этого момента именно она будет определять будущее Барселонской Империи.",
+
+        20: "Разумеется, ничего подобного я никогда не скажу.",
+
+        21: "А теперь я хотел бы отвлечься от государственных дел.",
+
+        22: "Дорогая Виктория!",
+
+        23: "От всей души поздравляю тебя с наступающим Новым годом!",
+
+        24: "Желаю тебе счастья, здоровья, исполнения всех твоих желаний.",
+
+        25: "За исключением одного.",
+
+        26: "Да здравствует Барселонская Империя!"
+
+    };
+
+
+    /* УТВЕРЖДЁННЫЕ ВАРИАНТЫ МОНТАЖА */
+
+    const cuts = {
+
+        1: [
+            1, 2, 4, 5, 6, 7, 8, 26
+        ],
+
+        2: [
+            1, 3, 4, 5, 6, 9, 10, 11, 26
+        ],
+
+        3: [
+            1, 10, 11, 12, 13, 14,
+            15, 22, 23, 24, 26
+        ],
+
+        4: [
+            1, 4, 5, 17, 18, 19,
+            22, 23, 24
+        ]
+
+    };
+
+
+    /* ПОРЯДОК СПЕЦИАЛЬНО ПЕРЕМЕШАН */
+
+    const order = [2, 4, 1, 3];
+
+
+    function start() {
+
+        setTimeout(() => {
+
+            const root = document.getElementById(
+                "artem-studio"
+            );
+
+            if (!root || root.dataset.ready) return;
+
+            root.dataset.ready = "1";
+
+            const paper = root.querySelector(
+                ".artem-edit-paper"
+            );
+
+            const text = root.querySelector(
+                ".artem-edit-text"
+            );
+
+            const recorder = root.querySelector(
+                ".artem-recorder"
+            );
+
+            const status = root.querySelector(
+                ".artem-studio-status"
+            );
+
+            const tabs = root.querySelectorAll(
+                ".artem-edition"
+            );
+
+            const mode = root.querySelector(
+                ".artem-mode-switch"
+            );
+
+            const send = root.querySelector(
+                ".artem-submit"
+            );
+
+            const confirmation = root.querySelector(
+                ".artem-studio-confirm"
+            );
+
+            const yes = root.querySelector(
+                ".artem-confirm-yes"
+            );
+
+            const no = root.querySelector(
+                ".artem-confirm-no"
+            );
+
+            let selected = 0;
+
+            let clean = false;
+
+            let busy = false;
+
+
+            /* ОТОБРАЖЕНИЕ МОНТАЖА */
+
+            function render() {
+
+                text.replaceChildren();
+
+                const keep = new Set(
+                    cuts[selected] || []
+                );
+
+                for (
+                    const [id, phrase]
+                    of Object.entries(speech)
+                ) {
+
+                    const line =
+                        document.createElement("div");
+
+                    line.className =
+                        "artem-fragment";
+
+                    line.textContent = phrase;
+
+                    if (selected) {
+
+                        line.classList.add(
+
+                            keep.has(Number(id))
+
+                                ? "kept"
+
+                                : "removed"
+
+                        );
+
+                    }
+
+                    text.appendChild(line);
+
+                }
+
+                paper.classList.toggle(
+                    "clean",
+                    clean
+                );
+
+                mode.textContent = clean
+
+                    ? "Показать вырезанные фрагменты"
+
+                    : "Показать итоговый текст";
+
+                mode.disabled = !selected || busy;
+
+                send.disabled = !selected || busy;
+
+                tabs.forEach((button, index) => {
+
+                    const active =
+                        order[index] === selected;
+
+                    button.classList.toggle(
+                        "selected",
+                        active
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(active)
+                    );
+
+                });
+
+            }
+
+
+            /* ПЕРЕКЛЮЧЕНИЕ РЕДАКЦИЙ */
+
+            tabs.forEach((button, index) => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        if (busy) return;
+
+                        selected = order[index];
+
+                        confirmation.hidden = true;
+
+                        status.textContent =
+                            "МОНТАЖНЫЙ ЛИСТ № " +
+                            (index + 1);
+
+                        render();
+
+                    }
+                );
+
+            });
+
+
+            /* ПРОСМОТР ИТОГОВОГО ТЕКСТА */
+
+            mode.onclick = () => {
+
+                if (busy || !selected) return;
+
+                clean = !clean;
+
+                render();
+
+            };
+
+
+            /* ПОДТВЕРЖДЕНИЕ */
+
+            send.onclick = () => {
+
+                if (busy || !selected) return;
+
+                clean = true;
+
+                render();
+
+                confirmation.hidden = false;
+
+                confirmation.scrollIntoView({
+
+                    behavior: "smooth",
+
+                    block: "nearest"
+
+                });
+
+            };
+
+            no.onclick = () => {
+
+                if (busy) return;
+
+                confirmation.hidden = true;
+
+            };
+
+
+            /* ОТПРАВКА РЕДАКТОРАМ */
+
+            yes.onclick = async () => {
+
+                if (busy || !selected) return;
+
+                const target = root.querySelector(
+
+                    '.artem-system-answers ' +
+
+                    'button[data-answer="' +
+
+                    selected +
+
+                    '"]'
+
+                );
+
+                if (
+                    !target ||
+                    typeof target.onclick !== "function"
+                ) {
+
+                    status.textContent =
+                        "Редакция ещё не готова.";
+
+                    return;
+
+                }
+
+                busy = true;
+
+                confirmation.hidden = true;
+
+                tabs.forEach(button => {
+
+                    button.disabled = true;
+
+                });
+
+                mode.disabled = true;
+
+                send.disabled = true;
+
+                recorder.classList.add("running");
+
+                status.textContent =
+                    "ПЕРЕДАЧА МОНТАЖНОГО ЛИСТА…";
+
+                recorder.scrollIntoView({
+
+                    behavior: "smooth",
+
+                    block: "center"
+
+                });
+
+                await new Promise(resolve => {
+
+                    setTimeout(resolve, 1500);
+
+                });
+
+                if (!root.isConnected) return;
+
+                status.textContent =
+                    "ПОДГОТОВКА ЗАПИСИ К ЭФИРУ…";
+
+                await new Promise(resolve => {
+
+                    setTimeout(resolve, 1800);
+
+                });
+
+                if (!root.isConnected) return;
+
+                try {
+
+                    await target.onclick.call(target);
+
+                } finally {
+
+                    if (
+                        root.isConnected &&
+                        !target.disabled
+                    ) {
+
+                        busy = false;
+
+                        recorder.classList.remove(
+                            "running"
+                        );
+
+                        tabs.forEach(button => {
+
+                            button.disabled = false;
+
+                        });
+
+                        mode.disabled = false;
+
+                        send.disabled = false;
+
+                        status.textContent =
+                            "Не удалось передать запись.";
+
+                    }
+
+                }
+
+            };
+
+            render();
+
+        }, 100);
+
+    }
+
+    return {
+
+        start,
+
+        speech,
+
+        cuts
+
+    };
+
+})();
+/* ==========================================
+   НОВОГОДНЕЕ ОБРАЩЕНИЕ
+   ЭКСТРЕННЫЕ ВЫПУСКИ ГАЗЕТЫ
+========================================== */
+
+window.EmpireBroadcastNews = (() => {
+
+    const photo =
+
+        "https://raw.githubusercontent.com/" +
+
+        "musavinks464-rgb/-/main/" +
+
+        encodeURIComponent(
+
+            "Винтажная пресс-конференция у дворца.png"
+
+        );
+
+
+    const editions = {
+
+        1: {
+
+            title:
+                "НАРОД УСЛЫШАН",
+
+            subtitle:
+                "Император внимательно выслушал " +
+                "мнение граждан и остался при своём.",
+
+            paragraphs: [
+
+                "В ходе новогоднего обращения " +
+                "Артемий I подтвердил неизменность " +
+                "государственного курса.",
+
+                "Министерство правды сообщает " +
+                "об успешном завершении " +
+                "общественных обсуждений.",
+
+                "Необходимость в дальнейшем " +
+                "участии общественности отпала."
+
+            ],
+
+            footer:
+                "Стабильность продлена на неопределённый срок.",
+
+            image: null,
+
+            caption: null,
+
+            silence: false
+
+        },
+
+
+        2: {
+
+            title:
+                "В ИМПЕРАТОРСКОМ ДВОРЦЕ " +
+                "ЗАФИКСИРОВАНО КРАТКОВРЕМЕННОЕ ПРОЯСНЕНИЕ",
+
+            subtitle:
+                "Артемий I допустил возможность " +
+                "существования собственных ошибок.",
+
+            paragraphs: [
+
+                "Заявление Императора вызвало " +
+                "оживлённое обсуждение " +
+                "среди придворных.",
+
+                "Некоторые чиновники " +
+                "предпочли переслушать запись.",
+
+                "Придворные врачи уже приглашены."
+
+            ],
+
+            footer:
+                "Угрозы государственному строю пока нет.",
+
+            image: null,
+
+            caption: null,
+
+            silence: false
+
+        },
+
+
+        3: {
+
+            title:
+                "ПОЗДРАВЛЕНИЕ С ПОЛИТИЧЕСКИМ ПОДТЕКСТОМ",
+
+            subtitle:
+                "Дружеское поздравление едва " +
+                "не обернулось началом " +
+                "избирательной кампании.",
+
+            paragraphs: [
+
+                "В Министерстве пропаганды пояснили, " +
+                "что слова Императора " +
+                "о поддержке Виктории носили " +
+                "исключительно праздничный характер.",
+
+                "В настоящий момент уточняется, " +
+                "какие именно политические " +
+                "обещания принято давать " +
+                "в новогоднюю ночь.",
+
+                "Государственное радио временно " +
+                "объявило добровольно-принудительное " +
+                "молчание."
+
+            ],
+
+            footer:
+                "Гражданам рекомендуется воздержаться " +
+                "от преждевременного волеизъявления.",
+
+            image: photo,
+
+            caption:
+                "Министр пропаганды Артём Двапутин " +
+                "воздерживается от дальнейших поздравлений.",
+
+            silence: true
+
+        },
+
+
+        4: {
+
+            title:
+                "ИМПЕРАТОР ОСТАЁТСЯ ИМПЕРАТОРОМ",
+
+            subtitle:
+                "По крайней мере, на момент " +
+                "сдачи номера в печать.",
+
+            paragraphs: [
+
+                "Сегодняшнее обращение Его " +
+                "Императорского Величества вызвало " +
+                "ряд совершенно необоснованных " +
+                "выводов среди граждан, " +
+                "дослушавших его до конца.",
+
+                "Как пояснили во дворце, дружеское " +
+                "поздравление Виктории с наступающим " +
+                "Новым годом не предусматривало " +
+                "передачу ей государства " +
+                "в качестве подарка.",
+
+                "В настоящее время устанавливаются " +
+                "лица, ответственные за исполнение " +
+                "всех желаний получательницы.",
+
+                "Государственное радио временно " +
+                "объявило добровольно-принудительное " +
+                "молчание."
+
+            ],
+
+            footer:
+                "Граждан просят сохранять спокойствие " +
+                "и прежнего правителя.",
+
+            image: photo,
+
+            caption:
+                "Министр пропаганды Артём Двапутин " +
+                "отказывается от комментариев, " +
+                "должности и, предположительно, гражданства.",
+
+            silence: true
+
+        }
+
+    };
+
+
+    function get(number) {
+
+        return editions[Number(number)] || null;
+
+    }
+
+
+    function build(number) {
+
+        const issue = get(number);
+
+        if (!issue) return null;
+
+        const paper =
+            document.createElement("article");
+
+        paper.className =
+            "imperial-broadcast-paper";
+
+        function add(tag, className, text) {
+
+            const element =
+                document.createElement(tag);
+
+            element.className = className;
+
+            element.textContent = text;
+
+            paper.appendChild(element);
+
+            return element;
+
+        }
+
+        add(
+            "div",
+            "ibp-special",
+            "ЭКСТРЕННЫЙ ВЫПУСК"
+        );
+
+        add(
+            "div",
+            "ibp-name",
+            "Барселонские ведомости"
+        );
+
+        add(
+            "div",
+            "ibp-headline",
+            issue.title
+        );
+
+        add(
+            "div",
+            "ibp-subtitle",
+            issue.subtitle
+        );
+
+        if (issue.image) {
+
+            const image =
+                document.createElement("img");
+
+            image.src = issue.image;
+
+            image.alt =
+                "Артём Двапутин покидает Министерство";
+
+            image.className = "ibp-photo";
+
+            paper.appendChild(image);
+
+            const caption = add(
+                "div",
+                "ibp-caption",
+                issue.caption
+            );
+
+            image.onerror = () => {
+
+                image.remove();
+
+                caption.remove();
+
+            };
+
+        }
+
+        issue.paragraphs.forEach(text => {
+
+            add(
+                "p",
+                "ibp-paragraph",
+                text
+            );
+
+        });
+
+        add(
+            "div",
+            "ibp-footer",
+            issue.footer
+        );
+
+        return paper;
+
+    }
+
+    return {
+
+        get,
+
+        build
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -48205,6 +50674,17 @@ window.EmpireStoryInbox?.stop();
 &lt;/script&gt;
 
 ]
+}
+{
+&lt;script&gt;
+if (window.BarcelonaFM) {
+
+    window.BarcelonaFM.changeChapter(
+        $storyChapter
+    );
+
+}
+&lt;/script&gt;
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
 &lt;div class=&quot;agent-dialog&quot;&gt;
 
@@ -56124,6 +58604,9 @@ data-hint=&quot;power friendship&quot;&gt;
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="74" name="Артём — Искусство монтажа" tags="" position="550,1625" size="100,100">{
 (set: $storyChapter to 2)
+(set: $artemDecisionKey to &quot;artem_speech&quot;)
+
+(set: $artemNextPassage to &quot;Артём — Оригинал&quot;)
 
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
@@ -56268,14 +58751,159 @@ data-hint=&quot;power friendship&quot;&gt;
 &lt;/div&gt;
 
 &lt;p&gt;
-Вы устанавливаете катушку на магнитофон.
+Вы перечитываете последнее предложение.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
 На Ваше усмотрение.
 &lt;/p&gt;
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Редакция подготовила четыре варианта сокращённого обращения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Утверждённая редакция выйдет в эфир одновременно на всех государственных частотах.
+&lt;/p&gt;
+
+&lt;div id=&quot;artem-studio&quot; class=&quot;artem-studio&quot;&gt;
+
+&lt;div class=&quot;artem-recorder&quot;&gt;
+
+&lt;img src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/artem-recorder.png&quot;
+alt=&quot;Студийный магнитофон&quot;&gt;
+
+&lt;div class=&quot;artem-reel left&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;artem-reel right&quot;&gt;&lt;/div&gt;
+
 &lt;/div&gt;
+
+&lt;div class=&quot;artem-studio-status&quot;&gt;
+ОРИГИНАЛ · НЕ ДЛЯ ЭФИРА
+&lt;/div&gt;
+
+&lt;div class=&quot;artem-editions&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-edition&quot;&gt;
+I
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-edition&quot;&gt;
+II
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-edition&quot;&gt;
+III
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-edition&quot;&gt;
+IV
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-mode-switch&quot;
+disabled&gt;
+Показать итоговый текст
+&lt;/button&gt;
+
+&lt;div class=&quot;artem-edit-paper&quot;&gt;
+
+&lt;div class=&quot;artem-edit-title&quot;&gt;
+МОНТАЖНЫЙ ЛИСТ
+&lt;/div&gt;
+
+&lt;div class=&quot;artem-edit-number&quot;&gt;
+
+&lt;span&gt;
+ЗАПИСЬ № 001
+&lt;/span&gt;
+
+&lt;span&gt;
+ОСОБОЙ ВАЖНОСТИ
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;artem-edit-text&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-submit&quot;
+disabled&gt;
+Передать монтажный лист
+&lt;/button&gt;
+
+&lt;div class=&quot;artem-studio-confirm&quot;
+hidden&gt;
+
+&lt;p&gt;
+Утвердить текст предновогоднего обращения Императора?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+После передачи материалов редакторам изменить запись будет невозможно.
+&lt;/p&gt;
+
+&lt;div class=&quot;artem-studio-confirm-actions&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-confirm-no&quot;&gt;
+Вернуться
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;artem-confirm-yes&quot;&gt;
+Утвердить
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;artem-system-answers&quot;
+hidden&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+1
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+2
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+3
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+4
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireArtemStudio.start();
+&lt;/script&gt;
 }</tw-passagedata><tw-passagedata pid="75" name="Личные цели" tags="" position="200,375" size="100,100">{
 (if: $rehearsal is true)[
 
@@ -56386,6 +59014,282 @@ setTimeout(() =&gt; {
 
 }, 30);
 &lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="76" name="Артём — Оригинал" tags="" position="550,1750" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $artemDecisionKey to &quot;artem_original&quot;)
+
+(set: $artemNextPassage to &quot;Артём — Эфирное время&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:25 · ГОСУДАРСТВЕННАЯ РАДИОСТАНЦИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Оригинал
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $artemSpeechAnswer is 1)[
+
+&lt;p&gt;
+Редактор просматривает монтажный лист.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А поздравление с Новым годом?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Им и так есть чему радоваться.
+&lt;/p&gt;
+
+](else-if: $artemSpeechAnswer is 2)[
+
+&lt;p&gt;
+Редактор несколько секунд изучает текст.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Он действительно признал, что может ошибаться?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— У нас есть запись.
+&lt;/p&gt;
+
+](else-if: $artemSpeechAnswer is 3)[
+
+&lt;p&gt;
+— Господин министр, а Виктория уже знает, что Император её поддерживает?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Думаю, они узнают об этом одновременно.
+&lt;/p&gt;
+
+](else-if: $artemSpeechAnswer is 4)[
+
+&lt;p&gt;
+Редактор медленно снимает очки.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А Его Величество согласовал этот текст?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы протягиваете ему телеграмму Императора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«На твоё усмотрение».
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Сотрудник радиостанции возвращает Вам оригинальную катушку.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А с этим что делать?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+На плёнке сохранилась полная версия обращения Артемия.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Как поступить с оригиналом?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Поместить запись в личный архив Министерства.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Уничтожить плёнку самостоятельно. История не терпит разных трактовок.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Передать запись Алле на хранение, не вдаваясь в подробности.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Приказать уничтожить все рабочие копии и получить письменное подтверждение.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Отдать катушку для повторного использования. Завтра на неё запишут прогноз погоды.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Зарегистрировать оригинал в государственном архиве согласно установленному порядку.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="77" name="Артём — Эфирное время" tags="" position="550,1875" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:28 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Эфирное время
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $artemOriginalAnswer is 1)[
+
+&lt;p&gt;
+Катушка занимает место в Вашем личном сейфе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Иногда полезно иметь собственную версию исторических событий.
+&lt;/p&gt;
+
+](else-if: $artemOriginalAnswer is 2)[
+
+&lt;p&gt;
+Плёнка уничтожена.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь Император говорил исключительно то, что выйдет в эфир.
+&lt;/p&gt;
+
+](else-if: $artemOriginalAnswer is 3)[
+
+&lt;p&gt;
+Катушка отправлена Алле.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы искренне надеетесь, что ей не придёт в голову её прослушать.
+&lt;/p&gt;
+
+](else-if: $artemOriginalAnswer is 4)[
+
+&lt;p&gt;
+Сотрудники подписывают акт об уничтожении оригинала.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На всякий случай Вы перечитываете фамилию ответственного.
+&lt;/p&gt;
+
+](else-if: $artemOriginalAnswer is 5)[
+
+&lt;p&gt;
+Завтрашний прогноз обещает переменную облачность.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В политической обстановке также возможны осадки.
+&lt;/p&gt;
+
+](else-if: $artemOriginalAnswer is 6)[
+
+&lt;p&gt;
+Полная запись зарегистрирована в государственном архиве.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Надеемся, Мария сегодня уже легла спать.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Новогоднее обращение Императора подготовлено к трансляции.
+&lt;/p&gt;
+
+&lt;p&gt;
+До начала операции остаётся две минуты.
+&lt;/p&gt;
+
+(if: $artemSpeechAnswer is 4)[
+
+&lt;p&gt;
+Вы уточняете у секретаря, до скольких работает ближайшее иностранное консульство.
+&lt;/p&gt;
+
+](else-if: $artemSpeechAnswer is 3)[
+
+&lt;p&gt;
+Вы решаете некоторое время не открывать служебную почту.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы покидаете студию с чувством выполненного долга.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Министерство пропаганды желает Вам счастливого Нового года.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
