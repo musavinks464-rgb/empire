@@ -10184,6 +10184,505 @@ dialog.publish-confirm::backdrop {
 
     }
 
+}
+/* ==========================================
+   МАРИЯ — АРХИВ ВИДЕОНАБЛЮДЕНИЯ
+========================================== */
+
+#maria-cctv {
+
+    width: 100%;
+
+    max-width: 490px;
+
+    margin: 25px auto;
+
+    box-sizing: border-box;
+
+}
+
+.cctv-machine {
+
+    position: relative;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    border: 5px double #80775e;
+
+    border-radius: 12px;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            #4a4b41,
+            #252824 55%,
+            #393b33
+        );
+
+    box-shadow:
+
+        0 15px 25px #0009,
+
+        inset 0 0 20px #0007;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    text-shadow: none;
+
+}
+
+.cctv-head {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 12px;
+
+    color: #c3b994;
+
+    font-size: 13px;
+
+    letter-spacing: 1.5px;
+
+}
+
+.cctv-online {
+
+    color: #9dc68c;
+
+    text-shadow: 0 0 7px #8abe68;
+
+}
+
+.cctv-screen {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 460 / 260;
+
+    overflow: hidden;
+
+    background: #101914;
+
+    border: 5px solid #131914;
+
+    border-radius: 15px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+
+        0 0 0 2px #626452,
+
+        inset 0 0 30px #000;
+
+}
+
+.cctv-image,
+
+.cctv-image svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+}
+
+.cctv-image {
+
+    filter:
+        grayscale(.35)
+        contrast(1.2)
+        brightness(.92);
+
+}
+
+.cctv-screen::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            transparent 40%,
+            #071209b0 100%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 2px,
+            #0d1a1235 3px,
+            #0d1a1235 4px
+        );
+
+}
+
+.cctv-scan {
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 22px;
+
+    background: linear-gradient(
+        transparent,
+        #d9ffdc20,
+        transparent
+    );
+
+    animation: cctvScan 5s linear infinite;
+
+    pointer-events: none;
+
+}
+
+@keyframes cctvScan {
+
+    from {
+        top: -15%;
+    }
+
+    to {
+        top: 110%;
+    }
+
+}
+
+.cctv-switch {
+
+    animation: cctvSwitch .24s both;
+
+}
+
+@keyframes cctvSwitch {
+
+    0% {
+
+        opacity: .15;
+
+        transform: translateY(3px);
+
+    }
+
+    45% {
+
+        opacity: .7;
+
+        transform: translateY(-2px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.cctv-camera-label,
+
+.cctv-time {
+
+    position: absolute;
+
+    z-index: 3;
+
+    color: #dfefdc;
+
+    font-family: "Courier New", monospace;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    text-shadow: 1px 1px 3px black;
+
+}
+
+.cctv-camera-label {
+
+    top: 10px;
+
+    left: 12px;
+
+}
+
+.cctv-time {
+
+    bottom: 10px;
+
+    right: 12px;
+
+}
+
+.cctv-location {
+
+    margin: 12px auto;
+
+    color: #c5cbaf;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+}
+
+.cctv-controls,
+
+.cctv-time-controls {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+
+    margin: 9px 0;
+
+}
+
+.cctv-machine button {
+
+    min-height: 43px;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 8px 2px;
+
+    background: linear-gradient(
+        #505349,
+        #292c26
+    );
+
+    border: 1px solid #777862;
+
+    border-radius: 4px;
+
+    box-shadow:
+
+        0 3px 0 #121612,
+
+        inset 0 1px 1px #ffffff18;
+
+    color: #c9c7a8;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+}
+
+.cctv-machine button.active {
+
+    color: #c3f5b0;
+
+    border-color: #9aa783;
+
+    background: #1c2a1c;
+
+    box-shadow:
+
+        inset 0 2px 6px #000,
+
+        0 0 7px #93ce7125;
+
+    text-shadow: 0 0 7px #85bf65;
+
+    transform: translateY(2px);
+
+}
+
+.cctv-evidence {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 21px;
+
+}
+
+.cctv-found-label {
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #c7bc93;
+
+}
+
+.cctv-lights {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+.cctv-lights span {
+
+    width: 10px;
+
+    height: 10px;
+
+    background: #20271c;
+
+    border: 1px solid #666d51;
+
+    border-radius: 50%;
+
+    box-shadow: inset 0 2px 3px #000;
+
+}
+
+.cctv-lights span.found {
+
+    background: #abda78;
+
+    box-shadow: 0 0 8px #9ae66d;
+
+}
+
+.cctv-status {
+
+    margin-top: 15px;
+
+    min-height: 42px;
+
+    padding: 10px;
+
+    background: #131b13;
+
+    color: #a7cf91;
+
+    border: 1px solid #555e47;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+}
+
+#maria-cctv-result[hidden] {
+
+    display: none !important;
+
+}
+
+@media (max-width: 450px) {
+
+    .cctv-machine {
+
+        padding: 11px;
+
+    }
+
+    .cctv-machine button {
+
+        font-size: 12px;
+
+    }
+
+    .cctv-head {
+
+        font-size: 11px;
+
+    }
+
+    .cctv-location {
+
+        font-size: 10px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cctv-scan,
+
+    .cctv-switch {
+
+        animation: none;
+
+    }
+
+}
+/* ОСОБАЯ СПОСОБНОСТЬ */
+
+.chapter-choice.maria-ability button {
+
+    background: linear-gradient(
+        #694574,
+        #38203f
+    );
+
+    border: 4px double #d0ad76;
+
+    outline: none;
+
+    color: #f2dfb6 !important;
+
+    box-shadow:
+        0 0 15px #8d5fa044,
+        inset 0 0 14px #b785c52b;
+
+}
+
+.chapter-choice.maria-ability button:hover {
+
+    background: linear-gradient(
+        #835b90,
+        #4d3056
+    );
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -37075,6 +37574,242 @@ for (let a = 1; a <= 12; a++) {
 rehearsalChoices[
     "2|Валерий|bisbe_report"
 ] = choices17;
+/* ======================================
+   МАРИЯ НЕСКРОМНАЯ — ГЛАВА II
+   РЕЖИМ РЕПЕТИЦИИ
+====================================== */
+
+const maria = {
+
+    m_copy: [
+
+        [
+            "pair",
+            "cunning", 1,
+            "influence", 1,
+            "Виктория", -1
+        ],
+
+        [
+            "crop",
+            "resources", 1,
+            "authority", -1,
+            "Виктория", 1
+        ],
+
+        [
+            "crop",
+            "influence", 1,
+            "awareness", -1,
+            "Виктория", 1
+        ],
+
+        [
+            "pair",
+            "authority", 1,
+            "power", 1,
+            "Виктория", -1
+        ],
+
+        [
+            "crop",
+            "cunning", -1,
+            "influence", -1,
+            "Виктория", 1
+        ],
+
+        [
+            "pair",
+            "resources", -1,
+            "awareness", 1,
+            "Виктория", -1
+        ]
+
+    ],
+
+    m_home: [
+
+        [
+            "told",
+            "authority", 1,
+            "influence", 1,
+            "Валерий", 1
+        ],
+
+        [
+            "hid",
+            "cunning", 1,
+            "authority", -1,
+            "Валерий", -1
+        ],
+
+        [
+            "told",
+            "resources", -1,
+            "cunning", 1,
+            "Валерий", 1
+        ],
+
+        [
+            "hid",
+            "influence", -1,
+            "awareness", -1,
+            "Валерий", -1
+        ],
+
+        [
+            "hid",
+            "power", 1,
+            "resources", 1,
+            "Валерий", -1
+        ],
+
+        [
+            "told",
+            "awareness", 1,
+            "power", 1,
+            "Валерий", 1
+        ]
+
+    ],
+
+    m_source: [
+
+        [
+            "standard",
+            "resources", 1,
+            "influence", -1
+        ],
+
+        [
+            "uncut",
+            "influence", 1,
+            "resources", -1
+        ]
+
+    ],
+
+    m_print: [
+
+        [
+            "palace",
+            "influence", 1,
+            "authority", -1,
+            "Артемий", -1
+        ],
+
+        [
+            "opposition",
+            "cunning", -1,
+            "power", 1,
+            "Виктория", -1
+        ],
+
+        [
+            "opposition",
+            "authority", 1,
+            "influence", 1,
+            "Виктория", -1
+        ],
+
+        [
+            "palace",
+            "resources", -1,
+            "authority", 1,
+            "Артемий", -1
+        ],
+
+        [
+            "opposition",
+            "resources", 1,
+            "authority", -1,
+            "Виктория", -1
+        ],
+
+        [
+            "palace",
+            "cunning", 1,
+            "power", 1,
+            "Артемий", -1
+        ],
+
+        [
+            "both_v",
+            "authority", 2,
+            "resources", -1,
+            "Артемий", -2,
+            "Виктория", -1
+        ],
+
+        [
+            "both_a",
+            "influence", 2,
+            "resources", -1,
+            "Виктория", -2,
+            "Артемий", -1
+        ]
+
+    ]
+
+};
+
+for (const [key, rows] of Object.entries(maria)) {
+
+    const table = {};
+
+    rows.forEach((row, i) => {
+
+        const [
+
+            outcome,
+
+            firstStat,
+            firstDelta,
+
+            secondStat,
+            secondDelta,
+
+            person,
+            relation,
+
+            person2,
+            relation2
+
+        ] = row;
+
+        const relations = {};
+
+        if (person) {
+
+            relations[person] = relation;
+        }
+
+        if (person2) {
+
+            relations[person2] = relation2;
+        }
+
+        table[i + 1] = {
+
+            outcome,
+
+            stats: {
+
+                [firstStat]: firstDelta,
+
+                [secondStat]: secondDelta
+
+            },
+
+            relations
+        };
+    });
+
+    rehearsalChoices[
+        "2|Мария|" + key
+    ] = table;
+
+}
 
     function start(prefix, player, chapter, key, rehearsal) {
 
@@ -39284,6 +40019,767 @@ window.EmpirePolitics = (() => {
 
     };
 
+})();
+/* ==========================================
+   МАРИЯ — ГОРОДСКОЕ ВИДЕОНАБЛЮДЕНИЕ
+========================================== */
+
+window.EmpireCCTV = (() => {
+
+    const locations = {
+
+        16: "ВХОД НА ПЛОЩАДЬ",
+
+        17: "CARRER DEL BISBE",
+
+        18: "СЛУЖЕБНЫЙ ПЕРЕУЛОК"
+
+    };
+
+    const times = [
+
+        "23:34",
+
+        "23:37",
+
+        "23:40"
+
+    ];
+
+
+    /* ОБЪЕКТЫ В КАДРЕ */
+
+    const scenes = {
+
+        "16-0": {
+
+            people: [72, 131, 207, 295, 371],
+
+            target: 238,
+
+            sign: "АРТЕМИЙ I",
+
+            hat: true
+
+        },
+
+        "16-1": {
+
+            people: [89, 270],
+
+            target: null
+
+        },
+
+        "16-2": {
+
+            people: [119, 310, 369],
+
+            target: null
+
+        },
+
+        "17-0": {
+
+            people: [95, 335],
+
+            target: null
+
+        },
+
+        "17-1": {
+
+            people: [84, 351],
+
+            target: 222,
+
+            sign: "",
+
+            hat: false,
+
+            reverse: true
+
+        },
+
+        "17-2": {
+
+            people: [80, 153, 302, 383],
+
+            target: 229,
+
+            sign: "ВИКТОРИЯ",
+
+            hat: true
+
+        },
+
+        "18-0": {
+
+            people: [149],
+
+            target: null,
+
+            boxes: true
+
+        },
+
+        "18-1": {
+
+            people: [94, 285],
+
+            target: null,
+
+            boxes: true
+
+        },
+
+        "18-2": {
+
+            people: [],
+
+            target: null,
+
+            boxes: true
+
+        }
+
+    };
+
+
+    function person(x, y, scale = 1) {
+
+        return `
+
+            <g
+                transform="translate(${x} ${y}) scale(${scale})"
+                fill="#242826"
+            >
+
+                <ellipse
+                    cx="4"
+                    cy="2"
+                    rx="19"
+                    ry="5"
+                    opacity=".35"
+                />
+
+                <circle
+                    cx="0"
+                    cy="-48"
+                    r="7"
+                />
+
+                <path d="
+                    M-7 -40
+                    Q0 -45 8 -40
+                    L12 -17
+                    L7 -16
+                    L7 0
+                    L2 0
+                    L0 -18
+                    L-3 0
+                    L-8 0
+                    L-8 -18
+                    L-13 -19
+                    Z
+                "/>
+
+            </g>
+
+        `;
+    }
+
+
+    function target(x, scene) {
+
+        return `
+
+            <g transform="translate(${x} 208)">
+
+                ${person(0, 0, 1.15)}
+
+                ${scene.hat ? `
+
+                    <path
+                        d="M-13 -61H13M-7 -63V-69H7V-63"
+                        fill="#171b19"
+                        stroke="#171b19"
+                        stroke-width="4"
+                    />
+
+                ` : ""}
+
+                <path
+                    d="M-18 -13L-18 -61
+                       Q-18 -70 -12 -67"
+                    fill="none"
+                    stroke="#111612"
+                    stroke-width="3"
+                />
+
+                <path
+                    d="M-30 -53
+                       Q-18 -77 -6 -53 Z"
+                    fill="#111612"
+                />
+
+                <path
+                    d="M16 -20L16 -94"
+                    stroke="#282d29"
+                    stroke-width="3"
+                />
+
+                <g transform="${
+                    scene.reverse
+                        ? "rotate(-25 16 -89)"
+                        : ""
+                }">
+
+                    <rect
+                        x="-25"
+                        y="-104"
+                        width="84"
+                        height="30"
+                        fill="#d6d9cd"
+                        stroke="#464d44"
+                        stroke-width="2"
+                    />
+
+                    <text
+                        x="17"
+                        y="-85"
+                        font-family="monospace"
+                        font-size="12"
+                        font-weight="bold"
+                        text-anchor="middle"
+                        fill="#222720"
+                    >
+                        ${scene.sign || "↻"}
+                    </text>
+
+                </g>
+
+            </g>
+
+        `;
+    }
+
+
+    function street(camera, index) {
+
+        const scene =
+            scenes[camera + "-" + index];
+
+        let windows = "";
+
+        for (let side = 0; side < 2; side++) {
+
+            for (let row = 0; row < 3; row++) {
+
+                for (let col = 0; col < 3; col++) {
+
+                    const x =
+                        side === 0
+                            ? 12 + col * 37
+                            : 347 + col * 35;
+
+                    const y =
+                        14 + row * 42;
+
+                    windows += `
+
+                        <rect
+                            x="${x}"
+                            y="${y}"
+                            width="21"
+                            height="27"
+                            fill="${
+                                (row + col + camera) % 4 === 0
+                                    ? "#b9bca6"
+                                    : "#41483e"
+                            }"
+                            stroke="#252b26"
+                            stroke-width="2"
+                        />
+
+                        <path
+                            d="M${x + 10} ${y}
+                               v27"
+                            stroke="#697164"
+                        />
+
+                    `;
+                }
+            }
+        }
+
+        let stones = "";
+
+        for (let i = 0; i < 13; i++) {
+
+            const y = 132 + i * 11;
+
+            stones += `
+
+                <path
+                    d="M0 ${y}H460"
+                    stroke="#596156"
+                    stroke-width=".8"
+                    opacity=".55"
+                />
+
+            `;
+        }
+
+        for (let i = 0; i < 16; i++) {
+
+            stones += `
+
+                <path
+                    d="M230 105L${i * 43 - 80} 270"
+                    stroke="#545c53"
+                    stroke-width=".7"
+                    opacity=".5"
+                />
+
+            `;
+        }
+
+        return `
+
+            <svg
+                viewBox="0 0 460 260"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Архивная запись камеры ${camera}"
+            >
+
+                <rect
+                    width="460"
+                    height="260"
+                    fill="#939c8e"
+                />
+
+                <rect
+                    x="110"
+                    y="0"
+                    width="240"
+                    height="139"
+                    fill="#626b5f"
+                />
+
+                <path
+                    d="M0 0H120L184 133L0 212Z"
+                    fill="#777e70"
+                />
+
+                <path
+                    d="M460 0H340L276 133L460 212Z"
+                    fill="#6c7467"
+                />
+
+                ${windows}
+
+                <path
+                    d="M142 0H318V127H280V86
+                       Q230 24 180 86V127H142Z"
+                    fill="#747e70"
+                    stroke="#454d43"
+                    stroke-width="3"
+                />
+
+                <path
+                    d="M180 125V85
+                       Q230 26 280 85V125Z"
+                    fill="#303a32"
+                />
+
+                <path
+                    d="M157 128H303L460 240V260H0V240Z"
+                    fill="#99a294"
+                />
+
+                ${stones}
+
+                <path
+                    d="M0 218L160 128M460 218L300 128"
+                    stroke="#d4d7c8"
+                    stroke-width="4"
+                    opacity=".7"
+                />
+
+                ${camera === 17 ? `
+
+                    <rect
+                        x="127"
+                        y="18"
+                        width="206"
+                        height="42"
+                        fill="#687164"
+                        stroke="#343c35"
+                        stroke-width="3"
+                    />
+
+                    <path
+                        d="M127 53H333M127 26H333"
+                        stroke="#abb3a3"
+                        stroke-width="2"
+                    />
+
+                ` : ""}
+
+                ${scene.boxes ? `
+
+                    <g fill="#4a5548"
+                       stroke="#30382f"
+                       stroke-width="2">
+
+                        <rect x="295" y="157"
+                            width="66" height="41"/>
+
+                        <rect x="344" y="180"
+                            width="70" height="45"/>
+
+                        <rect x="327" y="119"
+                            width="51" height="37"/>
+
+                    </g>
+
+                ` : ""}
+
+                ${scene.people.map(
+
+                    (x, i) => person(
+
+                        x,
+
+                        165 + (i % 3) * 25,
+
+                        .7 + (i % 3) * .16
+
+                    )
+
+                ).join("")}
+
+                ${scene.target !== null
+
+                    ? target(scene.target, scene)
+
+                    : ""
+
+                }
+
+                <rect
+                    x="8"
+                    y="8"
+                    width="444"
+                    height="244"
+                    fill="none"
+                    stroke="#dbedda"
+                    opacity=".38"
+                />
+
+            </svg>
+
+        `;
+    }
+
+
+    function open() {
+
+        const root =
+            document.getElementById(
+                "maria-cctv"
+            );
+
+        if (!root || root.dataset.ready) {
+            return;
+        }
+
+        root.dataset.ready = "1";
+
+        let camera = 17;
+
+        let index = 0;
+
+        const found = new Set();
+
+        const required = new Set([
+
+            "16-0",
+
+            "17-1",
+
+            "17-2"
+
+        ]);
+
+        root.innerHTML = `
+
+            <div class="cctv-machine">
+
+                <div class="cctv-head">
+
+                    <span>БИ–17 / АРХИВ</span>
+
+                    <span class="cctv-online">
+                        ● СВЯЗЬ
+                    </span>
+
+                </div>
+
+                <div class="cctv-screen">
+
+                    <div class="cctv-image"></div>
+
+                    <div class="cctv-scan"></div>
+
+                    <div class="cctv-camera-label"></div>
+
+                    <div class="cctv-time"></div>
+
+                </div>
+
+                <div class="cctv-location"></div>
+
+                <div class="cctv-controls">
+
+                    <button type="button" data-camera="16">
+                        КАМ 16
+                    </button>
+
+                    <button type="button" data-camera="17">
+                        КАМ 17
+                    </button>
+
+                    <button type="button" data-camera="18">
+                        КАМ 18
+                    </button>
+
+                </div>
+
+                <div class="cctv-time-controls">
+
+                    <button type="button" data-time="0">
+                        23:34
+                    </button>
+
+                    <button type="button" data-time="1">
+                        23:37
+                    </button>
+
+                    <button type="button" data-time="2">
+                        23:40
+                    </button>
+
+                </div>
+
+                <div class="cctv-evidence">
+
+                    <div class="cctv-found-label">
+                        СОВПАДЕНИЯ
+                    </div>
+
+                    <div class="cctv-lights">
+
+                        <span></span>
+
+                        <span></span>
+
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+                <div class="cctv-status"
+                    role="status">
+
+                </div>
+
+            </div>
+
+        `;
+
+        const image =
+            root.querySelector(".cctv-image");
+
+        const location =
+            root.querySelector(".cctv-location");
+
+        const label =
+            root.querySelector(".cctv-camera-label");
+
+        const time =
+            root.querySelector(".cctv-time");
+
+        const status =
+            root.querySelector(".cctv-status");
+
+        const lights =
+            root.querySelectorAll(
+                ".cctv-lights span"
+            );
+
+        let solved = false;
+
+        function update() {
+
+            const key =
+                camera + "-" + index;
+
+            image.innerHTML =
+                street(camera, index);
+
+            image.classList.remove(
+                "cctv-switch"
+            );
+
+            void image.offsetWidth;
+
+            image.classList.add(
+                "cctv-switch"
+            );
+
+            location.textContent =
+                locations[camera];
+
+            label.textContent =
+                "CAM " + camera;
+
+            time.textContent =
+                times[index] + ":00";
+
+            root.querySelectorAll(
+                "[data-camera]"
+            ).forEach(button => {
+
+                const active =
+                    Number(button.dataset.camera)
+                    === camera;
+
+                button.classList.toggle(
+                    "active",
+                    active
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
+            });
+
+            root.querySelectorAll(
+                "[data-time]"
+            ).forEach(button => {
+
+                const active =
+                    Number(button.dataset.time)
+                    === index;
+
+                button.classList.toggle(
+                    "active",
+                    active
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
+            });
+
+            if (required.has(key)) {
+
+                found.add(key);
+            }
+
+            lights.forEach((light, i) => {
+
+                light.classList.toggle(
+
+                    "found",
+
+                    i < found.size
+
+                );
+            });
+
+            const observations = {
+
+                "16-0":
+                    "Мужчина с чёрным зонтом. Сторонник Императора.",
+
+                "17-1":
+                    "Объект снимает шляпу и переворачивает плакат.",
+
+                "17-2":
+                    "Мужчина с чёрным зонтом. Сторонник Виктории."
+
+            };
+
+            status.textContent =
+
+                observations[key] ||
+
+                "Представляющих интерес лиц не обнаружено.";
+
+            if (found.size === 3 && !solved) {
+
+                solved = true;
+
+                const next =
+                    document.getElementById(
+                        "maria-cctv-result"
+                    );
+
+                if (next) {
+
+                    next.hidden = false;
+
+                    next.style.display =
+                        "block";
+                }
+            }
+        }
+
+        root.querySelectorAll(
+            "[data-camera]"
+        ).forEach(button => {
+
+            button.onclick = () => {
+
+                camera =
+                    Number(button.dataset.camera);
+
+                update();
+            };
+
+        });
+
+        root.querySelectorAll(
+            "[data-time]"
+        ).forEach(button => {
+
+            button.onclick = () => {
+
+                index =
+                    Number(button.dataset.time);
+
+                update();
+            };
+
+        });
+
+        update();
+    }
+
+    return {
+
+        open
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -39569,6 +41065,20 @@ window.EmpirePolitics = (() => {
 (set: $fridgeOutcome to &quot;&quot;)
 (set: $reportAnswer to 0)
 (set: $reportOutcome to &quot;&quot;)
+(set: $mCopyAnswer to 0)
+(set: $mCopyOutcome to &quot;&quot;)
+
+(set: $mHomeAnswer to 0)
+(set: $mHomeOutcome to &quot;&quot;)
+
+(set: $mSourceAnswer to 0)
+(set: $mSourceOutcome to &quot;&quot;)
+
+(set: $mPrintAnswer to 0)
+(set: $mPrintOutcome to &quot;&quot;)
+
+(set: $mDecisionKey to &quot;&quot;)
+(set: $mNextPassage to &quot;&quot;)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -42204,7 +43714,169 @@ window.EmpireStory.start(
     $rehearsal
 );
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="48" name="Мария — Глава 2" tags="" position="925,1125" size="100,100"></tw-passagedata><tw-passagedata pid="49" name="Артемий — Глава 2" tags="" position="800,1125" size="100,100"></tw-passagedata><tw-passagedata pid="50" name="Роман — Глава 2" tags="" position="1175,1125" size="100,100"></tw-passagedata><tw-passagedata pid="51" name="Валерий — Связь" tags="" position="1050,1250" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="48" name="Мария — Глава 2" tags="" position="925,1125" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ВЧЕРА · 23:32 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Только между нами
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Выйдя замуж за специалиста в области информационных технологий, Вы получили доступ к целому ряду возможностей, недоступных рядовым гражданам Империи.
+&lt;/p&gt;
+
+&lt;p&gt;
+Бесплатной технической поддержке.
+&lt;/p&gt;
+
+&lt;p&gt;
+Неограниченному облачному хранилищу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+И государственному архиву.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+О последнем Ваш супруг пока не знает.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В настоящее время Валерий занят решением исключительно важного бытового вопроса.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Починкой холодильника.
+&lt;/p&gt;
+
+&lt;p&gt;
+За последние два часа он успел разобрать его, собрать, снова разобрать и трижды поставить под сомнение квалификацию инженеров, его разработавших.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы предлагаете просто купить новый.
+&lt;/p&gt;
+
+&lt;p&gt;
+Валерий смотрит на Вас с нескрываемым ужасом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Маш, ты понимаешь, что этот тогда придётся вынести из квартиры? А новый — занести?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Когда-то этот человек получил высшее образование именно для того, чтобы больше никогда не таскать холодильники.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы решаете не вмешиваться в профессиональную деятельность супруга.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В кабинете раздаётся характерный треск телеграфного аппарата.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 00391&lt;/span&gt;
+
+&lt;span&gt;23:32&lt;/span&gt;
+
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+
+ОТ КОГО — ВИКТОРИЯ СВВ&lt;br&gt;
+
+КОМУ — МАРИЯ НЕСКРОМНАЯ
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Маш, ты можешь кое-что проверить?
+
+&lt;br&gt;&lt;br&gt;
+
+Только Валере пока не говори.
+
+&lt;br&gt;&lt;br&gt;
+
+Мне кажется, за мной следят.
+
+&lt;br&gt;&lt;br&gt;
+
+Мужчина в шляпе. С чёрным зонтом.
+
+&lt;br&gt;&lt;br&gt;
+
+Сейчас на Бисбе.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете телеграмму.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем смотрите на открытый компьютер Валерия.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из кухни доносится грохот.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— БЛЯТЬ.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Судя по всему, в ближайшее время компьютер ему не понадобится.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Воспользоваться семейным положением&quot;)[
+
+(go-to: &quot;Мария — Большой брат&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="49" name="Артемий — Глава 2" tags="" position="800,1125" size="100,100"></tw-passagedata><tw-passagedata pid="50" name="Роман — Глава 2" tags="" position="1175,1125" size="100,100"></tw-passagedata><tw-passagedata pid="51" name="Валерий — Связь" tags="" position="1050,1250" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -43726,6 +45398,1353 @@ window.EmpireReport17.open(
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
 Где-то в Барселоне уже режут лук.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="58" name="Мария — Обработка решения" tags="" position="925,1000" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($mDecisionKey) {
+
+    case &quot;m_copy&quot;:
+
+        $mCopyAnswer = r.answer;
+
+        $mCopyOutcome = r.outcome;
+
+        break;
+
+    case &quot;m_home&quot;:
+
+        $mHomeAnswer = r.answer;
+
+        $mHomeOutcome = r.outcome;
+
+        break;
+
+    case &quot;m_source&quot;:
+
+        $mSourceAnswer = r.answer;
+
+        $mSourceOutcome = r.outcome;
+
+        if (r.outcome === &quot;uncut&quot;) {
+
+            $abilityUsed = true;
+        }
+
+        break;
+
+    case &quot;m_print&quot;:
+
+        $mPrintAnswer = r.answer;
+
+        $mPrintOutcome = r.outcome;
+
+        break;
+}
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+(if: $mDecisionKey is &quot;m_print&quot;)[
+
+&lt;script&gt;
+const changes = {
+
+    palace: -5,
+
+    opposition: 5,
+
+    both_v: -8,
+
+    both_a: 8
+
+};
+
+const before = Number($imperialRating);
+
+const delta = changes[$mPrintOutcome] || 0;
+
+const after = Math.max(
+    0,
+    Math.min(
+        100,
+        before + delta
+    )
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+const time = new Date().toLocaleTimeString(
+
+    &quot;ru-RU&quot;,
+
+    {
+        timeZone: &quot;Europe/Madrid&quot;,
+        hour: &quot;2-digit&quot;,
+        minute: &quot;2-digit&quot;,
+        second: &quot;2-digit&quot;
+    }
+);
+
+if (after !== before) {
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+
+            &quot; · Глава II · А &quot; +
+
+            after +
+
+            &quot;% · В &quot; +
+
+            (100 - after) +
+
+            &quot;%&quot;,
+
+            after - before
+
+        ]
+
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        2
+    );
+}
+&lt;/script&gt;
+
+]
+
+]
+
+]
+
+(go-to: $mNextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    $storyChapter,
+
+    $mDecisionKey,
+
+    $rehearsal
+
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="59" name="Мария — Большой брат" tags="" position="925,1250" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ВЧЕРА · 23:34 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Большой брат
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы открываете государственную систему видеонаблюдения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Система приветствует Вас.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Добро пожаловать, Валерий.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы решаете не расстраивать систему.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория сообщила, что подозрительный мужчина был замечен в районе улицы Бисбе.
+&lt;/p&gt;
+
+&lt;p&gt;
+Чёрный зонт. Шляпа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В Барселоне уже одиннадцать дней не было дождя.
+&lt;/p&gt;
+
+&lt;div id=&quot;maria-cctv&quot;&gt;&lt;/div&gt;
+
+&lt;div id=&quot;maria-cctv-result&quot; hidden&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы возвращаетесь к первой записи.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем ко второй.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем снова к первой.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Да вы издеваетесь.
+&lt;/p&gt;
+
+&lt;p&gt;
+В 23:34 этот мужчина искренне требовал сохранения императорской власти.
+&lt;/p&gt;
+
+&lt;p&gt;
+В 23:37 он перевернул плакат.
+&lt;/p&gt;
+
+&lt;p&gt;
+В 23:40 он уже искренне требовал её свержения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+На формирование собственной политической позиции гражданину потребовалось шесть минут.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы внимательно изучаете остальных участников обеих акций.
+&lt;/p&gt;
+
+&lt;p&gt;
+Некоторые из них также кажутся Вам подозрительно знакомыми.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Скопировать материалы видеонаблюдения&quot;)[
+
+(go-to: &quot;Мария — Несанкционированный доступ&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireCCTV.open();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="60" name="Мария — Несанкционированный доступ" tags="" position="925,1375" size="100,100">{
+(set: $mDecisionKey to &quot;m_copy&quot;)
+(set: $mNextPassage to &quot;Мария — Семейная тайна&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ВЧЕРА · 23:41 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Несанкционированный доступ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ГОСУДАРСТВЕННЫЙ АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;ОБЪЕКТ № 17&lt;/span&gt;
+
+&lt;span&gt;23:41&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+КОПИРОВАНИЕ ЗАВЕРШЕНО.
+
+&lt;br&gt;&lt;br&gt;
+
+ПОЛЬЗОВАТЕЛЬ — МАРИЯ НЕСКРОМНАЯ.
+
+&lt;br&gt;&lt;br&gt;
+
+УЧЁТНАЯ ЗАПИСЬ — ВАЛЕРИЙ.
+
+&lt;br&gt;&lt;br&gt;
+
+УВЕДОМЛЕНИЕ ОПЕРАТОРУ ОТПРАВЛЕНО.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ЗАРЕГИСТРИРОВАНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Последнюю строчку Вы замечаете несколько позднее, чем хотелось бы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из кухни доносится радостное восклицание.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— МАШ! ЗАРАБОТАЛ!
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+У Вас тоже.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Виктория просила проверить, кто за ней следит.
+&lt;/p&gt;
+
+&lt;p&gt;
+Формально Вы установили личность подозреваемого.
+&lt;/p&gt;
+
+&lt;p&gt;
+Однако вместе с этим Вы обнаружили, что стихийные акции в поддержку обоих политических лидеров имеют подозрительно похожий кадровый состав.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория вряд ли обрадуется подобной информации.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впрочем, Вас никогда особенно не интересовало, насколько люди рады правде.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что отправить Виктории?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Отправить обе записи и поинтересоваться, сколько сейчас платят за любовь к Родине.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Передать фотографию мужчины с зонтом. Остальные материалы могут ещё пригодиться лично Вам.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Убедить Викторию, что ей ничего не угрожает. Незачем беспокоить подругу подробностями.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Направить полную копию материалов. Министр сплетен обязан соблюдать профессиональную этику.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Выполнить просьбу буквально. О митингах Вас никто не спрашивал.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Подготовить сравнительный анализ обеих акций с фотографиями, временем и предполагаемым количеством участников.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Мария — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="61" name="Мария — Семейная тайна" tags="" position="925,1500" size="100,100">{
+(set: $mDecisionKey to &quot;m_home&quot;)
+(set: $mNextPassage to &quot;Мария — Источники&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ВЧЕРА · 23:48 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейная тайна
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $mCopyOutcome is &quot;pair&quot;)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 00394&lt;/span&gt;
+&lt;span&gt;23:48&lt;/span&gt;
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Маш.
+
+&lt;br&gt;&lt;br&gt;
+
+Я просила тебя найти мужика с зонтом.
+
+&lt;br&gt;&lt;br&gt;
+
+Зачем ты нашла ещё и бухгалтерию?
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы с удовлетворением отмечаете, что о существовании бухгалтерии Виктория сообщила добровольно.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 00394&lt;/span&gt;
+&lt;span&gt;23:48&lt;/span&gt;
+&lt;span&gt;ЛИЧНАЯ&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Спасибо, Маш.
+
+&lt;br&gt;&lt;br&gt;
+
+Я знала, что тебе можно доверять.
+
+&lt;br&gt;&lt;br&gt;
+
+Только никому не говори.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОСТАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Последняя фраза традиционно вызывает у Вас профессиональный интерес.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+СЕГОДНЯ · 22:38 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;p&gt;
+Валерий сидит за компьютером.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы замечаете, что на экране системы видеонаблюдения до сих пор висит уведомление о вчерашнем копировании материалов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Непрочитанное.
+&lt;/p&gt;
+
+&lt;p&gt;
+Муж отвлекается от работы.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Маш, ты вчера моим компьютером пользовалась?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы смотрите на Валерия.
+&lt;/p&gt;
+
+&lt;p&gt;
+Валерий смотрит на Вас.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Холодильник работает безупречно.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что ответить супругу?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Честно признаться, что воспользовались его учётной записью для служебного расследования.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Поинтересоваться, с каких пор в этой семье приходится спрашивать разрешение на использование общего имущества.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Признаться в использовании компьютера и предложить самостоятельно оплатить следующий ремонт холодильника.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Сделать вид, что не расслышали вопрос из-за подозрительного шума холодильника.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Напомнить, что деятельность Министерства сплетен относится к сведениям особой государственной важности.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Признаться, что заходили в систему, и осторожно выяснить, кто ещё имеет доступ к журналу операций.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Мария — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="62" name="Мария — Источники" tags="" position="925,1625" size="100,100">{
+(set: $mDecisionKey to &quot;m_source&quot;)
+(set: $mNextPassage to &quot;Мария — Свобода слова&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:39 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Из достоверных источников
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $mHomeAnswer is 1)[
+
+&lt;p&gt;
+— Маш, просто в следующий раз скажи заранее.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Хорошо.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы оба понимаете, что этого не произойдёт.
+&lt;/p&gt;
+
+](else-if: $mHomeAnswer is 2)[
+
+&lt;p&gt;
+Валерий открывает рот.
+&lt;/p&gt;
+
+&lt;p&gt;
+Закрывает.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Ладно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Семейная дискуссия завершилась убедительной победой дипломатии.
+&lt;/p&gt;
+
+](else-if: $mHomeAnswer is 3)[
+
+&lt;p&gt;
+— А что значит следующий?
+&lt;/p&gt;
+
+&lt;p&gt;
+Валерий медленно поворачивается в сторону кухни.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете, что разговор пора заканчивать.
+&lt;/p&gt;
+
+](else-if: $mHomeAnswer is 4)[
+
+&lt;p&gt;
+Валерий прислушивается.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Маш, он нормально работает.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ты уверен?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Через минуту Валерий уже на кухне.
+&lt;/p&gt;
+
+](else-if: $mHomeAnswer is 5)[
+
+&lt;p&gt;
+— Тогда в следующий раз пользуйся государственным компьютером.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете не сообщать супругу, на чьём балансе числится его рабочая техника.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+— Доступ есть у меня, у Тайной канцелярии и, наверное, у Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А удалить запись можно?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А что ты там сделала?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Получение необходимой информации завершено.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:56 · МИНИСТЕРСТВО СПЛЕТЕН
+&lt;/div&gt;
+
+&lt;p&gt;
+За прошедшие сутки Вы успели навести справки о вчерашних народных собраниях.
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно официальным сведениям, оба мероприятия были организованы исключительно по инициативе граждан.
+&lt;/p&gt;
+
+&lt;p&gt;
+Граждане, в свою очередь, организованно отказываются от комментариев.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+За исключением одного.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКИЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 00424&lt;/span&gt;
+&lt;span&gt;22:56&lt;/span&gt;
+&lt;span&gt;ЧАСТНАЯ&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Машенька, добрый вечер.
+
+&lt;br&gt;&lt;br&gt;
+
+Насчёт вчерашнего.
+
+&lt;br&gt;&lt;br&gt;
+
+Я Вам сейчас такое расскажу.
+
+&lt;br&gt;&lt;br&gt;
+
+Только Вы мне сначала пообещайте, что никому не скажете.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Ваш человек
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В профессиональных кругах это считается приглашением к сотрудничеству.
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Только никому не говори»
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы можете получить полную, не подвергавшуюся цензуре версию произошедшего.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Способность доступна один раз за игру.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice maria-ability&quot;
+data-hint=&quot;influence&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Разумеется. Вы же меня знаете.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Поблагодарить источник и пока ограничиться имеющимися материалами.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Мария — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="63" name="Мария — Свобода слова" tags="" position="925,1750" size="100,100">{
+(set: $mDecisionKey to &quot;m_print&quot;)
+(set: $mNextPassage to &quot;Мария — Профессиональная этика&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:14 · МИНИСТЕРСТВО СПЛЕТЕН
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Свобода слова
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $mSourceOutcome is &quot;uncut&quot;)[
+
+&lt;div class=&quot;chapter-seal&quot;&gt;
+БЕЗ ЦЕНЗУРЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Ваш источник оказывается удивительно разговорчивым.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы узнаёте, что вчерашние народные собрания действительно состоялись.
+&lt;/p&gt;
+
+&lt;p&gt;
+Оба были оплачены.
+&lt;/p&gt;
+
+&lt;p&gt;
+Оба были согласованы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оба были организованы одним и тем же человеком.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЧАСТНОЕ ПРЕДПРИЯТИЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+НАРОДНОЕ ВОЛЕИЗЪЯВЛЕНИЕ&lt;br&gt;
+ОРГАНИЗАЦИЯ МЕРОПРИЯТИЙ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+ВЫПИСКА ИЗ КНИГИ ЗАКАЗОВ
+
+&lt;br&gt;&lt;br&gt;
+
+ЗАКАЗ № 118
+
+&lt;br&gt;
+
+Заказчик — Императорский двор.
+
+&lt;br&gt;
+
+Услуга — стихийная поддержка действующей власти.
+
+&lt;br&gt;
+
+Участников — 12.
+
+&lt;br&gt;
+
+Оплачено — 600 €.
+
+&lt;br&gt;&lt;br&gt;
+
+ЗАКАЗ № 119
+
+&lt;br&gt;
+
+Заказчик — Штаб оппозиции.
+
+&lt;br&gt;
+
+Услуга — стихийное требование смены действующей власти.
+
+&lt;br&gt;
+
+Участников — 12.
+
+&lt;br&gt;
+
+Оплачено — 600 €.
+
+&lt;br&gt;&lt;br&gt;
+
+ФАКТИЧЕСКИ ПРИВЛЕЧЕНО — 12 ЧЕЛОВЕК.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ОПЛАЧЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы интересуетесь, почему при наличии двух заказов общая численность участников осталась неизменной.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А зачем двадцать четыре человека, если они по времени не пересекаются?
+&lt;/p&gt;
+
+&lt;p&gt;
+Возразить Вам нечего.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Предприниматель проявил выдающиеся способности к оптимизации расходов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Однако самое интересное Вы узнаёте в конце разговора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Представители обеих сторон были заранее уведомлены о том, что участники мероприятия могут быть привлечены к исполнению других заказов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Обе стороны согласились.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы отказываетесь от дальнейшего разговора с источником.
+&lt;/p&gt;
+
+&lt;p&gt;
+В Вашем распоряжении остаются записи двух политических мероприятий с участием одних и тех же граждан.
+&lt;/p&gt;
+
+&lt;p&gt;
+Подтверждения того, что организаторы знали об этом обстоятельстве, у Вас нет.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Для серьёзного журналистского расследования этого недостаточно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Для Министерства сплетен — более чем.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+До закрытия вечернего выпуска Барселонских ведомостей остаётся несколько минут.
+&lt;/p&gt;
+
+&lt;p&gt;
+Редакция готова принять от Вас материалы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы раскладываете перед собой фотографии.
+&lt;/p&gt;
+
+&lt;p&gt;
+На одной граждане требуют сохранения Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+На другой — его немедленного свержения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Граждане на обеих фотографиях выглядят одинаково счастливыми.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+О чём сегодня узнает Барселона?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Обмолвиться в редакции, что у всенародной любви к Императору, судя по всему, существует почасовая оплата.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Передать материалы о сторонниках Виктории в Тайную канцелярию с просьбой официально опровергнуть слухи.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Подготовить подписанный собственным именем материал о сомнительной численности оппозиции.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $mSourceOutcome is &quot;uncut&quot;)[
+
+&lt;div class=&quot;chapter-choice maria-ability&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;7&quot;&gt;
+Опубликовать оба заказа и поставить вопрос о расходовании государственной казны на покупку народной любви.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+За собственный счёт напечатать фотографии участников императорского митинга вместе с кадрами их переодевания.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Продать одной из придворных газет эксклюзивные фотографии профессиональных революционеров.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $mSourceOutcome is &quot;uncut&quot;)[
+
+&lt;div class=&quot;chapter-choice maria-ability&quot;
+data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;8&quot;&gt;
+Обнародовать всю бухгалтерию и предложить Виктории объяснить, чем её методы отличаются от императорских.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Анонимно направить в редакцию благодарственное письмо от имени гражданина, которому забыли заплатить за поддержку Императора.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Мария — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="64" name="Мария — Профессиональная этика" tags="" position="925,1875" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-seal&quot;&gt;
+МАТЕРИАЛЫ ПРИНЯТЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:25 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Профессиональная этика
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $mPrintAnswer is 1)[
+
+&lt;p&gt;
+Вы просили редактора никому не рассказывать об услышанном.
+&lt;/p&gt;
+
+&lt;p&gt;
+Редактор дал Вам слово.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Через четыре минуты об этом знала вся редакция.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы гордитесь профессиональным уровнем коллег.
+&lt;/p&gt;
+
+](else-if: $mPrintAnswer is 2)[
+
+&lt;p&gt;
+В Тайной канцелярии Вас поблагодарили за проявленную бдительность.
+&lt;/p&gt;
+
+&lt;p&gt;
+В официальном опровержении подробно перечислили все обстоятельства, которые Вы просили опровергнуть.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь о них знают даже те, кто прежде ничего не подозревал.
+&lt;/p&gt;
+
+](else-if: $mPrintAnswer is 3)[
+
+&lt;p&gt;
+Редактор дважды уточняет, действительно ли Вы хотите оставить под материалом собственное имя.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы подтверждаете.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Пусть хотя бы одна фамилия в этой истории будет настоящей.
+&lt;/p&gt;
+
+](else-if: $mPrintAnswer is 4)[
+
+&lt;p&gt;
+Типография сообщает, что весь тираж разобрали за семь минут.
+&lt;/p&gt;
+
+&lt;p&gt;
+Особой популярностью издание пользуется среди участников вчерашней акции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Некоторые из них впервые увидели себя в газете.
+&lt;/p&gt;
+
+](else-if: $mPrintAnswer is 5)[
+
+&lt;p&gt;
+Редакция выплачивает Вам обещанное вознаграждение.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы пересчитываете деньги.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Свобода слова оказалась вполне доходным мероприятием.
+&lt;/p&gt;
+
+](else-if: $mPrintAnswer is 6)[
+
+&lt;p&gt;
+В редакцию поступают ещё три аналогичных письма.
+&lt;/p&gt;
+
+&lt;p&gt;
+Два из них Вы не писали.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кажется, кому-то действительно забыли заплатить.
+&lt;/p&gt;
+
+](else-if: $mPrintAnswer is 7)[
+
+&lt;p&gt;
+Министерство финансов обещает провести проверку.
+&lt;/p&gt;
+
+&lt;p&gt;
+Императорский двор обещает провести внутреннее расследование.
+&lt;/p&gt;
+
+&lt;p&gt;
+Организатор мероприятий обещает в следующий раз брать предоплату.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы считаете сегодняшний день исключительно продуктивным.
+&lt;/p&gt;
+
+](else-if: $mPrintAnswer is 8)[
+
+&lt;p&gt;
+Из штаба оппозиции поступает официальное заявление.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория категорически отрицает использование методов действующей власти.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Заявление напечатано на обороте императорского.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы убираете копии документов в личный архив и возвращаетесь домой.
+&lt;/p&gt;
+
+&lt;p&gt;
+На кухне горит свет.
+&lt;/p&gt;
+
+&lt;p&gt;
+Валерий задумчиво смотрит на холодильник.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Маш, а ты как относишься к холодильникам за сорок восемь тысяч евро?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы медленно снимаете пальто.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Валера. Что ты сделал?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Оказывается, рабочий день Министра сплетен ещё не закончился.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+До начала операции остаётся пять минут.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы открываете холодильник.
+&lt;/p&gt;
+
+&lt;p&gt;
+На средней полке стоит миска с винегретом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Внимательно осмотрев содержимое, Вы обнаруживаете обстоятельство, способное поставить под угрозу существование действующего политического режима.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Лук.
 &lt;/p&gt;
 
 &lt;/div&gt;
