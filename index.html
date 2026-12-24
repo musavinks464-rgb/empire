@@ -13873,6 +13873,1083 @@ dialog.publish-confirm::backdrop {
 
         font-size: 12px;
     }
+}
+/* ==========================================
+   ТАЙНАЯ КАНЦЕЛЯРИЯ
+   ОПЕРАТИВНЫЙ ТЕРМИНАЛ ТК-87
+========================================== */
+
+#roman-terminal {
+
+    --green: #a4ffac;
+    --dim: #769d79;
+    --amber: #ffcc78;
+    --cyan: #82efff;
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    max-width: 550px;
+
+    margin: 24px auto;
+
+    padding: 14px 13px 10px;
+
+    border-radius: 17px;
+
+    border: 2px solid #776a51;
+
+    background:
+
+        linear-gradient(
+            115deg,
+            #8b8068,
+            #554e40 35%,
+            #453e33 80%,
+            #70634c
+        );
+
+    box-shadow:
+
+        0 15px 32px #0009,
+
+        inset 2px 3px 4px #fff3,
+
+        inset -3px -4px 5px #0008;
+
+    font-family:
+        "Courier New", monospace;
+
+    text-align: left;
+
+    line-height: 1.3;
+
+    color: var(--green);
+
+    isolation: isolate;
+}
+
+#roman-terminal * {
+
+    box-sizing: border-box;
+}
+
+#roman-terminal button {
+
+    font-family:
+        "Courier New", monospace;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    touch-action: manipulation;
+}
+
+#roman-terminal button:focus-visible {
+
+    outline: 2px solid #fff4bd;
+
+    outline-offset: 3px;
+}
+
+
+/* ВЕРХНЯЯ ПАНЕЛЬ */
+
+.rt-machine-head {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    color: #e6d9ba;
+
+    padding: 1px 5px 12px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+
+    text-shadow: 1px 1px 2px #0009;
+}
+
+.rt-machine-model {
+
+    color: #cabb98;
+
+    font-size: 10px;
+}
+
+.rt-machine-light {
+
+    display: inline-block;
+
+    width: 8px;
+
+    height: 8px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+
+    background: #b7ff80;
+
+    box-shadow:
+        0 0 5px #93ff57,
+        0 0 10px #93ff5780;
+}
+
+
+/* РАМКА МОНИТОРА */
+
+.rt-bezel {
+
+    padding: 7px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            #211f1a,
+            #373329
+        );
+
+    border: 1px solid #94866b;
+
+    box-shadow:
+        inset 0 4px 10px #000b,
+        0 1px 1px #fff3;
+}
+
+
+/* ЭКРАН */
+
+.rt-screen {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 17px;
+
+    padding: 10px;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            #102b20,
+            #081b13 70%,
+            #06100c
+        );
+
+    border: 1px solid #1e3c2b;
+
+    box-shadow:
+
+        inset 0 0 35px #000c,
+
+        inset 0 0 15px #1f8a4329;
+
+    animation:
+        rtPowerOn .55s ease-out both;
+}
+
+.rt-screen::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(0,0,0,.13) 3px,
+            rgba(0,0,0,.13) 4px
+        ),
+
+        linear-gradient(
+            123deg,
+            #ffffff08,
+            transparent 35%,
+            transparent 76%,
+            #ffffff04
+        );
+
+    border-radius: inherit;
+}
+
+.rt-screen::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    height: 26px;
+
+    z-index: 19;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            transparent,
+            #8dff9908,
+            transparent
+        );
+
+    animation:
+        rtScan 8s linear infinite;
+}
+
+.rt-screen-head {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 6px;
+
+    padding: 4px 3px 9px;
+
+    border-bottom: 1px solid #76bf7955;
+
+    color: #9ada9e;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 5px #88ff8840;
+}
+
+.rt-online {
+
+    color: var(--green);
+}
+
+
+/* КАРТА */
+
+.rt-map {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 360 / 360;
+
+    margin: 10px auto;
+
+    overflow: hidden;
+
+    border: 1px solid #6ab77855;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 19px,
+            #69c7790c 19px 20px
+        ),
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 19px,
+            #69c7790c 19px 20px
+        ),
+
+        #071b12;
+}
+
+.rt-map > svg {
+
+    display: block;
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: visible;
+
+    pointer-events: none;
+}
+
+.rt-map-label {
+
+    fill: #79b58a;
+
+    font-family:
+        "Courier New", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1.2px;
+
+    opacity: .8;
+}
+
+.rt-map-water {
+
+    fill: #0b2b26;
+
+    stroke: #4c9f8c;
+
+    stroke-width: 1;
+}
+
+.rt-road {
+
+    fill: none;
+
+    stroke: #4c9262;
+
+    stroke-width: 2;
+
+    opacity: .64;
+
+    stroke-linejoin: round;
+
+    stroke-linecap: round;
+}
+
+.rt-road-minor {
+
+    fill: none;
+
+    stroke: #396445;
+
+    stroke-width: 1;
+
+    opacity: .66;
+}
+
+.rt-path {
+
+    fill: none;
+
+    stroke-width: 2.7;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 4px currentColor);
+}
+
+.rt-path.agent-0 {
+
+    color: #ffcc78;
+
+    stroke: #ffcc78;
+}
+
+.rt-path.agent-1 {
+
+    color: #82efff;
+
+    stroke: #82efff;
+}
+
+.rt-station {
+
+    position: absolute;
+
+    z-index: 4;
+
+    transform: translate(-50%,-50%);
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #a0dfa4;
+
+    min-width: 42px;
+
+    min-height: 42px;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+.rt-station-dot {
+
+    display: flex;
+
+    width: 30px;
+
+    height: 30px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid currentColor;
+
+    border-radius: 50%;
+
+    background: #0a2519;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+
+    box-shadow:
+        0 0 8px #83ff9b33;
+}
+
+.rt-station-name {
+
+    position: absolute;
+
+    top: 100%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-weight: bold;
+
+    font-size: 10px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    padding: 3px 4px;
+
+    background: #06160fe6;
+
+    text-shadow:
+        0 0 4px currentColor;
+}
+
+.rt-station.active {
+
+    color: #fff3b7;
+}
+
+.rt-station.active .rt-station-dot {
+
+    outline: 1px solid currentColor;
+
+    outline-offset: 4px;
+
+    animation:
+        rtSelect 1.2s ease infinite;
+}
+
+.rt-station.busy-0 {
+
+    color: var(--amber);
+}
+
+.rt-station.busy-1 {
+
+    color: var(--cyan);
+}
+
+.rt-station.busy-0 .rt-station-dot {
+
+    background: #3a2b13;
+}
+
+.rt-station.busy-1 .rt-station-dot {
+
+    background: #11343a;
+}
+
+.rt-station.hq {
+
+    color: #d3ffd0;
+
+    pointer-events: none;
+}
+
+.rt-station.hq .rt-station-dot {
+
+    border-radius: 3px;
+
+    border: 2px double currentColor;
+}
+
+
+/* КАРТОЧКИ АГЕНТОВ */
+
+.rt-section-title {
+
+    padding: 8px 0;
+
+    border-top: 1px solid #6bb67b55;
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    color: #8bc391;
+}
+
+.rt-agents {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap: 8px;
+}
+
+#roman-terminal .rt-agent {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 9px 5px;
+
+    background: #0a2117;
+
+    border: 1px solid #497452;
+
+    border-radius: 2px;
+
+    color: #bce7bd;
+
+    text-align: center;
+}
+
+#roman-terminal .rt-agent[data-agent="0"] {
+
+    color: var(--amber);
+}
+
+#roman-terminal .rt-agent[data-agent="1"] {
+
+    color: var(--cyan);
+}
+
+#roman-terminal .rt-agent.active {
+
+    border-color: currentColor;
+
+    background: #163327;
+
+    box-shadow:
+        inset 0 0 13px #86ff9e14;
+}
+
+.rt-agent-portrait {
+
+    display: block;
+
+    width: 48px;
+
+    height: 48px;
+
+    margin: 0 auto 6px;
+}
+
+.rt-agent-portrait svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+}
+
+.rt-agent-name {
+
+    display: block;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+.rt-agent-status {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: #a2c6a9;
+
+    min-height: 25px;
+
+    line-height: 1.3;
+}
+
+
+/* КАРТОЧКА ЛИЧНОГО ДЕЛА */
+
+.rt-info {
+
+    margin: 10px 0 0;
+
+    padding: 12px 10px;
+
+    background: #05150e99;
+
+    border: 1px solid #63927255;
+
+    min-height: 74px;
+
+    color: #b7dbb8;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.rt-info-title {
+
+    font-weight: bold;
+
+    color: #c3f4bf;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+    letter-spacing: .5px;
+}
+
+.rt-info-description {
+
+    margin: 9px 0;
+
+    color: #a3c6a5;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.rt-skill {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin: 6px 0;
+}
+
+.rt-skill-bars {
+
+    display: flex;
+
+    gap: 4px;
+}
+
+.rt-skill-bars i {
+
+    display: block;
+
+    width: 13px;
+
+    height: 8px;
+
+    border: 1px solid #5b9669;
+}
+
+.rt-skill-bars i.full {
+
+    background: #93eb99;
+
+    box-shadow:
+        0 0 4px #93eb9955;
+}
+
+.rt-destination {
+
+    padding-top: 10px;
+
+    margin-top: 10px;
+
+    border-top: 1px dashed #568761;
+}
+
+.rt-destination-title {
+
+    color: #e6cc92;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+/* КНОПКИ ТЕРМИНАЛА */
+
+#roman-terminal .rt-action {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 12px 6px;
+
+    margin: 12px 0 0;
+
+    color: #abf9af;
+
+    background: #163623;
+
+    border: 1px solid #83cc89;
+
+    border-radius: 2px;
+
+    font-weight: bold;
+
+    font-size: 12px;
+
+    letter-spacing: .5px;
+
+    text-align: center;
+}
+
+#roman-terminal .rt-action:active {
+
+    background: #a5e9a1;
+
+    color: #0c2113;
+}
+
+#roman-terminal .rt-action.recall {
+
+    color: #ffb898;
+
+    border-color: #b8826a;
+
+    background: #382018;
+}
+
+#roman-terminal .rt-action:disabled {
+
+    opacity: .4;
+
+    cursor: default;
+}
+
+.rt-log {
+
+    color: #8ab595;
+
+    border-top: 1px solid #699f7255;
+
+    font-size: 10px;
+
+    padding: 9px 2px 1px;
+
+    margin-top: 9px;
+
+    min-height: 32px;
+
+    line-height: 1.4;
+}
+
+.rt-log::before {
+
+    content: "> ";
+
+    color: #bdffb7;
+}
+
+
+/* НИЖНЯЯ ЧАСТЬ КОРПУСА */
+
+.rt-machine-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 11px 5px 1px;
+}
+
+.rt-vent {
+
+    width: 44%;
+
+    height: 10px;
+
+    background:
+
+        repeating-linear-gradient(
+            90deg,
+            #27241d 0 3px,
+            transparent 3px 7px
+        );
+}
+
+.rt-machine-brand {
+
+    color: #c5b794;
+
+    font-weight: bold;
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+.rt-knob {
+
+    width: 21px;
+
+    height: 21px;
+
+    border-radius: 50%;
+
+    border: 2px solid #29261e;
+
+    background:
+        linear-gradient(
+            90deg,
+            #3a352b,
+            #8d836c,
+            #494437
+        );
+
+    box-shadow:
+        1px 2px 3px #0006;
+}
+
+#roman-dispatch-confirm[hidden] {
+
+    display: none !important;
+}
+
+
+/* ИМПЕРАТОРСКАЯ ПЕЧАТЬ */
+
+.roman-seal {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: 94px;
+
+    height: 94px;
+
+    margin: 19px auto;
+
+    border-radius: 50%;
+
+    border: 6px double #bb7655;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 30%,
+            #b0523d,
+            #74291e 62%,
+            #4b150f
+        );
+
+    color: #f0bc86;
+
+    font: 45px Georgia, serif;
+
+    box-shadow:
+
+        0 5px 9px #0005,
+
+        inset 0 0 12px #310e0a;
+
+    cursor: pointer;
+}
+
+.roman-seal:disabled {
+
+    opacity: .5;
+
+    cursor: default;
+}
+
+.roman-seal:active {
+
+    transform: scale(.90);
+}
+
+.roman-seal.approved {
+
+    animation: romanStamp .45s ease both;
+}
+
+
+/* АНИМАЦИИ */
+
+@keyframes rtPowerOn {
+
+    0% {
+
+        opacity: .15;
+
+        transform: scaleY(.02);
+    }
+
+    60% {
+
+        opacity: 1;
+
+        transform: scaleY(1.02);
+    }
+
+    100% {
+
+        transform: scaleY(1);
+    }
+}
+
+@keyframes rtScan {
+
+    from {
+
+        top: -30px;
+    }
+
+    to {
+
+        top: 105%;
+    }
+}
+
+@keyframes rtSelect {
+
+    50% {
+
+        box-shadow:
+            0 0 16px currentColor;
+    }
+}
+
+@keyframes romanStamp {
+
+    from {
+
+        transform:
+            scale(1.7)
+            rotate(-20deg);
+
+        opacity: .3;
+    }
+
+    to {
+
+        transform:
+            scale(1)
+            rotate(-10deg);
+
+        opacity: 1;
+    }
+}
+
+@media (max-width: 420px) {
+
+    #roman-terminal {
+
+        padding: 9px 7px;
+
+        border-radius: 13px;
+    }
+
+    .rt-bezel {
+
+        padding: 5px;
+    }
+
+    .rt-screen {
+
+        padding: 7px;
+    }
+
+    .rt-machine-head {
+
+        font-size: 9px;
+
+        letter-spacing: .5px;
+    }
+
+    .rt-station-name {
+
+        font-size: 9px;
+    }
+
+    .rt-station-dot {
+
+        width: 26px;
+
+        height: 26px;
+
+        font-size: 14px;
+    }
+
+    .rt-info {
+
+        padding: 10px 8px;
+
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rt-screen,
+    .rt-screen::before,
+    .rt-station.active .rt-station-dot {
+
+        animation: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -43013,18 +44090,30 @@ const romanOptions = {
 
     roman_agents: [
 
-        ["street_archive",
-        {awareness:1,resources:-1},
-        {}],
+    ["street_archive",
+    {awareness:2,authority:1},
+    {}],
 
-        ["street_press",
-        {power:1,influence:1},
-        {}],
+    ["street_press",
+    {power:1,awareness:1},
+    {}],
 
-        ["archive_press",
-        {cunning:1,awareness:1},
-        {Алла:1}]
-    ],
+    ["archive_press",
+    {cunning:1,awareness:1},
+    {Алла:1}],
+
+    ["street_archive",
+    {resources:-1,authority:-1},
+    {}],
+
+    ["street_press",
+    {influence:1,awareness:-1},
+    {}],
+
+    ["archive_press",
+    {power:1,resources:-1},
+    {Алла:1}]
+],
 
     roman_inquiry: [
 
@@ -52618,6 +53707,1583 @@ window.EmpireAlla = (() => {
         denunciations
     };
 
+})();
+/* ==========================================
+   ТАЙНАЯ КАНЦЕЛЯРИЯ
+   ОПЕРАТИВНАЯ СИСТЕМА ТК-87
+========================================== */
+
+window.EmpireRoman = (() => {
+
+    const agents = [
+
+        {
+
+            id: 0,
+
+            number: "01",
+
+            code: "КРОТ",
+
+            name: "Бруно Мартинес",
+
+            service: "14 лет",
+
+            color: "#ffcc78",
+
+            skills: [3,1,2],
+
+            description:
+
+                "Специалист по наружному наблюдению. " +
+
+                "За четырнадцать лет службы ни разу " +
+
+                "не был обнаружен объектом слежки. " +
+
+                "Руководством обнаруживается не всегда."
+
+        },
+
+        {
+
+            id: 1,
+
+            number: "02",
+
+            code: "МОЛЬ",
+
+            name: "Нора Салас",
+
+            service: "8 лет",
+
+            color: "#82efff",
+
+            skills: [1,3,2],
+
+            description:
+
+                "Специалист по архивным материалам. " +
+
+                "Способна обнаружить документ, " +
+
+                "уничтоженный несколько лет назад. " +
+
+                "Разыскивается бухгалтерией."
+
+        }
+
+    ];
+
+
+    const places = {
+
+        street: {
+
+            title: "БИСБЕ",
+
+            short: "Бисбе",
+
+            district: "BARRI GÒTIC",
+
+            icon: "⌖",
+
+            x: 157,
+
+            y: 233,
+
+            task:
+
+                "Установить личности участников " +
+
+                "собрания. Проверить действия " +
+
+                "внештатного осведомителя.",
+
+            skill: "Наблюдательность",
+
+            route:
+
+                "M173 54 " +
+
+                "L205 86 " +
+
+                "L173 118 " +
+
+                "L150 141 " +
+
+                "L137 160 " +
+
+                "L160 175 " +
+
+                "L147 196 " +
+
+                "L171 211 " +
+
+                "L157 233"
+
+        },
+
+        archive: {
+
+            title: "ГОСУДАРСТВЕННЫЙ АРХИВ",
+
+            short: "Архив",
+
+            district: "EL RAVAL",
+
+            icon: "▤",
+
+            x: 61,
+
+            y: 213,
+
+            task:
+
+                "Проверить журнал доступа " +
+
+                "к видеозаписям. Установить, " +
+
+                "кто копировал материалы камеры № 17.",
+
+            skill: "Работа с документами",
+
+            route:
+
+                "M173 54 " +
+
+                "L141 86 " +
+
+                "L109 118 " +
+
+                "L85 113 " +
+
+                "L71 144 " +
+
+                "L47 142 " +
+
+                "L43 176 " +
+
+                "L69 185 " +
+
+                "L61 213"
+
+        },
+
+        press: {
+
+            title: "МИНИСТЕРСТВО ПРОПАГАНДЫ",
+
+            short: "Министерство",
+
+            district: "EL BORN",
+
+            icon: "◉",
+
+            x: 283,
+
+            y: 202,
+
+            task:
+
+                "Проверить подготовку обращения " +
+
+                "Императора. Установить наличие " +
+
+                "неучтённых магнитных записей.",
+
+            skill: "Технические навыки",
+
+            route:
+
+                "M173 54 " +
+
+                "L205 86 " +
+
+                "L237 118 " +
+
+                "L265 132 " +
+
+                "L253 151 " +
+
+                "L278 162 " +
+
+                "L269 183 " +
+
+                "L283 202"
+
+        }
+
+    };
+
+
+    const combinations = {
+
+        "street|archive": 1,
+
+        "street|press": 2,
+
+        "press|archive": 3,
+
+        "archive|street": 4,
+
+        "press|street": 5,
+
+        "archive|press": 6
+    };
+
+
+    /* ПОРТРЕТЫ АГЕНТОВ */
+
+    function portrait(id) {
+
+        if (id === 0) {
+
+            return `
+
+            <svg viewBox="0 0 60 60">
+
+                <rect
+                    x="1" y="1"
+                    width="58" height="58"
+                    rx="2"
+                    fill="#17261c"
+                    stroke="currentColor"
+                    opacity=".9"/>
+
+                <path
+                    d="M10 56L13 44L24 38
+                    L36 38L47 44L50 56Z"
+                    fill="currentColor"
+                    opacity=".6"/>
+
+                <path
+                    d="M20 20L40 20L39 32
+                    L34 39L26 39L21 33Z"
+                    fill="currentColor"/>
+
+                <path
+                    d="M15 20L20 8L39 8
+                    L45 20Z"
+                    fill="currentColor"
+                    opacity=".8"/>
+
+                <path
+                    d="M8 21L52 21"
+                    stroke="currentColor"
+                    stroke-width="4"/>
+
+                <path
+                    d="M19 24L41 24L38 30
+                    L32 30L30 27L28 30L22 30Z"
+                    fill="#142319"/>
+
+                <path
+                    d="M25 42L30 48L35 42
+                    M30 48L30 56"
+                    fill="none"
+                    stroke="#17261c"
+                    stroke-width="3"/>
+
+            </svg>`;
+
+        }
+
+        return `
+
+        <svg viewBox="0 0 60 60">
+
+            <rect
+                x="1" y="1"
+                width="58" height="58"
+                rx="2"
+                fill="#142626"
+                stroke="currentColor"/>
+
+            <path
+                d="M15 39L14 23
+                Q14 8 30 8
+                Q46 8 46 23
+                L45 39L38 43L22 43Z"
+                fill="currentColor"
+                opacity=".48"/>
+
+            <path
+                d="M20 20L30 14L40 21
+                L39 33L33 40L27 40L21 33Z"
+                fill="currentColor"/>
+
+            <circle
+                cx="25" cy="27" r="4"
+                fill="none"
+                stroke="#142626"
+                stroke-width="1.8"/>
+
+            <circle
+                cx="35" cy="27" r="4"
+                fill="none"
+                stroke="#142626"
+                stroke-width="1.8"/>
+
+            <path
+                d="M29 27L31 27"
+                stroke="#142626"
+                stroke-width="2"/>
+
+            <path
+                d="M10 56L14 45L24 40
+                L30 47L36 40L46 45L50 56Z"
+                fill="currentColor"
+                opacity=".75"/>
+
+            <path
+                d="M27 33Q30 35 33 33"
+                fill="none"
+                stroke="#142626"/>
+
+        </svg>`;
+    }
+
+
+    /* СХЕМАТИЧНАЯ КАРТА БАРСЕЛОНЫ */
+
+    function cityMap() {
+
+        let blocks = "";
+
+        /* КВАРТАЛЫ ЭШАМПЛЕ */
+
+        for (let x = -120; x < 440; x += 32) {
+
+            for (let y = -140; y < 175; y += 32) {
+
+                blocks += `
+
+                <rect
+
+                    x="${x}"
+
+                    y="${y}"
+
+                    width="23"
+
+                    height="23"
+
+                    rx="4"
+
+                    fill="#173624"
+
+                    stroke="#396646"
+
+                    stroke-width=".8"
+
+                />`;
+            }
+        }
+
+        const routeRoads = Object.values(
+            places
+        ).map(place => `
+
+            <path
+                class="rt-road"
+                d="${place.route}"
+            />
+
+        `).join("");
+
+        return `
+
+        <svg viewBox="0 0 360 360"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                <clipPath id="rt-eixample">
+
+                    <path d="
+                        M0 0H360V89
+                        L276 123
+                        L194 113
+                        L102 118
+                        L0 99Z
+                    "/>
+
+                </clipPath>
+
+            </defs>
+
+            <g clip-path="url(#rt-eixample)">
+
+                <g transform="
+                    rotate(45 180 65)
+                ">
+
+                    ${blocks}
+
+                </g>
+
+            </g>
+
+            <path
+                class="rt-map-water"
+                d="
+                    M0 328
+                    L64 309
+                    L84 302
+                    L114 315
+                    L146 298
+                    L169 318
+                    L191 302
+                    L222 289
+                    L250 301
+                    L268 286
+                    L290 303
+                    L325 275
+                    L360 262
+                    L360 360
+                    L0 360Z
+                "/>
+
+            <g class="rt-road-minor">
+
+                <path d="
+                    M5 121L45 124L85 113
+                    L109 118L150 141
+                    L173 118L237 118L343 109
+                "/>
+
+                <path d="
+                    M0 147L47 142L71 144
+                    L102 158L137 160
+                    L160 175L201 166
+                    L253 151L300 154L360 147
+                "/>
+
+                <path d="
+                    M0 181L43 176L69 185
+                    L107 193L147 196
+                    L171 211L214 204
+                    L269 183L323 202L360 194
+                "/>
+
+                <path d="
+                    M0 221L61 213L89 227
+                    L121 220L157 233L180 248
+                    L242 222L283 202L338 229
+                "/>
+
+                <path d="
+                    M5 251L52 249L88 270
+                    L141 266L180 248L225 272
+                    L277 245L352 253
+                "/>
+
+                <path d="
+                    M27 106L47 142L43 176
+                    L29 205L61 213L52 249L64 309
+                "/>
+
+                <path d="
+                    M71 144L69 185L89 227
+                    L88 270L84 302
+                "/>
+
+                <path d="
+                    M109 118L102 158L107 193
+                    L121 220L141 266L146 298
+                "/>
+
+                <path d="
+                    M173 118L201 166L214 204
+                    L242 222L225 272L222 289
+                "/>
+
+                <path d="
+                    M237 118L253 151L269 183
+                    L283 202L277 245L268 286
+                "/>
+
+                <path d="
+                    M312 105L300 154L323 202
+                    L338 229L325 275
+                "/>
+
+                <path d="
+                    M14 289L88 270L114 315
+                    M175 282L191 302L180 248
+                    M225 272L250 301
+                "/>
+
+            </g>
+
+            <g class="rt-road">
+
+                <path d="
+                    M109 118L102 158L92 197
+                    L83 236L71 273L64 309
+                "/>
+
+                <path d="
+                    M173 118L191 147
+                    L214 204L250 301
+                "/>
+
+                <path d="
+                    M0 98L109 118L173 118
+                    L237 118L360 88
+                "/>
+
+                <path d="
+                    M16 0L45 29L77 61
+                    L109 93L141 125
+                "/>
+
+                <path d="
+                    M118 0L173 54
+                    L205 86L237 118
+                "/>
+
+                <path d="
+                    M227 0L173 54L141 86L109 118
+                "/>
+
+                ${routeRoads}
+
+            </g>
+
+            <g class="rt-map-label">
+
+                <text x="12" y="23">EIXAMPLE</text>
+
+                <text x="13" y="167">EL RAVAL</text>
+
+                <text x="119" y="285">BARRI GÒTIC</text>
+
+                <text x="275" y="134">EL BORN</text>
+
+                <text x="224" y="336" fill="#6ba99f">
+                    MEDITERRÀNIA
+                </text>
+
+                <text
+                    x="81"
+                    y="277"
+                    transform="rotate(-78 81 277)">
+                    LA RAMBLA
+                </text>
+
+            </g>
+
+            <g
+                fill="none"
+                stroke="#83a98a"
+                stroke-width=".8">
+
+                <circle cx="331" cy="29" r="15"/>
+
+                <path d="
+                    M331 9V49
+                    M311 29H351
+                    M331 13L326 30L331 27L336 30Z
+                "/>
+
+            </g>
+
+            <text
+                x="328"
+                y="9"
+                fill="#a2c6a4"
+                font-size="8">N</text>
+
+            <g class="rt-routes"></g>
+
+        </svg>`;
+    }
+
+
+    /* ИНИЦИАЛИЗАЦИЯ ТЕРМИНАЛА */
+
+    function map() {
+
+        setTimeout(() => {
+
+            const root = document.getElementById(
+                "roman-terminal"
+            );
+
+            if (
+                !root ||
+                root.dataset.ready
+            ) return;
+
+            root.dataset.ready = "1";
+
+            const assignments = [null,null];
+
+            const arrived = [false,false];
+
+            let agent = null;
+
+            let destination = null;
+
+            let moving = false;
+
+            let animation = 0;
+
+            const confirm =
+                document.getElementById(
+                    "roman-dispatch-confirm"
+                );
+
+            root.innerHTML = `
+
+                <div class="rt-machine-head">
+
+                    <span>
+                        <i class="rt-machine-light"></i>
+                        ТАЙНАЯ КАНЦЕЛЯРИЯ
+                    </span>
+
+                    <span class="rt-machine-model">
+                        ТК–87
+                    </span>
+
+                </div>
+
+                <div class="rt-bezel">
+
+                    <div class="rt-screen">
+
+                        <div class="rt-screen-head">
+
+                            <span>
+                                BCN / СЕКТОР 01
+                            </span>
+
+                            <span class="rt-online">
+                                ● СВЯЗЬ
+                            </span>
+
+                        </div>
+
+                        <div class="rt-map">
+
+                            ${cityMap()}
+
+                            <div
+                                class="rt-station hq"
+                                style="
+                                    left:48.06%;
+                                    top:15%;
+                                ">
+
+                                <span class="rt-station-dot">
+                                    ♛
+                                </span>
+
+                                <span class="rt-station-name">
+                                    ШТАБ
+                                </span>
+
+                            </div>
+
+                            ${Object.entries(places)
+                                .map(([key,p]) => `
+
+                                <button
+                                    type="button"
+                                    class="rt-station"
+                                    data-place="${key}"
+                                    aria-label="${p.title}"
+                                    style="
+                                        left:${p.x/360*100}%;
+                                        top:${p.y/360*100}%;
+                                    ">
+
+                                    <span class="rt-station-dot">
+                                        ${p.icon}
+                                    </span>
+
+                                    <span class="rt-station-name">
+                                        ${p.short}
+                                    </span>
+
+                                </button>
+
+                            `).join("")}
+
+                        </div>
+
+                        <div class="rt-section-title">
+                            ЛИЧНЫЙ СОСТАВ
+                        </div>
+
+                        <div class="rt-agents">
+
+                            ${agents.map(a => `
+
+                                <button
+                                    type="button"
+                                    class="rt-agent"
+                                    data-agent="${a.id}">
+
+                                    <span class="rt-agent-portrait">
+
+                                        ${portrait(a.id)}
+
+                                    </span>
+
+                                    <span class="rt-agent-name">
+
+                                        ${a.code}
+
+                                    </span>
+
+                                    <span class="rt-agent-status">
+
+                                        В ШТАБЕ
+
+                                    </span>
+
+                                </button>
+
+                            `).join("")}
+
+                        </div>
+
+                        <div
+                            class="rt-info"
+                            aria-live="polite">
+                        </div>
+
+                        <div
+                            class="rt-log"
+                            role="status">
+
+                            Терминал готов к работе.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="rt-machine-footer">
+
+                    <div class="rt-vent"></div>
+
+                    <div class="rt-machine-brand">
+                        BARCELONA
+                    </div>
+
+                    <div class="rt-knob"></div>
+
+                </div>
+            `;
+
+            const info =
+                root.querySelector(".rt-info");
+
+            const log =
+                root.querySelector(".rt-log");
+
+            const routes =
+                root.querySelector(".rt-routes");
+
+            const agentButtons = Array.from(
+
+                root.querySelectorAll(
+                    ".rt-agent"
+                )
+            );
+
+            const placeButtons = Array.from(
+
+                root.querySelectorAll(
+                    "button.rt-station"
+                )
+            );
+
+            const skillNames = [
+
+                "Наблюдательность",
+
+                "Документы",
+
+                "Техника"
+            ];
+
+
+            function message(text) {
+
+                log.textContent = text;
+            }
+
+
+            function getAnswer() {
+
+                if (
+                    !arrived[0] ||
+                    !arrived[1]
+                ) return null;
+
+                return combinations[
+                    assignments.join("|")
+                ];
+            }
+
+
+            function render() {
+
+                agentButtons.forEach((button,id) => {
+
+                    button.classList.toggle(
+                        "active",
+                        agent === id
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(agent === id)
+                    );
+
+                    const status =
+                        button.querySelector(
+                            ".rt-agent-status"
+                        );
+
+                    if (assignments[id]) {
+
+                        status.textContent =
+
+                            arrived[id]
+
+                                ? "НА ПОЗИЦИИ · " +
+                                  places[
+                                      assignments[id]
+                                  ].short
+
+                                : "В ПУТИ…";
+
+                    } else {
+
+                        status.textContent =
+                            "В ШТАБЕ";
+                    }
+                });
+
+
+                placeButtons.forEach(button => {
+
+                    const key =
+                        button.dataset.place;
+
+                    button.classList.toggle(
+                        "active",
+                        destination === key
+                    );
+
+                    button.classList.toggle(
+                        "busy-0",
+                        assignments[0] === key
+                    );
+
+                    button.classList.toggle(
+                        "busy-1",
+                        assignments[1] === key
+                    );
+                });
+
+
+                const answer = getAnswer();
+
+                confirm.hidden = !answer;
+
+                if (answer) {
+
+                    confirm.textContent =
+
+                        [3,6].includes(answer)
+
+                            ? "♡ ЗАВЕРШИТЬ РАССТАНОВКУ"
+
+                            : "ЗАВЕРШИТЬ РАССТАНОВКУ";
+                }
+
+                if (agent === null) {
+
+                    info.innerHTML = answer
+
+                        ? `
+
+                        <div class="rt-info-title">
+                            РАССТАНОВКА ЗАВЕРШЕНА
+                        </div>
+
+                        КРОТ → ${places[
+                            assignments[0]
+                        ].title}
+
+                        <br>
+
+                        МОЛЬ → ${places[
+                            assignments[1]
+                        ].title}
+
+                        <div class="rt-info-description">
+
+                            Выберите сотрудника,
+                            чтобы отозвать его
+                            до утверждения приказа.
+
+                        </div>`
+
+                        : `
+
+                        <div class="rt-info-title">
+                            ОЖИДАНИЕ ПРИКАЗА
+                        </div>
+
+                        Выберите свободного агента
+                        для ознакомления с личным делом.
+
+                        `;
+
+                    return;
+                }
+
+
+                const a = agents[agent];
+
+                let html = `
+
+                    <div class="rt-info-title"
+                         style="color:${a.color}">
+
+                        № ${a.number} · ${a.name}
+
+                    </div>
+
+                    Стаж службы — ${a.service}
+
+                    <div class="rt-info-description">
+
+                        ${a.description}
+
+                    </div>
+
+                    ${a.skills.map((value,i) => `
+
+                        <div class="rt-skill">
+
+                            <span>
+                                ${skillNames[i]}
+                            </span>
+
+                            <span class="rt-skill-bars"
+                                  aria-label="${value} из 3">
+
+                                ${[1,2,3].map(n => `
+
+                                    <i class="${
+                                        n <= value
+                                        ? "full"
+                                        : ""
+                                    }"></i>
+
+                                `).join("")}
+
+                            </span>
+
+                        </div>
+
+                    `).join("")}
+                `;
+
+
+                if (assignments[agent]) {
+
+                    const p =
+                        places[assignments[agent]];
+
+                    html += `
+
+                        <div class="rt-destination">
+
+                            <div class="rt-destination-title">
+
+                                ${p.title}
+
+                            </div>
+
+                            ${p.task}
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="rt-action recall"
+                            ${moving ? "disabled" : ""}>
+
+                            ОТОЗВАТЬ АГЕНТА
+
+                        </button>
+                    `;
+
+                } else if (destination) {
+
+                    const p = places[destination];
+
+                    html += `
+
+                        <div class="rt-destination">
+
+                            <div class="rt-destination-title">
+
+                                ${p.title}
+
+                            </div>
+
+                            <div class="rt-info-description">
+
+                                ${p.district}
+
+                                <br><br>
+
+                                ${p.task}
+
+                                <br><br>
+
+                                Специализация —
+                                ${p.skill}.
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="rt-action send">
+
+                            НАПРАВИТЬ АГЕНТА
+
+                        </button>
+                    `;
+
+                } else {
+
+                    html += `
+
+                        <div class="rt-destination">
+
+                            Выберите объект на карте.
+
+                        </div>
+                    `;
+                }
+
+                info.innerHTML = html;
+
+
+                const send =
+                    info.querySelector(".send");
+
+                if (send) {
+
+                    send.onclick = dispatch;
+                }
+
+                const recall =
+                    info.querySelector(".recall");
+
+                if (recall) {
+
+                    recall.onclick = recallAgent;
+                }
+            }
+
+
+            /* АНИМАЦИЯ МАРШРУТА */
+
+            function animateRoute(id,key,done) {
+
+                const ns =
+                    "http://www.w3.org/2000/svg";
+
+                const group =
+                    document.createElementNS(
+                        ns,
+                        "g"
+                    );
+
+                group.dataset.route =
+                    String(id);
+
+                const path =
+                    document.createElementNS(
+                        ns,
+                        "path"
+                    );
+
+                path.setAttribute(
+                    "d",
+                    places[key].route
+                );
+
+                path.setAttribute(
+                    "class",
+                    "rt-path agent-" + id
+                );
+
+                group.appendChild(path);
+
+                routes.appendChild(group);
+
+                const length =
+                    path.getTotalLength();
+
+                path.style.strokeDasharray =
+                    String(length);
+
+                path.style.strokeDashoffset =
+                    String(length);
+
+                const glow =
+                    document.createElementNS(
+                        ns,
+                        "circle"
+                    );
+
+                glow.setAttribute("r","8");
+
+                glow.setAttribute(
+                    "fill",
+                    agents[id].color
+                );
+
+                glow.setAttribute(
+                    "opacity",
+                    ".3"
+                );
+
+                const dot =
+                    document.createElementNS(
+                        ns,
+                        "circle"
+                    );
+
+                dot.setAttribute("r","3.5");
+
+                dot.setAttribute(
+                    "fill",
+                    "#ffffff"
+                );
+
+                dot.setAttribute(
+                    "stroke",
+                    agents[id].color
+                );
+
+                dot.setAttribute(
+                    "stroke-width",
+                    "2"
+                );
+
+                group.append(glow,dot);
+
+                const reduced =
+                    window.matchMedia(
+                        "(prefers-reduced-motion: reduce)"
+                    ).matches;
+
+                const duration =
+                    reduced ? 1 : 2400;
+
+                const started =
+                    performance.now();
+
+
+                function frame(now) {
+
+                    if (!root.isConnected) {
+
+                        cancelAnimationFrame(
+                            animation
+                        );
+
+                        return;
+                    }
+
+                    const progress = Math.min(
+
+                        1,
+
+                        (now-started)/duration
+                    );
+
+                    const distance =
+                        length * progress;
+
+                    path.style.strokeDashoffset =
+                        String(length-distance);
+
+                    const p =
+                        path.getPointAtLength(
+                            distance
+                        );
+
+                    [glow,dot].forEach(el => {
+
+                        el.setAttribute(
+                            "cx",
+                            String(p.x)
+                        );
+
+                        el.setAttribute(
+                            "cy",
+                            String(p.y)
+                        );
+                    });
+
+                    if (progress < 1) {
+
+                        animation =
+                            requestAnimationFrame(
+                                frame
+                            );
+
+                    } else {
+
+                        dot.remove();
+
+                        glow.remove();
+
+                        path.style.strokeDasharray =
+                            "none";
+
+                        done();
+                    }
+                }
+
+                animation =
+                    requestAnimationFrame(frame);
+            }
+
+
+            /* ОТПРАВКА АГЕНТА */
+
+            function dispatch() {
+
+                if (
+                    moving ||
+                    agent === null ||
+                    !destination ||
+                    assignments[agent] ||
+                    assignments.includes(destination)
+                ) return;
+
+                const id = agent;
+
+                const key = destination;
+
+                moving = true;
+
+                assignments[id] = key;
+
+                arrived[id] = false;
+
+                message(
+
+                    "Агент «" +
+
+                    agents[id].code +
+
+                    "» выдвинулся на объект."
+                );
+
+                render();
+
+                animateRoute(id,key,() => {
+
+                    arrived[id] = true;
+
+                    moving = false;
+
+                    agent = null;
+
+                    destination = null;
+
+                    message(
+
+                        "Агент «" +
+
+                        agents[id].code +
+
+                        "» прибыл. Связь установлена."
+                    );
+
+                    render();
+
+                    if (getAnswer()) {
+
+                        confirm.scrollIntoView({
+
+                            behavior: "smooth",
+
+                            block: "nearest"
+                        });
+                    }
+                });
+            }
+
+
+            /* ОТЗЫВ */
+
+            function recallAgent() {
+
+                if (
+                    moving ||
+                    agent === null ||
+                    !assignments[agent]
+                ) return;
+
+                const group =
+                    routes.querySelector(
+
+                        '[data-route="' +
+                        agent +
+                        '"]'
+                    );
+
+                group?.remove();
+
+                message(
+
+                    "Агент «" +
+
+                    agents[agent].code +
+
+                    "» отозван."
+                );
+
+                assignments[agent] = null;
+
+                arrived[agent] = false;
+
+                destination = null;
+
+                render();
+            }
+
+
+            /* ВЫБОР СОТРУДНИКА */
+
+            agentButtons.forEach(button => {
+
+                button.onclick = () => {
+
+                    if (moving) return;
+
+                    agent = Number(
+                        button.dataset.agent
+                    );
+
+                    destination = null;
+
+                    message(
+
+                        "Открыто личное дело № " +
+
+                        agents[agent].number
+                    );
+
+                    render();
+                };
+            });
+
+
+            /* ВЫБОР ОБЪЕКТА */
+
+            placeButtons.forEach(button => {
+
+                button.onclick = () => {
+
+                    if (moving) return;
+
+                    const key =
+                        button.dataset.place;
+
+                    if (agent === null) {
+
+                        message(
+                            "Сначала выберите сотрудника."
+                        );
+
+                        return;
+                    }
+
+                    if (assignments[agent]) {
+
+                        message(
+                            "Сначала отзовите агента."
+                        );
+
+                        return;
+                    }
+
+                    if (assignments.includes(key)) {
+
+                        message(
+                            "На объект уже направлен сотрудник."
+                        );
+
+                        return;
+                    }
+
+                    destination = key;
+
+                    message(
+                        "Объект выбран. Ожидается приказ."
+                    );
+
+                    render();
+                };
+            });
+
+
+            /* ОКОНЧАТЕЛЬНОЕ ПОДТВЕРЖДЕНИЕ */
+
+            confirm.onclick = () => {
+
+                const answer = getAnswer();
+
+                if (!answer || moving) return;
+
+                const box =
+                    root.closest("#story-choice");
+
+                const target =
+                    box?.querySelector(
+
+                        'button[data-answer="' +
+                        answer +
+                        '"]'
+                    );
+
+                if (
+                    !target ||
+                    target.disabled ||
+                    typeof target.onclick !== "function"
+                ) return;
+
+                target.click();
+            };
+
+            render();
+
+        },120);
+    }
+
+
+    /* ======================================
+       ИМПЕРАТОРСКАЯ ПЕЧАТЬ
+    ====================================== */
+
+    function decree() {
+
+        setTimeout(() => {
+
+            const root =
+                document.getElementById(
+                    "roman-decree"
+                );
+
+            if (!root || root.dataset.ready) return;
+
+            root.dataset.ready = "1";
+
+            const radios =
+                root.querySelectorAll(
+                    'input[name="roman-protection"]'
+                );
+
+            const seal =
+                root.querySelector(".roman-seal");
+
+            const preview =
+                root.querySelector(
+                    "#roman-decree-preview"
+                );
+
+            if (!seal) return;
+
+            let selected = 0;
+
+            radios.forEach(radio => {
+
+                radio.onchange = () => {
+
+                    selected = Number(radio.value);
+
+                    seal.disabled = false;
+
+                    preview.textContent =
+
+                        selected === 1
+
+                        ? "Сохранить полномочия Артемия I. " +
+                          "Предоставить Виктории личную " +
+                          "неприкосновенность."
+
+                        : "Обеспечить возможность передачи " +
+                          "полномочий Виктории при её победе. " +
+                          "Предоставить Артемию I личную " +
+                          "неприкосновенность.";
+                };
+            });
+
+            seal.onclick = () => {
+
+                if (!selected) return;
+
+                const target =
+                    document.querySelector(
+
+                        '#story-choice button[data-answer="' +
+                        selected +
+                        '"]'
+                    );
+
+                if (
+                    !target ||
+                    typeof target.onclick !== "function" ||
+                    target.disabled
+                ) return;
+
+                seal.classList.add("approved");
+
+                target.click();
+
+                setTimeout(() => {
+
+                    seal.classList.remove(
+                        "approved"
+                    );
+
+                },600);
+            };
+
+        },120);
+    }
+
+    return {
+
+        map,
+
+        decree
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -52990,6 +55656,7 @@ window.EmpireAlla = (() => {
 
 (set: $romanDecreeAnswer to 0)
 (set: $romanDecreeOutcome to &quot;&quot;)
+(set: $romanDispatchAnswer to 0)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -61840,125 +64507,9 @@ hidden&gt;
 window.EmpireArtemStudio.start();
 &lt;/script&gt;
 }</tw-passagedata><tw-passagedata pid="75" name="Личные цели" tags="" position="550,125" size="100,100">{
-(if: $rehearsal is true)[
-
-(set: _completedGoals to $personalGoals)
-
-(if: $player is &quot;Роман&quot;)[
-
-(if: $romanDecreeOutcome is &quot;protect_victoria&quot; or $romanDecreeOutcome is &quot;protect_emperor&quot;)[
-
-(unless: _completedGoals contains 1)[
-
-(set: _completedGoals to it + (a: 1))
-
-]
-
-]
-
-]
-(if: $player is &quot;Алла&quot;)[
-
-(if: $allaIdentifyOutcome is &quot;verified&quot; and $allaReportOutcome is &quot;full&quot;)[
-
-(unless: _completedGoals contains 1)[
-
-(set: _completedGoals to it + (a: 1))
-
-]
-
-]
-
-(if: $allaBallotOutcome is &quot;interference&quot;)[
-
-(unless: _completedGoals contains 2)[
-
-(set: _completedGoals to it + (a: 2))
-
-]
-
-]
-
-]
-
-(if: $player is &quot;Ася&quot;)[
-
-(if: $asyaVetoProgress is true)[
-
-(unless: _completedGoals contains 1)[
-(set: _completedGoals to it + (a: 1))
-]
-
-]
-
-]
-
-(if: $player is &quot;Артём&quot;)[
-
-(if: $artemSignatureOutcome is &quot;withdrawn&quot;)[
-
-(unless: _completedGoals contains 1)[
-(set: _completedGoals to it + (a: 1))
-]
-
-]
-
-]
-
-(if: $player is &quot;Валерий&quot;)[
-
-(if: $cameraOutcome is &quot;disabled&quot;)[
-
-(unless: _completedGoals contains 1)[
-(set: _completedGoals to it + (a: 1))
-]
-
-]
-
-]
-
-(if: $player is &quot;Мария&quot;)[
-
-(if: $mCopyOutcome is &quot;pair&quot;)[
-
-(unless: _completedGoals contains 1)[
-(set: _completedGoals to it + (a: 1))
-]
-
-(unless: _completedGoals contains 2)[
-(set: _completedGoals to it + (a: 2))
-]
-
-]
-
-(if: (a: &quot;palace&quot;, &quot;both_a&quot;, &quot;both_v&quot;) contains $mPrintOutcome)[
-
-(unless: _completedGoals contains 1)[
-(set: _completedGoals to it + (a: 1))
-]
-
-]
-
-(if: (a: &quot;opposition&quot;, &quot;both_a&quot;, &quot;both_v&quot;) contains $mPrintOutcome)[
-
-(unless: _completedGoals contains 2)[
-(set: _completedGoals to it + (a: 2))
-]
-
-]
-
-]
-
-](else:)[
-
-(set: _completedGoals to (a:))
-
-]
-
 &lt;div class=&quot;empire-personal-goals&quot;&gt;&lt;/div&gt;
 
 &lt;script&gt;
-const completed = _completedGoals;
 
 const prefix = $sessionPrefix;
 
@@ -61968,7 +64519,171 @@ const rehearsal = $rehearsal;
 
 const finished = $personalGoalsFinished;
 
+const completed = new Set(
+
+    Array.isArray($personalGoals)
+
+        ? $personalGoals
+
+        : []
+);
+
+
+/* ======================================
+   ЛИЧНЫЕ ЦЕЛИ — РЕПЕТИЦИЯ
+====================================== */
+
+if (rehearsal === true) {
+
+    /* АСЯ */
+
+    if (player === &quot;Ася&quot;) {
+
+        if ($asyaVetoProgress === true) {
+
+            completed.add(1);
+        }
+    }
+
+
+    /* АРТЁМ */
+
+    if (player === &quot;Артём&quot;) {
+
+        if (
+            $artemSignatureOutcome === &quot;withdrawn&quot;
+        ) {
+
+            completed.add(1);
+        }
+    }
+
+
+    /* ВАЛЕРИЙ */
+
+    if (player === &quot;Валерий&quot;) {
+
+        if (
+            $cameraOutcome === &quot;disabled&quot;
+        ) {
+
+            completed.add(1);
+        }
+    }
+
+
+    /* МАРИЯ */
+
+    if (player === &quot;Мария&quot;) {
+
+        if ($mCopyOutcome === &quot;pair&quot;) {
+
+            completed.add(1);
+
+            completed.add(2);
+        }
+
+        if (
+
+            [
+                &quot;palace&quot;,
+                &quot;both_a&quot;,
+                &quot;both_v&quot;
+            ].includes($mPrintOutcome)
+
+        ) {
+
+            completed.add(1);
+        }
+
+        if (
+
+            [
+                &quot;opposition&quot;,
+                &quot;both_a&quot;,
+                &quot;both_v&quot;
+            ].includes($mPrintOutcome)
+
+        ) {
+
+            completed.add(2);
+        }
+    }
+
+
+    /* АЛЛА */
+
+    if (player === &quot;Алла&quot;) {
+
+        if (
+
+            $allaIdentifyOutcome === &quot;verified&quot; &amp;&amp;
+
+            $allaReportOutcome === &quot;full&quot;
+
+        ) {
+
+            completed.add(1);
+        }
+
+        if (
+
+            $allaBallotOutcome === &quot;interference&quot;
+
+        ) {
+
+            completed.add(2);
+        }
+    }
+
+
+    /* РОМАН */
+
+    if (player === &quot;Роман&quot;) {
+
+        if (
+
+            $romanDecreeOutcome === &quot;protect_victoria&quot; ||
+
+            $romanDecreeOutcome === &quot;protect_emperor&quot;
+
+        ) {
+
+            completed.add(1);
+        }
+    }
+
+
+    /* АРТЕМИЙ */
+
+    if (player === &quot;Артемий&quot;) {
+
+        /* Добавим условия после написания главы */
+    }
+}
+
+
+/* ======================================
+   ОТОБРАЖЕНИЕ ЛИЧНОГО ДЕЛА
+====================================== */
+
 setTimeout(() =&gt; {
+
+    const roots = document.querySelectorAll(
+        &quot;.empire-personal-goals&quot;
+    );
+
+    const root = roots[roots.length - 1];
+
+    if (!root || !root.isConnected) return;
+
+    if (!window.EmpirePersonalGoals) {
+
+        root.textContent =
+            &quot;Личное дело временно недоступно.&quot;;
+
+        return;
+    }
 
     window.EmpirePersonalGoals.start(
 
@@ -61978,13 +64693,26 @@ setTimeout(() =&gt; {
 
         rehearsal,
 
-        completed,
+        Array.from(completed),
 
         finished
 
-    );
+    ).catch(error =&gt; {
 
-}, 30);
+        console.warn(
+            &quot;Личные цели:&quot;,
+            error
+        );
+
+        if (root.isConnected) {
+
+            root.textContent =
+                &quot;Не удалось открыть личное дело.&quot;;
+        }
+    });
+
+}, 50);
+
 &lt;/script&gt;
 }</tw-passagedata><tw-passagedata pid="76" name="Артём — Оригинал" tags="" position="550,1750" size="100,100">{
 (set: $storyChapter to 2)
@@ -63695,10 +66423,14 @@ switch ($romanDecisionKey) {
 
     case &quot;roman_agents&quot;:
 
-        $romanAgentsAnswer = r.answer;
-        $romanAgentsOutcome = r.outcome;
+    $romanDispatchAnswer = r.answer;
 
-        break;
+    $romanAgentsAnswer =
+        ((r.answer - 1) % 3) + 1;
+
+    $romanAgentsOutcome = r.outcome;
+
+    break;
 
     case &quot;roman_inquiry&quot;:
 
@@ -63863,6 +66595,104 @@ window.EmpireStory.start(
 Поступают первые донесения.
 &lt;/p&gt;
 
+(if: $romanDispatchAnswer is 1)[
+
+&lt;p&gt;
+Оба агента прибыли на объекты
+и приступили к работе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за долгое время сотрудники Канцелярии
+занимаются тем, чему их учили.
+&lt;/p&gt;
+
+]
+(else-if: $romanDispatchAnswer is 2)[
+
+&lt;p&gt;
+«Крот» установил наружное наблюдение.
+&lt;/p&gt;
+
+&lt;p&gt;
+«Моль» запросила инструкцию
+по эксплуатации магнитофона.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы разрешаете ей пользоваться инструкцией.
+&lt;/p&gt;
+
+]
+(else-if: $romanDispatchAnswer is 3)[
+
+&lt;p&gt;
+«Моль» уже обнаружила в архиве
+несколько незарегистрированных документов.
+&lt;/p&gt;
+
+&lt;p&gt;
+«Крот» передаёт, что вошёл
+в Министерство пропаганды.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сотрудники приняли его за приглашённого эксперта.
+&lt;/p&gt;
+
+]
+(else-if: $romanDispatchAnswer is 4)[
+
+&lt;p&gt;
+«Крот» сообщает, что не может найти
+необходимый документ в архиве.
+&lt;/p&gt;
+
+&lt;p&gt;
+«Моль» сообщает, что потеряла объект наблюдения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Объект наблюдения находится в помещении
+с одним главным входом.
+&lt;/p&gt;
+
+]
+(else-if: $romanDispatchAnswer is 5)[
+
+&lt;p&gt;
+«Крот» успешно проник
+в Министерство пропаганды.
+&lt;/p&gt;
+
+&lt;p&gt;
+«Моль» попросила Аллу
+показать ей, за кем именно необходимо следить.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Секретность операции вызывает некоторые вопросы.
+&lt;/p&gt;
+
+]
+(else:)[
+
+&lt;p&gt;
+Из Министерства пропаганды поступают
+первые технические сведения.
+&lt;/p&gt;
+
+&lt;p&gt;
+«Крот» сообщает, что обнаружил
+в Государственном архиве документы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите его конкретизировать.
+&lt;/p&gt;
+
+]
+
 (if: $romanAgentsAnswer is 1 or $romanAgentsAnswer is 2)[
 
 &lt;div class=&quot;alla-document&quot;&gt;
@@ -63883,7 +66713,17 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;alla-document-note&quot;&gt;
-Оказался сотрудником соседнего отдела.
+(if: $romanDispatchAnswer is 1 or $romanDispatchAnswer is 2)[
+
+Сотрудник соседнего отдела.
+Личность подтверждена.
+
+](else:)[
+
+Установить личность не удалось.
+При попытке приблизиться агент был замечен.
+
+]
 &lt;/div&gt;
 
 &lt;/div&gt;
@@ -63908,11 +66748,28 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;alla-document-row&quot;&gt;
+(if: $romanDispatchAnswer is 1 or $romanDispatchAnswer is 3)[
+
 Предполагаемый пользователь — Мария.
+
+](else:)[
+
+Установить личность фактического пользователя пока не удалось.
+
+]
 &lt;/div&gt;
 
 &lt;div class=&quot;alla-document-note&quot;&gt;
-Супруги пользуются общим паролем.
+(if: $romanDispatchAnswer is 1 or $romanDispatchAnswer is 3)[
+
+Обнаружены признаки использования
+одной учётной записи несколькими лицами.
+
+](else:)[
+
+Агент запросил помощь сотрудника архива.
+
+]
 &lt;/div&gt;
 
 &lt;/div&gt;
@@ -64611,6 +67468,54 @@ window.EmpireRoman.decree();
 &lt;/div&gt;
 
 &lt;div class=&quot;alla-document-row&quot;&gt;
+
+АГЕНТ № 01 · КРОТ
+
+&lt;br&gt;
+
+(if: $romanDispatchAnswer is 1 or $romanDispatchAnswer is 2)[
+
+Объект — Бисбе.
+
+]
+(else-if: $romanDispatchAnswer is 3 or $romanDispatchAnswer is 5)[
+
+Объект — Министерство пропаганды.
+
+]
+(else:)[
+
+Объект — Государственный архив.
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
+
+АГЕНТ № 02 · МОЛЬ
+
+&lt;br&gt;
+
+(if: $romanDispatchAnswer is 1 or $romanDispatchAnswer is 3)[
+
+Объект — Государственный архив.
+
+]
+(else-if: $romanDispatchAnswer is 4 or $romanDispatchAnswer is 5)[
+
+Объект — Бисбе.
+
+]
+(else:)[
+
+Объект — Министерство пропаганды.
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;alla-document-row&quot;&gt;
 Операция «Тишина»
 &lt;/div&gt;
 
@@ -64743,6 +67648,171 @@ window.EmpireRoman.decree();
 &lt;/p&gt;
 
 &lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="91" name="Роман — Расстановка сил" tags="" position="1175,1375" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $romanDecisionKey to &quot;roman_agents&quot;)
+
+(set: $romanNextPassage to &quot;Роман — Особое внимание&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+21:40 · ОПЕРАТИВНЫЙ ОТДЕЛ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Расстановка сил
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $romanOrderOutcome is &quot;strict&quot;)[
+
+&lt;p&gt;
+Личный состав Тайной канцелярии
+приведён в полную боевую готовность.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы распоряжаетесь до выяснения обстоятельств
+воздержаться от активных действий.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+В кабинет входят оба сотрудника.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Бюджет на следующий год всё-таки необходимо пересмотреть.
+&lt;/p&gt;
+
+&lt;p&gt;
+К счастью, у Вас есть ещё один человек.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИСХОДЯЩАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 071&lt;/span&gt;
+&lt;span&gt;21:40&lt;/span&gt;
+&lt;span&gt;СЕКРЕТНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+КОМУ — АЛЛА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Алла, необходимо установить личности участников сегодняшнего собрания на Бисбе.
+
+&lt;br&gt;&lt;br&gt;
+
+По возможности выясни, кто из членов правительства поддерживает Викторию.
+
+&lt;br&gt;&lt;br&gt;
+
+О результатах доложи лично мне.
+
+&lt;br&gt;&lt;br&gt;
+
+Артёма в известность не ставь.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Роман
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ОТПРАВЛЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы включаете единственный компьютер
+Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Последнее обновление системы безопасности
+проводилось при предыдущем правителе.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОПЕРАТИВНОЕ ЗАДАНИЕ № 1
+&lt;/div&gt;
+
+&lt;p&gt;
+В Вашем распоряжении находятся два агента
+и три объекта наблюдения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ознакомьтесь с личными делами сотрудников,
+выберите объекты на карте
+и направьте агентов на задание.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Учитывайте их профессиональные навыки.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+На каждый объект можно направить одного сотрудника.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+На Бисбе уже направлена Алла Благонадёжная.
+Степень доверия к осведомителю определяете Вы.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div id=&quot;roman-terminal&quot;&gt;&lt;/div&gt;
+
+&lt;button
+    type=&quot;button&quot;
+    id=&quot;roman-dispatch-confirm&quot;
+    class=&quot;alla-seal-button&quot;
+    hidden&gt;
+ЗАВЕРШИТЬ РАССТАНОВКУ
+&lt;/button&gt;
+
+&lt;div class=&quot;alla-role-hidden&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;1&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;2&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;3&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;4&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;5&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;6&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Роман — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireRoman.map();
+&lt;/script&gt;
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
