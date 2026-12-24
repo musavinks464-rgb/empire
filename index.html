@@ -40780,6 +40780,1926 @@ window.EmpireCCTV = (() => {
 
     };
 
+})();
+/* ==========================================
+   МАРИЯ НЕСКРОМНАЯ
+   КАМЕРЫ, УЛИКИ И СПЕЦВЫПУСКИ ГАЗЕТ
+========================================== */
+
+;(() => {
+
+    if (window.MariaPress) return;
+
+    const root =
+        "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
+
+    const sheet =
+        root + "maria-cameras.png";
+
+    const assets = n =>
+        root + "maria-" + n + ".webp";
+
+    const $q = (selector, parent = document) =>
+        parent.querySelector(selector);
+
+
+    function node(tag, cls = "", str = "") {
+
+        const el = document.createElement(tag);
+
+        el.className = cls;
+
+        el.textContent = str;
+
+        return el;
+    }
+
+
+    /* ======================================
+       ОФОРМЛЕНИЕ
+    ====================================== */
+
+    const styles = node("style");
+
+    styles.textContent = `
+
+    .mp-frame {
+
+        width:100%;
+        height:100%;
+
+        background-size:303% 303%;
+
+        background-repeat:no-repeat;
+
+        display:block;
+    }
+
+    #maria-cctv .cctv-screen {
+
+        cursor:zoom-in;
+
+        touch-action:manipulation;
+    }
+
+    #maria-cctv .cctv-screen:focus-visible {
+
+        outline:2px solid #e6c991;
+    }
+
+    .mp-open {
+
+        cursor:zoom-in;
+
+        border:none;
+
+        background:none;
+
+        display:block;
+
+        margin:0 auto;
+
+        padding:0;
+
+        width:100%;
+
+        touch-action:manipulation;
+    }
+
+    .mp-open img,
+    .mp-ledger img {
+
+        display:block;
+
+        width:100%;
+
+        height:auto;
+
+        margin:0 auto;
+
+        max-height:none;
+    }
+
+    .mp-file {
+
+        display:block;
+
+        min-width:0;
+
+        margin:0;
+
+        text-align:center;
+
+        line-height:1.35;
+
+        color:inherit;
+    }
+
+    .mp-file figcaption {
+
+        font:italic 13px/1.35 Georgia,serif;
+
+        margin:3px 0 7px;
+    }
+
+    .mp-ledger {
+
+        display:grid;
+
+        position:relative;
+
+        width:100%;
+
+        container-type:inline-size;
+    }
+
+    .mp-ledger > span {
+
+        position:absolute;
+
+        top:31%;
+
+        width:40%;
+
+        text-align:center;
+
+        white-space:pre-line;
+
+        color:#432a1c;
+
+        font:bold 3.4cqw/1.65 "Courier New",monospace;
+
+        text-shadow:none;
+    }
+
+    .mp-ledger > span:nth-child(2) {
+
+        left:5%;
+    }
+
+    .mp-ledger > span:nth-child(3) {
+
+        right:5%;
+    }
+
+    dialog.mp-light {
+
+        margin:auto;
+
+        box-sizing:border-box;
+
+        width:min(96vw,900px);
+
+        max-width:96vw;
+
+        max-height:94dvh;
+
+        padding:12px;
+
+        background:#231c17;
+
+        border:3px double #b4955d;
+
+        color:#ecd5a0;
+
+        text-align:center;
+
+        overflow:auto;
+    }
+
+    dialog.mp-light::backdrop {
+
+        background:#090503e8;
+    }
+
+    .mp-light .mp-frame {
+
+        aspect-ratio:16/9;
+
+        height:auto;
+    }
+
+    .mp-light .mp-close,
+    .mp-light .mp-plus {
+
+        cursor:pointer;
+
+        font:16px Georgia,serif;
+
+        color:#f5e1b5;
+
+        background:#51362a;
+
+        border:1px solid #b59865;
+
+        padding:10px 18px;
+
+        margin:6px;
+
+        min-height:44px;
+    }
+
+    .mp-viewport {
+
+        overflow:auto;
+
+        max-height:70dvh;
+    }
+
+    .mp-viewport > * {
+
+        max-width:none !important;
+    }
+
+    .mp-contact {
+
+        display:grid;
+
+        gap:8px;
+
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
+        align-items:center;
+
+        margin:10px auto;
+    }
+
+    .mp-contact .mp-file:only-child,
+    .mp-contact .mp-file:last-child:nth-child(odd) {
+
+        grid-column:1/-1;
+    }
+
+    .mp-contact .mp-file:only-child {
+
+        width:min(100%,360px);
+
+        margin:auto;
+    }
+
+    .mp-folder {
+
+        color:#4d361c;
+
+        background:#eeddb9;
+
+        border:3px double #8e6e44;
+
+        box-sizing:border-box;
+
+        padding:10px;
+
+        margin:15px auto;
+
+        width:100%;
+
+        text-align:left;
+
+        text-shadow:none;
+    }
+
+    .mp-folder summary {
+
+        cursor:pointer;
+
+        font:bold 15px/1.4 Georgia,serif;
+
+        padding:5px;
+    }
+
+    .mp-folder .mp-body,
+    .mp-issue .mp-body {
+
+        font:16px/1.43 Georgia,serif;
+
+        color:#3b271b;
+
+        margin:10px 0;
+    }
+
+    .mp-kicker {
+
+        display:flex;
+
+        justify-content:space-between;
+
+        font:11px/1.5 monospace;
+
+        letter-spacing:1px;
+
+        color:#7a3426;
+
+        text-transform:uppercase;
+
+        border-bottom:1px solid #98784f;
+
+        padding-bottom:5px;
+    }
+
+    .mp-name {
+
+        text-align:center;
+
+        font:bold 23px/1.1 Georgia,serif;
+
+        border-bottom:3px double #8b6940;
+
+        padding:9px 0;
+
+        color:#3b2619;
+    }
+
+    .mp-title {
+
+        font:bold 20px/1.2 Georgia,serif;
+
+        margin:11px 0;
+
+        color:#5a2319;
+    }
+
+    .mp-issue {
+
+        position:fixed;
+
+        top:max(15px,env(safe-area-inset-top));
+
+        left:50%;
+
+        transform:translateX(-50%);
+
+        width:min(430px,calc(100vw - 28px));
+
+        padding:15px;
+
+        box-sizing:border-box;
+
+        border:4px double #84623c;
+
+        background:radial-gradient(
+            ellipse,
+            #f8ebca,
+            #dfc18d
+        );
+
+        box-shadow:
+            0 12px 30px #0009,
+            inset 0 0 22px #8e572b30;
+
+        text-align:left;
+
+        text-shadow:none;
+
+        color:#392315;
+
+        max-height:88vh;
+
+        max-height:88dvh;
+
+        overflow-y:auto;
+
+        overscroll-behavior:contain;
+
+        pointer-events:auto;
+
+        z-index:2147482900;
+
+        animation:mpArrival .45s ease-out both;
+    }
+
+    @keyframes mpArrival {
+
+        from {
+
+            opacity:0;
+
+            transform:
+                translate(-50%,-40px)
+                rotate(-2deg);
+        }
+
+        to {
+
+            opacity:1;
+
+            transform:
+                translate(-50%,0)
+                rotate(-.5deg);
+        }
+    }
+
+    .mp-issue .mp-fold {
+
+        display:block;
+
+        width:100%;
+
+        min-height:44px;
+
+        background:transparent;
+
+        border:none;
+
+        border-top:1px solid #9a7550;
+
+        color:#593122;
+
+        letter-spacing:1.5px;
+
+        font:bold 12px Georgia,serif;
+
+        cursor:pointer;
+    }
+
+    .mp-issue .mp-contact {
+
+        margin:6px 0;
+    }
+
+    .mp-issue .mp-contact
+    .mp-file:only-child {
+
+        width:min(100%,290px);
+    }
+
+    .mp-missing {
+
+        font:13px/1.4 Georgia,serif;
+
+        display:block;
+
+        padding:10px;
+
+        color:#8d3022;
+
+        background:#f6e8c9;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+        .mp-issue {
+
+            animation:none;
+        }
+    }
+
+    `;
+
+    document.head.append(styles);
+
+
+    /* ======================================
+       УВЕЛИЧЕНИЕ ФОТОГРАФИЙ
+    ====================================== */
+
+    function zoom(content, label) {
+
+        const dialog =
+            node("dialog", "mp-light");
+
+        const view =
+            node("div", "mp-viewport");
+
+        dialog.setAttribute(
+            "aria-label",
+            label
+        );
+
+        const close =
+            node(
+                "button",
+                "mp-close",
+                "Закрыть ×"
+            );
+
+        const plus =
+            node(
+                "button",
+                "mp-plus",
+                "Увеличить"
+            );
+
+        close.type = "button";
+
+        plus.type = "button";
+
+        view.append(content);
+
+        dialog.append(
+
+            view,
+
+            node("div", "", label),
+
+            plus,
+
+            close
+
+        );
+
+        close.onclick = () =>
+            dialog.close();
+
+        let large = false;
+
+        plus.onclick = () => {
+
+            large = !large;
+
+            content.style.width =
+                large ? "200%" : "100%";
+
+            plus.textContent =
+                large
+                    ? "Уменьшить"
+                    : "Увеличить";
+
+            view.scrollLeft =
+                large
+                    ? view.clientWidth / 2
+                    : 0;
+        };
+
+        dialog.onclose = () =>
+            dialog.remove();
+
+        document.body.append(dialog);
+
+        dialog.showModal();
+    }
+
+
+    /* ======================================
+       РАЗДЕЛЕНИЕ КАРТИНКИ НА 9 КАДРОВ
+    ====================================== */
+
+    function frame(camera, time) {
+
+        const el =
+            node("div", "mp-frame");
+
+        el.style.backgroundImage =
+            'url("' + sheet + '")';
+
+        el.style.backgroundPosition =
+
+            [0.6, 50, 99.4][time] +
+
+            "% " +
+
+            [0.6, 50, 99.4][camera - 16] +
+
+            "%";
+
+        return el;
+    }
+
+
+    /* ======================================
+       ПОДКЛЮЧЕНИЕ НАСТОЯЩИХ КАМЕР
+    ====================================== */
+
+    const original =
+        window.EmpireCCTV.open;
+
+    window.EmpireCCTV.open = function (...args) {
+
+        original.apply(this, args);
+
+        const box =
+            $q("#maria-cctv");
+
+        if (!box || box.dataset.mp) {
+            return;
+        }
+
+        const screen =
+            $q(".cctv-screen", box);
+
+        const image =
+            $q(".cctv-image", box);
+
+        if (!screen || !image) {
+            return;
+        }
+
+        box.dataset.mp = "1";
+
+        const pre = new Image();
+
+        let ready = false;
+
+
+        function selected() {
+
+            return [
+
+                Number(
+
+                    $q(
+                        "[data-camera].active",
+                        box
+                    ).dataset.camera
+
+                ),
+
+                Number(
+
+                    $q(
+                        "[data-time].active",
+                        box
+                    ).dataset.time
+
+                )
+
+            ];
+        }
+
+
+        function draw() {
+
+            if (ready) {
+
+                image.replaceChildren(
+                    frame(...selected())
+                );
+            }
+        }
+
+
+        pre.onload = () => {
+
+            ready = true;
+
+            draw();
+        };
+
+
+        pre.onerror = () => {
+
+            console.warn(
+                "Кадры не загрузились. Оставлена резервная графика."
+            );
+        };
+
+        pre.src = sheet;
+
+
+        box.addEventListener("click", event => {
+
+            if (
+
+                event.target.closest(
+                    "[data-camera],[data-time]"
+                )
+
+            ) {
+
+                draw();
+            }
+        });
+
+
+        screen.tabIndex = 0;
+
+        screen.setAttribute(
+            "role",
+            "button"
+        );
+
+        screen.setAttribute(
+            "aria-label",
+            "Увеличить текущий кадр"
+        );
+
+
+        screen.onclick = () => {
+
+            const [camera, time] =
+                selected();
+
+            const content = ready
+
+                ? frame(camera, time)
+
+                : image.cloneNode(true);
+
+            zoom(
+
+                content,
+
+                "Камера " +
+
+                camera +
+
+                " · " +
+
+                [
+                    "23:34",
+                    "23:37",
+                    "23:40"
+                ][time]
+
+            );
+        };
+
+
+        screen.onkeydown = event => {
+
+            if (
+
+                event.key === "Enter" ||
+
+                event.key === " "
+
+            ) {
+
+                event.preventDefault();
+
+                screen.click();
+            }
+        };
+    };
+
+
+    /* ======================================
+       УЛИКИ МАРИИ
+    ====================================== */
+
+    const labels = {
+
+        103:
+            "№ 103 · У площади, 23:34",
+
+        104:
+            "№ 104 · Бисбе, 23:40",
+
+        105:
+            "№ 105 · Два заказа по 600 €. Работали те же 12 человек."
+
+    };
+
+
+    function picture(n) {
+
+        const pic = node("img");
+
+        pic.alt = ({
+
+            103:
+                "Митинг за Артемия I",
+
+            104:
+                "Митинг за Викторию",
+
+            105:
+                "Книга заказов"
+
+        })[n];
+
+        const wrap = node(
+
+            "div",
+
+            n === 105
+
+                ? "mp-ledger"
+
+                : "mp-photo"
+
+        );
+
+        wrap.append(pic);
+
+
+        /* ТЕКСТ БУХГАЛТЕРСКОЙ КНИГИ */
+
+        if (n === 105) {
+
+            wrap.append(
+
+                node(
+
+                    "span",
+
+                    "",
+
+                    "№ 118\nДвор\n12 человек\n600 €"
+
+                ),
+
+                node(
+
+                    "span",
+
+                    "",
+
+                    "№ 119\nОппозиция\n12 человек\n600 €"
+
+                )
+
+            );
+        }
+
+
+        /* ЕСЛИ КАРТИНКА НЕ ЗАГРУЗИЛАСЬ */
+
+        pic.onerror = () => {
+
+            if (n === 105) {
+
+                wrap.className =
+                    "mp-missing";
+
+                wrap.textContent =
+
+                    "№ 118 · Двор — 600 €. " +
+
+                    "№ 119 · Оппозиция — 600 €. " +
+
+                    "Всего 12 участников.";
+
+            } else {
+
+                const fallback =
+
+                    n === 103
+
+                        ? frame(16, 0)
+
+                        : frame(17, 2);
+
+                fallback.style.aspectRatio =
+                    "16/9";
+
+                fallback.style.height =
+                    "auto";
+
+                wrap.replaceChildren(
+                    fallback
+                );
+            }
+        };
+
+        pic.src = assets(n);
+
+        return wrap;
+    }
+
+
+    /* ======================================
+       ГАЛЕРЕЯ УЛИК
+    ====================================== */
+
+    function gallery(ids) {
+
+        const grid =
+            node("div", "mp-contact");
+
+        for (const n of ids) {
+
+            const fig =
+                node("figure", "mp-file");
+
+            const button =
+                node("button", "mp-open");
+
+            button.type = "button";
+
+            button.setAttribute(
+
+                "aria-label",
+
+                "Рассмотреть " + labels[n]
+
+            );
+
+            button.append(
+                picture(n)
+            );
+
+            button.onclick = event => {
+
+                event.preventDefault();
+
+                event.stopPropagation();
+
+                zoom(
+
+                    picture(n),
+
+                    labels[n]
+
+                );
+            };
+
+            fig.append(
+
+                button,
+
+                node(
+                    "figcaption",
+                    "",
+                    labels[n]
+                )
+
+            );
+
+            grid.append(fig);
+        }
+
+        return grid;
+    }
+
+
+    /* ======================================
+       БАРСЕЛОНСКИЕ ВЕДОМОСТИ
+       8 ВАРИАНТОВ СПЕЦВЫПУСКА
+    ====================================== */
+
+    const editions = {
+
+
+        /* ОТВЕТ № 1 */
+
+        rate: [
+
+            "Любовь к Императору оплачивается по часам?",
+
+            "Один из участников митинга спросил, входит ли в смену дорога до следующего митинга. Двор уточняет, о какой смене идёт речь.",
+
+            []
+
+        ],
+
+
+        /* ОТВЕТ № 2 */
+
+        denial: [
+
+            "Канцелярия опровергла слух, о котором никто не слышал",
+
+            "По заявлению ведомства, гражданин с зонтом вправе поддерживать Викторию независимо от того, кого он поддерживал шесть минут назад.",
+
+            []
+
+        ],
+
+
+        /* ОТВЕТ № 3 */
+
+        signed: [
+
+            "Один зонт, два митинга",
+
+            "На обеих акциях я насчитала одни и те же лица. Штаб Виктории пока не объяснил, как считал своих сторонников.\n\nМария Нескромная",
+
+            []
+
+        ],
+
+
+        /* ОТВЕТ № 4 */
+
+        prints: [
+
+            "Куда ушли сторонники Императора?",
+
+            "За угол. Там один из них перевернул плакат. Публикуем кадры с интервалом в шесть минут.",
+
+            [103, 104]
+
+        ],
+
+
+        /* ОТВЕТ № 5 */
+
+        exclusive: [
+
+            "Оппозиция вышла на вторую смену",
+
+            "Человек в первом ряду митинга Виктории шестью минутами ранее держал плакат «Артемий I». На вопрос о смене взглядов он попросил обратиться к бригадиру.",
+
+            [104]
+
+        ],
+
+
+        /* ОТВЕТ № 6 */
+
+        letter: [
+
+            "«За Императора стоял. Денег не получил»",
+
+            "После первого письма в редакцию пришли ещё три. Двое авторов просят не печатать фамилии до расчёта.",
+
+            []
+
+        ],
+
+
+        /* ОТВЕТ № 7 — ОСОБАЯ СПОСОБНОСТЬ */
+
+        treasury: [
+
+            "Казна заплатила за аплодисменты",
+
+            "Двор и оппозиция заказали по двенадцать сторонников. Подрядчик привёл одних и тех же людей. Редакция просит казначейство объяснить расход в 600 евро.",
+
+            [105]
+
+        ],
+
+
+        /* ОТВЕТ № 8 — ОСОБАЯ СПОСОБНОСТЬ */
+
+        methods: [
+
+            "Штаб Виктории нанял сторонников Императора",
+
+            "Обе стороны согласились на одну бригаду. Мы спросили Викторию, чем её методы отличаются от дворцовых. Копию счёта прилагаем.",
+
+            [105]
+
+        ]
+
+    };
+
+
+    /* ======================================
+       ФОРМИРОВАНИЕ ГАЗЕТЫ
+    ====================================== */
+
+    function article(key, when) {
+
+        const [
+
+            title,
+
+            body,
+
+            ids
+
+        ] = editions[key];
+
+        const article =
+            node("article", "mp-article");
+
+        const line =
+            node(
+
+                "div",
+
+                "mp-kicker",
+
+                "Спецвыпуск · II"
+
+            );
+
+        line.append(
+
+            node(
+
+                "span",
+
+                "",
+
+                when
+
+                    ? new Date(when)
+                        .toLocaleTimeString(
+
+                            "ru-RU",
+
+                            {
+
+                                timeZone:
+                                    "Europe/Madrid",
+
+                                hour:
+                                    "2-digit",
+
+                                minute:
+                                    "2-digit"
+
+                            }
+
+                        )
+
+                    : "Репетиция"
+
+            )
+
+        );
+
+        const copy =
+            node("div", "mp-body", body);
+
+        copy.style.whiteSpace =
+            "pre-line";
+
+        article.append(
+
+            line,
+
+            node(
+
+                "div",
+
+                "mp-name",
+
+                "Барселонские ведомости"
+
+            ),
+
+            node(
+
+                "div",
+
+                "mp-title",
+
+                title
+
+            )
+
+        );
+
+        if (ids.length) {
+
+            article.append(
+                gallery(ids)
+            );
+        }
+
+        article.append(copy);
+
+        return article;
+    }
+
+
+    /* ======================================
+       СОСТОЯНИЕ
+    ====================================== */
+
+    let earliest = 0;
+
+    let demo = null;
+
+    let live = null;
+
+    let waiting = null;
+
+    let current = null;
+
+    const seen = new Set();
+
+    let busy = false;
+
+
+    function isDemo() {
+
+        return !!(
+
+            $q("#empire-rehearsal-mode") ||
+
+            window.Empire?.rehearsal
+
+        );
+    }
+
+
+    /* ТЕКУЩИЙ ИГРОК */
+
+    function viewer() {
+
+        if (
+
+            isDemo() ||
+
+            window.Empire?.accessRevoked
+
+        ) {
+
+            return;
+        }
+
+        const mailbox =
+            window.Empire?.currentMailbox?.();
+
+        if (!mailbox?.db) return;
+
+        const name =
+
+            mailbox.owner === "admin"
+
+                ? "Виктория"
+
+                : Empire.identity?.character;
+
+        if (name && name !== "Тест") {
+
+            return {
+
+                name,
+
+                db: mailbox.db
+
+            };
+        }
+    }
+
+
+    /* ПЕРЕХОД МЕЖДУ ПАРАГРАФАМИ */
+
+    function turn(
+
+        rehearsal,
+
+        copy,
+
+        source,
+
+        answer
+
+    ) {
+
+        demo = rehearsal
+
+            ? {
+
+                edition:
+
+                    Object.keys(editions)[
+                        Number(answer) - 1
+                    ],
+
+                files:
+
+                    source === "uncut"
+
+                        ? 3
+
+                        : Number(copy) > 0
+
+                            ? 2
+
+                            : 0,
+
+                stamp: "demo"
+
+            }
+
+            : null;
+
+        if (rehearsal) {
+
+            live = null;
+
+            waiting = null;
+        }
+
+        setTimeout(render, 100);
+    }
+
+
+    function state() {
+
+        if (isDemo()) return demo;
+
+        const v = viewer();
+
+        return (
+
+            v &&
+
+            v.name === live?.name &&
+
+            v.db === live?.db
+
+        )
+
+            ? live
+
+            : null;
+    }
+
+
+    /* ======================================
+       РАСКРЫВАЮЩИЕСЯ РАЗДЕЛЫ
+    ====================================== */
+
+    function fold(
+
+        anchor,
+
+        id,
+
+        signature,
+
+        title,
+
+        make
+
+    ) {
+
+        const previous =
+            $q("#" + id);
+
+        if (!anchor || !signature) {
+
+            previous?.remove();
+
+            return;
+        }
+
+        if (
+
+            previous?.dataset.signature ===
+            signature
+
+        ) {
+
+            return;
+        }
+
+        previous?.remove();
+
+        const details =
+            node("details", "mp-folder");
+
+        details.id = id;
+
+        details.dataset.signature =
+            signature;
+
+        details.append(
+
+            node(
+                "summary",
+                "",
+                title
+            ),
+
+            make()
+
+        );
+
+        anchor.before(details);
+    }
+
+
+    /* ======================================
+       ПОКАЗ ГАЗЕТЫ И АРХИВА
+    ====================================== */
+
+    function render() {
+
+        const s = state();
+
+        const key = s?.edition;
+
+        let anchor =
+
+            $q("#empire-news-archive") ||
+
+            $q("#shadow-office .shadow-track");
+
+        if (isDemo()) {
+
+            anchor =
+                $q(
+                    ".agent-dialog .rating-candidates"
+                );
+        }
+
+
+        /* АРХИВ ГАЗЕТ */
+
+        fold(
+
+            anchor,
+
+            "mp-archive",
+
+            key
+                ? s.stamp + key
+                : "",
+
+            key
+
+                ? "Спецвыпуск · " +
+                    editions[key][0]
+
+                : "",
+
+            () => article(
+                key,
+                s.time
+            )
+
+        );
+
+
+        /* ЛИЧНЫЙ АРХИВ МАРИИ */
+
+        fold(
+
+            $q(".agent-archive-grid"),
+
+            "mp-files",
+
+            s?.files
+
+                ? s.stamp + s.files
+
+                : "",
+
+            "Личный архив · Бисбе",
+
+            () => gallery(
+
+                s.files === 3
+
+                    ? [103, 104, 105]
+
+                    : [103, 104]
+
+            )
+
+        );
+
+
+        /* УДАЛЕНИЕ УСТАРЕВШЕГО ВЫПУСКА */
+
+        if (
+
+            current &&
+
+            current.dataset.signature !==
+                s?.stamp + key
+
+        ) {
+
+            current.remove();
+
+            current = null;
+        }
+
+
+        /* ПРОВЕРКА ОЧЕРЕДИ */
+
+        if (
+
+            Date.now() < earliest ||
+
+            !s ||
+
+            !key ||
+
+            waiting !== s.stamp + key ||
+
+            document.hidden ||
+
+            current ||
+
+            (!navigator.onLine && !isDemo())
+
+        ) {
+
+            return;
+        }
+
+
+        /* НЕ ПЕРЕКРЫВАЕМ ОСТАЛЬНЫЕ ПЛАШКИ */
+
+        if (
+
+            window.Empire?.newsShowing ||
+
+            window.EmpireStats?.busy ||
+
+            $q(
+
+                ".empire-bulletin," +
+
+                "#imperial-bond," +
+
+                "#empire-politics-popup," +
+
+                "dialog[open]," +
+
+                ".agent-overlay," +
+
+                ".telegram-reader-overlay"
+
+            )
+
+        ) {
+
+            return;
+        }
+
+
+        /* СОЗДАЁМ СПЕЦВЫПУСК */
+
+        const paper = node(
+
+            "div",
+
+            isDemo()
+
+                ? "mp-issue"
+
+                : "empire-bulletin mp-issue"
+
+        );
+
+        paper.setAttribute(
+            "role",
+            "region"
+        );
+
+        paper.setAttribute(
+
+            "aria-label",
+
+            "Спецвыпуск Барселонских ведомостей"
+
+        );
+
+        const button = node(
+
+            "button",
+
+            "mp-fold",
+
+            "⌃  СВЕРНУТЬ ВЫПУСК  ⌃"
+
+        );
+
+        button.type = "button";
+
+        paper.append(
+
+            article(
+                key,
+                s.time
+            ),
+
+            button
+
+        );
+
+        paper.dataset.signature =
+            waiting;
+
+
+        function close() {
+
+            paper.remove();
+
+            if (current === paper) {
+
+                current = null;
+            }
+        }
+
+
+        button.onclick = close;
+
+        document.body.append(paper);
+
+        current = paper;
+
+
+        /* ЗАПОМИНАЕМ ПРОЧИТАННЫЙ ВЫПУСК */
+
+        if (!isDemo()) {
+
+            seen.add(waiting);
+
+            try {
+
+                localStorage.setItem(
+
+                    waiting,
+
+                    "1"
+
+                );
+
+            } catch {}
+        }
+
+        waiting = null;
+
+
+        /* АВТОМАТИЧЕСКОЕ СВОРАЧИВАНИЕ */
+
+        let ticks = 0;
+
+        const closeTimer =
+            setInterval(() => {
+
+                if (!paper.isConnected) {
+
+                    clearInterval(closeTimer);
+
+                    return;
+                }
+
+                if (
+
+                    !document.hidden &&
+
+                    !$q("dialog[open]") &&
+
+                    ++ticks >= 20
+
+                ) {
+
+                    close();
+
+                    clearInterval(closeTimer);
+                }
+
+            }, 1000);
+    }
+
+
+    /* ======================================
+       СИНХРОНИЗАЦИЯ С SUPABASE
+    ====================================== */
+
+    async function sync() {
+
+        if (busy || document.hidden) {
+
+            return;
+        }
+
+        const v = viewer();
+
+        if (!v) return;
+
+        busy = true;
+
+        try {
+
+            const {
+
+                data,
+
+                error
+
+            } = await v.db.rpc(
+
+                "empire_maria_press"
+
+            );
+
+            if (error) throw error;
+
+
+            const check = viewer();
+
+            if (
+
+                !check ||
+
+                check.name !== v.name ||
+
+                check.db !== v.db
+
+            ) {
+
+                return;
+            }
+
+
+            if (!data?.success) {
+
+                live = null;
+
+                waiting = null;
+
+                return;
+            }
+
+
+            const key =
+                data.issue?.edition;
+
+            const stamp =
+
+                "empire:bisbe:" +
+
+                data.session +
+
+                ":" +
+
+                v.name +
+
+                ":";
+
+
+            live = {
+
+                ...v,
+
+                stamp,
+
+                files:
+
+                    v.name === "Мария"
+
+                        ? Number(data.files)
+
+                        : 0,
+
+                edition:
+
+                    Object.hasOwn(
+                        editions,
+                        key
+                    )
+
+                        ? key
+
+                        : null,
+
+                time:
+                    data.issue?.time
+
+            };
+
+
+            /* ПРОВЕРКА НОВОГО ВЫПУСКА */
+
+            if (live.edition) {
+
+                const id = stamp + key;
+
+                let read = seen.has(id);
+
+                try {
+
+                    read =
+
+                        read ||
+
+                        localStorage.getItem(id)
+                            === "1";
+
+                } catch {}
+
+
+                if (!read) {
+
+                    if (waiting !== id) {
+
+                        earliest =
+                            Date.now() + 1400;
+                    }
+
+                    waiting = id;
+                }
+            }
+
+            render();
+
+        } catch (error) {
+
+            console.warn(
+
+                "Спецвыпуск Бисбе",
+
+                error.message
+
+            );
+
+        } finally {
+
+            busy = false;
+        }
+    }
+
+
+    /* ======================================
+       СОВМЕСТИМОСТЬ С ОБЫЧНЫМИ ГАЗЕТАМИ
+    ====================================== */
+
+    const oldShow =
+        window.Empire?.showNews;
+
+    if (oldShow) {
+
+        Empire.showNews = function (...args) {
+
+            if (
+
+                current?.isConnected &&
+
+                Empire.newsQueue?.length
+
+            ) {
+
+                current.remove();
+
+                current = null;
+            }
+
+            return oldShow.apply(
+                this,
+                args
+            );
+        };
+    }
+
+
+    /* ======================================
+       РЕЖИМ РЕПЕТИЦИИ
+    ====================================== */
+
+    window.MariaPress = {
+
+        turn,
+
+        sync
+
+    };
+
+    const realTurn = turn;
+
+
+    window.MariaPress.turn = (
+
+        rehearsal,
+
+        copy,
+
+        source,
+
+        answer
+
+    ) => {
+
+        const last =
+            demo?.edition;
+
+        realTurn(
+
+            rehearsal,
+
+            copy,
+
+            source,
+
+            answer
+
+        );
+
+        if (rehearsal) {
+
+            earliest =
+                Date.now() + 1300;
+
+            waiting =
+
+                demo?.edition &&
+
+                demo.edition !== last
+
+                    ? "demo" + demo.edition
+
+                    : null;
+
+        } else if (copy || answer) {
+
+            setTimeout(sync, 450);
+        }
+    };
+
+
+    /* ======================================
+       АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ
+    ====================================== */
+
+    setInterval(sync, 5500);
+
+    setInterval(render, 650);
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        sync
+
+    );
+
+    setTimeout(sync, 2000);
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -41347,6 +43267,41 @@ window.EmpireBackup.save(
 ]
 
 &lt;/span&gt;
+
+]
+}
+{
+(if: $agentInterface is true and $player is &quot;Мария&quot;)[
+
+&lt;script&gt;
+window.MariaPress.turn(
+
+    $rehearsal,
+
+    $mCopyAnswer,
+
+    $mSourceOutcome,
+
+    $mPrintAnswer
+
+);
+&lt;/script&gt;
+
+](else:)[
+
+&lt;script&gt;
+window.MariaPress.turn(
+
+    false,
+
+    0,
+
+    &quot;&quot;,
+
+    0
+
+);
+&lt;/script&gt;
 
 ]
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
@@ -43451,10 +45406,6 @@ window.EmpireChapterGate.start(
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-Поздравляем.
-&lt;/p&gt;
-
-&lt;p&gt;
 Вы успешно освоили основные принципы
 государственной службы.
 &lt;/p&gt;
@@ -45397,7 +47348,7 @@ window.EmpireReport17.open(
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-Где-то в Барселоне уже режут лук.
+Где-то в Барселоне уже режут салаты.
 &lt;/p&gt;
 
 &lt;/div&gt;
@@ -46741,10 +48692,6 @@ data-hint=&quot;cunning friendship&quot;&gt;
 
 &lt;p class=&quot;chapter-note&quot;&gt;
 Внимательно осмотрев содержимое, Вы обнаруживаете обстоятельство, способное поставить под угрозу существование действующего политического режима.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Лук.
 &lt;/p&gt;
 
 &lt;/div&gt;
