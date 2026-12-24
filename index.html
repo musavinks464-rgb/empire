@@ -11903,6 +11903,596 @@ dialog.publish-confirm::backdrop {
 
     }
 
+}
+/* ==========================================
+   ОБСТОЯТЕЛЬСТВА ДЕЛА
+========================================== */
+
+.empire-report-context {
+
+    box-sizing: border-box;
+
+    margin-top: 20px;
+
+    padding: 18px 15px;
+
+    background: rgba(130,92,44,.075);
+
+    border-top: 3px double #a78552;
+
+    border-bottom: 1px solid #a78552;
+
+    color: #493324;
+
+    text-align: left;
+}
+
+.empire-report-context-heading {
+
+    text-align: center;
+
+    margin-bottom: 13px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.8px;
+
+    color: #80532f;
+}
+
+.empire-report-context-text {
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    line-height: 1.55;
+
+    color: #463325;
+}
+
+.empire-report-context-conclusion {
+
+    margin-top: 13px;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    font-weight: bold;
+
+    font-style: italic;
+
+    text-align: center;
+
+    color: #73482a;
+}
+
+.empire-report-context-task {
+
+    margin-top: 15px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(115,72,42,.35);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    color: #624630;
+}
+
+.empire-report-context.danger {
+
+    background: rgba(129,31,25,.07);
+
+    border-top-color: #9c4635;
+
+    border-bottom-color: #9c4635;
+}
+
+.empire-report-context.danger
+.empire-report-context-heading {
+
+    color: #872e23;
+}
+
+.empire-report-context.danger
+.empire-report-context-conclusion {
+
+    color: #8b241a;
+
+    font-size: 17px;
+}
+/* ==========================================
+   ОСОБЫЕ СПОСОБНОСТИ ПЕРСОНАЖЕЙ
+========================================== */
+
+.empire-ability-card {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    margin: 24px auto;
+
+    padding: 23px 17px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top,
+            rgba(116,73,137,.38),
+            transparent 75%
+        ),
+
+        linear-gradient(
+            #38263e,
+            #211823
+        );
+
+    border: 4px double #b99a66;
+
+    box-shadow:
+
+        0 8px 20px rgba(0,0,0,.25),
+
+        inset 0 0 24px rgba(180,120,190,.09);
+
+    text-align: center;
+}
+
+.empire-ability-symbol {
+
+    font-size: 26px;
+
+    color: #e6c48b;
+
+    line-height: 1.1;
+
+    margin-bottom: 12px;
+}
+
+.empire-ability-heading {
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #ceb183;
+
+    margin-bottom: 12px;
+}
+
+.empire-ability-name {
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: #f0deba;
+
+    margin-bottom: 13px;
+}
+
+.empire-ability-description {
+
+    font-size: 15px;
+
+    line-height: 1.55;
+
+    color: #e5d6e4;
+
+    margin-bottom: 15px;
+}
+
+.empire-ability-warning {
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    line-height: 1.5;
+
+    color: #d3b88f;
+}
+
+.chapter-choice.special-ability button {
+
+    background: linear-gradient(
+        #795186,
+        #432848
+    ) !important;
+
+    border-color: #c5a26c !important;
+
+    color: #f4e3be !important;
+}
+
+.chapter-choice.special-ability button:hover {
+
+    background: linear-gradient(
+        #92629f,
+        #57345c
+    ) !important;
+}
+
+.empire-secret-access {
+
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    margin: 12px auto;
+
+    border: 2px solid #974639;
+
+    color: #8e382c;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.6px;
+
+    transform: rotate(-4deg);
+}
+/* ==========================================
+   ЛИЧНЫЕ ЦЕЛИ ПЕРСОНАЖЕЙ
+========================================== */
+
+.empire-personal-goals {
+
+    box-sizing: border-box;
+
+    position: relative;
+
+    margin: 22px 0 25px;
+
+    padding: 18px 13px 15px;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            rgba(116,84,38,.024) 0px,
+            transparent 1px,
+            transparent 4px
+        ),
+
+        rgba(156,111,51,.045);
+
+    border: 1px solid rgba(127,87,42,.35);
+
+    box-shadow:
+
+        inset 0 0 16px rgba(111,75,29,.07);
+
+    color: #463221;
+}
+
+.empire-goals-heading {
+
+    text-align: center;
+
+    color: #793b29;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+.empire-goals-description {
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    line-height: 1.55;
+
+    text-align: center;
+
+    font-style: italic;
+
+    color: #4a3221;
+
+    padding-bottom: 15px;
+
+    border-bottom: 3px double
+        rgba(127,87,42,.45);
+}
+
+.empire-goals-list {
+
+    margin-top: 5px;
+}
+
+.empire-goal-row {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-height: 50px;
+
+    padding: 9px 3px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid
+        rgba(119,82,35,.18);
+}
+
+.empire-goal-row:last-child {
+
+    border-bottom: none;
+}
+
+.empire-goal-square {
+
+    position: relative;
+
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 23px;
+
+    height: 23px;
+
+    box-sizing: border-box;
+
+    border: 1.7px solid #735336;
+
+    border-radius: 2px 3px 1px 3px;
+
+    transform: rotate(-2.5deg);
+
+    background: rgba(253,240,201,.18);
+}
+
+.empire-goal-row:nth-child(2)
+.empire-goal-square {
+
+    transform: rotate(2deg);
+}
+
+.empire-goal-row:nth-child(3)
+.empire-goal-square {
+
+    transform: rotate(-1deg);
+}
+
+.empire-goal-square svg {
+
+    position: absolute;
+
+    width: 34px;
+
+    height: 34px;
+
+    left: -5px;
+
+    top: -8px;
+
+    overflow: visible;
+
+    pointer-events: none;
+}
+
+.empire-goal-text {
+
+    flex: 1;
+
+    min-width: 0;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    text-align: left;
+
+    color: #402e20;
+}
+
+
+/* ВЫПОЛНЕНО */
+
+.empire-goal-row.completed
+.empire-goal-text {
+
+    color: #34502b;
+
+    font-weight: bold;
+}
+
+
+/* НЕ ВЫПОЛНЕНО */
+
+.empire-goal-row.failed
+.empire-goal-text {
+
+    color: #8c3026;
+
+    text-decoration-line: line-through;
+
+    text-decoration-color: #9e281d;
+
+    text-decoration-thickness: 1.5px;
+}
+
+.empire-goal-row.failed
+.empire-goal-square {
+
+    border-color: #8c3d2c;
+}
+
+
+/* ЗАСЕКРЕЧЕНО */
+
+.empire-goal-secret {
+
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    padding: 4px 0;
+
+    opacity: .63;
+}
+
+.empire-goal-secret span {
+
+    display: block;
+
+    height: 7px;
+
+    border-radius: 1px;
+
+    background:
+
+        repeating-linear-gradient(
+            178deg,
+            #4b3728 0px,
+            #5c4331 2px,
+            #483325 4px
+        );
+
+    transform: rotate(-.6deg);
+}
+
+.empire-goal-secret span:first-child {
+
+    width: 91%;
+}
+
+.empire-goal-secret span:last-child {
+
+    width: 63%;
+
+    transform: rotate(.5deg);
+}
+
+.empire-goal-row:nth-child(2)
+.empire-goal-secret span:first-child {
+
+    width: 76%;
+}
+
+.empire-goal-row:nth-child(2)
+.empire-goal-secret span:last-child {
+
+    width: 48%;
+}
+
+.empire-goal-row:nth-child(3)
+.empire-goal-secret span:first-child {
+
+    width: 86%;
+}
+
+.empire-goal-row:nth-child(3)
+.empire-goal-secret span:last-child {
+
+    width: 71%;
+}
+
+
+/* ИТОГОВАЯ ПЕЧАТЬ */
+
+.empire-goals-verdict {
+
+    display: block;
+
+    width: fit-content;
+
+    margin: 20px auto 8px;
+
+    padding: 7px 12px;
+
+    border: 4px double currentColor;
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+
+    transform: rotate(-4deg);
+}
+
+.empire-goals-verdict.success {
+
+    color: #416035;
+}
+
+.empire-goals-verdict.failure {
+
+    color: #913328;
+}
+
+.empire-goals-loading {
+
+    text-align: center;
+
+    font-style: italic;
+
+    font-size: 13px;
+
+    padding: 10px 0;
+
+    color: #765437;
+}
+
+@media (max-width: 480px) {
+
+    .empire-personal-goals {
+
+        padding: 15px 11px 12px;
+    }
+
+    .empire-goal-row {
+
+        gap: 12px;
+    }
+
+    .empire-goal-text {
+
+        font-size: 13px;
+    }
+
+    .empire-goals-description {
+
+        font-size: 14px;
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -22180,7 +22770,9 @@ async function archive(container, session, player) {
                     font-size:12px;
                     margin-bottom:14px;
                 ">
-                    СЛУЖЕБНОЕ ДОНЕСЕНИЕ
+                    ${report.sender === "Ася" && player === "Артём"
+    ? "ЛИЧНАЯ КОРРЕСПОНДЕНЦИЯ"
+    : "СЛУЖЕБНОЕ ДОНЕСЕНИЕ"}
                 </div>
 
                 <div class="report-title"
@@ -22215,7 +22807,19 @@ async function archive(container, session, player) {
             card.querySelector(
                 ".report-sender"
             ).textContent = report.sender;
+/* ОБСТОЯТЕЛЬСТВА ДЕЛА */
 
+const context =
+    window.EmpireReportContext?.(
+        report,
+        player
+    );
+
+if (context) {
+
+    card.appendChild(context);
+
+}
             story.appendChild(card);
         }
 
@@ -39394,6 +39998,283 @@ rehearsalChoices["2|Ася|asya_decree"] = {
     }
 
 };
+/* ==========================================
+   АРТЁМ ДВАПУТИН
+   ГЛАВА II — РЕПЕТИЦИЯ
+========================================== */
+
+rehearsalChoices["2|Артём|artem_crowd"] = {
+
+    1: {
+        outcome: "concealed",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Артемий: 1
+        }
+    },
+
+    2: {
+        outcome: "investigation",
+        stats: {
+            awareness: 1,
+            authority: 1
+        },
+        relations: {
+            Мария: 1
+        }
+    },
+
+    3: {
+        outcome: "concealed",
+        stats: {
+            resources: -1,
+            power: -1
+        },
+        relations: {
+            Артемий: 1
+        }
+    },
+
+    4: {
+        outcome: "investigation",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Мария: 1
+        }
+    },
+
+    5: {
+        outcome: "concealed",
+        stats: {
+            awareness: -1,
+            authority: -1
+        },
+        relations: {
+            Мария: -1
+        }
+    },
+
+    6: {
+        outcome: "investigation",
+        stats: {
+            resources: 1,
+            power: 1
+        },
+        relations: {
+            Артемий: -1
+        }
+    }
+
+};
+
+
+rehearsalChoices["2|Артём|artem_signature"] = {
+
+    1: {
+        outcome: "withdrawn",
+        stats: {
+            authority: 1,
+            awareness: 1
+        },
+        relations: {
+            Ася: 1
+        }
+    },
+
+    2: {
+        outcome: "approved",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Ася: -1
+        }
+    },
+
+    3: {
+        outcome: "approved",
+        stats: {
+            power: 1,
+            resources: 1
+        },
+        relations: {
+            Артемий: 1
+        }
+    },
+
+    4: {
+        outcome: "withdrawn",
+        stats: {
+            cunning: 1,
+            influence: -1
+        },
+        relations: {
+            Ася: 1
+        }
+    },
+
+    5: {
+        outcome: "withdrawn",
+        stats: {
+            power: -1,
+            resources: -1
+        },
+        relations: {
+            Артемий: -1
+        }
+    },
+
+    6: {
+        outcome: "approved",
+        stats: {
+            authority: -1,
+            awareness: -1
+        },
+        relations: {
+            Ася: -1
+        }
+    }
+
+};
+/* ==========================================
+   АРТЁМ — ОСОБАЯ СПОСОБНОСТЬ
+========================================== */
+
+rehearsalChoices["2|Артём|artem_source"] = {
+
+    1: {
+
+        outcome: "used",
+
+        stats: {
+            awareness: 1
+        },
+
+        relations: {}
+
+    },
+
+    2: {
+
+        outcome: "saved",
+
+        stats: {
+            resources: 1
+        },
+
+        relations: {}
+
+    }
+
+};
+
+
+/* ==========================================
+   АРТЁМ — СЕМЕЙНЫЕ ЦЕННОСТИ
+========================================== */
+
+rehearsalChoices["2|Артём|artem_alla"] = {
+
+    1: {
+        outcome: "protected",
+        stats: {
+            cunning: 1,
+            influence: 1
+        },
+        relations: {
+            Алла: 1
+        }
+    },
+
+    2: {
+        outcome: "reported",
+        stats: {
+            authority: 1,
+            power: 1
+        },
+        relations: {
+            Алла: -1,
+            Артемий: 1
+        }
+    },
+
+    3: {
+        outcome: "protected",
+        stats: {
+            resources: -1,
+            awareness: 1
+        },
+        relations: {
+            Алла: 1
+        }
+    },
+
+    4: {
+        outcome: "reported",
+        stats: {
+            cunning: -1,
+            influence: -1
+        },
+        relations: {
+            Алла: -1
+        }
+    },
+
+    5: {
+        outcome: "reported",
+        stats: {
+            awareness: 1,
+            resources: 1
+        },
+        relations: {
+            Роман: 1,
+            Алла: -1
+        }
+    },
+
+    6: {
+        outcome: "protected",
+        stats: {
+            power: -1,
+            authority: -1
+        },
+        relations: {
+            Алла: 1
+        }
+    },
+
+    7: {
+        outcome: "protected",
+        stats: {
+            cunning: 1,
+            authority: 1
+        },
+        relations: {
+            Алла: 1,
+            Роман: -1
+        }
+    },
+
+    8: {
+        outcome: "reported",
+        stats: {
+            awareness: 1,
+            power: 1
+        },
+        relations: {
+            Роман: 1,
+            Алла: -1
+        }
+    }
+
+};
     function start(prefix, player, chapter, key, rehearsal) {
 
         setTimeout(() => {
@@ -45174,19 +46055,87 @@ window.EmpireAsyaDecree = function (
    УВЕДОМЛЕНИЕ О ПОЛУЧЕНИИ
 ========================================== */
 
+/* ==========================================
+   ОБЩАЯ ОЧЕРЕДЬ СЮЖЕТНЫХ УВЕДОМЛЕНИЙ
+========================================== */
+
 window.EmpireEvidenceNotice = (() => {
 
     const queue = [];
 
     let active = false;
 
+    let retryTimer = null;
+
+    function blocked() {
+
+        return (
+
+            document.hidden ||
+
+            window.EmpireStats?.busy ||
+
+            window.Empire?.newsShowing ||
+
+            window.Empire?.newsQueue?.length ||
+
+            !!document.querySelector(
+
+                "#imperial-bond," +
+
+                "#empire-politics-popup," +
+
+                ".empire-bulletin," +
+
+                ".telegram-reader-overlay," +
+
+                "dialog[open]," +
+
+                ".empire-evidence-notice"
+
+            )
+
+        );
+
+    }
+
+    function retry() {
+
+        if (retryTimer) return;
+
+        retryTimer = setTimeout(() => {
+
+            retryTimer = null;
+
+            showNext();
+
+        }, 350);
+
+    }
+
     function showNext() {
 
         if (active || !queue.length) return;
 
-        active = true;
+        if (blocked()) {
+
+            retry();
+
+            return;
+
+        }
 
         const item = queue.shift();
+
+        if (item.valid && !item.valid()) {
+
+            showNext();
+
+            return;
+
+        }
+
+        active = true;
 
         const notice =
             document.createElement("div");
@@ -45208,7 +46157,6 @@ window.EmpireEvidenceNotice = (() => {
             <div class="evidence-notice-content">
 
                 <div class="evidence-notice-heading">
-                    В ЛИЧНЫЙ АРХИВ
                 </div>
 
                 <div class="evidence-notice-number">
@@ -45222,9 +46170,12 @@ window.EmpireEvidenceNotice = (() => {
         `;
 
         notice.querySelector(
+            ".evidence-notice-heading"
+        ).textContent = item.heading;
+
+        notice.querySelector(
             ".evidence-notice-number"
-        ).textContent =
-            "Дело № " + item.id;
+        ).textContent = item.name;
 
         notice.querySelector(
             ".evidence-notice-title"
@@ -45242,37 +46193,1361 @@ window.EmpireEvidenceNotice = (() => {
 
         });
 
+        if (item.onShow) item.onShow();
+
         window.EmpireSound?.letter?.();
 
-        setTimeout(() => {
+        let remaining = 6000;
 
-            notice.classList.remove("visible");
+        let previous = performance.now();
 
-            setTimeout(() => {
+        const timer = setInterval(() => {
 
-                notice.remove();
+            const now = performance.now();
 
-                active = false;
+            const elapsed = now - previous;
 
-                showNext();
+            previous = now;
 
-            }, 450);
+            if (
+                item.valid &&
+                !item.valid()
+            ) {
 
-        }, 6000);
+                remaining = 0;
+
+            }
+
+            const covered =
+
+                document.hidden ||
+
+                window.EmpireStats?.busy ||
+
+                window.Empire?.newsShowing ||
+
+                document.querySelector(
+
+                    "#imperial-bond," +
+
+                    "#empire-politics-popup," +
+
+                    ".empire-bulletin," +
+
+                    ".telegram-reader-overlay"
+
+                );
+
+            if (covered && remaining > 0) {
+
+                notice.classList.remove("visible");
+
+                return;
+
+            }
+
+            if (remaining > 0) {
+
+                notice.classList.add("visible");
+
+                remaining -= Math.min(
+                    elapsed,
+                    300
+                );
+
+            }
+
+            if (remaining <= 0) {
+
+                clearInterval(timer);
+
+                notice.classList.remove("visible");
+
+                setTimeout(() => {
+
+                    notice.remove();
+
+                    active = false;
+
+                    showNext();
+
+                }, 450);
+
+            }
+
+        }, 150);
 
     }
 
-    return function(id, title) {
+    function notify(id, title) {
 
         queue.push({
 
-            id: Number(id),
+            heading: "В ЛИЧНЫЙ АРХИВ",
+
+            name: "Дело № " + id,
 
             title: String(title)
 
         });
 
         showNext();
+
+    }
+
+    notify.message = function(
+        sender,
+        title,
+        valid,
+        onShow
+    ) {
+
+        queue.push({
+
+            heading: "ЛИЧНАЯ КОРРЕСПОНДЕНЦИЯ",
+
+            name: sender,
+
+            title: title,
+
+            valid,
+
+            onShow
+
+        });
+
+        showNext();
+
+    };
+
+    return notify;
+
+})();
+/* ==========================================
+   СЮЖЕТНАЯ КОРРЕСПОНДЕНЦИЯ
+   УВЕДОМЛЕНИЯ ПОЛУЧАТЕЛЯМ
+========================================== */
+
+window.EmpireStoryInbox = (() => {
+
+    let session = null;
+
+    let player = null;
+
+    let timer = null;
+
+    let reading = false;
+
+    let revision = 0;
+
+    const pending = new Set();
+
+    const memory = new Set();
+
+    function storageKey(
+        currentSession,
+        currentPlayer,
+        message
+    ) {
+
+        return [
+
+            "EmpireStoryNotice",
+
+            currentSession,
+
+            currentPlayer,
+
+            message.key
+
+        ].join("|");
+
+    }
+
+    function seen(key) {
+
+        if (memory.has(key)) return true;
+
+        try {
+
+            return localStorage.getItem(key) === "1";
+
+        } catch {
+
+            return false;
+
+        }
+
+    }
+
+    function markSeen(key) {
+
+        memory.add(key);
+
+        try {
+
+            localStorage.setItem(key, "1");
+
+        } catch {}
+
+    }
+
+    function activePlayer() {
+
+        return document.getElementById(
+            "empire-active-player"
+        )?.textContent.trim();
+
+    }
+
+    function valid(
+        currentSession,
+        currentPlayer
+    ) {
+
+        return (
+
+            session === currentSession &&
+
+            player === currentPlayer &&
+
+            activePlayer() === currentPlayer &&
+
+            !window.Empire?.accessRevoked &&
+
+            !window.Empire?.rehearsal &&
+
+            !document.getElementById(
+                "empire-rehearsal-mode"
+            )
+
+        );
+
+    }
+
+    async function check() {
+
+        if (
+            reading ||
+            !session ||
+            !player ||
+            document.hidden ||
+            !navigator.onLine
+        ) return;
+
+        const currentSession = session;
+
+        const currentPlayer = player;
+
+        const currentRevision = revision;
+
+        if (!valid(
+            currentSession,
+            currentPlayer
+        )) return;
+
+        reading = true;
+
+        try {
+
+            const db = await Empire.connect();
+
+            const { data, error } = await db.rpc(
+
+                "empire_story_notifications",
+
+                {
+                    p_session: currentSession
+                }
+
+            );
+
+            if (error) throw error;
+
+            if (
+                currentRevision !== revision ||
+                !data?.success ||
+                data.session !== currentSession ||
+                data.player !== currentPlayer
+            ) return;
+
+            for (const message of data.messages || []) {
+
+                const key = storageKey(
+
+                    currentSession,
+
+                    currentPlayer,
+
+                    message
+
+                );
+
+                if (
+                    seen(key) ||
+                    pending.has(key)
+                ) continue;
+
+                pending.add(key);
+
+                window.EmpireEvidenceNotice.message(
+
+                    message.sender,
+
+                    message.title +
+                    " · Почта → Улики",
+
+                    () => {
+
+                        const ok = valid(
+                            currentSession,
+                            currentPlayer
+                        );
+
+                        if (!ok) pending.delete(key);
+
+                        return ok;
+
+                    },
+
+                    () => {
+
+                        markSeen(key);
+
+                        pending.delete(key);
+
+                    }
+
+                );
+
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "Сюжетная корреспонденция:",
+                error
+            );
+
+        } finally {
+
+            reading = false;
+
+        }
+
+    }
+
+    function start(prefix, name, rehearsal) {
+
+        if (rehearsal || !name) {
+
+            stop();
+
+            return;
+
+        }
+
+        const match = String(prefix).match(
+            /^Empire-(\d+)-$/
+        );
+
+        if (!match) {
+
+            stop();
+
+            return;
+
+        }
+
+        const nextSession = Number(match[1]);
+
+        if (
+            session === nextSession &&
+            player === name &&
+            timer
+        ) return;
+
+        stop();
+
+        session = nextSession;
+
+        player = name;
+
+        timer = setInterval(check, 8000);
+
+        setTimeout(check, 900);
+
+    }
+
+    function stop() {
+
+        revision++;
+
+        if (timer) clearInterval(timer);
+
+        timer = null;
+
+        session = null;
+
+        player = null;
+
+        pending.clear();
+
+    }
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) check();
+
+        }
+    );
+
+    return {
+
+        start,
+
+        stop,
+
+        check
+
+    };
+
+})();
+/* ==========================================
+   ОБСТОЯТЕЛЬСТВА СЮЖЕТНЫХ ДОНЕСЕНИЙ
+========================================== */
+
+window.EmpireReportContext = function(
+    report,
+    player
+) {
+
+    const contexts = {
+
+        "Официальное расследование": {
+
+            text:
+                "Ваше Министерство подготовило " +
+                "обращение от имени Аси Неприкосновенной, " +
+                "воспользовавшись копией её подписи. " +
+                "Ася обнаружила подделку и потребовала " +
+                "официального расследования.",
+
+            conclusion:
+                "Вам предстоит найти виновного. " +
+                "Желательно другого."
+
+        },
+
+        "Предложение о сотрудничестве": {
+
+            text:
+                "При подготовке очередного выпуска " +
+                "«Барселонских ведомостей» Ваше Министерство " +
+                "воспользовалось поддельной подписью Аси. " +
+                "На момент отправки письма копия " +
+                "компрометирующего документа находилась " +
+                "у неё.",
+
+            conclusion:
+                "Теперь Вы на крючке.",
+
+            task:
+                "Сотрудничайте с Асей или найдите " +
+                "способ избавиться от нежелательной зависимости.",
+
+            danger: true
+
+        },
+
+        "Вопрос исчерпан": {
+
+            text:
+                "Министерство пропаганды подготовило " +
+                "обращение с поддельной подписью Аси. " +
+                "Вам удалось убедить её в отсутствии " +
+                "злого умысла. От дальнейшего " +
+                "разбирательства она отказалась.",
+
+            conclusion:
+                "На этот раз профессиональная " +
+                "деятельность не повлияла на " +
+                "продолжительность Вашей карьеры."
+
+        },
+
+        "Результаты экспертизы": {
+
+            text:
+                "В подготовленном Вашим Министерством " +
+                "обращении обнаружена поддельная " +
+                "подпись Аси. Независимая экспертиза " +
+                "подтвердила нарушение. Заключение " +
+                "передано главе Тайной канцелярии.",
+
+            conclusion:
+                "Теперь объясняться придётся с человеком, " +
+                "который привык задавать вопросы лично.",
+
+            danger: true
+
+        },
+
+        "Небольшой вопрос": {
+
+            text:
+                "После обнаружения подделки собственной " +
+                "подписи Ася предложила другим членам " +
+                "правительства проверить документы, " +
+                "подготовленные Вашим Министерством.",
+
+            conclusion:
+                "Существует вероятность обнаружения " +
+                "других проявлений Вашей творческой " +
+                "деятельности.",
+
+            danger: true
+
+        },
+
+        "Взаимовыгодное сотрудничество": {
+
+            text:
+                "В обмен на прекращение разбирательства " +
+                "по факту подделки подписи Ася потребовала " +
+                "оплатить новую типографию для своего " +
+                "Департамента. Финансирование согласовано.",
+
+            conclusion:
+                "Поздравляем. Вы только что оплатили " +
+                "создание конкурирующего средства " +
+                "массовой информации."
+
+        }
+
+    };
+
+    let context = null;
+
+    /* АСЯ → АРТЁМ */
+
+    if (
+        report.sender === "Ася" &&
+        player === "Артём"
+    ) {
+
+        context = contexts[report.title];
+
+    }
+
+    /* ВАЛЕРИЙ → РОМАН */
+
+    if (
+        report.sender === "Валерий" &&
+        player === "Роман" &&
+        report.title ===
+            "Нарушение режима государственной тайны"
+    ) {
+
+        context = {
+
+            text:
+                "Мария получила доступ к архиву " +
+                "городского видеонаблюдения через " +
+                "учётную запись Валерия. Её супруг " +
+                "добровольно сообщил о нарушении.",
+
+            conclusion:
+                "Редкий пример того, как государственные " +
+                "интересы оказываются выше семейных.",
+
+            task:
+                "Полученные сведения могут пригодиться " +
+                "в ходе дальнейшего расследования."
+
+        };
+
+    }
+
+    /* АСЯ → РОМАН */
+
+    if (
+        report.sender === "Ася" &&
+        player === "Роман" &&
+        report.title ===
+            "Подделка государственной документации"
+    ) {
+
+        context = {
+
+            text:
+                "В Министерстве пропаганды подготовили " +
+                "обращение от имени Аси без её согласия. " +
+                "Факт копирования подписи подтверждён " +
+                "экспертизой.",
+
+            conclusion:
+                "Подозрение падает на Артёма Двапутина.",
+
+            task:
+                "Сведения могут быть использованы " +
+                "при расследовании деятельности " +
+                "Министерства пропаганды."
+
+        };
+
+    }
+
+    /* АСЯ → АРТЕМИЙ */
+
+    if (
+        report.sender === "Ася" &&
+        player === "Артемий" &&
+        report.title ===
+            "Подготовка несанкционированного собрания"
+    ) {
+
+        context = {
+
+            text:
+                "Виктория обратилась к Вашей супруге " +
+                "с просьбой сохранить в тайне сведения " +
+                "об участницах собрания оппозиции.",
+
+            conclusion:
+                "Ваша супруга предпочла сохранить " +
+                "супружескую верность.",
+
+            task:
+                "Встреча назначена на 23:30. " +
+                "Улица Бисбе."
+
+        };
+
+    }
+
+    if (!context) return null;
+
+    const box = document.createElement("div");
+
+    box.className = "empire-report-context";
+
+    if (context.danger) {
+
+        box.classList.add("danger");
+
+    }
+
+    const heading =
+        document.createElement("div");
+
+    heading.className =
+        "empire-report-context-heading";
+
+    heading.textContent =
+        "ОБСТОЯТЕЛЬСТВА ДЕЛА";
+
+    const text =
+        document.createElement("div");
+
+    text.className =
+        "empire-report-context-text";
+
+    text.textContent = context.text;
+
+    const conclusion =
+        document.createElement("div");
+
+    conclusion.className =
+        "empire-report-context-conclusion";
+
+    conclusion.textContent =
+        context.conclusion;
+
+    box.append(
+        heading,
+        text,
+        conclusion
+    );
+
+    if (context.task) {
+
+        const task =
+            document.createElement("div");
+
+        task.className =
+            "empire-report-context-task";
+
+        task.textContent = context.task;
+
+        box.appendChild(task);
+
+    }
+
+    return box;
+
+};
+/* ==========================================
+   ЛИЧНЫЕ ЦЕЛИ
+========================================== */
+
+window.EmpirePersonalGoals = (() => {
+
+    const goals = {
+
+        "Ася": {
+
+            description:
+
+                "Законодательно закрепить право " +
+                "женщин на политическое вето " +
+                "независимо от государственного строя.",
+
+            tasks: [
+
+                "Внести положение о совместном " +
+                "принятии политических решений " +
+                "в проект императорского указа.",
+
+                "Добиться законодательного " +
+                "закрепления права вето.",
+
+                "Сохранить полномочия Департамента " +
+                "при окончательном формировании власти."
+
+            ]
+
+        },
+
+
+        "Артём": {
+
+            description:
+
+                "Сохранить легитимную власть " +
+                "независимо от её формы и личности " +
+                "правителя.",
+
+            tasks: [
+
+                "Предотвратить публикацию " +
+                "политического обращения " +
+                "с поддельной подписью.",
+
+                "Добиться официального подтверждения " +
+                "результатов волеизъявления граждан.",
+
+                "Обеспечить законность полномочий " +
+                "победившего правителя."
+
+            ]
+
+        },
+
+
+        "Алла": {
+
+            description:
+
+                "Сохранить действующего Императора " +
+                "у власти независимо от его " +
+                "популярности и легитимности.",
+
+            tasks: [
+
+                "Установить личности участников " +
+                "оппозиционного собрания и передать " +
+                "сведения властям.",
+
+                "Предотвратить отстранение " +
+                "Императора от власти.",
+
+                "Обеспечить сохранение " +
+                "императорского престола " +
+                "за Артемием."
+
+            ]
+
+        },
+
+
+        "Валерий": {
+
+            description:
+
+                "Добиться смены власти и занять " +
+                "государственную должность, " +
+                "соответствующую собственным амбициям.",
+
+            tasks: [
+
+                "Оказать содействие оппозиции " +
+                "в проведении операции «Тишина».",
+
+                "Добиться смены действующей власти.",
+
+                "Получить руководящую должность " +
+                "в новом правительстве."
+
+            ]
+
+        },
+
+
+        "Мария": {
+
+            description:
+
+                "Собрать компромат на Императора " +
+                "и главу оппозиции и самостоятельно " +
+                "определить, кто достоин власти.",
+
+            tasks: [
+
+                "Получить доказательства манипуляций " +
+                "со стороны Императора.",
+
+                "Получить доказательства манипуляций " +
+                "со стороны Виктории.",
+
+                "На основании собранных материалов " +
+                "самостоятельно поддержать " +
+                "одного из кандидатов."
+
+            ]
+
+        },
+
+
+        "Роман": {
+
+            description:
+
+                "Привести к власти одного " +
+                "из претендентов, обеспечив личную " +
+                "неприкосновенность проигравшей стороны.",
+
+            tasks: [
+
+                "Получить гарантии неприкосновенности " +
+                "для одного из претендентов.",
+
+                "Обеспечить приход к власти " +
+                "поддержанного кандидата.",
+
+                "Предотвратить преследование " +
+                "проигравшей стороны."
+
+            ]
+
+        },
+
+
+        "Артемий": {
+
+            description:
+
+                "Сохранить императорский престол " +
+                "и политическую стабильность.",
+
+            tasks: [
+
+                "Заручиться поддержкой большинства " +
+                "членов правительства.",
+
+                "Предотвратить насильственную " +
+                "смену власти.",
+
+                "Сохранить императорский престол."
+
+            ]
+
+        }
+
+    };
+
+
+    /* ЗЕЛЁНАЯ ГАЛОЧКА */
+
+    const check = `
+
+        <svg viewBox="0 0 40 40"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+            <path
+                d="M5 22
+                   Q10 26 15 34
+                   Q24 17 36 5"
+
+                fill="none"
+
+                stroke="#38632c"
+
+                stroke-width="3.6"
+
+                stroke-linecap="round"
+
+                stroke-linejoin="round"
+            />
+
+            <path
+                d="M7 23
+                   L15 32
+                   Q26 14 35 6"
+
+                fill="none"
+
+                stroke="#4b7435"
+
+                stroke-width="1"
+
+                stroke-linecap="round"
+
+                opacity=".7"
+            />
+
+        </svg>
+
+    `;
+
+
+    /* КРАСНЫЙ КРЕСТ */
+
+    const cross = `
+
+        <svg viewBox="0 0 40 40"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+            <path
+                d="M7 8
+                   Q18 18 33 34"
+
+                fill="none"
+
+                stroke="#a12c23"
+
+                stroke-width="3.2"
+
+                stroke-linecap="round"
+            />
+
+            <path
+                d="M34 7
+                   Q20 20 7 34"
+
+                fill="none"
+
+                stroke="#94271e"
+
+                stroke-width="3.5"
+
+                stroke-linecap="round"
+            />
+
+        </svg>
+
+    `;
+
+
+    /* СОЗДАНИЕ ЭЛЕМЕНТА */
+
+    function node(tag, className, text) {
+
+        const element =
+            document.createElement(tag);
+
+        element.className = className;
+
+        if (text !== undefined) {
+
+            element.textContent = text;
+
+        }
+
+        return element;
+
+    }
+
+
+    /* ОТРИСОВКА */
+
+    function render(
+        root,
+        player,
+        completed,
+        finished
+    ) {
+
+        const info = goals[player];
+
+        if (!info || !root.isConnected) return;
+
+        root.replaceChildren();
+
+        const done = new Set(
+            completed.map(Number)
+        );
+
+        const heading = node(
+
+            "div",
+
+            "empire-goals-heading",
+
+            player === "Артемий"
+
+                ? "◆ ГОСУДАРСТВЕННАЯ ЦЕЛЬ ◆"
+
+                : "◆ СЕКРЕТНАЯ ЦЕЛЬ ◆"
+
+        );
+
+        const description = node(
+
+            "div",
+
+            "empire-goals-description",
+
+            info.description
+
+        );
+
+        const list = node(
+
+            "div",
+
+            "empire-goals-list"
+
+        );
+
+        info.tasks.forEach((text, index) => {
+
+            const number = index + 1;
+
+            const isDone = done.has(number);
+
+            const failed = finished && !isDone;
+
+            const row = node(
+
+                "div",
+
+                "empire-goal-row"
+
+            );
+
+            const square = node(
+
+                "span",
+
+                "empire-goal-square"
+
+            );
+
+            if (isDone) {
+
+                row.classList.add("completed");
+
+                square.innerHTML = check;
+
+                square.setAttribute(
+                    "aria-label",
+                    "Выполнено"
+                );
+
+            }
+
+            if (failed) {
+
+                row.classList.add("failed");
+
+                square.innerHTML = cross;
+
+                square.setAttribute(
+                    "aria-label",
+                    "Не выполнено"
+                );
+
+            }
+
+            square.setAttribute(
+                "role",
+                "img"
+            );
+
+            row.appendChild(square);
+
+            /* РАСКРЫТИЕ УСЛОВИЯ */
+
+            if (isDone || finished) {
+
+                const label = node(
+
+                    "div",
+
+                    "empire-goal-text",
+
+                    text
+
+                );
+
+                row.appendChild(label);
+
+            } else {
+
+                const secret = node(
+
+                    "div",
+
+                    "empire-goal-secret"
+
+                );
+
+                secret.setAttribute(
+
+                    "aria-label",
+
+                    "Засекречено"
+
+                );
+
+                secret.append(
+
+                    document.createElement("span"),
+
+                    document.createElement("span")
+
+                );
+
+                row.appendChild(secret);
+
+            }
+
+            list.appendChild(row);
+
+        });
+
+        root.append(
+
+            heading,
+
+            description,
+
+            list
+
+        );
+
+        /* ФИНАЛЬНАЯ ПЕЧАТЬ */
+
+        if (finished) {
+
+            const success =
+                [1, 2, 3].every(
+                    number => done.has(number)
+                );
+
+            const verdict = node(
+
+                "div",
+
+                "empire-goals-verdict " +
+
+                    (success
+                        ? "success"
+                        : "failure"),
+
+                success
+
+                    ? "ЦЕЛЬ ДОСТИГНУТА"
+
+                    : "ЦЕЛЬ НЕ ДОСТИГНУТА"
+
+            );
+
+            root.appendChild(verdict);
+
+        }
+
+    }
+
+
+    /* ЗАГРУЗКА ИЗ SUPABASE */
+
+    async function start(
+
+        prefix,
+
+        player,
+
+        rehearsal,
+
+        demoGoals,
+
+        demoFinished
+
+    ) {
+
+        const roots = document.querySelectorAll(
+            ".empire-personal-goals"
+        );
+
+        const root = roots[roots.length - 1];
+
+        if (!root || !goals[player]) return;
+
+        const request = {};
+
+        root._personalGoalRequest = request;
+
+        if (rehearsal === true) {
+
+            render(
+
+                root,
+
+                player,
+
+                Array.isArray(demoGoals)
+                    ? demoGoals
+                    : [],
+
+                demoFinished === true
+
+            );
+
+            return;
+
+        }
+
+        root.replaceChildren(
+
+            node(
+
+                "div",
+
+                "empire-goals-loading",
+
+                "Запрашиваем личное дело…"
+
+            )
+
+        );
+
+        try {
+
+            const match = String(prefix).match(
+                /^Empire-(\d+)-$/
+            );
+
+            if (!match) {
+
+                throw new Error(
+                    "Не удалось определить партию."
+                );
+
+            }
+
+            const session = Number(match[1]);
+
+            const db = await Empire.connect();
+
+            const { data, error } = await db.rpc(
+
+                "empire_personal_goals",
+
+                {
+                    p_session: session
+                }
+
+            );
+
+            if (
+
+                !root.isConnected ||
+
+                root._personalGoalRequest !== request
+
+            ) return;
+
+            if (error) throw error;
+
+            if (
+
+                !data?.success ||
+
+                data.player !== player ||
+
+                data.session !== session ||
+
+                !Array.isArray(data.completed)
+
+            ) {
+
+                throw new Error(
+
+                    data?.message ||
+
+                    "Личное дело недоступно."
+
+                );
+
+            }
+
+            render(
+
+                root,
+
+                player,
+
+                data.completed,
+
+                data.finished === true
+
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Личные цели:",
+                error
+            );
+
+            if (
+
+                !root.isConnected ||
+
+                root._personalGoalRequest !== request
+
+            ) return;
+
+            root.replaceChildren(
+
+                node(
+
+                    "div",
+
+                    "empire-goals-loading",
+
+                    "Не удалось получить сведения " +
+                    "о личной цели."
+
+                )
+
+            );
+
+        }
+
+    }
+
+    return {
+
+        start,
+
+        render
 
     };
 
@@ -45583,6 +47858,29 @@ window.EmpireEvidenceNotice = (() => {
 (set: $asyaDecreePower to 0)
 (set: $asyaDecreePetition to 0)
 (set: $asyaDecreeDuration to 0)
+(set: $artemCrowdAnswer to 0)
+(set: $artemCrowdOutcome to &quot;&quot;)
+
+(set: $artemSignatureAnswer to 0)
+(set: $artemSignatureOutcome to &quot;&quot;)
+
+(set: $artemSourceAnswer to 0)
+(set: $artemSourceOutcome to &quot;&quot;)
+
+(set: $artemAllaAnswer to 0)
+(set: $artemAllaOutcome to &quot;&quot;)
+
+(set: $artemSpeechAnswer to 0)
+(set: $artemSpeechOutcome to &quot;&quot;)
+
+(set: $artemOriginalAnswer to 0)
+(set: $artemOriginalOutcome to &quot;&quot;)
+
+(set: $artemDecisionKey to &quot;&quot;)
+(set: $artemNextPassage to &quot;&quot;)
+(set: $personalGoals to (a:))
+
+(set: $personalGoalsFinished to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -45888,6 +48186,25 @@ window.MariaPress.turn(
 &lt;/script&gt;
 
 ]
+}
+{
+(if: $agentInterface is true and $rehearsal is false)[
+
+&lt;script&gt;
+window.EmpireStoryInbox?.start(
+    $sessionPrefix,
+    $player,
+    $rehearsal
+);
+&lt;/script&gt;
+
+](else:)[
+
+&lt;script&gt;
+window.EmpireStoryInbox?.stop();
+&lt;/script&gt;
+
+]
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
 &lt;div class=&quot;agent-dialog&quot;&gt;
 
@@ -46069,6 +48386,8 @@ window.MariaPress.turn(
 ]
 
 &lt;/div&gt;
+
+(display: &quot;Личные цели&quot;)
 
 &lt;h3&gt;Взаимоотношения&lt;/h3&gt;
 
@@ -48267,7 +50586,139 @@ window.EmpireStory.start(
     $rehearsal
 );
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="45" name="Артём — Глава 2" tags="" position="550,1125" size="100,100"></tw-passagedata><tw-passagedata pid="46" name="Алла — Глава 2" tags="" position="675,1125" size="100,100"></tw-passagedata><tw-passagedata pid="47" name="Валерий — Глава 2" tags="" position="1050,1125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="45" name="Артём — Глава 2" tags="" position="550,1125" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 2)
+
+(set: $artemDecisionKey to &quot;artem_crowd&quot;)
+(set: $artemNextPassage to &quot;Артём — Женский вопрос&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:15 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Общественное мнение
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Рабочий день подходит к концу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы утверждаете результаты очередного независимого опроса населения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Опрос состоится завтра.
+&lt;/p&gt;
+
+&lt;p&gt;
+В кабинет заглядывает сотрудник бухгалтерии.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+СЛУЖЕБНАЯ ЗАПИСКА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 037&lt;/span&gt;
+&lt;span&gt;22:15&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В ходе проверки расходов обнаружено двойное начисление заработной платы участникам вчерашней демонстрации.
+
+&lt;br&gt;&lt;br&gt;
+
+С 18:00 до 19:00 — поддержка действующего Императора.
+
+&lt;br&gt;&lt;br&gt;
+
+С 19:00 до 20:00 — требование отставки действующего Императора.
+
+&lt;br&gt;&lt;br&gt;
+
+Просим уточнить, какой из двух часов является сверхурочным.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Бухгалтерия
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы просматриваете приложенные списки.
+&lt;/p&gt;
+
+&lt;p&gt;
+Фамилии действительно совпадают.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Предварительные сведения уже запрашивала Мария Нескромная.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Как поступите, господин министр?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Оформить вторую демонстрацию как мероприятие по выявлению противников режима.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Передать Марии настоящие ведомости и предложить разобраться, кто финансирует обе стороны.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Оплатить оба часа из резервного фонда Министерства. Вместе с молчанием участников.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Совершенно случайно оставить копию ведомости в кабинете Марии.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Уничтожить ведомости и сообщить Марии, что никаких демонстраций вчера не проводилось.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Заморозить выплаты и потребовать отчёт о расходовании государственных средств. Включая расходы дворца.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="46" name="Алла — Глава 2" tags="" position="675,1125" size="100,100"></tw-passagedata><tw-passagedata pid="47" name="Валерий — Глава 2" tags="" position="1050,1125" size="100,100">{
 (set: $storyChapter to 2)
 
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -52703,7 +55154,7 @@ window.EmpireAsyaDecree(
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-— Это совместно нажитое имущество.
+— Это вообще-то не совместно нажитое имущество.
 &lt;/p&gt;
 
 ](else-if: $asyaDecreeAnswer is 9)[
@@ -52770,12 +55221,8 @@ window.EmpireAsyaDecree(
 — Ты сейчас моей же печатью согласовала проведение выборов?
 &lt;/p&gt;
 
-&lt;p&gt;
-— Нет, дорогой.
-&lt;/p&gt;
-
 &lt;p class=&quot;chapter-gold&quot;&gt;
-— Своей.
+— Нет, дорогой. Своей.
 &lt;/p&gt;
 
 ]
@@ -52810,6 +55257,32 @@ window.EmpireAsyaDecree(
 Артемий убирает документ в папку.
 &lt;/p&gt;
 
+(if: $asyaDecreeAnswer is 1 and $asyaHusbandOutcome is &quot;agreed&quot;)[
+
+&lt;p&gt;
+— Что бы я без тебя делал?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Проводил бы выборы, видимо.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Артемий обнимает Вас немного крепче.
+&lt;/p&gt;
+
+](else-if: $asyaDecreePower is 0)[
+
+&lt;p&gt;
+— Иногда мне кажется, что ты специально усложняешь мне жизнь.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Иногда?
+&lt;/p&gt;
+
+](else-if: $asyaDecreePower is 1)[
+
 &lt;p&gt;
 — Мы ещё вернёмся к этому разговору.
 &lt;/p&gt;
@@ -52819,8 +55292,24 @@ window.EmpireAsyaDecree(
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-— Нам ещё ужин обсуждать.
+— Нам ещё бюджет делить.
 &lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+— Я надеюсь, ты хотя бы за меня проголосуешь?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы целуете супруга в щёку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Голосование тайное, дорогой.
+&lt;/p&gt;
+
+]
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
@@ -52834,14 +55323,44 @@ window.EmpireAsyaDecree(
 До начала операции остаётся восемь минут.
 &lt;/p&gt;
 
-(if: $asyaLetterOutcome is &quot;protected&quot;)[
+(if: $asyaLetterOutcome is &quot;protected&quot; and $asyaDecreePower is 2)[
 
 &lt;p&gt;
 Виктория присылает короткую записку.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-«Спасибо. Я знала, что могу тебе доверять».
+«Ась, я тебя обожаю. Только мужу пока не говори».
+&lt;/p&gt;
+
+](else-if: $asyaLetterOutcome is &quot;protected&quot; and $asyaDecreePower is 1)[
+
+&lt;p&gt;
+Виктория присылает короткую записку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Ась, мы же вроде собирались избавиться от одного правителя. Откуда взялся второй?»
+&lt;/p&gt;
+
+](else-if: $asyaLetterOutcome is &quot;protected&quot;)[
+
+&lt;p&gt;
+Виктория присылает короткую записку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Спасибо, что сохранила мою тайну».
+&lt;/p&gt;
+
+](else-if: $asyaDecreePower is 2)[
+
+&lt;p&gt;
+Виктория присылает короткую записку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Ась, я совершенно перестала понимать, на чьей ты стороне».
 &lt;/p&gt;
 
 ](else:)[
@@ -52856,13 +55375,1017 @@ window.EmpireAsyaDecree(
 
 ]
 
+(if: $asyaLetterOutcome is &quot;reported&quot; and $asyaHusbandOutcome is &quot;agreed&quot; and $asyaDecreeAnswer is 1)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Император распоряжается доставить супруге цветы за счёт государственного бюджета.
+&lt;/p&gt;
+
+](else-if: $asyaDecreePower is 1)[
+
 &lt;p class=&quot;chapter-note&quot;&gt;
 В соседней комнате Император запрашивает экземпляр брачного договора.
 &lt;/p&gt;
 
+](else-if: $asyaDecreeAnswer is 12)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Император интересуется, можно ли выслать человека из страны второй раз.
+&lt;/p&gt;
+
+](else-if: $asyaDecreePower is 2)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В соседней комнате Император впервые за время брака интересуется политическими предпочтениями супруги.
+&lt;/p&gt;
+
+](else-if: $asyaDecreeAnswer is 1)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В Императорском дворце царит редкое для государственного учреждения семейное благополучие.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Обсуждение государственных вопросов переносится на кухню.
+&lt;/p&gt;
+
+]
+
 &lt;/div&gt;
 
 &lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="70" name="Артём — Обработка решения" tags="" position="550,1000" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($artemDecisionKey) {
+
+    case &quot;artem_crowd&quot;:
+
+        $artemCrowdAnswer = r.answer;
+
+        $artemCrowdOutcome = r.outcome;
+
+        break;
+
+    case &quot;artem_signature&quot;:
+
+        $artemSignatureAnswer = r.answer;
+
+        $artemSignatureOutcome = r.outcome;
+
+        break;
+
+    case &quot;artem_source&quot;:
+
+        $artemSourceAnswer = r.answer;
+
+        $artemSourceOutcome = r.outcome;
+
+        break;
+
+    case &quot;artem_alla&quot;:
+
+        $artemAllaAnswer = r.answer;
+
+        $artemAllaOutcome = r.outcome;
+
+        break;
+
+    case &quot;artem_speech&quot;:
+
+        $artemSpeechAnswer = r.answer;
+
+        $artemSpeechOutcome = r.outcome;
+
+        break;
+
+    case &quot;artem_original&quot;:
+
+        $artemOriginalAnswer = r.answer;
+
+        $artemOriginalOutcome = r.outcome;
+
+        break;
+
+}
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+]
+
+]
+
+(go-to: $artemNextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+window.EmpireStory.start(
+    $sessionPrefix,
+    $player,
+    $storyChapter,
+    $artemDecisionKey,
+    $rehearsal
+);
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="71" name="Артём — Женский вопрос" tags="" position="550,1250" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $artemDecisionKey to &quot;artem_signature&quot;)
+(set: $artemNextPassage to &quot;Артём — Из надёжных источников&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:30 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Женский вопрос
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $artemCrowdAnswer is 1)[
+
+&lt;p&gt;
+Бухгалтерия принимает объяснение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Участники демонстрации дополнительно премированы за выявление самих себя.
+&lt;/p&gt;
+
+](else-if: $artemCrowdAnswer is 2)[
+
+&lt;p&gt;
+Ведомости отправлены Марии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь Вам тоже интересно, кто оплатил второй час.
+&lt;/p&gt;
+
+](else-if: $artemCrowdAnswer is 3)[
+
+&lt;p&gt;
+Выплаты произведены.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В следующем месяце население придётся поддерживать исключительно добровольно.
+&lt;/p&gt;
+
+](else-if: $artemCrowdAnswer is 4)[
+
+&lt;p&gt;
+Копия ведомости оставлена на видном месте.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы уверены, что Мария найдёт даже то, чего Вы там не оставляли.
+&lt;/p&gt;
+
+](else-if: $artemCrowdAnswer is 5)[
+
+&lt;p&gt;
+Ведомости уничтожены.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Осталось убедить в отсутствии демонстрации её участников.
+&lt;/p&gt;
+
+](else-if: $artemCrowdAnswer is 6)[
+
+&lt;p&gt;
+Бухгалтерия приступает к проверке.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Из дворца уже дважды интересовались Вашим самочувствием.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вам приносят завтрашний номер «Барселонских ведомостей».
+&lt;/p&gt;
+
+&lt;p&gt;
+На первой полосе красуется обращение Аси Неприкосновенной.
+&lt;/p&gt;
+
+&lt;div class=&quot;asya-document-sheet&quot;&gt;
+
+&lt;div class=&quot;asya-doc-crown&quot;&gt;
+♛
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-ministry&quot;&gt;
+МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-title&quot;&gt;
+ОБРАЩЕНИЕ К ЖЕНЩИНАМ ИМПЕРИИ
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-number&quot;&gt;
+&lt;span&gt;№ 184/Б&lt;/span&gt;
+&lt;span&gt;ПРОЕКТ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-body&quot;&gt;
+
+Дорогие женщины Барселоны!
+
+&lt;br&gt;&lt;br&gt;
+
+От имени Департамента радфем-воительниц заявляю о безоговорочной поддержке действующего Императора.
+
+&lt;br&gt;&lt;br&gt;
+
+Считаю инициативу проведения всеобщих выборов необоснованной и преждевременной.
+
+&lt;br&gt;&lt;br&gt;
+
+Наши права уже находятся в надёжных мужских руках.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-doc-footer&quot;&gt;
+
+Ася Неприкосновенная
+&lt;br&gt;
+Верховная предводительница Департамента
+
+&lt;/div&gt;
+
+&lt;div style=&quot;text-align:right;font-size:23px;font-style:italic;color:#39354e;margin-top:12px;&quot;&gt;
+А. Неприкосновенная
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+— Ася это подписала?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Подпись её, господин министр.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я не это спросил.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сотрудник начинает рассматривать потолок.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Один экземпляр уже отправлен в Департамент на согласование.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Распоряжение министра?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Снять материал с печати. Потребовать подлинное обращение Аси.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Убрать подпись и заменить её формулировкой «по сведениям источников, близких к Асе».
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Утвердить публикацию личным распоряжением. Император хотел получить поддержку — он её получит.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Объявить произошедшее инициативой стажёра и срочно отозвать тираж.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Отменить публикацию вопреки распоряжению дворца и оплатить перевыпуск номера.
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Оставить всё как есть. В конце концов, подпись действительно её.
+&lt;/button&gt;
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="72" name="Артём — Из надёжных источников" tags="" position="550,1375" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $artemDecisionKey to &quot;artem_source&quot;)
+
+(set: $artemNextPassage to &quot;Артём — Семейные ценности&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:45 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Из надёжных источников
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $artemSignatureAnswer is 1)[
+
+&lt;p&gt;
+Материал снят с публикации.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Редакция впервые вынуждена ждать ответа человека, у которого берёт интервью.
+&lt;/p&gt;
+
+](else-if: $artemSignatureAnswer is 2)[
+
+&lt;p&gt;
+Подпись удалена.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Источником, близким к Асе, назначен её супруг.
+&lt;/p&gt;
+
+](else-if: $artemSignatureAnswer is 3)[
+
+&lt;p&gt;
+Материал утверждён.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Император выражает благодарность за достигнутое единодушие.
+&lt;/p&gt;
+
+](else-if: $artemSignatureAnswer is 4)[
+
+&lt;p&gt;
+Ответственность возложена на стажёра.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Отделу кадров поручено срочно найти стажёра.
+&lt;/p&gt;
+
+](else-if: $artemSignatureAnswer is 5)[
+
+&lt;p&gt;
+Тираж отправлен на переработку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Дворец интересуется, кто разрешил Вам самостоятельно принимать решения.
+&lt;/p&gt;
+
+](else-if: $artemSignatureAnswer is 6)[
+
+&lt;p&gt;
+Редакция продолжает работу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы распоряжаетесь временно не принимать корреспонденцию от Аси.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На Вашем столе появляется конверт без обратного адреса.
+&lt;/p&gt;
+
+&lt;div class=&quot;asya-private-letter&quot;&gt;
+
+&lt;div class=&quot;asya-letter-label&quot;&gt;
+СОВЕРШЕННО СЕКРЕТНО
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-text&quot;&gt;
+
+Сегодня в 23:30 на Бисбе состоится встреча представителей оппозиции.
+
+&lt;br&gt;&lt;br&gt;
+
+Среди приглашённых замечены лица из ближайшего окружения Императора.
+
+&lt;br&gt;&lt;br&gt;
+
+Одно из них Вы знаете особенно хорошо.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;asya-letter-sign&quot;&gt;
+Ваш источник
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+К записке прилагается список предполагаемых участников.
+&lt;/p&gt;
+
+&lt;p&gt;
+Первую фамилию Вы узнаёте сразу.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Алла.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы ещё раз смотрите на часы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Она сказала, что сегодня рано ляжет спать.
+&lt;/p&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;div class=&quot;empire-ability-card&quot;&gt;
+
+&lt;div class=&quot;empire-ability-symbol&quot;&gt;
+✦
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-heading&quot;&gt;
+ДОСТУПНА ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-name&quot;&gt;
+Из надёжных источников
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-description&quot;&gt;
+Ваши связи позволяют получить дополнительные сведения о предстоящей встрече и открыть новые варианты действий.
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-warning&quot;&gt;
+Способность можно использовать только один раз за игру.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;div class=&quot;chapter-choice special-ability&quot;
+data-hint=&quot;awareness&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+✦ Воспользоваться связями
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Пока обойдусь собственными силами.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="73" name="Артём — Семейные ценности" tags="" position="550,1500" size="100,100">{
+(set: $storyChapter to 2)
+
+(set: $artemDecisionKey to &quot;artem_alla&quot;)
+
+(set: $artemNextPassage to &quot;Артём — Искусство монтажа&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:00 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейные ценности
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $artemSourceOutcome is &quot;used&quot;)[
+
+(set: $abilityUsed to true)
+
+&lt;p&gt;
+Через несколько минут Вам доставляют копию перехваченной корреспонденции.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 071&lt;/span&gt;
+&lt;span&gt;21:40&lt;/span&gt;
+&lt;span&gt;СЕКРЕТНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ОТ КОГО — РОМАН
+&lt;br&gt;
+КОМУ — АЛЛА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Алла, необходимо установить личности участников сегодняшнего собрания на Бисбе.
+
+&lt;br&gt;&lt;br&gt;
+
+По возможности выясни, кто из членов правительства поддерживает Викторию.
+
+&lt;br&gt;&lt;br&gt;
+
+О результатах доложи лично мне.
+
+&lt;br&gt;&lt;br&gt;
+
+Артёма в известность не ставь.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Роман
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-secret-access&quot;&gt;
+ПЕРЕХВАЧЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете последнее предложение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оказывается, у Аллы тоже есть работа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вам неизвестно, согласилась ли она выполнить поручение.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы пытаетесь вспомнить, не происходило ли в последнее время чего-нибудь подозрительного.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вчера Алла спросила, до скольких Вы сегодня работаете.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Учитывая Вашу должность, вопрос вполне тянет на государственную измену.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Согласно служебной инструкции, сведения об участниках собрания необходимо направить Императору.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Согласно Вашим планам, завтра Вы собирались вместе завтракать.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что будете делать?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Исключить Аллу из списка. Очевидно, произошла опечатка.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Передать Императору полный список. Служебное положение не предусматривает личных исключений.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Заплатить курьеру за срочную доставку предупреждения Алле.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $artemSourceOutcome is &quot;used&quot;)[
+
+&lt;div class=&quot;chapter-choice special-ability&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;7&quot;&gt;
+✦ Сообщить Роману, что его операция раскрыта, и потребовать вывести Аллу из игры.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Анонимно передать сведения во дворец. Алле необязательно знать, кто это сделал.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Передать список Роману в обмен на доступ к материалам расследования.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $artemSourceOutcome is &quot;used&quot;)[
+
+&lt;div class=&quot;chapter-choice special-ability&quot;
+data-hint=&quot;awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;8&quot;&gt;
+✦ Передать сведения Императору и приложить копию секретного поручения Романа.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Забыть о существовании списка. Сегодня я просто её парень.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="74" name="Артём — Искусство монтажа" tags="" position="550,1625" size="100,100">{
+(set: $storyChapter to 2)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:15 · ГОСУДАРСТВЕННАЯ РАДИОСТАНЦИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Искусство монтажа
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $artemAllaAnswer is 1)[
+
+&lt;p&gt;
+Имя Аллы исчезает из списка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В Министерстве пропаганды восстановлена историческая справедливость.
+&lt;/p&gt;
+
+](else-if: $artemAllaAnswer is 2)[
+
+&lt;p&gt;
+Список передан Императору.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Завтрак, вероятно, придётся готовить самостоятельно.
+&lt;/p&gt;
+
+](else-if: $artemAllaAnswer is 3)[
+
+&lt;p&gt;
+Курьер отправляется на поиски Аллы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за сегодняшний день Вы надеетесь, что государственная почта работает исправно.
+&lt;/p&gt;
+
+](else-if: $artemAllaAnswer is 4)[
+
+&lt;p&gt;
+Анонимное донесение доставлено во дворец.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы искренне надеетесь, что Алла не узнаёт Ваш почерк.
+&lt;/p&gt;
+
+](else-if: $artemAllaAnswer is 5)[
+
+&lt;p&gt;
+Роману направлено предложение об обмене информацией.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Отношения между ведомствами укрепляются. С остальными пока непонятно.
+&lt;/p&gt;
+
+](else-if: $artemAllaAnswer is 6)[
+
+&lt;p&gt;
+Список отправляется в дальний ящик стола.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Некоторые вещи действительно важнее работы.
+&lt;/p&gt;
+
+](else-if: $artemAllaAnswer is 7)[
+
+&lt;p&gt;
+Телеграмма Роману отправлена.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь у Тайной канцелярии появился личный повод заинтересоваться Вашими источниками.
+&lt;/p&gt;
+
+](else-if: $artemAllaAnswer is 8)[
+
+&lt;p&gt;
+Копия секретного поручения направлена Артемию.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы только что донесли Императору на человека, которому поручено принимать доносы.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В студию доставляют магнитофонную запись новогоднего обращения Императора.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 001&lt;/span&gt;
+&lt;span&gt;23:15&lt;/span&gt;
+&lt;span&gt;ОСОБОЙ ВАЖНОСТИ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ОТ КОГО — АРТЕМИЙ I
+&lt;br&gt;
+КОМУ — АРТЁМ ДВАПУТИН
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Артём, я записал обращение.
+
+&lt;br&gt;&lt;br&gt;
+
+Получилось немного длиннее, чем планировал.
+
+&lt;br&gt;&lt;br&gt;
+
+Убери всё лишнее.
+
+&lt;br&gt;&lt;br&gt;
+
+На твоё усмотрение.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы устанавливаете катушку на магнитофон.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На Ваше усмотрение.
+&lt;/p&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="75" name="Личные цели" tags="" position="200,375" size="100,100">{
+(if: $rehearsal is true)[
+
+(set: _completedGoals to $personalGoals)
+
+(if: $player is &quot;Ася&quot;)[
+
+(if: $asyaVetoProgress is true)[
+
+(unless: _completedGoals contains 1)[
+(set: _completedGoals to it + (a: 1))
+]
+
+]
+
+]
+
+(if: $player is &quot;Артём&quot;)[
+
+(if: $artemSignatureOutcome is &quot;withdrawn&quot;)[
+
+(unless: _completedGoals contains 1)[
+(set: _completedGoals to it + (a: 1))
+]
+
+]
+
+]
+
+(if: $player is &quot;Валерий&quot;)[
+
+(if: $cameraOutcome is &quot;disabled&quot;)[
+
+(unless: _completedGoals contains 1)[
+(set: _completedGoals to it + (a: 1))
+]
+
+]
+
+]
+
+(if: $player is &quot;Мария&quot;)[
+
+(if: $mCopyOutcome is &quot;pair&quot;)[
+
+(unless: _completedGoals contains 1)[
+(set: _completedGoals to it + (a: 1))
+]
+
+(unless: _completedGoals contains 2)[
+(set: _completedGoals to it + (a: 2))
+]
+
+]
+
+(if: (a: &quot;palace&quot;, &quot;both_a&quot;, &quot;both_v&quot;) contains $mPrintOutcome)[
+
+(unless: _completedGoals contains 1)[
+(set: _completedGoals to it + (a: 1))
+]
+
+]
+
+(if: (a: &quot;opposition&quot;, &quot;both_a&quot;, &quot;both_v&quot;) contains $mPrintOutcome)[
+
+(unless: _completedGoals contains 2)[
+(set: _completedGoals to it + (a: 2))
+]
+
+]
+
+]
+
+](else:)[
+
+(set: _completedGoals to (a:))
+
+]
+
+&lt;div class=&quot;empire-personal-goals&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const completed = _completedGoals;
+
+const prefix = $sessionPrefix;
+
+const player = $player;
+
+const rehearsal = $rehearsal;
+
+const finished = $personalGoalsFinished;
+
+setTimeout(() =&gt; {
+
+    window.EmpirePersonalGoals.start(
+
+        prefix,
+
+        player,
+
+        rehearsal,
+
+        completed,
+
+        finished
+
+    );
+
+}, 30);
+&lt;/script&gt;
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
