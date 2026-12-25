@@ -14950,6 +14950,662 @@ dialog.publish-confirm::backdrop {
 
         animation: none;
     }
+} 
+/* =========================================
+   ИМПЕРАТОРСКИЙ КАБИНЕТ
+========================================= */
+
+.tsar-desk,
+.tsar-desk *,
+.tsar-law,
+.tsar-law * {
+    box-sizing: border-box;
+}
+
+.tsar-desk {
+
+    position: relative;
+
+    margin: 20px auto;
+    padding: 14px;
+
+    border: 5px ridge #aa8250;
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            3deg,
+            rgba(255,255,255,.025) 0px,
+            transparent 3px,
+            rgba(0,0,0,.06) 8px,
+            transparent 14px
+        ),
+        radial-gradient(
+            ellipse at center,
+            #80502e,
+            #492714 75%,
+            #2c160c
+        );
+
+    box-shadow:
+        inset 0 0 35px #190c07,
+        0 12px 25px #0007;
+
+    color: #f3deb0;
+}
+
+.tsar-brass {
+
+    padding: 9px 5px;
+
+    margin-bottom: 15px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #836038,
+            #edd39b,
+            #c19b5d,
+            #f2d89c,
+            #946f3d
+        );
+
+    border: 2px ridge #d3b47a;
+
+    color: #493016;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    text-align: center;
+
+    box-shadow: 0 3px 6px #0008;
+}
+
+.tsar-portraits {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+    gap: 12px 9px;
+}
+
+.tsar-person {
+
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 5px;
+
+    border: 3px ridge #b99458;
+
+    background: #e6d1a6;
+
+    color: #4a2d18;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    box-shadow: 0 5px 8px #0008;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+}
+
+.tsar-person:nth-child(odd) {
+    transform: rotate(-1.5deg);
+}
+
+.tsar-person:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.tsar-person:hover,
+.tsar-person.selected {
+
+    transform: translateY(-4px) rotate(0);
+
+    box-shadow:
+        0 0 15px #f4d38b99,
+        0 6px 10px #0008;
+}
+
+.tsar-person.selected {
+    outline: 2px solid #ffdc84;
+}
+
+.tsar-person img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 4;
+
+    object-fit: cover;
+
+    border: 1px solid #987443;
+}
+
+.tsar-person-name {
+
+    display: block;
+
+    padding: 5px 0 2px;
+
+    font-weight: bold;
+    text-align: center;
+}
+
+.tsar-person.mark-fired img {
+
+    filter:
+        grayscale(1)
+        brightness(.65);
+}
+
+.tsar-person.mark-fired::after {
+
+    content: "УВОЛЕН";
+
+    position: absolute;
+
+    top: 39%;
+    left: 3%;
+
+    width: 94%;
+
+    transform: rotate(-16deg);
+
+    border: 2px solid #a12019;
+
+    background: #eed9abd9;
+
+    color: #a12019;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    padding: 4px 0;
+}
+
+.tsar-person.mark-minister::before,
+.tsar-person.mark-heir::before {
+
+    position: absolute;
+
+    z-index: 2;
+
+    right: -5px;
+    top: -8px;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    background: #7d2018;
+
+    color: #f8d891;
+
+    border: 2px ridge #e4b85e;
+
+    font-size: 18px;
+
+    line-height: 24px;
+}
+
+.tsar-person.mark-minister::before {
+    content: "★";
+}
+
+.tsar-person.mark-heir::before {
+    content: "♛";
+}
+
+.tsar-sheet,
+.tsar-law {
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #fff2cc,
+            #e7d2a4 90%
+        );
+
+    border: 1px solid #98794e;
+
+    color: #49321e;
+
+    box-shadow:
+        inset 0 0 20px #91602435,
+        0 5px 10px #0004;
+
+    margin: 17px auto;
+
+    padding: 16px 13px;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+}
+
+.tsar-sheet h4,
+.tsar-law h4 {
+
+    margin: 0 0 12px;
+
+    color: #63281d;
+
+    font-size: 17px;
+}
+
+.tsar-sheet p,
+.tsar-law p {
+
+    margin: 9px 0 !important;
+
+    color: #49321e !important;
+
+    font-size: 15px !important;
+
+    line-height: 1.45 !important;
+}
+
+.tsar-type {
+
+    font-family: "Courier New", monospace;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+
+    color: #50391f;
+
+    text-align: left;
+}
+
+.tsar-rule {
+
+    margin: 12px 0;
+
+    border-top: 3px double #957444;
+}
+
+.tsar-action {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 7px 0;
+
+    padding: 11px 6px;
+
+    background:
+        linear-gradient(
+            #805539,
+            #492c1b
+        );
+
+    border: 3px double #c49c64;
+
+    font: inherit;
+    font-size: 14px;
+
+    color: #ffedc5;
+
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.tsar-action:hover {
+    filter: brightness(1.2);
+}
+
+.tsar-action.danger {
+
+    background:
+        linear-gradient(
+            #953e30,
+            #591b15
+        );
+}
+
+.tsar-action:disabled {
+
+    opacity: .46;
+
+    cursor: default;
+}
+
+.tsar-dossier-image {
+
+    width: 100%;
+    max-width: 440px;
+
+    height: auto;
+
+    margin: 12px auto;
+
+    box-shadow: 0 4px 10px #0005;
+}
+
+.tsar-seal {
+
+    display: block;
+
+    width: 88px;
+    height: 88px;
+
+    margin: 17px auto 10px;
+
+    border: 5px double #b85b42;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #b44935,
+            #77190f 65%,
+            #4b1009
+        );
+
+    color: #f5c77a;
+
+    font-family: Georgia,serif;
+
+    font-size: 41px;
+
+    box-shadow:
+        inset 0 0 7px #360900,
+        0 5px 6px #0006;
+
+    transform: rotate(-9deg);
+
+    cursor: pointer;
+
+    transition: transform .18s;
+}
+
+.tsar-seal:active {
+
+    transform:
+        rotate(-9deg)
+        scale(.91);
+}
+
+.tsar-seal:disabled {
+
+    opacity: .43;
+    cursor: default;
+}
+
+.tsar-seal-caption {
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    color: #714427;
+
+    text-align: center;
+}
+
+.tsar-law input,
+.tsar-law textarea {
+
+    display: block;
+
+    width: 100%;
+
+    border: 1px solid #ac9062;
+
+    border-radius: 0;
+
+    background: #fff3d4a8;
+
+    padding: 11px;
+
+    margin: 10px 0;
+
+    color: #382614;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+}
+
+.tsar-law textarea {
+
+    min-height: 160px;
+
+    resize: vertical;
+
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 23px,
+            #98734044 24px
+        ),
+        #fff3d4a8;
+}
+
+.tsar-law-preview {
+
+    text-align: left;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    font-family: "Courier New",monospace;
+
+    line-height: 1.55;
+
+    font-size: 15px;
+
+    margin: 14px 0;
+}
+
+.tsar-law-sign {
+
+    font-size: 19px;
+
+    font-style: italic;
+
+    text-align: right;
+
+    margin-top: 16px;
+
+    color: #692f22;
+}
+
+.tsar-law-feedback {
+
+    color: #773020;
+
+    font-style: italic;
+
+    font-size: 14px;
+
+    margin-top: 13px;
+
+    line-height: 1.4;
+}
+
+.tsar-law summary {
+
+    cursor: pointer;
+
+    color: #6b291c;
+
+    font-weight: bold;
+
+    padding: 8px;
+}
+
+.tsar-desk [hidden],
+.tsar-law [hidden],
+.tsar-hidden-answers {
+    display: none !important;
+}
+
+@media (max-width: 420px) {
+
+    .tsar-desk {
+        padding: 10px 8px;
+    }
+
+    .tsar-portraits {
+        gap: 11px 6px;
+    }
+
+    .tsar-person {
+        padding: 3px;
+        font-size: 12px;
+    }
+
+    .tsar-person.mark-fired::after {
+        font-size: 9px;
+    }
+
+    .tsar-sheet,
+    .tsar-law {
+        padding: 13px 10px;
+    }
+}
+/* ======================================
+   ГЛАВА III
+====================================== */
+
+.third-demo-button,
+.third-retry {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 8px 0;
+
+    padding: 12px 10px;
+
+    color: #f4dfb2;
+
+    background:
+        linear-gradient(
+            #604963,
+            #38263e
+        );
+
+    border: 3px double #b794b3;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.third-demo-button:hover,
+.third-retry:hover {
+
+    filter: brightness(1.2);
+}
+
+.third-retry[hidden],
+.third-apply[hidden] {
+
+    display: none !important;
+}
+
+.third-document {
+
+    position: relative;
+
+    margin: 20px auto;
+
+    padding: 22px 18px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fff2ce,
+            #e4ce9f
+        );
+
+    border: 1px solid #977545;
+
+    box-shadow:
+        inset 0 0 25px #80521d30,
+        0 8px 15px #0005;
+
+    color: #4a321d;
+
+    text-align: center;
+}
+
+.third-document-title {
+
+    padding-bottom: 12px;
+
+    margin-bottom: 14px;
+
+    border-bottom: 3px double #977545;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    color: #692c20;
+}
+
+.third-document p {
+
+    color: #49321e !important;
+
+    font-size: 15px !important;
+
+    line-height: 1.55 !important;
+}
+
+.third-document-seal {
+
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 5px 12px;
+
+    border: 3px double #8e2924;
+
+    color: #8e2924;
+
+    transform: rotate(-5deg);
+
+    font-family: "Courier New",monospace;
+
+    font-size: 13px;
+
+    font-weight: bold;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -44233,6 +44889,354 @@ Object.entries(romanOptions).forEach(
         ] = table;
     }
 );
+/* ==========================================
+   АРТЕМИЙ I — РЕПЕТИЦИЯ ГЛАВЫ II
+========================================== */
+
+(() => {
+
+    const people = [
+        "Ася",
+        "Артём",
+        "Алла",
+        "Валерий",
+        "Мария",
+        "Роман"
+    ];
+
+    const register = (key, rows) => {
+
+        const table = {};
+
+        rows.forEach((row, i) => {
+
+            const [
+                outcome,
+                stats,
+                relations
+            ] = row;
+
+            table[i + 1] = {
+                outcome,
+                stats,
+                relations
+            };
+        });
+
+        rehearsalChoices[
+            "2|Артемий|" + key
+        ] = table;
+    };
+
+    register("tsar_order", [
+
+        [
+            "strict",
+            {power:1,influence:-1},
+            {"Роман":-1}
+        ],
+
+        [
+            "discreet",
+            {cunning:1,authority:-1},
+            {"Роман":1}
+        ],
+
+        [
+            "strict",
+            {authority:1,cunning:-1},
+            {"Виктория":-1}
+        ],
+
+        [
+            "discreet",
+            {awareness:1,resources:-1},
+            {"Роман":1}
+        ],
+
+        [
+            "discreet",
+            {influence:1,power:-1},
+            {"Роман":1}
+        ],
+
+        [
+            "strict",
+            {resources:-1,power:1},
+            {"Роман":-1}
+        ]
+
+    ]);
+
+    register("tsar_budget", [
+
+        [
+            "approved",
+            {resources:-2,influence:1},
+            {"Валерий":1}
+        ],
+
+        [
+            "audit",
+            {awareness:1,resources:-1},
+            {"Валерий":-1}
+        ],
+
+        [
+            "approved",
+            {cunning:1,authority:-1},
+            {"Артём":1}
+        ],
+
+        [
+            "audit",
+            {power:1,influence:-1},
+            {"Валерий":-1}
+        ],
+
+        [
+            "audit",
+            {authority:1,cunning:-1},
+            {"Артём":-1}
+        ],
+
+        [
+            "approved",
+            {influence:1,resources:-2},
+            {"Валерий":1}
+        ]
+
+    ]);
+
+    register("tsar_decree", [
+
+        [
+            "imperial",
+            {power:1,influence:-1},
+            {"Виктория":-1}
+        ],
+
+        [
+            "joint",
+            {influence:1,power:-1},
+            {"Ася":1}
+        ],
+
+        [
+            "people",
+            {authority:-1,awareness:1},
+            {"Виктория":1}
+        ],
+
+        [
+            "imperial",
+            {cunning:1,authority:-1},
+            {"Ася":-1}
+        ],
+
+        [
+            "people",
+            {power:-1,influence:1},
+            {"Виктория":1}
+        ],
+
+        [
+            "joint",
+            {resources:-1,influence:1},
+            {"Ася":1}
+        ]
+
+    ]);
+
+    const cabinet = {};
+    const trusted = {};
+    const heirs = {};
+
+    for (let i = 1; i <= 6; i++) {
+
+        for (let j = 0; j <= 6; j++) {
+
+            if (i === j) continue;
+
+            const answer = (i - 1) * 7 + j + 1;
+
+            const relations = {
+                [people[i - 1]]:2
+            };
+
+            if (j > 0) {
+                relations[people[j - 1]] = -2;
+            }
+
+            cabinet[answer] = {
+
+                outcome: "cabinet_" + i + "_" + j,
+
+                stats: j > 0
+                    ? {power:1,influence:-1}
+                    : {influence:1,power:-1},
+
+                relations
+            };
+        }
+
+        trusted[i] = {
+
+            outcome:"confidant_" + i,
+
+            stats:{
+                awareness:1,
+                power:-1
+            },
+
+            relations:{
+                [people[i - 1]]:1
+            }
+        };
+
+        heirs[i] = {
+
+            outcome:"heir_" + i,
+
+            stats:{
+                power:-1,
+                authority:1
+            },
+
+            relations:{
+                [people[i - 1]]:2
+            }
+        };
+    }
+
+    heirs[7] = {
+
+        outcome:"no_heir",
+
+        stats:{
+            power:1,
+            awareness:-1
+        },
+
+        relations:{}
+    };
+
+    rehearsalChoices[
+        "2|Артемий|tsar_cabinet"
+    ] = cabinet;
+
+    rehearsalChoices[
+        "2|Артемий|tsar_confidant"
+    ] = trusted;
+
+    rehearsalChoices[
+        "2|Артемий|tsar_heir"
+    ] = heirs;
+
+})();
+/* ==========================================
+   ГЛАВА III — ДОВЕРЕННОЕ ЛИЦО
+========================================== */
+
+[
+    "Ася",
+    "Артём",
+    "Алла",
+    "Валерий",
+    "Мария",
+    "Роман"
+
+].forEach(person => {
+
+    rehearsalChoices[
+        "3|" + person + "|third_confidant"
+    ] = {
+
+        1: {
+
+            outcome:"loyal",
+
+            stats:{
+                authority:1,
+                influence:1
+            },
+
+            relations:{
+                "Артемий":2
+            }
+        },
+
+        2: {
+
+            outcome:"refused",
+
+            stats:{
+                power:-1,
+                authority:1
+            },
+
+            relations:{
+                "Артемий":-1
+            }
+        },
+
+        3: {
+
+            outcome:"spy",
+
+            stats:{
+                cunning:2,
+                awareness:1
+            },
+
+            relations:{
+                "Артемий":2
+            }
+        },
+
+        4: {
+
+            outcome:"refused",
+
+            stats:{
+                influence:1,
+                resources:-1
+            },
+
+            relations:{
+                "Артемий":-1
+            }
+        },
+
+        5: {
+
+            outcome:"ambitious",
+
+            stats:{
+                power:2,
+                authority:-1
+            },
+
+            relations:{
+                "Артемий":1
+            }
+        },
+
+        6: {
+
+            outcome:"refused",
+
+            stats:{
+                authority:2,
+                influence:-1
+            },
+
+            relations:{
+                "Артемий":-2
+            }
+        }
+    };
+});
     function start(prefix, player, chapter, key, rehearsal) {
 
         setTimeout(() => {
@@ -55284,6 +56288,1285 @@ window.EmpireRoman = (() => {
         decree
     };
 
+})();
+/* ==========================================
+   ИМПЕРАТОРСКИЙ РАБОЧИЙ СТОЛ
+========================================== */
+
+window.EmpireTsar = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const people = [
+
+        {
+            name:"Ася",
+
+            full:"Ася Неприкосновенная",
+
+            role:"Департамент по делам женщин",
+
+            image:
+            "file_00000000d6e08210ac008974e3ea16f1.png",
+
+            note:
+            "Имеет беспрепятственный доступ к Императору. В том числе когда Император против.",
+
+            help:
+            "Вмешательство в рассмотрение государственного решения."
+        },
+
+        {
+            name:"Артём",
+
+            full:"Артём Двапутин",
+
+            role:"Министерство государственной пропаганды",
+
+            image:
+            "file_00000000992481f4a03e6d70b4c78191.png",
+
+            note:
+            "Обеспечивает население достоверной информацией. При необходимости самостоятельно её производит.",
+
+            help:
+            "Получение доступа к секретной переписке."
+        },
+
+        {
+            name:"Алла",
+
+            full:"Алла Благонадёжная",
+
+            role:"Бюро народных инициатив",
+
+            image:
+            "file_0000000058848210bb651f8f7cee7451.png",
+
+            note:
+            "Неоднократно демонстрировала исключительную преданность государству. Иногда без ведома государства.",
+
+            help:
+            "Вмешательство в результаты ключевого голосования."
+        },
+
+        {
+            name:"Валерий",
+
+            full:"Валерий — Барон Индезит",
+
+            role:"Техническое обеспечение Империи",
+
+            image:
+            "file_00000000c7a881f4b9912b2116564afa.png",
+
+            note:
+            "Значительно сократил количество физических нагрузок. Преимущественно собственных.",
+
+            help:
+            "Использование технических ресурсов при недостатке полномочий."
+        },
+
+        {
+            name:"Мария",
+
+            full:"Мария Нескромная",
+
+            role:"Министерство государственных сплетен",
+
+            image:
+            "file_00000000fb2c8246a861733fcefb9ad6.png",
+
+            note:
+            "Узнаёт о событиях до их наступления. Иногда до принятия решения об их наступлении.",
+
+            help:
+            "Получение дополнительных сведений о происходящем."
+        },
+
+        {
+            name:"Роман",
+
+            full:"Роман Верноподданный",
+
+            role:"Верховный канцлер и глава Тайной канцелярии",
+
+            image:
+            "file_00000000b588821093b82a7499e80fcd.png",
+
+            note:
+            "Имеет непосредственный доступ к руководителю оппозиции. В том числе в нерабочее время.",
+
+            help:
+            "Использование особых полномочий Тайной канцелярии."
+        }
+    ];
+
+    function name(id) {
+
+        return people[Number(id)-1]?.name || "";
+    }
+
+    function node(tag, className, value) {
+
+        const el = document.createElement(tag);
+
+        if (className) {
+            el.className = className;
+        }
+
+        if (value !== undefined) {
+            el.textContent = value;
+        }
+
+        return el;
+    }
+
+    function action(text, fn, danger = false) {
+
+        const b = node(
+            "button",
+            "tsar-action" + (danger ? " danger" : ""),
+            text
+        );
+
+        b.type = "button";
+        b.onclick = fn;
+
+        return b;
+    }
+
+    function mount(mode, dismissed = 0) {
+
+        const box =
+            document.getElementById("story-choice");
+
+        const root =
+            document.getElementById("tsar-desk-root");
+
+        if (!box || !root) return false;
+
+        if (root.dataset.ready) return true;
+
+        root.dataset.ready = "1";
+
+        let selected = 0;
+        let minister = 0;
+        let fired = 0;
+        let candidate = 0;
+
+        const answers = node(
+            "div",
+            "tsar-hidden-answers"
+        );
+
+        const available = {};
+
+        function addAnswer(n) {
+
+            const b = node("button");
+
+            b.type = "button";
+
+            b.dataset.answer = String(n);
+
+            answers.appendChild(b);
+
+            available[n] = b;
+        }
+
+        if (mode === "cabinet") {
+
+            for (let i = 1; i <= 6; i++) {
+
+                for (let j = 0; j <= 6; j++) {
+
+                    if (i === j) continue;
+
+                    addAnswer((i-1)*7+j+1);
+                }
+            }
+
+        } else {
+
+            for (let i = 1; i <= 6; i++) {
+
+                if (i !== dismissed) {
+                    addAnswer(i);
+                }
+            }
+
+            if (mode === "heir") {
+                addAnswer(7);
+            }
+        }
+
+        box.appendChild(answers);
+
+        const desk = node("div","tsar-desk");
+
+        root.appendChild(desk);
+
+        const title = {
+
+            cabinet:"СОСТАВ ПРАВИТЕЛЬСТВА",
+
+            trusted:"ДОВЕРЕННЫЕ ЛИЦА",
+
+            heir:"ПРЕСТОЛОНАСЛЕДИЕ"
+
+        };
+
+        desk.appendChild(
+            node("div","tsar-brass",title[mode])
+        );
+
+        const grid = node("div","tsar-portraits");
+
+        const file = node("div","tsar-sheet");
+
+        const result = node("div","tsar-sheet");
+
+        desk.append(grid,file,result);
+
+        const cards = [];
+
+        people.forEach((person,index) => {
+
+            const id = index + 1;
+
+            const card = node(
+                "button",
+                "tsar-person"
+            );
+
+            card.type = "button";
+
+            const img = node("img");
+
+            img.src = base + person.image;
+
+            img.alt = person.full;
+
+            card.append(
+                img,
+                node(
+                    "span",
+                    "tsar-person-name",
+                    person.name
+                )
+            );
+
+            card.onclick = () => {
+
+                selected = id;
+
+                render();
+            };
+
+            grid.appendChild(card);
+
+            cards.push(card);
+        });
+
+        function render() {
+
+            cards.forEach((card,index) => {
+
+                const id = index + 1;
+
+                card.classList.toggle(
+                    "selected",
+                    selected === id
+                );
+
+                card.classList.toggle(
+                    "mark-minister",
+                    minister === id
+                );
+
+                card.classList.toggle(
+                    "mark-fired",
+                    mode === "cabinet"
+                        ? fired === id
+                        : dismissed === id
+                );
+
+                card.classList.toggle(
+                    "mark-heir",
+                    mode !== "cabinet" &&
+                    candidate === id
+                );
+            });
+
+            file.replaceChildren();
+
+            result.replaceChildren();
+
+            if (!selected) {
+
+                file.appendChild(
+                    node(
+                        "p",
+                        "",
+                        "Выберите портрет для ознакомления с личным делом."
+                    )
+                );
+
+            } else {
+
+                const person = people[selected-1];
+
+                file.append(
+
+                    node("h4","",person.full),
+
+                    node(
+                        "div",
+                        "tsar-type",
+                        person.role
+                    ),
+
+                    node("div","tsar-rule"),
+
+                    node("p","",person.note)
+                );
+
+                const dossier = node(
+                    "img",
+                    "tsar-dossier-image"
+                );
+
+                dossier.hidden = true;
+
+                dossier.alt = person.full;
+
+                const open = action(
+
+                    "Открыть личное дело",
+
+                    () => {
+
+                        if (!dossier.src) {
+
+                            dossier.src =
+                                base +
+                                encodeURIComponent(
+                                    person.full +
+                                    " — открытое досье 9x16.png"
+                                );
+                        }
+
+                        dossier.hidden = !dossier.hidden;
+
+                        open.textContent =
+                            dossier.hidden
+                            ? "Открыть личное дело"
+                            : "Закрыть личное дело";
+                    }
+                );
+
+                file.append(open,dossier);
+
+                if (mode === "cabinet") {
+
+                    file.append(
+
+                        action(
+
+                            minister === selected
+
+                            ? "Отменить назначение"
+
+                            : "Назначить первым министром",
+
+                            () => {
+
+                                minister =
+                                    minister === selected
+                                    ? 0
+                                    : selected;
+
+                                if (fired === selected) {
+                                    fired = 0;
+                                }
+
+                                render();
+                            }
+                        ),
+
+                        action(
+
+                            fired === selected
+
+                            ? "Восстановить в должности"
+
+                            : "Освободить от должности",
+
+                            () => {
+
+                                fired =
+                                    fired === selected
+                                    ? 0
+                                    : selected;
+
+                                if (minister === selected) {
+                                    minister = 0;
+                                }
+
+                                render();
+                            },
+
+                            true
+                        )
+                    );
+
+                } else if (selected === dismissed) {
+
+                    file.appendChild(
+                        node(
+                            "p",
+                            "",
+                            "Освобождён от государственной службы."
+                        )
+                    );
+
+                } else {
+
+                    if (mode === "trusted") {
+
+    file.append(
+
+        node("div","tsar-rule"),
+
+        node(
+            "p",
+            "",
+            "Этому представителю правительства будет предложено стать Вашим личным доверенным лицом."
+        ),
+
+        node(
+            "div",
+            "tsar-type",
+            "СТАТУС — ОЖИДАЕТ СОГЛАСИЯ"
+        )
+    );
+}
+                    file.appendChild(
+
+                        action(
+
+                            mode === "trusted"
+
+                            ? "Запросить содействие"
+
+                            : "Назначить преемником",
+
+                            () => {
+
+                                candidate = selected;
+
+                                render();
+                            }
+                        )
+                    );
+                }
+            }
+
+            let answer = 0;
+
+            if (mode === "cabinet") {
+
+                result.append(
+
+                    node(
+                        "h4",
+                        "",
+                        "Кадровое распоряжение"
+                    ),
+
+                    node(
+                        "p",
+                        "",
+                        "Первый министр — " +
+                        (name(minister) || "не назначен")
+                    ),
+
+                    node(
+                        "p",
+                        "",
+                        "Освободить от должности — " +
+                        (name(fired) || "никого")
+                    ),
+
+                    node(
+                        "div",
+                        "tsar-type",
+                        fired
+                        ? "♔ Власть · ♡ Отношения"
+                        : "✦ Влияние · ♡ Отношения"
+                    )
+                );
+
+                if (minister) {
+
+                    answer =
+                        (minister-1)*7+fired+1;
+                }
+
+            } else {
+
+                result.appendChild(
+
+                    node(
+                        "h4",
+                        "",
+                        mode === "heir"
+                        ? "Завещание"
+                        : "Особое поручение"
+                    )
+                );
+
+                result.appendChild(
+
+                    node(
+                        "p",
+                        "",
+                        candidate === 7
+
+                        ? "Преемника не назначать."
+
+                        : name(candidate) ||
+                          "Кандидатура не определена."
+                    )
+                );
+
+                if (mode === "heir") {
+
+                    result.appendChild(
+
+                        action(
+
+                            "Преемник мне не требуется",
+
+                            () => {
+
+                                candidate = 7;
+
+                                render();
+                            }
+                        )
+                    );
+                }
+
+                if (candidate) {
+
+                    result.appendChild(
+
+                        node(
+
+                            "div",
+
+                            "tsar-type",
+
+                            mode === "trusted"
+
+                            ? "☼ Осведомлённость · ♡ Отношения"
+
+                            : candidate === 7
+
+                            ? "♔ Власть"
+
+                            : "♔ Власть · ♡ Отношения"
+                        )
+                    );
+                }
+
+                answer = candidate;
+            }
+
+            const seal = node(
+                "button",
+                "tsar-seal",
+                "♛"
+            );
+
+            seal.type = "button";
+
+            seal.disabled = !answer;
+
+            seal.title = "Поставить императорскую печать";
+
+            const caption = node(
+
+                "div",
+
+                "tsar-seal-caption",
+
+                answer
+
+                ? "УТВЕРДИТЬ ПЕЧАТЬЮ"
+
+                : "ОЖИДАЕТ РЕШЕНИЯ"
+            );
+
+            seal.onclick = () => {
+
+                const b = available[answer];
+
+                if (!b || b.disabled || !b.onclick) {
+                    return;
+                }
+
+                const confirm = node(
+                    "div",
+                    "tsar-sheet"
+                );
+
+                confirm.append(
+
+                    node(
+                        "h4",
+                        "",
+                        "Подтвердить распоряжение?"
+                    ),
+
+                    node(
+                        "p",
+                        "",
+                        "После регистрации изменить решение будет невозможно."
+                    ),
+
+                    action(
+
+                        "Подписать",
+
+                        () => {
+
+                            confirm.remove();
+
+                            b.click();
+                        }
+                    ),
+
+                    action(
+
+                        "Вернуться к документу",
+
+                        () => confirm.remove(),
+
+                        true
+                    )
+                );
+
+                result.replaceChildren(confirm);
+            };
+
+            result.append(seal,caption);
+        }
+
+        render();
+
+        return true;
+    }
+
+    return {
+        mount,
+        name,
+        people
+    };
+
+})();
+/* ==========================================
+   ЗАКОНОДАТЕЛЬНАЯ ИНИЦИАТИВА
+========================================== */
+
+window.EmpireTsarLaw = (() => {
+
+    let demoNumber = 0;
+
+    const reactions = [
+
+        "Кажется, граждане проигнорировали очередную законодательную инициативу Императора.",
+
+        "Население с пониманием отнеслось к необходимости не исполнять новый указ.",
+
+        "Государственные служащие приступили к поиску оснований для переноса исполнения.",
+
+        "В Министерстве правды подтвердили существование документа.",
+
+        "По предварительным данным, закон прочитал как минимум один человек. Вы.",
+
+        "Министерство финансов просит больше ничего не придумывать до следующего года.",
+
+        "Оппозиция пока не определилась, стоит ли воспринимать это всерьёз.",
+
+        "Всенародное обсуждение завершилось в связи с отсутствием желающих."
+    ];
+
+    function mount(prefix,rehearsal) {
+
+        const root = document.getElementById(
+            "tsar-law-root"
+        );
+
+        if (!root || root.dataset.ready) return;
+
+        root.dataset.ready = "1";
+
+        root.innerHTML = `
+
+        <details class="tsar-law">
+
+            <summary>
+                ♛ Издать собственный указ
+            </summary>
+
+            <div class="tsar-rule"></div>
+
+            <div class="tsar-type">
+                БАРСЕЛОНСКАЯ ИМПЕРИЯ
+                <br>
+                ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+            </div>
+
+            <div class="tsar-law-editor">
+
+                <input
+                    type="text"
+                    maxlength="90"
+                    placeholder="Название указа"
+                >
+
+                <textarea
+                    maxlength="800"
+                    placeholder="Настоящим повелеваю..."
+                ></textarea>
+
+                <div class="tsar-type tsar-count">
+                    0 / 800
+                </div>
+
+                <button
+                    class="tsar-action tsar-prepare"
+                    type="button"
+                >
+                    Подготовить к публикации
+                </button>
+
+            </div>
+
+            <div class="tsar-law-confirm" hidden>
+
+                <h4 class="tsar-preview-title"></h4>
+
+                <div class="tsar-law-preview"></div>
+
+                <div class="tsar-law-sign">
+                    Артемий I
+                </div>
+
+                <button
+                    type="button"
+                    class="tsar-seal tsar-publish"
+                >
+                    ♛
+                </button>
+
+                <div class="tsar-seal-caption">
+                    ПОДПИСАТЬ И ОПУБЛИКОВАТЬ
+                </div>
+
+                <button
+                    type="button"
+                    class="tsar-action tsar-edit"
+                >
+                    Вернуть на доработку
+                </button>
+
+            </div>
+
+            <div
+                class="tsar-law-feedback"
+                role="status"
+            ></div>
+
+        </details>
+
+        `;
+
+        const q = s => root.querySelector(s);
+
+        const title = q("input");
+
+        const body = q("textarea");
+
+        const editor = q(".tsar-law-editor");
+
+        const preview = q(".tsar-law-confirm");
+
+        const feedback = q(".tsar-law-feedback");
+
+        const publish = q(".tsar-publish");
+
+        const edit = q(".tsar-edit");
+
+        let requestId = null;
+
+        let busy = false;
+
+        body.oninput = () => {
+
+            q(".tsar-count").textContent =
+                body.value.length + " / 800";
+
+            requestId = null;
+        };
+
+        title.oninput = () => {
+            requestId = null;
+        };
+
+        q(".tsar-prepare").onclick = () => {
+
+            if (
+                !title.value.trim() ||
+                !body.value.trim()
+            ) {
+
+                feedback.textContent =
+                    "Государство ожидает хотя бы какого-нибудь содержания.";
+
+                return;
+            }
+
+            feedback.textContent = "";
+
+            q(".tsar-preview-title").textContent =
+                title.value.trim();
+
+            q(".tsar-law-preview").textContent =
+                body.value.trim();
+
+            editor.hidden = true;
+
+            preview.hidden = false;
+        };
+
+        edit.onclick = () => {
+
+            if (busy) return;
+
+            editor.hidden = false;
+
+            preview.hidden = true;
+        };
+
+        publish.onclick = async () => {
+
+            if (busy) return;
+
+            busy = true;
+
+            publish.disabled = true;
+
+            edit.disabled = true;
+
+            feedback.textContent =
+                "Типография приступила к печати…";
+
+            try {
+
+                let number;
+
+                if (rehearsal === true) {
+
+                    number = ++demoNumber;
+
+                    const issue = document.createElement(
+                        "div"
+                    );
+
+                    issue.className = "tsar-sheet";
+
+                    const heading = document.createElement(
+                        "h4"
+                    );
+
+                    heading.textContent =
+                        "УКАЗ № " + number +
+                        " · " + title.value.trim();
+
+                    const content = document.createElement(
+                        "div"
+                    );
+
+                    content.className = "tsar-law-preview";
+
+                    content.textContent =
+                        body.value.trim() +
+                        "\n\nАртемий I Великий";
+
+                    issue.append(heading,content);
+
+                    root.appendChild(issue);
+
+                } else {
+
+                    if (Empire.accessRevoked) {
+
+                        throw new Error(
+                            "Допуск аннулирован."
+                        );
+                    }
+
+                    const match = String(prefix).match(
+                        /^Empire-(\d+)-$/
+                    );
+
+                    if (!match) {
+
+                        throw new Error(
+                            "Не определена игровая сессия."
+                        );
+                    }
+
+                    if (!requestId) {
+
+                        requestId =
+                            crypto.randomUUID();
+                    }
+
+                    const db = await Empire.connect();
+
+                    const result = await db.rpc(
+
+                        "empire_tsar_law",
+
+                        {
+                            p_session:Number(match[1]),
+
+                            p_request:requestId,
+
+                            p_title:title.value.trim(),
+
+                            p_body:body.value.trim()
+                        }
+                    );
+
+                    if (result.error) {
+                        throw result.error;
+                    }
+
+                    if (!result.data?.success) {
+
+                        throw new Error(
+                            "Типография отклонила документ."
+                        );
+                    }
+
+                    number = result.data.number;
+                }
+
+                feedback.textContent =
+
+                    (
+                        rehearsal
+
+                        ? "Репетиция. Указ № " +
+                          number +
+                          " подготовлен. "
+
+                        : "Указ № " +
+                          number +
+                          " опубликован. "
+                    )
+
+                    + reactions[
+                        Math.floor(
+                            Math.random() *
+                            reactions.length
+                        )
+                    ];
+
+                title.value = "";
+
+                body.value = "";
+
+                requestId = null;
+
+                q(".tsar-count").textContent =
+                    "0 / 800";
+
+                preview.hidden = true;
+
+                editor.hidden = false;
+
+            } catch (error) {
+
+                console.warn(
+                    "Императорская типография:",
+                    error
+                );
+
+                feedback.textContent =
+                    error.message ||
+                    "Не удалось опубликовать указ.";
+
+            } finally {
+
+                busy = false;
+
+                publish.disabled = false;
+
+                edit.disabled = false;
+            }
+        };
+    }
+
+    return {
+        mount
+    };
+
+})();
+/* ==========================================
+   ГЛАВА III — КАДРОВЫЕ ПОСЛЕДСТВИЯ
+========================================== */
+
+window.EmpireThirdIntro = (() => {
+
+    let current = null;
+
+    function read() {
+
+        if (!current) {
+
+            throw new Error(
+                "Кадровые сведения ещё не получены."
+            );
+        }
+
+        return current;
+    }
+
+    function start(prefix, player, rehearsal) {
+
+        setTimeout(() => {
+
+            const root = document.getElementById(
+                "third-intro-root"
+            );
+
+            if (!root || root.dataset.ready) return;
+
+            root.dataset.ready = "1";
+
+            const status = root.querySelector(
+                ".third-intro-status"
+            );
+
+            const panel = root.querySelector(
+                ".third-demo-panel"
+            );
+
+            const next = root.querySelector(
+                ".third-apply tw-link"
+            );
+
+            const retry = root.querySelector(
+                ".third-retry"
+            );
+
+            if (!next) {
+
+                status.textContent =
+                    "Не найден переход к документам.";
+
+                return;
+            }
+
+            function apply(data) {
+
+                if (!root.isConnected) return;
+
+                current = {
+
+                    minister:
+                        data.minister === true,
+
+                    dismissed:
+                        data.dismissed === true,
+
+                    confidant:
+                        data.confidant === true
+                };
+
+                next.click();
+            }
+
+            async function load() {
+
+                if (!root.isConnected) return;
+
+                retry.hidden = true;
+
+                status.textContent =
+                    "Канцелярия проверяет Ваши полномочия…";
+
+                try {
+
+                    const match = String(prefix).match(
+                        /^Empire-(\d+)-$/
+                    );
+
+                    if (!match) {
+
+                        throw new Error(
+                            "Не определена игровая сессия."
+                        );
+                    }
+
+                    if (Empire.accessRevoked) {
+
+                        throw new Error(
+                            "Допуск аннулирован."
+                        );
+                    }
+
+                    const db = await Empire.connect();
+
+                    const result = await db.rpc(
+
+                        "empire_chapter_three_intro",
+
+                        {
+                            p_session:Number(match[1])
+                        }
+                    );
+
+                    if (result.error) {
+                        throw result.error;
+                    }
+
+                    const data = result.data;
+
+                    if (
+                        !data?.success ||
+                        data.character !== player
+                    ) {
+
+                        throw new Error(
+                            "Не удалось подтвердить личность."
+                        );
+                    }
+
+                    apply(data);
+
+                } catch (error) {
+
+                    if (!root.isConnected) return;
+
+                    console.warn(
+                        "Кадровые сведения:",
+                        error
+                    );
+
+                    status.textContent =
+                        error.message ||
+                        "Канцелярия временно недоступна.";
+
+                    retry.hidden = false;
+                }
+            }
+
+            retry.onclick = load;
+
+            if (rehearsal === true) {
+
+                status.textContent =
+                    "Репетиция · Выберите кадровую ситуацию.";
+
+                const variants = [
+
+                    [
+                        "Должность сохранена",
+                        false,false,false
+                    ],
+
+                    [
+                        "Назначение первым министром",
+                        true,false,false
+                    ],
+
+                    [
+                        "Увольнение",
+                        false,true,false
+                    ],
+
+                    [
+                        "Предложение стать доверенным лицом",
+                        false,false,true
+                    ],
+
+                    [
+                        "Первый министр и доверенное лицо",
+                        true,false,true
+                    ]
+                ];
+
+                if (player === "Артемий") {
+
+                    apply({
+
+                        minister:false,
+                        dismissed:false,
+                        confidant:false
+                    });
+
+                    return;
+                }
+
+                for (const variant of variants) {
+
+                    const b =
+                        document.createElement("button");
+
+                    b.type = "button";
+
+                    b.className = "third-demo-button";
+
+                    b.textContent = variant[0];
+
+                    b.onclick = () => {
+
+                        apply({
+
+                            minister:variant[1],
+
+                            dismissed:variant[2],
+
+                            confidant:variant[3]
+                        });
+                    };
+
+                    panel.appendChild(b);
+                }
+
+                return;
+            }
+
+            load();
+
+        },100);
+    }
+
+    return {
+        start,
+        read
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -55513,7 +57796,7 @@ window.EmpireRoman = (() => {
 (set: $storyChapter to 1)
 (set: $chapterIntro to &quot;Настоятельно рекомендуем ознакомиться с устройством государства, которое Вы создали. Хотя бы из любопытства.&quot;)
 (display: &quot;I — Адаптация&quot;)
-}</tw-passagedata><tw-passagedata pid="17" name="Игровые данные" tags="startup" position="675,125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="17" name="Игровые данные" tags="startup" position="725,125" size="100,100">{
 (set: $imperialRating to 50)
 (set: $evidence to (a:))
 
@@ -55657,6 +57940,54 @@ window.EmpireRoman = (() => {
 (set: $romanDecreeAnswer to 0)
 (set: $romanDecreeOutcome to &quot;&quot;)
 (set: $romanDispatchAnswer to 0)
+(set: $tsarDecisionKey to &quot;&quot;)
+(set: $tsarNextPassage to &quot;&quot;)
+
+(set: $tsarOrderAnswer to 0)
+(set: $tsarOrderOutcome to &quot;&quot;)
+
+(set: $tsarCabinetAnswer to 0)
+(set: $tsarMinister to 0)
+(set: $tsarDismissed to 0)
+
+(set: $tsarMinisterName to &quot;&quot;)
+(set: $tsarDismissedName to &quot;&quot;)
+
+(set: $tsarBudgetAnswer to 0)
+(set: $tsarBudgetOutcome to &quot;&quot;)
+
+(set: $tsarConfidant to 0)
+(set: $tsarConfidantName to &quot;&quot;)
+
+(set: $tsarDecreeAnswer to 0)
+(set: $tsarDecreeOutcome to &quot;&quot;)
+
+(set: $tsarHeir to 0)
+(set: $tsarHeirName to &quot;&quot;)
+
+(set: $tsarCompleted to false)
+(set: $thirdMinister to false)
+(set: $thirdDismissed to false)
+(set: $thirdConfidant to false)
+
+(set: $thirdIntroLoaded to false)
+
+(set: $thirdDecisionKey to &quot;&quot;)
+(set: $thirdNextPassage to &quot;&quot;)
+
+(set: $thirdSupportAnswer to 0)
+(set: $thirdSupportOutcome to &quot;&quot;)
+
+(set: $thirdPersonalRoute to &quot;&quot;)
+
+(set: $thirdSpeech to &quot;&quot;)
+(set: $thirdFridgeResult to &quot;&quot;)
+(set: $thirdDecreeResult to &quot;&quot;)
+
+(set: $thirdArrest to &quot;&quot;)
+(set: $thirdCameraStatus to &quot;&quot;)
+
+(set: $thirdMissionCompleted to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -56634,7 +58965,7 @@ font-size:17px;
 &quot;&gt;
 ✉ Получить телеграмму
 &lt;/button&gt;
-}</tw-passagedata><tw-passagedata pid="26" name="Продолжение игры" tags="" position="925,125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="26" name="Продолжение игры" tags="" position="1000,125" size="100,100">{
 (if: $rehearsal is true)[
 
 (set: $demoEvent to &quot;start&quot;)
@@ -56907,7 +59238,7 @@ if (envelope) {
 &lt;/p&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="30" name="Архив прохождения" tags="" position="800,125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="30" name="Архив прохождения" tags="" position="875,125" size="100,100">{
 (set: _slot to $sessionPrefix + $player)
 (if: $rehearsal is false and $player is not &quot;Тест&quot;)[
 &lt;script&gt;
@@ -58966,7 +61297,162 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="49" name="Артемий — Глава 2" tags="" position="800,1125" size="100,100"></tw-passagedata><tw-passagedata pid="50" name="Роман — Глава 2" tags="" position="1175,1125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="49" name="Артемий — Глава 2" tags="" position="800,1125" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 2)
+
+(set: $tsarDecisionKey to &quot;tsar_order&quot;)
+
+(set: $tsarNextPassage to &quot;Артемий — Рабочий кабинет&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+21:35 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Неспокойное государство
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+До Нового года остаётся совсем немного времени.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы планировали провести этот вечер в кругу близких людей.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Близкие люди планировали государственный переворот.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+СЛУЖБА ГОСУДАРСТВЕННОЙ БЕЗОПАСНОСТИ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 069&lt;/span&gt;
+&lt;span&gt;21:35&lt;/span&gt;
+&lt;span&gt;СЕКРЕТНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Получены сведения о подготовке несанкционированного собрания.
+
+&lt;br&gt;&lt;br&gt;
+
+Место проведения — улица Бисбе.
+
+&lt;br&gt;&lt;br&gt;
+
+Предполагаемое время — 23:30.
+
+&lt;br&gt;&lt;br&gt;
+
+Организатор — Виктория.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ДОЛОЖЕНО ЛИЧНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы вызываете секретаря и диктуете распоряжение Верховному канцлеру.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+РАСПОРЯЖЕНИЕ № 070
+&lt;/div&gt;
+
+&lt;p&gt;
+Установить организаторов собрания и обеспечить задержание руководителя оппозиции в случае попытки отстранения Императора от власти.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь поднимает на Вас глаза.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, руководитель оппозиции — супруга Верховного канцлера.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я знаю. Допишите.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что поручить Роману дополнительно?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Напомнить, кому он приносил присягу. Первому.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Попросить решить вопрос так, чтобы никто не узнал о моём участии.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Подчеркнуть, что семейное положение не является основанием для политической неприкосновенности.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Предоставить дополнительные средства для установления всех участников собрания.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Попросить его сначала поговорить с Викторией. Как мужа. Пока ещё можно.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Выделить дополнительное финансирование на наблюдение. В том числе за самим канцлером.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артемий — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="50" name="Роман — Глава 2" tags="" position="1175,1125" size="100,100">{
 (set: $agentInterface to true)
 (set: $storyChapter to 2)
 
@@ -64506,7 +66992,7 @@ hidden&gt;
 &lt;script&gt;
 window.EmpireArtemStudio.start();
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="75" name="Личные цели" tags="" position="550,125" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="75" name="Личные цели" tags="" position="600,125" size="100,100">{
 &lt;div class=&quot;empire-personal-goals&quot;&gt;&lt;/div&gt;
 
 &lt;script&gt;
@@ -67815,7 +70301,1691 @@ window.EmpireRoman.map();
 &lt;/script&gt;
 
 &lt;/div&gt;
-}</tw-passagedata></tw-storydata>
+}</tw-passagedata><tw-passagedata pid="92" name="Артемий — Обработка решения" tags="" position="1075,1000" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($tsarDecisionKey) {
+
+    case &quot;tsar_order&quot;:
+
+        $tsarOrderAnswer = r.answer;
+
+        $tsarOrderOutcome = r.outcome;
+
+        break;
+
+    case &quot;tsar_cabinet&quot;:
+
+        $tsarCabinetAnswer = r.answer;
+
+        $tsarMinister =
+            Math.floor((r.answer-1)/7)+1;
+
+        $tsarDismissed =
+            (r.answer-1)%7;
+
+        $tsarMinisterName =
+            window.EmpireTsar.name(
+                $tsarMinister
+            );
+
+        $tsarDismissedName =
+            window.EmpireTsar.name(
+                $tsarDismissed
+            );
+
+        break;
+
+    case &quot;tsar_budget&quot;:
+
+        $tsarBudgetAnswer = r.answer;
+
+        $tsarBudgetOutcome = r.outcome;
+
+        break;
+
+    case &quot;tsar_confidant&quot;:
+
+        $tsarConfidant = r.answer;
+
+        $tsarConfidantName =
+            window.EmpireTsar.name(r.answer);
+
+        break;
+
+    case &quot;tsar_decree&quot;:
+
+        $tsarDecreeAnswer = r.answer;
+
+        $tsarDecreeOutcome = r.outcome;
+
+        break;
+
+    case &quot;tsar_heir&quot;:
+
+        $tsarHeir = r.answer;
+
+        $tsarHeirName =
+            window.EmpireTsar.name(r.answer);
+
+        break;
+}
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+(if: $tsarDecisionKey is &quot;tsar_decree&quot;)[
+
+&lt;script&gt;
+
+const delta =
+
+    $tsarDecreeOutcome === &quot;imperial&quot;
+
+    ? 10
+
+    : $tsarDecreeOutcome === &quot;joint&quot;
+
+    ? -5
+
+    : -10;
+
+const before = Number($imperialRating);
+
+const after = Math.max(
+    0,
+    Math.min(
+        100,
+        before + delta
+    )
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after-before;
+
+if (after !== before) {
+
+    const time =
+        new Date().toLocaleTimeString(
+
+            &quot;ru-RU&quot;,
+
+            {timeZone:&quot;Europe/Madrid&quot;}
+        );
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+            &quot; · Глава II · А &quot; +
+            after +
+            &quot;% · В &quot; +
+            (100-after) +
+            &quot;%&quot;,
+
+            after-before
+        ]
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        2
+    );
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+]
+
+(go-to: $tsarNextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+const key = $tsarDecisionKey;
+
+const prefix = $sessionPrefix;
+
+const player = $player;
+
+const chapter = $storyChapter;
+
+const demo = $rehearsal;
+
+const dismissed = $tsarDismissed;
+
+const modes = {
+
+    tsar_cabinet:&quot;cabinet&quot;,
+
+    tsar_confidant:&quot;trusted&quot;,
+
+    tsar_heir:&quot;heir&quot;
+};
+
+setTimeout(() =&gt; {
+
+    if (modes[key]) {
+
+        const mounted = window.EmpireTsar.mount(
+            modes[key],
+            dismissed
+        );
+
+        if (!mounted) return;
+    }
+
+    window.EmpireStory.start(
+        prefix,
+        player,
+        chapter,
+        key,
+        demo
+    );
+
+},30);
+
+&lt;/script&gt;
+
+}</tw-passagedata><tw-passagedata pid="93" name="Артемий — Законотворчество" tags="" position="800,1250" size="100,100">{
+&lt;div id=&quot;tsar-law-root&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+const prefix = $sessionPrefix;
+
+const demo = $rehearsal;
+
+setTimeout(() =&gt; {
+
+    window.EmpireTsarLaw.mount(
+        prefix,
+        demo
+    );
+
+},50);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="94" name="Артемий — Рабочий кабинет" tags="" position="800,1375" size="100,100">{
+(set: $tsarDecisionKey to &quot;tsar_cabinet&quot;)
+
+(set: $tsarNextPassage to &quot;Артемий — Государственная необходимость&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+21:50 · ИМПЕРАТОРСКИЙ КАБИНЕТ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Кадровая политика
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $tsarOrderOutcome is &quot;strict&quot;)[
+
+&lt;p&gt;
+Распоряжение передано Верховному канцлеру.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Остаётся надеяться, что присягу он помнит лучше, чем дату собственной свадьбы.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы поручили Роману уладить ситуацию без лишнего шума.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В конце концов, это практически семейное дело.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь раскладывает перед Вами личные дела членов правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, необходимо определить, кто будет исполнять Ваши поручения в случае чрезвычайной ситуации.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А остальные?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Продолжат создавать чрезвычайные ситуации.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНОЕ ЗАДАНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Назначьте первого министра.
+&lt;/p&gt;
+
+&lt;p&gt;
+При необходимости Вы можете освободить одного чиновника от занимаемой должности.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Для ознакомления с личным делом нажмите на портрет. Для утверждения распоряжения поставьте императорскую печать.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div id=&quot;tsar-desk-root&quot;&gt;&lt;/div&gt;
+
+(display: &quot;Артемий — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В свободное от управления государством время Вы можете заниматься законотворчеством.
+&lt;/p&gt;
+
+(display: &quot;Артемий — Законотворчество&quot;)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="95" name="Артемий — Государственная необходимость" tags="" position="800,1500" size="100,100">{
+(set: $tsarDecisionKey to &quot;tsar_budget&quot;)
+
+(set: $tsarNextPassage to &quot;Артемий — Доверенные лица&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:10 · МИНИСТЕРСТВО ФИНАНСОВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Государственная необходимость
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Назначен первый министр.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+(print: $tsarMinisterName)
+&lt;/p&gt;
+
+(if: $tsarDismissed &gt; 0)[
+
+&lt;p&gt;
+От занимаемой должности освобождён следующий сотрудник.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+(print: $tsarDismissedName)
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Соответствующее уведомление будет направлено после завершения кадровой проверки.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Остальные члены правительства сохранили свои должности.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Пока.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Среди документов на подпись Вы обнаруживаете заявку на государственную закупку.
+&lt;/p&gt;
+
+&lt;div class=&quot;tsar-sheet&quot;&gt;
+
+&lt;h4&gt;
+ЗАЯВКА № 00048
+&lt;/h4&gt;
+
+&lt;div class=&quot;tsar-rule&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tsar-type&quot;&gt;
+
+ЗАКАЗЧИК
+
+&lt;br&gt;
+
+Министерство государственной пропаганды
+
+&lt;br&gt;&lt;br&gt;
+
+НАЗНАЧЕНИЕ
+
+&lt;br&gt;
+
+Обеспечение информационной безопасности
+
+&lt;br&gt;&lt;br&gt;
+
+НАИМЕНОВАНИЕ ОБОРУДОВАНИЯ
+
+&lt;br&gt;
+
+Холодильник
+
+&lt;br&gt;&lt;br&gt;
+
+КОЛИЧЕСТВО
+
+&lt;br&gt;
+
+1 шт.
+
+&lt;br&gt;&lt;br&gt;
+
+СТОИМОСТЬ
+
+&lt;br&gt;
+
+48 000 €
+
+&lt;/div&gt;
+
+&lt;div class=&quot;tsar-rule&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tsar-type&quot;&gt;
+Ответственный специалист — Валерий.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем ещё раз.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Очень хотелось бы узнать, что именно они собираются в нём хранить.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Ваше решение?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Одобрить расходы. Информационная безопасность нынче дорогая.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Потребовать техническую документацию и полную историю закупки.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Засекретить статью расходов. Пусть оппозиция попробует разобраться в государственном бюджете.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Вызвать Валерия для личного объяснения необходимости приобретения холодильника.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Возложить ответственность за закупку лично на министра пропаганды.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice joke&quot; data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Одобрить. При условии, что доставка и подъём на этаж уже включены в стоимость.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артемий — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="96" name="Артемий — Доверенные лица" tags="" position="800,1625" size="100,100">{
+(set: $tsarDecisionKey to &quot;tsar_confidant&quot;)
+
+(set: $tsarNextPassage to &quot;Артемий — Семейное законодательство&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+22:35 · ОСОБАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Доверенные лица
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $tsarBudgetOutcome is &quot;approved&quot;)[
+
+&lt;p&gt;
+Расходы на обеспечение информационной безопасности согласованы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь у государства есть основания рассчитывать на сохранность продуктов.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В отношении закупки назначена служебная проверка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На всякий случай Вы просите проверить и стиральные машины.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+За годы правления Вы научились одному важному правилу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Совершенно необязательно уметь всё самому.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Достаточно знать, кому можно поручить это сделать.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБЫЕ ПОЛНОМОЧИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Выберите представителя правительства, чьей поддержкой Вы намерены заручиться.
+&lt;/p&gt;
+
+&lt;p&gt;
+Доверенное лицо получит возможность участвовать в принятии отдельных государственных решений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В трудные времена личная преданность может оказаться ценнее любых должностных полномочий.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div id=&quot;tsar-desk-root&quot;&gt;&lt;/div&gt;
+
+(display: &quot;Артемий — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="97" name="Артемий — Семейное законодательство" tags="" position="800,1750" size="100,100">{
+(set: $tsarDecisionKey to &quot;tsar_decree&quot;)
+
+(set: $tsarNextPassage to &quot;Артемий — После меня&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:22 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейное законодательство
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Запрос о содействии направлен.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+(print: $tsarConfidantName)
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Осталось выяснить, насколько взаимно Ваше доверие.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В кабинет входит Ася и кладёт перед Вами папку с документами.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я посмотрела твой указ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы берёте папку.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Мы ещё вернёмся к этому разговору.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Конечно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+И почему-то Вы ей верите.
+&lt;/p&gt;
+
+&lt;div class=&quot;tsar-sheet&quot;&gt;
+
+&lt;h4&gt;
+ИМПЕРАТОРСКИЙ УКАЗ № 18
+&lt;/h4&gt;
+
+&lt;div class=&quot;tsar-rule&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tsar-type&quot;&gt;
+
+В целях обеспечения политической стабильности Барселонской Империи предлагается временно приостановить рассмотрение общественных инициатив о проведении всеобщих выборов.
+
+&lt;br&gt;&lt;br&gt;
+
+До особого распоряжения Императора.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;tsar-rule&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tsar-law-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь ожидает окончательных указаний относительно порядка принятия государственных решений.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+В какой редакции утвердить указ?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Сохранить за Императором исключительное право определять дату проведения выборов.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Предусмотреть обязательное согласование политических решений с Департаментом Аси.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Разрешить гражданам самостоятельно инициировать проведение всеобщих выборов.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Гарантировать проведение выборов после завершения переходного периода. Продолжительность периода определить позднее.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Отозвать указ и допустить рассмотрение инициативы Виктории парламентом.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot; data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Создать совместную комиссию по государственным вопросам. Второе кресло заказать для супруги.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артемий — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="98" name="Артемий — После меня" tags="" position="800,1875" size="100,100">{
+(set: $tsarDecisionKey to &quot;tsar_heir&quot;)
+
+(set: $tsarNextPassage to &quot;Артемий — Всё под контролем&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:25 · ЛИЧНЫЙ АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+После меня хоть потоп
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $tsarDecreeOutcome is &quot;imperial&quot;)[
+
+&lt;p&gt;
+Окончательное решение по вопросу проведения выборов осталось за Вами.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Государственная стабильность продлена на неопределённый срок.
+&lt;/p&gt;
+
+](else-if: $tsarDecreeOutcome is &quot;joint&quot;)[
+
+&lt;p&gt;
+Отныне государственные решения подлежат дополнительному согласованию с Департаментом Аси.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В принципе, дома у Вас и раньше всё так работало.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Гражданам предоставлено право инициировать проведение выборов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы рассчитываете на их благоразумие.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Довольно смело с Вашей стороны.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь протягивает Вам последний документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, необходимо определить порядок передачи власти в случае Вашего отсутствия.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я куда-то собираюсь?
+&lt;/p&gt;
+
+&lt;p&gt;
+— По имеющимся сведениям, некоторые граждане очень на это рассчитывают.
+&lt;/p&gt;
+
+&lt;div class=&quot;tsar-sheet&quot;&gt;
+
+&lt;h4&gt;
+АКТ О ПРЕСТОЛОНАСЛЕДИИ
+&lt;/h4&gt;
+
+&lt;div class=&quot;tsar-rule&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tsar-type&quot;&gt;
+
+В случае невозможности дальнейшего исполнения Императором своих государственных обязанностей полномочия главы государства переходят к лицу, указанному в настоящем документе.
+
+&lt;br&gt;&lt;br&gt;
+
+Документ подлежит хранению в запечатанном виде.
+
+&lt;br&gt;&lt;br&gt;
+
+Вскрытию при жизни Императора не подлежит без особого распоряжения.
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНОЕ РАСПОРЯЖЕНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Выберите преемника из числа действующих членов правительства либо откажитесь от назначения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Содержание документа является государственной тайной.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div id=&quot;tsar-desk-root&quot;&gt;&lt;/div&gt;
+
+(display: &quot;Артемий — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="99" name="Артемий — Всё под контролем" tags="" position="800,2000" size="100,100">{
+(set: $tsarCompleted to true)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:29 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Всё под контролем
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $tsarHeir is 7)[
+
+&lt;p&gt;
+Вы оставляете графу с именем преемника пустой.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, а если с Вами что-нибудь случится?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Постарайтесь этого не допустить.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы запечатываете документ и передаёте его на хранение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Преемник — (print: $tsarHeirName).
+&lt;/p&gt;
+
+(if: $tsarHeir is $tsarMinister)[
+
+&lt;p&gt;
+Секретарь ещё раз сверяет распоряжения.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Первый министр и наследник престола?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вы уверены, что хотите оставаться с этим человеком наедине?
+&lt;/p&gt;
+
+](else-if: $tsarHeir is 1)[
+
+&lt;p&gt;
+— Супруге сообщить?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Она и так обо всём узнаёт.
+&lt;/p&gt;
+
+](else-if: $tsarHeir is 2)[
+
+&lt;p&gt;
+В Министерстве пропаганды уже имеется необходимое оборудование для записи обращения нового главы государства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Как удобно.
+&lt;/p&gt;
+
+](else-if: $tsarHeir is 3)[
+
+&lt;p&gt;
+За многолетнюю преданность Империи Алла получила возможность однажды её возглавить.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Остаётся надеяться, что она не торопится.
+&lt;/p&gt;
+
+](else-if: $tsarHeir is 4)[
+
+&lt;p&gt;
+Секретарь уточняет, предусмотрена ли при передаче власти передача материальной ответственности за государственное имущество.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В частности, за холодильник.
+&lt;/p&gt;
+
+](else-if: $tsarHeir is 5)[
+
+&lt;p&gt;
+Документ получает гриф «Совершенно секретно».
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В случае с Марией — скорее пожелание.
+&lt;/p&gt;
+
+](else-if: $tsarHeir is 6)[
+
+&lt;p&gt;
+В случае Вашего отстранения главой государства станет супруг руководителя оппозиции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете больше об этом сегодня не думать.
+&lt;/p&gt;
+
+]
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;tsar-sheet&quot;&gt;
+
+&lt;h4&gt;
+ИТОГИ РАБОЧЕГО ДНЯ
+&lt;/h4&gt;
+
+&lt;div class=&quot;tsar-rule&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tsar-type&quot;&gt;
+
+✓ Распоряжение Верховному канцлеру направлено.
+
+&lt;br&gt;&lt;br&gt;
+
+✓ Первый министр — (print: $tsarMinisterName).
+
+&lt;br&gt;&lt;br&gt;
+
+(if: $tsarDismissed &gt; 0)[
+
+✓ Освобождение от должности — (print: $tsarDismissedName).
+
+](else:)[
+
+✓ Состав правительства сохранён.
+
+]
+
+&lt;br&gt;&lt;br&gt;
+
+(if: $tsarBudgetOutcome is &quot;approved&quot;)[
+
+✓ Бюджетные расходы согласованы.
+
+](else:)[
+
+✓ Назначена финансовая проверка.
+
+]
+
+&lt;br&gt;&lt;br&gt;
+
+✓ Запрошено содействие — (print: $tsarConfidantName).
+
+&lt;br&gt;&lt;br&gt;
+
+✓ Редакция указа № 18 утверждена.
+
+&lt;br&gt;&lt;br&gt;
+
+(if: $tsarHeir is 7)[
+
+✓ Вопрос престолонаследия отложен.
+
+](else:)[
+
+✓ Преемник — (print: $tsarHeirName).
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;tsar-rule&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tsar-law-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь сообщает, что новогоднее обращение подготовлено к трансляции.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Министерство пропаганды гарантирует, что каждое слово в эфире будет принадлежать лично Вам.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы удовлетворённо киваете.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+До начала операции остаётся одна минута.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы можете ознакомиться с государственными новостями, воспользоваться почтой или издать дополнительные указы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Рекомендуется оставить радиоприёмник включённым.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артемий — Законотворчество&quot;)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1775,600" size="100,100">{
+(set: $agentInterface to true)
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ГЛАВА III
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Непредвиденные обстоятельства
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+23:30.
+&lt;/p&gt;
+
+&lt;p&gt;
+В Барселонской Империи наступает время традиционного новогоднего обращения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Граждане собираются возле радиоприёмников.
+&lt;/p&gt;
+
+&lt;p&gt;
+Члены правительства ожидают дальнейших распоряжений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Некоторые — результатов собственных.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ГОСУДАРСТВЕННОЕ РАДИОВЕЩАНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Всем гражданам предписывается прослушать обращение Его Императорского Величества.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Трансляция осуществляется на всех частотах.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $rehearsal is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Репетиция — перейти к последствиям&quot;)[
+
+(go-to: &quot;III — Кадровая проверка&quot;)
+
+]
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Ожидайте окончания государственного обращения.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1900,600" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:35 · ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Кадровые перестановки
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В связи с изменением политической обстановки завершена регистрация последних кадровых распоряжений Императора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Просим граждан убедиться, что они всё ещё трудоустроены.
+&lt;/p&gt;
+
+&lt;div id=&quot;third-intro-root&quot;&gt;
+
+&lt;div class=&quot;chapter-note third-intro-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;third-demo-panel&quot;&gt;&lt;/div&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;third-retry&quot;
+hidden&gt;
+Повторить запрос
+&lt;/button&gt;
+
+&lt;span class=&quot;third-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Получить документы&quot;)[
+
+&lt;script&gt;
+
+const data =
+    window.EmpireThirdIntro.read();
+
+$thirdMinister = data.minister;
+
+$thirdDismissed = data.dismissed;
+
+$thirdConfidant = data.confidant;
+
+$thirdIntroLoaded = true;
+
+&lt;/script&gt;
+
+(set: $thirdPersonalRoute to
+$player + &quot; — Глава 3&quot;)
+
+(go-to: &quot;III — Кадровые решения&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+window.EmpireThirdIntro.start(
+    $sessionPrefix,
+    $player,
+    $rehearsal
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="102" name="III — Кадровые решения" tags="" position="2025,600" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:35 · ОТДЕЛ КАДРОВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Служебное положение
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Ваши кадровые распоряжения зарегистрированы и направлены соответствующим должностным лицам.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь сообщает, что некоторые сотрудники правительства желают получить дополнительные разъяснения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите сообщить им, что Вас нет.
+&lt;/p&gt;
+
+](else-if: $thirdMinister is true)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ИМПЕРАТОРСКОЕ РАСПОРЯЖЕНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Настоящим Вы назначаетесь на должность
+&lt;/p&gt;
+
+&lt;p&gt;
+&lt;strong&gt;ПЕРВОГО МИНИСТРА БАРСЕЛОНСКОЙ ИМПЕРИИ&lt;/strong&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+В Ваши обязанности входит обеспечение бесперебойной работы правительства в условиях чрезвычайной ситуации.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+НАЗНАЧЕНИЕ УТВЕРЖДЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Чрезвычайная ситуация уже обеспечена.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вам доступны дополнительные служебные полномочия.
+&lt;/p&gt;
+
+](else-if: $thirdDismissed is true)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+УВЕДОМЛЕНИЕ ОБ ОСВОБОЖДЕНИИ ОТ ДОЛЖНОСТИ
+&lt;/div&gt;
+
+&lt;p&gt;
+Благодарим Вас за многолетнюю преданность государству.
+&lt;/p&gt;
+
+&lt;p&gt;
+С настоящего момента государство готово обходиться без неё.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ПОЛНОМОЧИЯ ПРЕКРАЩЕНЫ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $player is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+В отделе кадров напоминают о необходимости вернуть вверенное Вам государственное имущество.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Включая крупногабаритное.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p&gt;
+Новость о Вашем увольнении Вы узнаёте из официального уведомления.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые в жизни.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+За годы службы Вы написали немало заявлений об увольнении других сотрудников.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оказывается, получать их значительно менее приятно.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+Министерство пропаганды благодарит Вас за вклад в развитие государственной информационной политики.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Формулировку благодарности Вы когда-то составляли сами.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Впервые за долгое время Вы можете провести вечер с супругой.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Если, конечно, предварительно не успели её задержать.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Распоряжение об увольнении подписано Вашим супругом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Интересно, кто сегодня будет спать на диване.
+&lt;/p&gt;
+
+]
+
+](else:)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+СПРАВКА О СЛУЖЕБНОМ ПОЛОЖЕНИИ
+&lt;/div&gt;
+
+&lt;p&gt;
+По результатам проведённой кадровой проверки Вы сохраняете занимаемую должность.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ПОЛНОМОЧИЯ СОХРАНЕНЫ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В нынешних обстоятельствах это уже достижение.
+&lt;/p&gt;
+
+]
+
+(if: $thirdConfidant is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Получить дополнительное распоряжение&quot;)[
+
+(go-to: &quot;III — Доверенное лицо&quot;)
+
+]
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Продолжить&quot;)[
+
+(go-to: $thirdPersonalRoute)
+
+]
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="103" name="III — Доверенное лицо" tags="" position="2150,600" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:36 · ЛИЧНАЯ КОРРЕСПОНДЕНЦИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Особое доверие
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 071&lt;/span&gt;
+
+&lt;span&gt;23:36&lt;/span&gt;
+
+&lt;span&gt;ЛИЧНО&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Его Императорское Величество предлагает Вам стать личным доверенным лицом главы государства.
+
+&lt;br&gt;&lt;br&gt;
+
+В случае принятия предложения Вам будет предоставлен доступ к отдельным материалам особой государственной важности.
+
+&lt;br&gt;&lt;br&gt;
+
+Ожидаю Вашего ответа.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+СОВЕРШЕННО СЕКРЕТНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $player is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Муж официально предлагает Вам стать его доверенным лицом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Интересно, кем Вы были до этого момента.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Император рассчитывает на Вашу личную преданность.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Виктория, впрочем, тоже.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+Впервые за время государственной службы Вам предлагают доступ к секретным материалам добровольно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Подозрительно.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Кажется, Ваши заслуги перед Империей наконец заметили.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Остаётся надеяться, что не все.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+После сегодняшнего эфира Император по-прежнему Вам доверяет.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оптимист.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p&gt;
+Вам предлагают официальный доступ к государственным секретам.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Работать становится всё легче.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что ответить Императору?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Принять предложение и заверить Императора в своей преданности.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Отказаться от дополнительных полномочий. С нынешними бы разобраться.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Согласиться. Доступ к секретным материалам открывает весьма интересные возможности.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Вежливо отклонить предложение, сославшись на необходимость сохранить хорошие отношения с обеими сторонами.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Принять предложение при условии расширения собственных полномочий.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+Сообщить, что государственная служба не предполагает личной принадлежности Императору.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Зарегистрировать ответ&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+$thirdSupportAnswer = r.answer;
+
+$thirdSupportOutcome = r.outcome;
+
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+]
+
+]
+
+(go-to: $thirdPersonalRoute)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    3,
+
+    &quot;third_confidant&quot;,
+
+    $rehearsal
+
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="104" name="Артём — Глава 3" tags="" position="1750,725" size="100,100"></tw-passagedata><tw-passagedata pid="105" name="Алла — Глава 3" tags="" position="1875,725" size="100,100"></tw-passagedata><tw-passagedata pid="106" name="Артемий — Глава 3" tags="" position="2000,725" size="100,100"></tw-passagedata><tw-passagedata pid="107" name="Валерий — Глава 3" tags="" position="2250,725" size="100,100"></tw-passagedata><tw-passagedata pid="108" name="Мария — Глава 3" tags="" position="2125,725" size="100,100"></tw-passagedata><tw-passagedata pid="109" name="Ася — Глава 3" tags="" position="1625,725" size="100,100"></tw-passagedata><tw-passagedata pid="110" name="Роман — Глава 3" tags="" position="2375,725" size="100,100"></tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
