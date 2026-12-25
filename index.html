@@ -21043,8 +21043,11 @@ Object.assign(files, {
     freedomChapter2:
         "104.7 - efir_under_25mb.mp3",
 
-    emperorOriginal:
-        "Обращение Артемия I.wav"
+    emperorJingle:
+    "otbivka.mp3",
+
+emperorOriginal:
+    "Обращение Артемия I.wav"
 
 });
 
@@ -21111,6 +21114,8 @@ FM.programNow = function () {
         + FM.programOffset;
 };
 
+let rehearsalMusicStart = null;
+
 FM.changeChapter = function (
     chapter,
     rehearsal = false,
@@ -21122,16 +21127,18 @@ FM.changeChapter = function (
     if (
         !Number.isInteger(next) ||
         next < 1 ||
-        next > 7
+        next > 5
     ) return;
 
     const demo = rehearsal === true;
 
-    const changed =
-        FM.storyChapter !== next ||
-        FM.rehearsal !== demo;
+    const previous = FM.storyChapter;
 
-    FM.rehearsal = demo;
+    const previousDemo = FM.rehearsal;
+
+    const changed =
+        previous !== next ||
+        previousDemo !== demo;
 
     if (!demo) {
         programMonitoring = true;
@@ -21139,31 +21146,79 @@ FM.changeChapter = function (
 
     if (!changed) return;
 
-    FM.storyChapter = next;
+    const continuous =
+        previous === 2 &&
+        next === 3 &&
+        previousDemo === demo;
 
-    FM.program = null;
+    FM.rehearsal = demo;
+
+    FM.storyChapter = next;
 
     lastProgramSync = 0;
 
     rehearsalChapterStart =
         performance.now() / 1000;
 
-    rehearsalEdition = Number(edition) || 0;
+    if (demo && next === 2) {
 
-    if (currentKey !== "victoria") {
-        silence();
+        rehearsalMusicStart =
+            rehearsalChapterStart;
+
     }
 
-    if (FM.enabled) {
+    if (
+        demo &&
+        next === 3 &&
+        !continuous
+    ) {
 
-        FM.hiss(0.35);
+        rehearsalMusicStart =
+            rehearsalChapterStart;
 
-        notify("Смена программы вещания…");
+    }
+
+    rehearsalEdition =
+        next === 3
+            ? (
+                [1,2,3,4].includes(Number(edition))
+                ? Number(edition)
+                : 3
+            )
+            : 0;
+
+    if (!continuous) {
+
+        FM.program = null;
+
+        if (currentKey !== "victoria") {
+            silence();
+        }
+
+        if (FM.enabled) {
+
+            FM.hiss(0.35);
+
+            notify("Смена программы вещания…");
+
+        }
+
+    }
+
+    if (next === 3 && FM.enabled) {
+
+        FM.load("emperorJingle")
+            .catch(console.warn);
+
+        FM.load("emperorOriginal")
+            .catch(console.warn);
+
     }
 
     FM.syncProgram?.();
 
     FM.render();
+
 };
 
     FM.stations = [
@@ -21511,13 +21566,15 @@ FM.syncProgram = async function () {
 
         const start = rehearsalChapterStart;
 
-        const speechAt = edition
-            ? start + 20
-            : null;
+        const speechAt =
+            edition ? start + 20 : null;
 
-        const speechEnd = edition
-            ? speechAt + emperorDurations[edition]
-            : null;
+        const speechEnd =
+            edition
+                ? speechAt
+                  + 16.7
+                  + emperorDurations[edition]
+                : null;
 
         const now = FM.programNow();
 
@@ -21531,11 +21588,21 @@ FM.syncProgram = async function () {
 
             chapter_start: start,
 
+            music_start:
+                chapter === 3
+                    ? rehearsalMusicStart ?? start
+                    : start,
+
             scheduled: Boolean(edition),
 
             speech_at: speechAt,
 
             speech_end: speechEnd,
+
+            voice_at:
+                edition ? speechAt + 16.7 : null,
+
+            jingle_duration: 16.7,
 
             edition:
                 edition && now >= speechAt
@@ -21562,6 +21629,7 @@ FM.syncProgram = async function () {
         );
 
         return;
+
     }
 
     if (!programMonitoring) return;
@@ -21577,7 +21645,7 @@ FM.syncProgram = async function () {
 
         const { data, error } =
             await Empire.db.rpc(
-                "empire_radio_program"
+                "empire_program_iii"
             );
 
         const after =
@@ -21592,62 +21660,64 @@ FM.syncProgram = async function () {
             FM.program = null;
 
             return;
+
         }
 
         if (
             FM.state?.session != null &&
             Number(data.session) !==
-                Number(FM.state.session)
+            Number(FM.state.session)
         ) {
 
             FM.program = null;
 
             return;
+
         }
 
         FM.programOffset =
-
-            Number(data.server_time) -
-
-            (before + after) / 2;
+            Number(data.server_time)
+            - (before + after) / 2;
 
         const oldChapter =
-            FM.program?.chapter;
+            Number(FM.program?.chapter);
+
+        const newChapter =
+            Number(data.chapter);
 
         FM.program = data;
 
-        lastProgramSync =
-            performance.now();
+        lastProgramSync = performance.now();
+
+        const continuous =
+            oldChapter === 2 &&
+            newChapter === 3;
 
         if (
-            oldChapter != null &&
-            Number(oldChapter) !==
-                Number(data.chapter)
+            Number.isFinite(oldChapter) &&
+            oldChapter !== newChapter &&
+            !continuous
         ) {
 
             if (currentKey !== "victoria") {
-
                 silence();
             }
+
         }
 
-        /* Заблаговременная загрузка речи */
-
         if (
-
-            Number(data.chapter) === 3 &&
-
+            newChapter === 3 &&
             data.scheduled &&
-
             FM.enabled &&
-
-            FM.programNow() <
-                Number(data.speech_end)
-
+            FM.programNow() < Number(data.speech_end)
         ) {
+
+            FM.load("emperorJingle")
+                .catch(console.warn);
 
             FM.load("emperorOriginal")
                 .catch(console.warn);
+
         }
 
         window.EmpireRadioPress?.update(
@@ -21665,9 +21735,10 @@ FM.syncProgram = async function () {
     } finally {
 
         programLoading = false;
-    }
-};
 
+    }
+
+};
 
 /* Радио и газета обновляются даже при
    выключенном приёмнике */
@@ -21833,11 +21904,12 @@ async function playIntrigueStation(
         FM.program?.session !== program.session
     ) return;
 
-    const elapsed =
-
-        FM.programNow() -
-
-        Number(program.chapter_start);
+   const elapsed =
+    FM.programNow() -
+    Number(
+        program.music_start ??
+        program.chapter_start
+    );
 
     if (
         !Number.isFinite(elapsed) ||
@@ -21865,6 +21937,122 @@ async function playIntrigueStation(
    ОБРАЩЕНИЕ АРТЕМИЯ I
 ========================================== */
 
+/* ==========================================
+   НОВОГОДНЕЕ ОБРАЩЕНИЕ
+   ========================================== */
+
+const imperialAirBuffers = new Map();
+
+async function buildImperialAir(edition) {
+
+    edition = Number(edition);
+
+    if (imperialAirBuffers.has(edition)) {
+
+        return imperialAirBuffers.get(edition);
+
+    }
+
+    const loading = (async () => {
+
+        const [jingle, speech] =
+            await Promise.all([
+
+                FM.load("emperorJingle"),
+
+                assembleEmperorSpeech(edition)
+
+            ]);
+
+        const rate = speech.sampleRate;
+
+        if (jingle.sampleRate !== rate) {
+
+            throw new Error(
+                "Разные частоты звуковых записей."
+            );
+
+        }
+
+        const introLength =
+            Math.round(16.7 * rate);
+
+        const channels = Math.max(
+            jingle.numberOfChannels,
+            speech.numberOfChannels
+        );
+
+        const buffer = ctx.createBuffer(
+
+            channels,
+
+            introLength + speech.length,
+
+            rate
+
+        );
+
+        for (let c = 0; c < channels; c++) {
+
+            const out =
+                buffer.getChannelData(c);
+
+            const intro =
+                jingle.getChannelData(
+                    Math.min(
+                        c,
+                        jingle.numberOfChannels - 1
+                    )
+                );
+
+            const voice =
+                speech.getChannelData(
+                    Math.min(
+                        c,
+                        speech.numberOfChannels - 1
+                    )
+                );
+
+            out.set(
+                intro.subarray(
+                    0,
+                    Math.min(
+                        intro.length,
+                        introLength
+                    )
+                ),
+                0
+            );
+
+            out.set(voice, introLength);
+
+        }
+
+        return buffer;
+
+    })();
+
+    imperialAirBuffers.set(edition,loading);
+
+    try {
+
+        return await loading;
+
+    } catch (error) {
+
+        imperialAirBuffers.delete(edition);
+
+        throw error;
+
+    }
+
+}
+
+
+/* ==========================================
+   ВЕЩАНИЕ НА ВСЕХ ЧАСТОТАХ
+   ========================================== */
+
 async function playImperialBroadcast(
     program,
     valid
@@ -21881,6 +22069,7 @@ async function playImperialBroadcast(
         stopPoliticalNoise();
 
         return false;
+
     }
 
     const now = FM.programNow();
@@ -21891,49 +22080,20 @@ async function playImperialBroadcast(
 
     const edition = Number(program.edition);
 
-    /* Заблаговременная загрузка */
+    const introLength = 16.7;
+
+    /* До начала обращения */
 
     if (now < start) {
+
+        FM.load("emperorJingle")
+            .catch(console.warn);
 
         FM.load("emperorOriginal")
             .catch(console.warn);
 
-        if (start - now <= 1.2) {
-
-            if (currentKey) silence();
-
-            if (
-                lastNoise !==
-                "emperor-intro-" + program.session
-            ) {
-
-                lastNoise =
-                    "emperor-intro-" + program.session;
-
-                FM.hiss(
-                    Math.max(0.05, start - now)
-                );
-            }
-
-            notify("Внимание! Говорит дворец.");
-
-            return true;
-        }
-
         return false;
-    }
 
-    /* Ждём выдачи редакции сервером */
-
-    if (!edition) {
-
-        if (currentKey) silence();
-
-        notify("Соединение с дворцом…");
-
-        await FM.syncProgram();
-
-        return true;
     }
 
     /* Прямой эфир */
@@ -21942,21 +22102,95 @@ async function playImperialBroadcast(
 
         stopPoliticalNoise();
 
+        if (
+            currentKey &&
+            !currentKey.startsWith("emperor-")
+        ) {
+
+            silence();
+
+        }
+
+        const offset = now - start;
+
         const key =
             "emperor-" +
             program.session +
             "-" +
             edition;
 
-        if (currentKey !== key) {
+        /* Сервер ещё не сообщил редакцию */
 
-            silence();
+        if (!edition) {
+
+            if (offset < introLength) {
+
+                const intro =
+                    await FM.load("emperorJingle");
+
+                if (
+                    !valid() ||
+                    document.hidden ||
+                    FM.program?.session !== program.session ||
+                    Number(FM.program?.chapter) !== 3
+                ) return true;
+
+                notify(
+                    "Праздничное обращение"
+                );
+
+                playAt(
+
+                    "emperor-intro-" +
+                    program.session,
+
+                    intro,
+
+                    FM.programNow() - start
+
+                );
+
+            }
+
+            FM.syncProgram();
+
+            return true;
+
+        }
+
+        /* Пока собирается запись, звучит отбивка */
+
+        if (
+            offset < introLength &&
+            currentKey !== key &&
+            !currentKey.startsWith("emperor-intro-")
+        ) {
+
+            const intro =
+                await FM.load("emperorJingle");
+
+            if (
+                !valid() ||
+                document.hidden ||
+                FM.program?.session !== program.session ||
+                Number(FM.program?.chapter) !== 3
+            ) return true;
+
+            playAt(
+
+                "emperor-intro-" +
+                program.session,
+
+                intro,
+
+                FM.programNow() - start
+
+            );
+
         }
 
         const recording =
-            await assembleEmperorSpeech(
-                edition
-            );
+            await buildImperialAir(edition);
 
         if (
             !valid() ||
@@ -21969,15 +22203,17 @@ async function playImperialBroadcast(
             FM.programNow() - start;
 
         if (
-
             position >= 0 &&
-
-            position < recording.duration
-
+            position < recording.duration &&
+            FM.programNow() < end
         ) {
 
             notify(
-                "ОБРАЩЕНИЕ АРТЕМИЯ I"
+
+                position < introLength
+                    ? "ПРАЗДНИЧНЫЙ ЭФИР"
+                    : "ОБРАЩЕНИЕ АРТЕМИЯ I"
+
             );
 
             playAt(
@@ -21987,47 +22223,103 @@ async function playImperialBroadcast(
                 recording,
 
                 position
+
             );
+
         }
 
         return true;
+
     }
 
-    /* Конец обращения */
+    /* Последние слова Императора */
 
     if (currentKey.startsWith("emperor-")) {
 
         silence();
+
+    }
+
+    if (!edition) {
+
+        FM.syncProgram();
+
+        return true;
+
     }
 
     const interruption =
         edition === 3 ||
         edition === 4;
 
+    /* Оппозиционный монтаж */
+
     if (interruption) {
 
-        if (currentKey) silence();
+        if (currentKey) {
+
+            silence();
+
+        }
 
         const noiseId =
-            "emperor-break-" + program.session;
+            "emperor-blackout-" +
+            program.session +
+            "-" +
+            program.speech_at;
 
         if (lastNoise !== noiseId) {
 
             lastNoise = noiseId;
 
             FM.hiss(0.35);
+
         }
 
         startPoliticalNoise();
 
-        notify("Сигнал временно отсутствует");
+        notify(
+            "ВЕЩАНИЕ ПРИОСТАНОВЛЕНО"
+        );
 
         return true;
+
     }
+
+    /* Императорский монтаж */
 
     stopPoliticalNoise();
 
+    const returnId =
+        "emperor-return-" +
+        program.session +
+        "-" +
+        program.speech_at;
+
+    if (lastNoise !== returnId) {
+
+        lastNoise = returnId;
+
+        if (now - end < 1.5) {
+
+            FM.hiss(0.38);
+
+        }
+
+    }
+
+    if (now < end + 0.38) {
+
+        notify(
+            "Восстановление вещания…"
+        );
+
+        return true;
+
+    }
+
     return false;
+
 }
     /* ОСТАНОВКА ТЕКУЩЕЙ ЗАПИСИ */
 
@@ -42736,7 +43028,7 @@ window.EmpireChapterGate = (() => {
 
     let generation = 0;
 
-    function start(prefix) {
+function start(prefix, chapter = 1) {
 
         const root = document.getElementById(
             "chapter-wait"
@@ -42819,16 +43111,19 @@ window.EmpireChapterGate = (() => {
 
                 const db = await Empire.connect();
 
-                const { data, error } = await db.rpc(
+                cconst { data, error } = await db.rpc(
 
-                    "empire_chapter_gate",
+    chapter === 2
+        ? "empire_gate_iii"
+        : "empire_chapter_gate",
 
-                    {
-                        p_session: session,
-                        p_chapter: 1,
-                        p_action: "status"
-                    }
-                );
+    {
+        p_session: session,
+        p_chapter: chapter,
+        p_action: "status"
+    }
+
+);
 
                 if (!alive()) return;
 
@@ -42921,7 +43216,9 @@ window.EmpireChapterGate = (() => {
                 if (ready === 7) {
 
                     message.textContent =
-                        "Все агенты завершили обучение.";
+                        chapter === 2
+    ? "Все члены правительства готовы."
+    : "Все агенты завершили обучение."
 
                     message.classList.add(
                         "chapter-wait-ready"
@@ -42981,72 +43278,101 @@ window.EmpireChapterGate = (() => {
 window.EmpireChapterAdmin = (() => {
 
     let root = null;
-    let session = null;
+    let identity = null;
     let generation = 0;
-    let busy = false;
 
-    function attach(control, state) {
+    function attach(control,state) {
+
+        const chapter = Number(state?.chapter);
 
         if (
             !control ||
             !state ||
             !state.started ||
             state.finished ||
-            Number(state.chapter) !== 1
+            ![1,2].includes(chapter)
         ) {
 
             root?.remove();
 
             root = null;
-            session = null;
+
+            identity = null;
+
             generation++;
 
             return;
+
         }
+
+        const session = Number(state.session);
+
+        const key = session + "-" + chapter;
 
         if (
             root?.isConnected &&
-            session === Number(state.session)
+            identity === key
         ) return;
 
         root?.remove();
 
-        session = Number(state.session);
+        identity = key;
 
-        const localSession = session;
         const current = ++generation;
 
         const panel = document.createElement("div");
 
         root = panel;
 
-        panel.className = "empire-chapter-control";
+        let busy = false;
+
+        let opened = false;
+
+        const third = chapter === 2;
+
+        const name = third ? "III" : "II";
+
+        panel.className =
+            "empire-chapter-control";
 
         panel.innerHTML = `
 
             <div class="empire-chapter-heading">
-                ◆ Государственная адаптация ◆
+
+                ◆ ${third
+                    ? "Операция «Тишина»"
+                    : "Государственная адаптация"
+                } ◆
+
             </div>
 
             <div class="empire-chapter-progress">
+
                 Проверка документов…
+
             </div>
 
             <button type="button"
                     class="empire-chapter-open"
                     disabled>
-                Открыть главу II
+
+                Открыть главу ${name}
+
             </button>
 
             <div class="empire-chapter-info">
-                Ожидание завершения обучения.
+
+                ${third
+                    ? "Ожидание завершения служебных заданий."
+                    : "Ожидание завершения обучения."
+                }
+
             </div>
 
         `;
 
-        const finish = control.querySelector(
-            ".control-finish"
-        );
+        const finish =
+            control.querySelector(".control-finish");
 
         if (finish) {
 
@@ -43055,49 +43381,51 @@ window.EmpireChapterAdmin = (() => {
         } else {
 
             control.append(panel);
+
         }
 
-        const count = panel.querySelector(
-            ".empire-chapter-progress"
-        );
+        const count =
+            panel.querySelector(
+                ".empire-chapter-progress"
+            );
 
-        const button = panel.querySelector(
-            ".empire-chapter-open"
-        );
+        const button =
+            panel.querySelector(
+                ".empire-chapter-open"
+            );
 
-        const info = panel.querySelector(
-            ".empire-chapter-info"
-        );
-
-        let opened = false;
-
+        const info =
+            panel.querySelector(
+                ".empire-chapter-info"
+            );
 
         function alive() {
 
             return (
-
                 panel.isConnected &&
                 current === generation &&
                 !opened
-
             );
-        }
 
+        }
 
         async function request(action) {
 
             await Empire.getAdminClient();
 
-            const { data, error } =
+            const {data,error} =
                 await Empire.adminDb.rpc(
 
-                    "empire_chapter_gate",
+                    third
+                        ? "empire_gate_iii"
+                        : "empire_chapter_gate",
 
                     {
-                        p_session: localSession,
-                        p_chapter: 1,
-                        p_action: action
+                        p_session:session,
+                        p_chapter:chapter,
+                        p_action:action
                     }
+
                 );
 
             if (error) throw error;
@@ -43105,14 +43433,17 @@ window.EmpireChapterAdmin = (() => {
             if (!data?.success) {
 
                 throw new Error(
+
                     data?.message ||
                     "Ошибка управления главой."
+
                 );
+
             }
 
             return data;
-        }
 
+        }
 
         function completed() {
 
@@ -43120,18 +43451,30 @@ window.EmpireChapterAdmin = (() => {
 
             button.disabled = true;
 
-            button.textContent = "Глава II открыта";
+            button.textContent =
+                "Глава " + name + " открыта";
 
-            info.textContent =
-                "Операция «Тишина» началась.";
+            info.textContent = third
 
-            const chapter = control.querySelector(
-                ".control-chapter"
-            );
+                ? "Обращение начнётся через 20 секунд."
 
-            if (chapter) chapter.textContent = "2";
+                : "Операция «Тишина» началась.";
+
+            const label =
+                control.querySelector(
+                    ".control-chapter"
+                );
+
+            if (label) {
+
+                label.textContent =
+                    String(chapter + 1);
+
+            }
+
+            window.BarcelonaFM?.syncProgram?.();
+
         }
-
 
         async function check() {
 
@@ -43145,7 +43488,8 @@ window.EmpireChapterAdmin = (() => {
                     !control.open
                 ) return;
 
-                const data = await request("status");
+                const data =
+                    await request("status");
 
                 if (!alive() || busy) return;
 
@@ -43154,45 +43498,59 @@ window.EmpireChapterAdmin = (() => {
                     completed();
 
                     return;
+
                 }
 
                 count.textContent =
-                    "Завершили обучение — " +
-                    data.ready + " из 7";
 
-                button.disabled = data.ready !== 7;
+                    (third
+                        ? "Завершили задания — "
+                        : "Завершили обучение — "
+                    )
+
+                    + data.ready
+
+                    + " из 7";
+
+                button.disabled =
+                    data.ready !== 7;
 
                 info.textContent =
 
                     data.ready === 7
 
-                    ? "Все агенты готовы. Решение за Вами."
+                        ? "Все агенты готовы. Решение за Вами."
 
-                    : "Ожидание остальных агентов.";
+                        : "Ожидание остальных агентов.";
 
             } catch (error) {
 
                 button.disabled = true;
 
                 info.textContent =
+
                     error.message ||
+
                     "Ошибка связи с Канцелярией.";
 
             } finally {
 
                 if (alive()) {
 
-                    setTimeout(check, 4000);
-                }
-            }
-        }
+                    setTimeout(check,4000);
 
+                }
+
+            }
+
+        }
 
         button.onclick = async () => {
 
             if (busy || !alive()) return;
 
             busy = true;
+
             button.disabled = true;
 
             info.textContent =
@@ -43200,7 +43558,8 @@ window.EmpireChapterAdmin = (() => {
 
             try {
 
-                const data = await request("open");
+                const data =
+                    await request("open");
 
                 if (!alive()) return;
 
@@ -43212,24 +43571,30 @@ window.EmpireChapterAdmin = (() => {
 
                     info.textContent =
                         "Не все агенты готовы.";
+
                 }
 
             } catch (error) {
 
                 info.textContent =
+
                     error.message ||
+
                     "Ошибка открытия главы.";
 
             } finally {
 
                 busy = false;
+
             }
+
         };
 
         check();
+
     }
 
-    return { attach };
+    return {attach};
 
 })();
 /* ==========================================
@@ -54248,6 +54613,12 @@ window.EmpireRadioPress = (() => {
         demo = rehearsal;
 
         archive();
+if (
+    Number(data?.news_edition) === 1 ||
+    Number(data?.news_edition) === 2
+) {
+    return;
+}
 
         if (
 
@@ -56941,24 +57312,31 @@ window.EmpireTsar = (() => {
 
                     action(
 
-                        "Подписать",
+    "Подписать",
 
-                        () => {
+    () => {
 
-                            confirm.remove();
+        confirm.remove();
 
-                            b.click();
-                        }
-                    ),
+        render();
 
-                    action(
+        b.click();
+    }
+),
 
-                        "Вернуться к документу",
+                   action(
 
-                        () => confirm.remove(),
+    "Вернуться к документу",
 
-                        true
-                    )
+    () => {
+
+        confirm.remove();
+
+        render();
+    },
+
+    true
+)
                 );
 
                 result.replaceChildren(confirm);
@@ -57393,15 +57771,19 @@ window.EmpireThirdIntro = (() => {
 
                 current = {
 
-                    minister:
-                        data.minister === true,
+    minister: data.minister === true,
 
-                    dismissed:
-                        data.dismissed === true,
+    dismissed: data.dismissed === true,
 
-                    confidant:
-                        data.confidant === true
-                };
+    confidant: data.confidant === true,
+
+    speech: data.speech || "",
+
+    blackout: data.blackout === true,
+
+    personal: data.personal || {}
+
+};
 
                 next.click();
             }
@@ -57439,7 +57821,7 @@ window.EmpireThirdIntro = (() => {
 
                     const result = await db.rpc(
 
-                        "empire_chapter_three_intro",
+                        "empire_after_air",
 
                         {
                             p_session:Number(match[1])
@@ -57988,6 +58370,39 @@ window.EmpireThirdIntro = (() => {
 (set: $thirdCameraStatus to &quot;&quot;)
 
 (set: $thirdMissionCompleted to false)
+(set: $thirdAirDone to false)
+(set: $thirdAirEdition to 0)
+(set: $thirdAirStatus to &quot;&quot;)
+(set: $thirdBlackout to false)
+
+(set: $thirdArchive to &quot;&quot;)
+(set: $thirdPublication to &quot;&quot;)
+(set: $thirdOriginal to &quot;&quot;)
+(set: $thirdOriginalAlla to false)
+
+(set: $thirdReport to &quot;&quot;)
+(set: $thirdIdentity to &quot;&quot;)
+(set: $thirdBallot to &quot;&quot;)
+
+(set: $thirdStreetAgent to false)
+(set: $thirdArchiveAgent to false)
+(set: $thirdPressAgent to false)
+
+(set: $thirdVictoriaNamed to false)
+(set: $thirdVideo to false)
+
+(set: $thirdDecreeConflict to false)
+(set: $thirdEmperorPosition to &quot;&quot;)
+(set: $thirdAsyaPosition to &quot;&quot;)
+
+(set: $thirdRomanDecree to &quot;&quot;)
+
+(set: $thirdMinisterName to &quot;&quot;)
+(set: $thirdDismissedName to &quot;&quot;)
+(set: $thirdConfidantName to &quot;&quot;)
+(set: $thirdHeirName to &quot;&quot;)
+
+(set: $thirdConsequencesRead to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -58488,9 +58903,27 @@ if (window.BarcelonaFM) {
 ]
 
 (if: $player is &quot;Артемий&quot;)[
-&lt;div class=&quot;ability-description&quot;&gt;
-Собственной способности нет. Может использовать способности придворных, если сумеет заручиться их поддержкой.
+
+&lt;div class=&quot;ability-name&quot;&gt;
+«Личная преданность»
 &lt;/div&gt;
+
+&lt;div class=&quot;ability-description&quot;&gt;
+
+&lt;p&gt;
+В решающий момент Император может воспользоваться безоговорочной поддержкой одного из представителей правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Чем крепче Ваши отношения с подчинёнными, тем больше у Вас возможностей сохранить власть.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Преданность нельзя гарантировать государственным указом.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
 ]
 
 (if: $hasAbility is true and $player is not &quot;Артемий&quot;)[
@@ -59523,17 +59956,70 @@ window.EmpireStats.show($statDelta);
 &lt;/div&gt;
 (if: $rehearsal is true)[
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЕКРЕТНЫЙ АРХИВ СОЗДАТЕЛЯ
+&lt;/div&gt;
+
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
-(link: &quot;⚙ Репетиция второй главы&quot;)[
+(link: &quot;⚙ Глава II — Интриги&quot;)[
+
+(set: $storyChapter to 2)
+
 (go-to: &quot;II — Интриги&quot;)
 ]
 
 &lt;/div&gt;
 
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;⚙ Глава III — Непредвиденные обстоятельства&quot;)[
+
+(set: $storyChapter to 3)
+
+(set: $thirdIntroLoaded to false)
+
+(go-to: &quot;III — Непредвиденные обстоятельства&quot;)
 ]
+
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="35" name="I — Радио" tags="" position="400,875" size="100,100">{
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;⚙ Глава III — Кадровые решения&quot;)[
+
+(set: $storyChapter to 3)
+
+(set: $thirdIntroLoaded to false)
+
+(go-to: &quot;III — Кадровая проверка&quot;)
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;⚙ Глава III — Индивидуальное задание&quot;)[
+
+(set: $storyChapter to 3)
+
+(set: $thirdMinister to false)
+
+(set: $thirdDismissed to false)
+
+(set: $thirdConfidant to false)
+
+(set: $thirdPersonalRoute to
+$player + &quot; — Глава 3&quot;)
+
+(go-to: $thirdPersonalRoute)
+]
+
+&lt;/div&gt;
+
+]</tw-passagedata><tw-passagedata pid="35" name="I — Радио" tags="" position="400,875" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -63133,7 +63619,7 @@ window.EmpireReport17.open(
 &lt;/p&gt;
 
 &lt;/div&gt;
-
+(display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="58" name="Мария — Обработка решения" tags="" position="950,1000" size="100,100">{
 &lt;div class=&quot;chapter-note story-choice-status&quot;
@@ -64476,7 +64962,7 @@ data-hint=&quot;cunning friendship&quot;&gt;
 &lt;/p&gt;
 
 &lt;/div&gt;
-
+(display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="65" name="Ася — Супружеские обязанности" tags="" position="425,1250" size="100,100">{
 (set: $storyChapter to 2)
@@ -65982,7 +66468,7 @@ window.EmpireAsyaDecree(
 ]
 
 &lt;/div&gt;
-
+(display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="70" name="Артём — Обработка решения" tags="" position="550,1000" size="100,100">{
 &lt;div class=&quot;chapter-note story-choice-status&quot;
@@ -67474,7 +67960,7 @@ data-hint=&quot;authority&quot;&gt;
 &lt;/p&gt;
 
 &lt;/div&gt;
-
+(display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="78" name="Алла — Обработка решения" tags="" position="675,1000" size="100,100">{
 &lt;div class=&quot;chapter-note story-choice-status&quot;
@@ -68878,7 +69364,7 @@ window.EmpireAlla.denunciations();
 ]
 
 &lt;/div&gt;
-
+(display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="85" name="Роман — Обработка решения" tags="" position="1175,1250" size="100,100">{
 &lt;div class=&quot;chapter-note story-choice-status&quot;
@@ -70134,7 +70620,7 @@ window.EmpireRoman.decree();
 &lt;/p&gt;
 
 &lt;/div&gt;
-
+(display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="91" name="Роман — Расстановка сил" tags="" position="1175,1375" size="100,100">{
 (set: $storyChapter to 2)
@@ -71394,16 +71880,18 @@ setTimeout(() =&gt; {
 &lt;/div&gt;
 
 (display: &quot;Артемий — Законотворчество&quot;)
-
+(display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1775,600" size="100,100">{
 (set: $agentInterface to true)
 (set: $storyChapter to 3)
+(set: $thirdAirDone to false)
+(set: $thirdAirStatus to &quot;&quot;)
 
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
-ГЛАВА III
+ГЛАВА III · 23:56
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-title&quot;&gt;
@@ -71413,26 +71901,90 @@ setTimeout(() =&gt; {
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-23:30.
+До Нового года остаётся четыре минуты.
 &lt;/p&gt;
 
 &lt;p&gt;
-В Барселонской Империи наступает время традиционного новогоднего обращения.
+Граждане Барселонской Империи собираются
+возле радиоприёмников.
 &lt;/p&gt;
 
-&lt;p&gt;
-Граждане собираются возле радиоприёмников.
-&lt;/p&gt;
+(if: $player is &quot;Артём&quot;)[
 
 &lt;p&gt;
-Члены правительства ожидают дальнейших распоряжений.
+В редакции загорается красная лампочка.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-Некоторые — результатов собственных.
+Вносить изменения в текст обращения поздно.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+](else-if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Секретарь прибавляет громкость.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, сейчас будет Ваше обращение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы прекрасно помните, что говорили.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Муж просит Вас послушать его поздравление.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы заранее готовитесь сказать, что Вам понравилось.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Виктория просит прибавить громкость.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за вечер Вы выполняете её просьбу
+без внутреннего конфликта.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Сегодня за праздничное вещание отвечает Артём.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы им гордитесь.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+Радиоприёмник работает исправно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Уже хорошо. Чинить сегодня больше ничего не хочется.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p&gt;
+Вы откладываете материалы очередного расследования.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В конце концов, что может произойти за одну минуту?
+&lt;/p&gt;
+
+]
 
 &lt;div class=&quot;chapter-task&quot;&gt;
 
@@ -71441,20 +71993,181 @@ setTimeout(() =&gt; {
 &lt;/div&gt;
 
 &lt;p&gt;
-Всем гражданам предписывается прослушать обращение Его Императорского Величества.
+Праздничное обращение Артемия I
+Великого, Императора Всея Барселоны.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-note&quot;&gt;
 Трансляция осуществляется на всех частотах.
 &lt;/p&gt;
 
-&lt;/div&gt;
+&lt;div class=&quot;chapter-gold&quot;&gt;
+
+(live: 0.5s)[
+
+&lt;script&gt;
+
+const fm = window.BarcelonaFM;
+
+const p = fm?.program;
+
+let status = &quot;Соединение с передатчиком…&quot;;
+
+let done = false;
+
+let edition = 0;
+
+if (
+    p &amp;&amp;
+    Number(p.chapter) === 3 &amp;&amp;
+    p.scheduled
+) {
+
+    const now = fm.programNow();
+
+    const start = Number(p.speech_at);
+
+    const end = Number(p.speech_end);
+
+    if (now &lt; start) {
+
+        status =
+            &quot;До начала эфира — &quot; +
+            Math.ceil(start - now) +
+            &quot; сек.&quot;;
+
+    } else if (now &lt; start + 16.7) {
+
+        status = &quot;Праздничная отбивка&quot;;
+
+    } else if (now &lt; end) {
+
+        status = &quot;Говорит Император&quot;;
+
+    } else {
+
+        status = &quot;Получение государственной сводки…&quot;;
+
+    }
+
+    if (
+        p.published &amp;&amp;
+        Number(p.news_edition) &gt;= 1 &amp;&amp;
+        Number(p.news_edition) &lt;= 4
+    ) {
+
+        edition = Number(p.news_edition);
+
+        done = true;
+
+        status =
+            edition &gt;= 3
+                ? &quot;Вещание приостановлено&quot;
+                : &quot;Обращение завершено&quot;;
+
+    }
+
+}
+
+$thirdAirDone = done;
+
+$thirdAirEdition = edition;
+
+$thirdAirStatus = status;
+
+&lt;/script&gt;
+
+(print: $thirdAirStatus)
+
+(if: $thirdAirDone is true)[
+
+(stop:)
+
+(set: $thirdBlackout to $thirdAirEdition &gt;= 3)
+
+(if: $thirdAirEdition is 1)[
+(set: $thirdSpeech to &quot;absolute&quot;)
+]
+
+(if: $thirdAirEdition is 2)[
+(set: $thirdSpeech to &quot;reform&quot;)
+]
+
+(if: $thirdAirEdition is 3)[
+(set: $thirdSpeech to &quot;elections&quot;)
+]
+
+(if: $thirdAirEdition is 4)[
+(set: $thirdSpeech to &quot;abdication&quot;)
+]
 
 (if: $rehearsal is true)[
 
+(unless: $storyApplied contains &quot;demo-air-3&quot;)[
+
+(set: $storyApplied to it + (a: &quot;demo-air-3&quot;))
+
+&lt;script&gt;
+
+const before = Number($imperialRating);
+
+const delta = {
+    1:20,
+    2:10,
+    3:-10,
+    4:-20
+}[$thirdAirEdition] || 0;
+
+const after = Math.max(
+    0,
+    Math.min(100,before + delta)
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+if (after !== before) {
+
+    const time =
+        new Date().toLocaleTimeString(&quot;ru-RU&quot;);
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+            &quot; · Глава III · А &quot; +
+            after +
+            &quot;% · В &quot; +
+            (100 - after) +
+            &quot;%&quot;,
+
+            after - before
+
+        ]
+
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        3
+    );
+
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
-(link: &quot;Репетиция — перейти к последствиям&quot;)[
+(link: &quot;Вернуться к государственным делам&quot;)[
 
 (go-to: &quot;III — Кадровая проверка&quot;)
 
@@ -71462,20 +72175,24 @@ setTimeout(() =&gt; {
 
 &lt;/div&gt;
 
-](else:)[
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-Ожидайте окончания государственного обращения.
-&lt;/p&gt;
+]
 
 ]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Если приёмник выключен, включите его кнопкой RADIO.
+&lt;/p&gt;
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1900,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
-23:35 · ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+23:57 · ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-title&quot;&gt;
@@ -71520,6 +72237,176 @@ $thirdDismissed = data.dismissed;
 
 $thirdConfidant = data.confidant;
 
+const p = data.personal || {};
+
+if (!$rehearsal) {
+
+    $thirdSpeech = data.speech || &quot;&quot;;
+
+    $thirdBlackout = data.blackout === true;
+
+    $thirdFridgeResult = p.fridge || &quot;&quot;;
+
+    $thirdArchive = p.archive || &quot;&quot;;
+
+    $thirdCameraStatus = p.cameras || &quot;&quot;;
+
+    $thirdPublication = p.publication || &quot;&quot;;
+
+    $thirdOriginal = p.original || &quot;&quot;;
+
+    $thirdOriginalAlla = p.with_alla === true;
+
+    $thirdReport = p.report || &quot;&quot;;
+
+    $thirdIdentity = p.identity || &quot;&quot;;
+
+    $thirdBallot = p.ballot || &quot;&quot;;
+
+    $thirdArrest = p.arrest || &quot;&quot;;
+
+    $thirdVictoriaNamed =
+        p.victoria_named === true;
+
+    $thirdVideo = p.video === true;
+
+    $thirdStreetAgent =
+        p.street_agent === true;
+
+    $thirdArchiveAgent =
+        p.archive_agent === true;
+
+    $thirdPressAgent =
+        p.press_agent === true;
+
+    $thirdDecreeResult =
+        p.decree || &quot;&quot;;
+
+    $thirdDecreeConflict =
+        p.conflict === true;
+
+    $thirdEmperorPosition =
+        p.emperor || &quot;&quot;;
+
+    $thirdAsyaPosition =
+        p.proposal || &quot;&quot;;
+
+    $thirdRomanDecree =
+        $player === &quot;Роман&quot;
+            ? p.decree || &quot;&quot;
+            : &quot;&quot;;
+
+    $thirdMinisterName =
+        p.minister || &quot;&quot;;
+
+    $thirdDismissedName =
+        p.dismissed || &quot;&quot;;
+
+    $thirdConfidantName =
+        p.confidant || &quot;&quot;;
+
+    $thirdHeirName =
+        p.heir || &quot;&quot;;
+
+} else {
+
+    /* Репетиционные обстоятельства */
+
+    const fridgeMap = {
+
+        approved: &quot;delivery&quot;,
+
+        stolen: &quot;financial_crime&quot;,
+
+        investigated: &quot;witness&quot;
+
+    };
+
+    $thirdFridgeResult =
+        fridgeMap[$fridgeOutcome] ||
+        (
+            $tsarBudgetOutcome === &quot;audit&quot;
+                ? &quot;inspection&quot;
+                : &quot;delivery&quot;
+        );
+
+    $thirdArchive =
+        $mariaArchiveOutcome || &quot;deleted&quot;;
+
+    $thirdCameraStatus =
+        $cameraOutcome || &quot;active&quot;;
+
+    $thirdPublication =
+        $mPrintOutcome || &quot;palace&quot;;
+
+    $thirdOriginal =
+        $artemOriginalOutcome || &quot;saved&quot;;
+
+    $thirdOriginalAlla =
+        $artemOriginalAnswer === 3;
+
+    $thirdReport =
+        $allaReportOutcome || &quot;full&quot;;
+
+    $thirdIdentity =
+        $allaIdentifyOutcome || &quot;verified&quot;;
+
+    $thirdBallot =
+        $allaBallotOutcome || &quot;honest&quot;;
+
+    $thirdArrest =
+        $romanArrestOutcome || &quot;arrest&quot;;
+
+    $thirdRomanDecree =
+        $romanDecreeOutcome || &quot;protect_victoria&quot;;
+
+    $thirdVictoriaNamed =
+        $reportOutcome === &quot;named&quot;;
+
+    $thirdVideo =
+        $thirdCameraStatus === &quot;active&quot;;
+
+    $thirdStreetAgent =
+        [&quot;street_archive&quot;,&quot;street_press&quot;]
+        .includes($romanAgentsOutcome);
+
+    $thirdArchiveAgent =
+        [&quot;street_archive&quot;,&quot;archive_press&quot;]
+        .includes($romanAgentsOutcome);
+
+    $thirdPressAgent =
+        [&quot;street_press&quot;,&quot;archive_press&quot;]
+        .includes($romanAgentsOutcome);
+
+    $thirdAsyaPosition =
+        $asyaDecreeAnswer &gt; 8
+            ? &quot;people&quot;
+            : $asyaDecreeAnswer &gt; 4
+                ? &quot;joint&quot;
+                : &quot;imperial&quot;;
+
+    $thirdEmperorPosition =
+        $tsarDecreeOutcome || &quot;imperial&quot;;
+
+    $thirdDecreeResult =
+        $thirdAsyaPosition +
+        &quot;_&quot; +
+        $thirdEmperorPosition;
+
+    $thirdDecreeConflict =
+        $thirdAsyaPosition !==
+        $thirdEmperorPosition;
+
+    $thirdMinisterName = &quot;Роман&quot;;
+
+    $thirdDismissedName = &quot;&quot;;
+
+    $thirdConfidantName = &quot;Ася&quot;;
+
+    $thirdHeirName = &quot;Ася&quot;;
+
+}
+
 $thirdIntroLoaded = true;
 
 &lt;/script&gt;
@@ -71550,7 +72437,7 @@ window.EmpireThirdIntro.start(
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
-23:35 · ОТДЕЛ КАДРОВ
+23:57 · ОТДЕЛ КАДРОВ
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-title&quot;&gt;
@@ -71746,7 +72633,7 @@ window.EmpireThirdIntro.start(
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
-23:36 · ЛИЧНАЯ КОРРЕСПОНДЕНЦИЯ
+23:57 · ЛИЧНАЯ КОРРЕСПОНДЕНЦИЯ
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-title&quot;&gt;
@@ -71765,7 +72652,7 @@ window.EmpireThirdIntro.start(
 
 &lt;span&gt;№ 071&lt;/span&gt;
 
-&lt;span&gt;23:36&lt;/span&gt;
+&lt;span&gt;23:57&lt;/span&gt;
 
 &lt;span&gt;ЛИЧНО&lt;/span&gt;
 
@@ -71985,7 +72872,2024 @@ window.EmpireStory.start(
 );
 
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="104" name="Артём — Глава 3" tags="" position="1750,725" size="100,100"></tw-passagedata><tw-passagedata pid="105" name="Алла — Глава 3" tags="" position="1875,725" size="100,100"></tw-passagedata><tw-passagedata pid="106" name="Артемий — Глава 3" tags="" position="2000,725" size="100,100"></tw-passagedata><tw-passagedata pid="107" name="Валерий — Глава 3" tags="" position="2250,725" size="100,100"></tw-passagedata><tw-passagedata pid="108" name="Мария — Глава 3" tags="" position="2125,725" size="100,100"></tw-passagedata><tw-passagedata pid="109" name="Ася — Глава 3" tags="" position="1625,725" size="100,100"></tw-passagedata><tw-passagedata pid="110" name="Роман — Глава 3" tags="" position="2375,725" size="100,100"></tw-passagedata></tw-storydata>
+}</tw-passagedata><tw-passagedata pid="104" name="Артём — Глава 3" tags="" position="1750,725" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+С Новым годом!
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdSpeech is &quot;absolute&quot;)[
+
+&lt;p&gt;
+В студии раздаются аплодисменты.
+&lt;/p&gt;
+
+&lt;p&gt;
+Выпускающий редактор вытирает лоб.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ну, слава богу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Видимо, он видел и остальные варианты.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Прекрасная работа.
+
+&lt;br&gt;&lt;br&gt;
+
+Особенно понравилось отсутствие выборов.
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else-if: $thirdSpeech is &quot;reform&quot;)[
+
+&lt;p&gt;
+Сотрудники редакции переглядываются.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Он действительно сказал,
+что иногда ошибается?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Да.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А это можно было оставлять?
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Прошу уточнить, насколько обязательными
+являются данные мной обещания.
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else-if: $thirdSpeech is &quot;elections&quot;)[
+
+&lt;p&gt;
+Радиоприёмник шипит.
+&lt;/p&gt;
+
+&lt;p&gt;
+Выпускающий редактор снимает наушники.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артём, а мы сейчас кого поддержали?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете дождаться официальной позиции государства.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Артём.
+
+&lt;br&gt;&lt;br&gt;
+
+Ты где?
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else-if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Последние слова Императора прозвучали
+на всех государственных частотах.
+&lt;/p&gt;
+
+&lt;p&gt;
+В студии очень тихо.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артём?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Да?
+&lt;/p&gt;
+
+&lt;p&gt;
+— А кто теперь будет подписывать нам зарплату?
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Спасибо большое за поздравление!
+
+&lt;br&gt;&lt;br&gt;
+
+Не ожидала такого подарка.
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Хотя бы одному человеку понравилось.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdOriginalAlla is true)[
+
+&lt;p&gt;
+Вы вспоминаете, кому передали оригинал записи.
+&lt;/p&gt;
+
+&lt;p&gt;
+Алле.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Очень удачный момент для укрепления отношений.
+&lt;/p&gt;
+
+](else-if: $thirdOriginal is &quot;saved&quot;)[
+
+&lt;p&gt;
+Оригинал обращения сохранился.
+&lt;/p&gt;
+
+&lt;p&gt;
+При необходимости Вы можете доказать,
+что именно говорил Император.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+И заодно что именно сделали Вы.
+&lt;/p&gt;
+
+](else-if: $thirdOriginal is &quot;destroyed&quot;)[
+
+&lt;p&gt;
+Оригинал записи уничтожен.
+&lt;/p&gt;
+
+&lt;p&gt;
+Восстановить первоначальный текст
+по имеющимся материалам невозможно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь это официальная версия истории.
+&lt;/p&gt;
+
+]
+
+(if: $thirdPressAgent is true)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНОЕ УВЕДОМЛЕНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+До начала обращения редакцию посетил
+сотрудник Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он запрашивал сведения о сотрудниках,
+имевших доступ к монтажной.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Список оказался довольно коротким.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $thirdBlackout is true)[
+
+&lt;p&gt;
+Директор радиостанции сообщает,
+что до выяснения обстоятельств
+Вы временно отстранены от радиоэфира.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А чем мне теперь заниматься?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Кино снимать умеешь?
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Руководство Министерства довольно результатами
+Вашей работы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вам предлагают расширить сферу деятельности.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Кино снимать умеешь?
+&lt;/p&gt;
+
+]
+
+(set: $thirdConsequencesRead to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="105" name="Алла — Глава 3" tags="" position="1875,725" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · СЛУЖБА ОБЩЕСТВЕННОГО ПОРЯДКА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Очень хороший мальчик
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Вы слушаете, как Император
+передаёт власть Виктории.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем смотрите на радиоприёмник.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем на лежащую перед Вами
+инструкцию о противодействии
+государственным переворотам.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Так. А Артём-то тут при чём?
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;elections&quot;)[
+
+&lt;p&gt;
+Император назвал Викторию достойным
+кандидатом на пост главы государства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы прекрасно знаете, кто сегодня
+отвечал за монтаж.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+И ведь такой хороший мальчик.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Праздничное обращение завершено.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы испытываете искреннюю гордость за Артёма.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, ему даже дадут премию.
+&lt;/p&gt;
+
+]
+
+(if: $thirdOriginalAlla is true)[
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В дверь стучит курьер.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он передаёт Вам небольшую коробку.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНО
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Алл, подержи у себя, пожалуйста.
+
+&lt;br&gt;&lt;br&gt;
+
+И лучше пока никому не показывай.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артём
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+В коробке лежит оригинальная запись
+обращения Императора.
+&lt;/p&gt;
+
+(if: $thirdBlackout is true)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кажется, Вы начинаете понимать,
+зачем он это прислал.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На всякий случай Вы убираете коробку
+подальше от служебных документов.
+&lt;/p&gt;
+
+]
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+(if: $thirdReport is &quot;full&quot;)[
+
+&lt;p&gt;
+Ваш рапорт о собрании на улице Бисбе принят.
+&lt;/p&gt;
+
+&lt;p&gt;
+Указанные Вами лица подлежат
+дополнительной проверке.
+&lt;/p&gt;
+
+](else-if: $thirdReport is &quot;anonymous&quot;)[
+
+&lt;p&gt;
+Ваш рапорт о собрании на улице Бисбе принят.
+&lt;/p&gt;
+
+&lt;p&gt;
+Канцелярия просит уточнить личности граждан,
+скрывающихся под псевдонимами.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Особый интерес вызвала гражданка
+«Просто посмотреть».
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+(if: $thirdStreetAgent is true)[
+
+&lt;p&gt;
+Вы узнаёте, что на Бисбе работал
+ещё один сотрудник Романа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Очень приятно, когда начальство
+настолько Вам доверяет.
+&lt;/p&gt;
+
+]
+
+(if: $thirdBallot is &quot;interference&quot;)[
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Избирательная комиссия сообщает
+о расхождении в количестве голосов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Количество бюллетеней превышает
+количество участников собрания.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, кто-то очень хотел проголосовать.
+&lt;/p&gt;
+
+](else-if: $thirdBallot is &quot;challenged&quot;)[
+
+&lt;p&gt;
+Результаты голосования направлены
+на повторную проверку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Пока комиссия считает, государство живёт.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вам поручено установить контакт
+с одной из задержанных участниц собрания.
+&lt;/p&gt;
+
+&lt;p&gt;
+По сведениям Канцелярии,
+она категорически отказывается
+сотрудничать со следствием.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Хорошо, что Вы не следователь.
+&lt;/p&gt;
+
+(set: $thirdConsequencesRead to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="106" name="Артемий — Глава 3" tags="" position="2000,725" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Я этого не говорил
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdSpeech is &quot;absolute&quot;)[
+
+&lt;p&gt;
+Вы удовлетворённо киваете.
+&lt;/p&gt;
+
+&lt;p&gt;
+Обращение получилось несколько короче,
+чем Вы помните.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Зато основную мысль сохранили.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Передайте министру пропаганды
+мою благодарность.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;reform&quot;)[
+
+&lt;p&gt;
+Вы смотрите на радиоприёмник.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А где всё остальное?
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь осторожно уточняет,
+действительно ли следует приступать
+к подготовке выборов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите пока подготовить чай.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;elections&quot;)[
+
+&lt;p&gt;
+— Я сказал, что Виктория достойна
+занимать мою должность?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Да, Ваше Величество.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А что было дальше?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Шипение, Ваше Величество.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите пригласить Артёма.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Вы дослушиваете собственное отречение.
+&lt;/p&gt;
+
+&lt;p&gt;
+В кабинете наступает тишина.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь медленно снимает
+со стола Вашу именную табличку.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Положи обратно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Конечно, Ваше… Простите, как теперь?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЮРИДИЧЕСКОЕ ЗАКЛЮЧЕНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Радиообращение не является официальным
+актом передачи власти.
+&lt;/p&gt;
+
+&lt;p&gt;
+До подписания соответствующего документа
+Вы сохраняете полномочия Императора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Об этом осталось сообщить населению.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+СОСТАВ ПРАВИТЕЛЬСТВА
+&lt;/div&gt;
+
+&lt;p&gt;Первый министр&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;(print: $thirdMinisterName)&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;Доверенное лицо&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;(print: $thirdConfidantName)&lt;/strong&gt;&lt;/p&gt;
+
+(if: $thirdDismissedName is not &quot;&quot;)[
+
+&lt;p&gt;Освобождён от должности&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;(print: $thirdDismissedName)&lt;/strong&gt;&lt;/p&gt;
+
+]
+
+(if: $thirdHeirName is not &quot;&quot;)[
+
+&lt;p&gt;Назначенный преемник&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;(print: $thirdHeirName)&lt;/strong&gt;&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;Преемник не назначен.&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+СОВЕРШЕННО СЕКРЕТНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $thirdHeirName is not &quot;&quot; and $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Вы вспоминаете, кого назначили преемником.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Совершенно точно не Викторию.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdDecreeResult is &quot;joint_joint&quot;)[
+
+&lt;p&gt;
+Указ об обязательном согласовании решений
+с Департаментом Аси вступил в силу.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ась, мне нужно срочно подписать распоряжение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Давай посмотрим.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeConflict is true)[
+
+&lt;p&gt;
+Секретарь сообщает, что Ваша супруга
+ознакомилась с окончательной редакцией указа № 18.
+&lt;/p&gt;
+
+&lt;p&gt;
+— И что она сказала?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Что обсудит с Вами лично.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;people_people&quot;)[
+
+&lt;p&gt;
+Канцелярия приступила к подготовке
+всеобщих выборов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+По Вашему собственному распоряжению.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Канцелярия завершила регистрацию указа № 18.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdFridgeResult is &quot;financial_crime&quot;)[
+
+&lt;p&gt;
+Проверка государственных закупок выявила
+хищение бюджетных средств.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответственным за закупку назначен
+барон Индезит.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите временно не предупреждать барона.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;hidden_theft&quot;)[
+
+&lt;p&gt;
+Отдел снабжения благодарит Вас за утверждение
+расходов на холодильное оборудование.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Подтверждение поставки пока не поступало.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;witness&quot;)[
+
+&lt;p&gt;
+Проверка подтвердила нарушения
+при закупке оборудования.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сведения предоставил барон Индезит.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;inspection&quot;)[
+
+&lt;p&gt;
+До окончания служебной проверки
+закупка холодильника приостановлена.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Секретарь спрашивает,
+куда теперь убрать салаты.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;palace_suspicion&quot;)[
+
+&lt;p&gt;
+В канцелярию поступил запрос о проверке
+утверждённых Вами расходов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы поручаете проверить обоснованность запроса.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;delivery&quot;)[
+
+&lt;p&gt;
+Из отдела снабжения сообщают,
+что холодильник доставлен.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Хоть один вопрос сегодня удалось решить.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь раскладывает перед Вами
+свежие государственные сводки.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, министры ожидают
+дальнейших распоряжений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Некоторые даже готовы их выполнять.
+&lt;/p&gt;
+
+(set: $thirdConsequencesRead to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="107" name="Валерий — Глава 3" tags="" position="2250,725" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · ДЕПАРТАМЕНТ ТЕХНИЧЕСКОГО ОБЕСПЕЧЕНИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Доставка до двери
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Вы только что услышали, как Император
+добровольно отказался от власти.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+А Вы столько лет пытались добиться этого
+через техническую поддержку.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;elections&quot;)[
+
+&lt;p&gt;
+Император публично поддержал кандидатуру Виктории.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы проверяете, действительно ли слушаете
+государственную радиостанцию.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;absolute&quot;)[
+
+&lt;p&gt;
+Император сообщил, что выборов
+в ближайшее время не предвидится.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Удивительно. А Вы уже почти выбрали.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Император признал, что иногда может ошибаться.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы сохраняете дату.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ГОСУДАРСТВЕННЫЕ ЗАКУПКИ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 404&lt;/span&gt;
+&lt;span&gt;23:58&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+(if: $thirdFridgeResult is &quot;delivery&quot;)[
+
+Закупка холодильного оборудования согласована.
+
+&lt;br&gt;&lt;br&gt;
+
+Доставка осуществляется до подъезда.
+
+&lt;br&gt;&lt;br&gt;
+
+Подъём на этаж силами получателя.
+
+](else-if: $thirdFridgeResult is &quot;inspection&quot;)[
+
+По распоряжению Императора закупка приостановлена.
+
+&lt;br&gt;&lt;br&gt;
+
+Для проведения проверки необходимо предоставить
+холодильник лично.
+
+](else-if: $thirdFridgeResult is &quot;hidden_theft&quot;)[
+
+Финансирование закупки подтверждено.
+
+&lt;br&gt;&lt;br&gt;
+
+Просим предоставить фотографию установленного оборудования.
+
+](else-if: $thirdFridgeResult is &quot;financial_crime&quot;)[
+
+В ходе проверки обнаружено отсутствие
+денежных средств и холодильного оборудования.
+
+&lt;br&gt;&lt;br&gt;
+
+Ваше присутствие, напротив, требуется.
+
+](else-if: $thirdFridgeResult is &quot;palace_suspicion&quot;)[
+
+Расходы утверждены лично Императором.
+
+&lt;br&gt;&lt;br&gt;
+
+Ваш запрос о возможном хищении направлен
+лицу, утвердившему расходы.
+
+](else-if: $thirdFridgeResult is &quot;witness&quot;)[
+
+Предоставленные Вами сведения подтверждены
+независимой проверкой.
+
+&lt;br&gt;&lt;br&gt;
+
+Вам присвоен статус свидетеля.
+
+](else:)[
+
+Рассмотрение вопроса о холодильном оборудовании
+временно приостановлено.
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Отдел снабжения
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $thirdFridgeResult is &quot;delivery&quot;)[
+
+&lt;p&gt;
+Вы столько лет учились, чтобы никогда
+не носить холодильники.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+И вот Вы барон.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;financial_crime&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Пожалуй, холодильник всё-таки стоило купить.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;hidden_theft&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Нужно срочно найти человека с холодильником.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;witness&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Наконец-то в уголовном деле Вы проходите
+по другой статье расходов.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Изначально требовалось просто сохранить продукты.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На служебном мониторе появляется отчёт
+о работе системы видеонаблюдения.
+&lt;/p&gt;
+
+(if: $thirdCameraStatus is &quot;active&quot;)[
+
+&lt;p&gt;
+Камера № 17 работала исправно.
+Запись собрания на Бисбе сохранена.
+&lt;/p&gt;
+
+](else-if: $thirdCameraStatus is &quot;disabled&quot;)[
+
+&lt;p&gt;
+С 23:30 до 23:50 камера № 17
+не передавала изображение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Иногда отсутствие результата —
+признак хорошо выполненной работы.
+&lt;/p&gt;
+
+]
+
+(if: $thirdArchiveAgent is true)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПОСТОРОННИЙ ДОСТУП
+&lt;/div&gt;
+
+&lt;p&gt;
+Материалы государственного архива
+запрашивал сотрудник Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Основание запроса засекречено.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $thirdArchive is &quot;reported&quot;)[
+
+&lt;p&gt;
+В числе запрошенных Вами ранее материалов
+остаётся дело Марии Нескромной.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня дома желательно первым спросить,
+как прошёл её день.
+&lt;/p&gt;
+
+]
+
+(set: $thirdConsequencesRead to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="108" name="Мария — Глава 3" tags="" position="2125,725" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · РЕДАКЦИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейный источник
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdBlackout is true)[
+
+&lt;p&gt;
+Радиоприёмник шипит.
+&lt;/p&gt;
+
+&lt;p&gt;
+Главный редактор молча перечёркивает
+заголовок праздничного выпуска.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Маш, ты ещё не ушла?
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Главный редактор просит подготовить
+положительный отзыв на обращение Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А если мне не понравилось?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Тогда короткий.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На Вашем столе лежит результат внутренней
+проверки государственного архива.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ГОСУДАРСТВЕННЫЙ АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 017&lt;/span&gt;
+&lt;span&gt;23:58&lt;/span&gt;
+&lt;span&gt;ЛИЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+(if: $thirdArchive is &quot;deleted&quot;)[
+
+Сведения о посещении архива
+Марией Нескромной отсутствуют.
+
+&lt;br&gt;&lt;br&gt;
+
+Оснований для проведения служебной проверки
+не установлено.
+
+](else-if: $thirdArchive is &quot;saved&quot;)[
+
+Материалы о несанкционированном
+копировании документов сохранены.
+
+&lt;br&gt;&lt;br&gt;
+
+Передача материалов в Тайную канцелярию
+не производилась.
+
+](else-if: $thirdArchive is &quot;reported&quot;)[
+
+По факту несанкционированного копирования
+материалов возбуждено служебное разбирательство.
+
+&lt;br&gt;&lt;br&gt;
+
+Материалы переданы в Тайную канцелярию.
+
+](else:)[
+
+Результаты служебной проверки
+временно недоступны.
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Служба внутреннего контроля
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $thirdArchive is &quot;deleted&quot;)[
+
+&lt;p&gt;
+Вы точно помните, что были в архиве.
+&lt;/p&gt;
+
+&lt;p&gt;
+И прекрасно знаете, у кого есть доступ
+к журналу посещений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Надо будет по дороге домой купить
+Валере что-нибудь вкусное.
+&lt;/p&gt;
+
+](else-if: $thirdArchive is &quot;saved&quot;)[
+
+&lt;p&gt;
+Валера оставил запись у себя.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Интересно, для семейного архива?
+&lt;/p&gt;
+
+](else-if: $thirdArchive is &quot;reported&quot;)[
+
+&lt;p&gt;
+Внизу документа указан сотрудник,
+передавший сведения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Барон Индезит.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы несколько секунд смотрите на подпись мужа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Холодильник, пожалуй, можно было
+и не чинить.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdPressAgent is true)[
+
+&lt;p&gt;
+Секретарь сообщает, что сегодня редакцию
+посетил сотрудник Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;p&gt;
+Его интересовали источники последних публикаций.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Коллеги назвали Вас незаменимой.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Хотелось бы уточнить, в каком контексте.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В редакции пока никто не интересовался
+происхождением Ваших материалов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Редкий случай профессионального везения.
+&lt;/p&gt;
+
+]
+
+(if: $thirdPublication is &quot;both_v&quot; or $thirdPublication is &quot;both_a&quot;)[
+
+&lt;p&gt;
+На столе лежат два требования
+об опровержении Вашей публикации.
+&lt;/p&gt;
+
+&lt;p&gt;
+Одно от дворца. Второе от оппозиции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Объективность достигнута.
+&lt;/p&gt;
+
+]
+
+(set: $thirdConsequencesRead to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="109" name="Ася — Глава 3" tags="" position="1625,725" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Совместно нажитая власть
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Вы медленно поворачиваетесь к мужу.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артемий.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я этого не говорил.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я слышала.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я тоже.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;elections&quot;)[
+
+&lt;p&gt;
+— Ты считаешь Викторию достойным кандидатом
+на пост главы государства?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ась, там дальше было продолжение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я очень на это надеюсь.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;absolute&quot;)[
+
+&lt;p&gt;
+— Именно ты будешь определять дальнейшую
+судьбу нашего государства?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Муж предусмотрительно убавляет громкость.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Впервые за долгое время Артемий
+публично признал, что может ошибаться.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите секретаря сохранить запись.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+УКАЗ № 18
+&lt;/div&gt;
+
+&lt;p&gt;
+О порядке принятия государственных решений
+&lt;/p&gt;
+
+(if: $thirdEmperorPosition is &quot;imperial&quot;)[
+
+&lt;p&gt;
+Право окончательного принятия политических
+решений сохраняется за Императором.
+&lt;/p&gt;
+
+](else-if: $thirdEmperorPosition is &quot;joint&quot;)[
+
+&lt;p&gt;
+Политические решения подлежат обязательному
+согласованию с Вашим Департаментом.
+&lt;/p&gt;
+
+](else-if: $thirdEmperorPosition is &quot;people&quot;)[
+
+&lt;p&gt;
+Вопрос о дальнейшем устройстве Империи
+выносится на всеобщее голосование.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Окончательная редакция ожидает регистрации.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $thirdDecreeResult is &quot;imperial_imperial&quot;)[
+
+&lt;p&gt;
+Муж утвердил предложенную Вами редакцию.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+По крайней мере, теперь Вы точно знаете,
+кто во всём виноват.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;imperial_joint&quot;)[
+
+&lt;p&gt;
+Вы предложили оставить власть Артемию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Артемий решил разделить её с Вами.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Подозрительно щедро.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;imperial_people&quot;)[
+
+&lt;p&gt;
+Вы защищали право мужа единолично управлять
+государством.
+&lt;/p&gt;
+
+&lt;p&gt;
+Муж назначил выборы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Можно было хотя бы предупредить.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;joint_imperial&quot;)[
+
+&lt;p&gt;
+Из окончательной редакции исчезло положение
+об обязательном согласовании решений с Вами.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ась, я немного сократил текст.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я заметила.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;joint_joint&quot;)[
+
+&lt;p&gt;
+Вы перечитываете документ дважды.
+&lt;/p&gt;
+
+&lt;p&gt;
+Все внесённые Вами поправки сохранены.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь ему действительно придётся
+с Вами советоваться.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;joint_people&quot;)[
+
+&lt;p&gt;
+Вместо согласования решений с Вами
+Артемий решил согласовывать их со всей страной.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Интересный способ избежать одного разговора.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;people_imperial&quot;)[
+
+&lt;p&gt;
+Ваше предложение о проведении выборов
+отклонено.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ась, людям сейчас не до этого.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Люди об этом ещё не знают.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;people_joint&quot;)[
+
+&lt;p&gt;
+Вы предложили предоставить власть народу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Артемий предоставил её Вам.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В конце концов, Вы тоже народ.
+&lt;/p&gt;
+
+](else-if: $thirdDecreeResult is &quot;people_people&quot;)[
+
+&lt;p&gt;
+Вы с мужем одновременно пришли
+к необходимости проведения выборов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Редкий случай семейного единодушия.
+&lt;/p&gt;
+
+]
+
+(if: $thirdEmperorPosition is &quot;joint&quot;)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Обязательное согласование политических
+решений с Вашим Департаментом утверждено.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Осталось сохранить это право.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Ваш Департамент по-прежнему не обладает
+правом обязательного согласования решений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Возможность добиться его сохраняется.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+(set: $thirdConsequencesRead to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="110" name="Роман — Глава 3" tags="" position="2375,725" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Конфликт интересов
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Вы услышали, как Ваш лучший друг
+передал государственную власть Вашей жене.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория смотрит на Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ром, ты слышал?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— К сожалению, на всех пяти частотах.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;elections&quot;)[
+
+&lt;p&gt;
+Император публично поддержал
+кандидатуру Вашей жены.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория улыбается.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вам предстоит выяснить, почему.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;absolute&quot;)[
+
+&lt;p&gt;
+Артемий исключил возможность проведения выборов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория молча выключает радиоприёмник.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете пока не защищать друга.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Артемий пообещал гражданам больше свободы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы открываете список задержанных.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+РАПОРТ ОБ ОПЕРАЦИИ «ТИШИНА»
+&lt;/div&gt;
+
+&lt;p&gt;
+Исполнитель — Алла Благонадёжная
+&lt;/p&gt;
+
+&lt;p&gt;
+Место наблюдения — улица Бисбе
+&lt;/p&gt;
+
+(if: $thirdReport is &quot;full&quot;)[
+
+&lt;p&gt;
+К рапорту приложен список
+установленных участников собрания.
+&lt;/p&gt;
+
+(if: $thirdIdentity is &quot;verified&quot;)[
+
+&lt;p&gt;
+Личности проверены по кадровому реестру.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Часть сведений требует дополнительной проверки.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ПЕРСОНАЛЬНЫЕ ДАННЫЕ
+&lt;/div&gt;
+
+](else-if: $thirdReport is &quot;anonymous&quot;)[
+
+&lt;p&gt;
+Участники собрания зарегистрированы
+под вымышленными именами.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сведения, позволяющие установить
+их личности, отсутствуют.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+СВЕДЕНИЯ НЕПОЛНЫЕ
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Приложения к рапорту находятся на регистрации.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+(if: $thirdReport is &quot;anonymous&quot;)[
+
+&lt;p&gt;
+В графе «Цель посещения» у большинства
+участников указано «Посмотреть».
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы тоже хотели бы посмотреть.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ДОНЕСЕНИЯ АГЕНТОВ
+&lt;/div&gt;
+
+(if: $thirdStreetAgent is true)[
+
+&lt;p&gt;&lt;strong&gt;Улица Бисбе&lt;/strong&gt;&lt;/p&gt;
+
+(if: $thirdVideo is true)[
+
+&lt;p&gt;
+Запись камеры № 17 сохранилась.
+Возможно проведение идентификации.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В момент проведения собрания камера № 17
+не передавала изображение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Интервал неисправности совпадает
+со временем мероприятия.
+&lt;/p&gt;
+
+]
+
+]
+
+(if: $thirdArchiveAgent is true)[
+
+&lt;p&gt;&lt;strong&gt;Государственный архив&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;
+Агент проверил журнал служебных запросов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Материалы переданы для дальнейшего расследования.
+&lt;/p&gt;
+
+]
+
+(if: $thirdPressAgent is true)[
+
+&lt;p&gt;&lt;strong&gt;Редакция&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;
+Установлен круг сотрудников,
+имевших доступ к государственному радиоэфиру.
+&lt;/p&gt;
+
+(if: $thirdBlackout is true)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Список внезапно приобрёл особую ценность.
+&lt;/p&gt;
+
+]
+
+]
+
+&lt;/div&gt;
+
+(if: $thirdVictoriaNamed is true)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ОСОБОЙ ВАЖНОСТИ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В поступившем донесении указано имя
+предполагаемого организатора мероприятия.
+
+&lt;br&gt;&lt;br&gt;
+
+Виктория.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Отдел регистрации
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете имя.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Фамилию можно не уточнять.
+&lt;/p&gt;
+
+]
+
+(if: $thirdRomanDecree is &quot;protect_victoria&quot;)[
+
+&lt;p&gt;
+Подписанный Вами указ гарантирует
+Виктории личную неприкосновенность.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые служебное положение
+пригодилось в семейной жизни.
+&lt;/p&gt;
+
+](else-if: $thirdRomanDecree is &quot;protect_emperor&quot;)[
+
+&lt;p&gt;
+Подписанный Вами указ гарантирует безопасность
+Артемию даже после прекращения полномочий.
+&lt;/p&gt;
+
+(if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Удивительно своевременно.
+&lt;/p&gt;
+
+]
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdArrest is &quot;arrest&quot;)[
+
+&lt;p&gt;
+Дежурный сообщает, что задержанный
+доставлен в комнату допросов.
+&lt;/p&gt;
+
+](else-if: $thirdArrest is &quot;release&quot;)[
+
+&lt;p&gt;
+Гражданин, которого Вы распорядились отпустить,
+согласился дать дополнительные показания.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Добровольно. Пока что.
+&lt;/p&gt;
+
+](else-if: $thirdArrest is &quot;protective&quot;)[
+
+&lt;p&gt;
+Лицо, взятое под государственную защиту,
+просит лично поговорить с Вами.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В приёмной Вас ожидает свидетель
+по делу о собрании на Бисбе.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+Вы просите подготовить помещение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+До Нового года ещё можно успеть
+кому-нибудь его испортить.
+&lt;/p&gt;
+
+(set: $thirdConsequencesRead to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="111" name="II — Завершение" tags="" position="800,2125" size="100,100">{
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $rehearsal is true or $player is &quot;Тест&quot;)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+РЕПЕТИЦИЯ · РЕДАКЦИЯ ОБРАЩЕНИЯ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Выберите вариант государственного эфира.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;I · Абсолютная власть&quot;)[
+(set: $artemSpeechAnswer to 1)
+(go-to: &quot;III — Непредвиденные обстоятельства&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;II · Политические реформы&quot;)[
+(set: $artemSpeechAnswer to 2)
+(go-to: &quot;III — Непредвиденные обстоятельства&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;III · Поддержка Виктории&quot;)[
+(set: $artemSpeechAnswer to 3)
+(go-to: &quot;III — Непредвиденные обстоятельства&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;IV · Добровольное отречение&quot;)[
+(set: $artemSpeechAnswer to 4)
+(go-to: &quot;III — Непредвиденные обстоятельства&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div id=&quot;chapter-wait&quot; class=&quot;chapter-wait&quot;&gt;
+
+&lt;div class=&quot;chapter-wait-title&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-message&quot;&gt;
+Регистрируем результаты служебной деятельности…
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-seals&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-count&quot;&gt;
+Проверка сведений…
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-wait-joke&quot;&gt;
+Просим не предпринимать самостоятельных государственных переворотов.
+&lt;/div&gt;
+
+&lt;div id=&quot;chapter-next-link&quot; hidden&gt;
+
+(link: &quot;Исполнить распоряжение&quot;)[
+(go-to: &quot;III — Непредвиденные обстоятельства&quot;)
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+window.EmpireChapterGate.start(
+    $sessionPrefix,
+    2
+);
+&lt;/script&gt;
+
+]
+}</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
