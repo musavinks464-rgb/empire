@@ -16955,6 +16955,365 @@ dialog.publish-confirm::backdrop {
 
     }
 
+}
+/* ======================================
+   ИМПЕРСКОЕ ПОДТВЕРЖДЕНИЕ
+   ====================================== */
+
+dialog.empire-confirm {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(390px, calc(100vw - 34px));
+
+    max-width: 390px;
+
+    max-height: 85dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #38281b;
+
+    overflow: visible;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+}
+
+dialog.empire-confirm::backdrop {
+
+    background: rgba(12, 7, 4, .79);
+
+    backdrop-filter: blur(3px);
+
+    -webkit-backdrop-filter: blur(3px);
+
+}
+
+.empire-confirm-paper {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    max-height: 85dvh;
+
+    overflow-y: auto;
+
+    padding: 25px 22px 24px;
+
+    text-align: center;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            #76532604 0px,
+            #76532604 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+
+        radial-gradient(
+            ellipse at center,
+            #f5e8c9 0%,
+            #e8d4a9 67%,
+            #c8a875 100%
+        );
+
+    border: 2px solid #a68a58;
+
+    box-shadow:
+
+        0 0 0 2px #382719,
+
+        0 0 0 4px #a88a53,
+
+        inset 0 0 0 4px #e2c99a,
+
+        inset 0 0 0 5px #9d7d4a,
+
+        inset 0 0 35px #76522b44,
+
+        0 20px 60px #000b;
+
+    animation: empireConfirmOpen .28s ease-out both;
+
+}
+
+@keyframes empireConfirmOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(14px)
+            scale(.94)
+            rotate(-1deg);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1)
+            rotate(0);
+
+    }
+
+}
+
+.empire-confirm-department {
+
+    color: #87643e;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+
+}
+
+.empire-confirm-seal {
+
+    width: 54px;
+
+    height: 54px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 48% 52% 47% 53%;
+
+    transform: rotate(-9deg);
+
+    font-size: 27px;
+
+    line-height: 1;
+
+    color: #e4b47b;
+
+    border: 2px solid #6f281e;
+
+    background:
+
+        radial-gradient(
+            circle at 34% 26%,
+            #bb6550,
+            #8b3027 48%,
+            #5c1e19 100%
+        );
+
+    box-shadow:
+
+        inset 0 0 0 3px #ab4b39,
+
+        inset 0 0 0 5px #6f261e,
+
+        inset 0 2px 6px #f4a17d77,
+
+        1px 3px 4px #4c271877;
+
+    text-shadow: 0 1px 2px #3a100d;
+
+}
+
+.empire-confirm-title {
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    line-height: 1.22;
+
+    color: #4a2d1d;
+
+    margin: 0 0 14px;
+
+}
+
+.empire-confirm-line {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin: 15px 0;
+
+    color: #987446;
+
+    font-size: 10px;
+
+}
+
+.empire-confirm-line::before,
+.empire-confirm-line::after {
+
+    content: "";
+
+    width: 34%;
+
+    height: 1px;
+
+    background: #98744688;
+
+}
+
+.empire-confirm-text {
+
+    font-size: 16px;
+
+    line-height: 1.55;
+
+    color: #38281b;
+
+    white-space: pre-line;
+
+    margin-bottom: 12px;
+
+}
+
+.empire-confirm-warning {
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    line-height: 1.45;
+
+    color: #833c2c;
+
+    margin: 12px 0 20px;
+
+}
+
+.empire-confirm-actions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    margin-top: 20px;
+
+}
+
+.empire-confirm-actions button {
+
+    width: 100%;
+
+    min-height: 49px;
+
+    padding: 12px 9px;
+
+    border-radius: 1px;
+
+    font-family: Georgia,serif;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+
+        transform .12s,
+
+        filter .12s;
+
+}
+
+.empire-confirm-yes {
+
+    background:
+
+        linear-gradient(
+            #874839,
+            #55271e
+        );
+
+    border: 1px solid #8a5d36;
+
+    box-shadow:
+
+        inset 0 0 0 2px #55281e,
+
+        inset 0 0 0 3px #ba9061,
+
+        0 2px 4px #492c1744;
+
+    color: #f7e4bc;
+
+}
+
+.empire-confirm-no {
+
+    color: #684728;
+
+    background: #f3e5c355;
+
+    border: 1px solid #9a794c;
+
+    box-shadow:
+
+        inset 0 0 0 2px #e2cba0,
+
+        inset 0 0 0 3px #a88c5e66;
+
+}
+
+.empire-confirm-actions button:active {
+
+    transform: translateY(2px);
+
+    filter: brightness(1.12);
+
+}
+
+.empire-confirm-actions button:focus-visible {
+
+    outline: 2px solid #ac7234;
+
+    outline-offset: 3px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .empire-confirm-paper {
+
+        animation: none;
+
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -61288,6 +61647,221 @@ window.M3Hall = function (
               "Выберите, кого послушать.";
 
     update();
+
+};
+/* ======================================
+   ИМПЕРСКОЕ ПОДТВЕРЖДЕНИЕ
+   ====================================== */
+
+window.EmpireConfirm = function (options = {}) {
+
+    return new Promise(resolve => {
+
+        if (
+            document.querySelector(
+                "dialog.empire-confirm[open]"
+            )
+        ) {
+
+            resolve(false);
+
+            return;
+
+        }
+
+        const dialog =
+            document.createElement("dialog");
+
+        dialog.className = "empire-confirm";
+
+        dialog.setAttribute(
+            "aria-labelledby",
+            "empire-confirm-heading"
+        );
+
+        dialog.setAttribute(
+            "aria-describedby",
+            "empire-confirm-description"
+        );
+
+        dialog.innerHTML = `
+
+            <div class="empire-confirm-paper">
+
+                <div class="empire-confirm-department">
+                </div>
+
+                <div class="empire-confirm-seal"
+                     aria-hidden="true">
+                </div>
+
+                <div class="empire-confirm-title"
+                     id="empire-confirm-heading">
+                </div>
+
+                <div class="empire-confirm-line">
+                    ◆
+                </div>
+
+                <div class="empire-confirm-text"
+                     id="empire-confirm-description">
+                </div>
+
+                <div class="empire-confirm-warning">
+                </div>
+
+                <div class="empire-confirm-actions">
+
+                    <button
+                        type="button"
+                        class="empire-confirm-yes">
+                    </button>
+
+                    <button
+                        type="button"
+                        class="empire-confirm-no"
+                        autofocus>
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        const get = selector =>
+            dialog.querySelector(selector);
+
+        get(".empire-confirm-department")
+            .textContent =
+
+                options.department ||
+                "Императорская канцелярия";
+
+        get(".empire-confirm-seal")
+            .textContent =
+
+                options.icon || "♛";
+
+        get(".empire-confirm-title")
+            .textContent =
+
+                options.title ||
+                "Подтверждение решения";
+
+        get(".empire-confirm-text")
+            .textContent =
+
+                options.text ||
+                "Подтвердите выбранное действие.";
+
+        const warning =
+            get(".empire-confirm-warning");
+
+        warning.textContent =
+            options.warning || "";
+
+        warning.hidden = !options.warning;
+
+        const yes =
+            get(".empire-confirm-yes");
+
+        const no =
+            get(".empire-confirm-no");
+
+        yes.textContent =
+
+            options.yes ||
+
+            "Подтвердить";
+
+        no.textContent =
+
+            options.no ||
+
+            "Вернуться";
+
+        let finished = false;
+
+        function finish(value) {
+
+            if (finished) return;
+
+            finished = true;
+
+            yes.disabled = true;
+
+            no.disabled = true;
+
+            if (dialog.open) {
+
+                dialog.close();
+
+            }
+
+            dialog.remove();
+
+            resolve(value);
+
+        }
+
+        yes.onclick = () => {
+
+            window.EmpireSound?.seal?.();
+
+            finish(true);
+
+        };
+
+        no.onclick = () => {
+
+            finish(false);
+
+        };
+
+        dialog.addEventListener(
+
+            "cancel",
+
+            event => {
+
+                event.preventDefault();
+
+                finish(false);
+
+            }
+
+        );
+
+        dialog.addEventListener(
+
+            "close",
+
+            () => finish(false)
+
+        );
+
+        dialog.addEventListener(
+
+            "click",
+
+            event => {
+
+                if (event.target === dialog) {
+
+                    finish(false);
+
+                }
+
+            }
+
+        );
+
+        document.body.appendChild(dialog);
+
+        dialog.showModal();
+
+    });
 
 };</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
