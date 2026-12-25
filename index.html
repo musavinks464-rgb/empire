@@ -20446,6 +20446,1562 @@ dialog.empire-confirm::backdrop {
 
     }
 
+}
+/* ======================================
+   ПУБЛИЧНЫЕ ДЕБАТЫ
+   ====================================== */
+
+.db-stage {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    border: 2px solid #ac8b52;
+
+    box-sizing: border-box;
+
+    margin: 15px auto;
+
+    background:
+
+        linear-gradient(
+            #0001,
+            #0004
+        ),
+
+        url("https://raw.githubusercontent.com/musavinks464-rgb/-/main/debate-stage.png")
+
+        center / cover no-repeat;
+
+    box-shadow:
+        inset 0 0 30px #000b,
+        0 8px 25px #0008;
+
+}
+
+.db-person {
+
+    position: absolute;
+
+    height: 85%;
+
+    width: 48%;
+
+    bottom: 0;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    transition:
+
+        filter .35s,
+
+        opacity .35s,
+
+        transform .35s;
+
+}
+
+.db-person img {
+
+    display: block;
+
+    height: 100%;
+
+    width: 100%;
+
+    object-fit: contain;
+
+    object-position: center bottom;
+
+}
+
+.db-imperator {
+
+    left: 1%;
+
+}
+
+.db-victoria {
+
+    right: 1%;
+
+}
+
+.db-person.db-dim {
+
+    filter: brightness(.55);
+
+    opacity: .8;
+
+}
+
+.db-person.db-speaking {
+
+    filter: brightness(1.12);
+
+    transform: translateY(-2px);
+
+}
+
+.db-live {
+
+    position: absolute;
+
+    top: 10px;
+
+    left: 10px;
+
+    padding: 6px 10px;
+
+    background: #8d201be8;
+
+    color: #ffe8d1;
+
+    font: bold 10px Georgia, serif;
+
+    letter-spacing: 1.5px;
+
+    z-index: 4;
+
+}
+
+.db-live::before {
+
+    content: "● ";
+
+    animation: dbLive 1.5s infinite;
+
+}
+
+@keyframes dbLive {
+
+    50% { opacity: .35; }
+
+}
+
+.db-channel {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 10px;
+
+    font: bold 12px Georgia, serif;
+
+    color: #ead4a6;
+
+    text-shadow: 0 1px 5px #000;
+
+    z-index: 4;
+
+}
+
+.db-names {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5px;
+
+    margin: -8px 0 18px;
+
+}
+
+.db-names div {
+
+    font: bold 13px Georgia, serif;
+
+    letter-spacing: .8px;
+
+    padding: 9px 3px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+}
+
+.db-name-a {
+
+    border: 1px solid #ac8c55;
+
+    background: #60431e;
+
+    color: #ffe1a0;
+
+}
+
+.db-name-v {
+
+    border: 1px solid #9973ad;
+
+    background: #482849;
+
+    color: #ead1f2;
+
+}
+
+.db-question {
+
+    position: relative;
+
+    padding: 17px;
+
+    margin: 12px auto;
+
+    background: #17141180;
+
+    border-top: 1px solid #aa8c58;
+
+    border-bottom: 1px solid #aa8c58;
+
+    color: #e9d8b8;
+
+    font: 17px/1.5 Georgia, serif;
+
+    text-align: center;
+
+}
+
+.db-overline {
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #c4a66e;
+
+    margin-bottom: 10px;
+
+    text-transform: uppercase;
+
+}
+
+.db-speech {
+
+    padding: 15px;
+
+    margin: 14px auto;
+
+    border: 1px solid #927649;
+
+    background: #33291f;
+
+    font: italic 16px/1.5 Georgia, serif;
+
+    color: #f0dfc0;
+
+    text-align: center;
+
+}
+
+.db-speech.db-purple {
+
+    background: #352439;
+
+    border-color: #976ca6;
+
+}
+
+.db-answer {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 9px 0;
+
+    padding: 14px 12px;
+
+    background:
+        linear-gradient(
+            #493625,
+            #30251d
+        );
+
+    color: #ebdcba;
+
+    border: 1px solid #997e4e;
+
+    font: 15px/1.4 Georgia, serif;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+}
+
+.db-answer:hover {
+
+    background: #60462c;
+
+}
+
+.db-answer:disabled {
+
+    opacity: .45;
+
+}
+
+.db-reactions {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 7px;
+
+    margin: 14px auto;
+
+}
+
+.db-reaction {
+
+    background: #211b17;
+
+    color: #ebd1a1;
+
+    border: 1px solid #8e754a;
+
+    border-radius: 5px;
+
+    padding: 11px 2px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    font-size: 23px;
+
+}
+
+.db-reaction span {
+
+    display: block;
+
+    font: 13px Georgia, serif;
+
+    margin-top: 7px;
+
+}
+
+.db-reaction:active {
+
+    transform: scale(.9);
+
+}
+
+.db-reaction:disabled {
+
+    cursor: default;
+
+    opacity: .7;
+
+}
+
+.db-status {
+
+    text-align: center;
+
+    font: italic 14px/1.5 Georgia, serif;
+
+    color: #caba96;
+
+    padding: 10px;
+
+}
+
+.db-admin {
+
+    padding: 15px;
+
+    margin: 15px 0;
+
+    border: 1px solid #a48b56;
+
+    background: #201a17;
+
+    color: #ead8b7;
+
+}
+
+.db-admin h3 {
+
+    font: 21px Georgia, serif;
+
+    color: #e3c18a;
+
+    text-align: center;
+
+}
+
+.db-arm {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin: 10px 0;
+
+    background: #4a2d4d;
+
+    color: #ecd7ed;
+
+    border: 1px solid #b183b4;
+
+    cursor: pointer;
+
+    font: 15px Georgia, serif;
+
+}
+
+.db-blackout {
+
+    position: fixed !important;
+
+    inset: 0 !important;
+
+    background: #000 !important;
+
+    z-index: 2147483647 !important;
+
+    width: 100vw !important;
+
+    height: 100dvh !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+
+    cursor: none;
+
+}
+
+.db-blackout::backdrop {
+
+    background: #000;
+
+}
+
+.martial-notice {
+
+    box-sizing: border-box;
+
+    position: relative;
+
+    padding: 25px 20px;
+
+    border: 3px double #967246;
+
+    background: #201b18;
+
+    color: #e5d6b8;
+
+    box-shadow: inset 0 0 40px #0009;
+
+    text-align: center;
+
+}
+
+.martial-notice h2 {
+
+    font: bold 26px Georgia, serif;
+
+    text-transform: uppercase;
+
+    color: #c9a477;
+
+    letter-spacing: 2px;
+
+}
+
+.martial-seal {
+
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    border: 3px double #a54135;
+
+    color: #c65649;
+
+    font: bold 15px Georgia, serif;
+
+    letter-spacing: 2px;
+
+    transform: rotate(-4deg);
+
+    margin: 16px auto;
+
+}
+
+.martial-rating {
+
+    font: bold 44px Georgia, serif;
+
+    color: #e3bf72;
+
+    margin: 12px auto;
+
+}
+
+@media (max-width:480px) {
+
+    .db-question {
+
+        font-size: 15px;
+
+        padding: 12px;
+
+    }
+
+    .db-speech {
+
+        font-size: 15px;
+
+    }
+
+    .db-live {
+
+        font-size: 9px;
+
+        top: 6px;
+
+        left: 6px;
+
+    }
+
+    .db-channel {
+
+        font-size: 10px;
+
+        top: 8px;
+
+    }
+
+    .db-names div {
+
+        font-size: 11px;
+
+    }
+
+}
+/* ======================================
+   ДОСРОЧНОЕ ЗАВЕРШЕНИЕ ЗАДАНИЯ
+   ====================================== */
+
+#v3radio button.vskip,
+#m3hall button.m3leave {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    box-sizing: border-box !important;
+
+    margin: 20px auto 5px !important;
+
+    padding: 13px 10px !important;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #302923,
+            #211c19
+        ) !important;
+
+    border: 1px solid #806c4b !important;
+
+    border-radius: 2px !important;
+
+    color: #cbb894 !important;
+
+    font-family: Georgia, serif !important;
+
+    font-size: 15px !important;
+
+    font-style: italic !important;
+
+    text-decoration: none !important;
+
+    text-align: center !important;
+
+    cursor: pointer;
+
+    transition:
+
+        background .2s,
+
+        border-color .2s,
+
+        color .2s;
+
+    touch-action: manipulation;
+
+}
+
+#v3radio button.vskip::before,
+#m3hall button.m3leave::before {
+
+    content: "◇ ";
+
+    margin-right: 5px;
+
+    color: #b69a67;
+
+}
+
+#v3radio button.vskip:hover,
+#m3hall button.m3leave:hover {
+
+    background: #46372b !important;
+
+    border-color: #bda06a !important;
+
+    color: #f0dfb8 !important;
+
+}
+
+#v3radio button.vskip:active,
+#m3hall button.m3leave:active {
+
+    transform: translateY(1px);
+
+}
+/* ==========================================
+   ЗВУКИ ГОСУДАРСТВЕННОЙ КИНОСТУДИИ
+   ========================================== */
+
+window.EmpireCinemaSound = (() => {
+
+    let ctx = null;
+
+    let master = null;
+
+    let motor = null;
+
+    let ticks = null;
+
+    let applauseNode = null;
+
+
+    function unlock() {
+
+        try {
+
+            if (!ctx) {
+
+                const Engine =
+
+                    window.AudioContext ||
+
+                    window.webkitAudioContext;
+
+                if (!Engine) return null;
+
+                ctx = new Engine();
+
+                master = ctx.createGain();
+
+                master.gain.value = .48;
+
+                master.connect(ctx.destination);
+
+            }
+
+            if (ctx.state === "suspended") {
+
+                ctx.resume().catch(() => {});
+
+            }
+
+            return ctx;
+
+        } catch (e) {
+
+            return null;
+
+        }
+
+    }
+
+
+    /* МЕХАНИЧЕСКИЙ ЩЕЛЧОК */
+
+    function click(strength = 1) {
+
+        const c = unlock();
+
+        if (!c) return;
+
+        const length = Math.floor(
+            c.sampleRate * .045
+        );
+
+        const buffer = c.createBuffer(
+
+            1,
+
+            length,
+
+            c.sampleRate
+
+        );
+
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < length; i++) {
+
+            data[i] =
+
+                (Math.random()*2-1) *
+
+                Math.exp(-i / (c.sampleRate*.007));
+
+        }
+
+
+        const source = c.createBufferSource();
+
+        const filter = c.createBiquadFilter();
+
+        const gain = c.createGain();
+
+
+        source.buffer = buffer;
+
+        filter.type = "bandpass";
+
+        filter.frequency.value = 1400;
+
+        filter.Q.value = 1.5;
+
+        gain.gain.value = .22 * strength;
+
+
+        source.connect(filter);
+
+        filter.connect(gain);
+
+        gain.connect(master);
+
+        source.start();
+
+    }
+
+
+    /* РАБОТАЮЩИЙ КИНОПРОЕКТОР */
+
+    function projector() {
+
+        const c = unlock();
+
+        if (!c || motor) return;
+
+        const length = Math.floor(
+            c.sampleRate * 2
+        );
+
+        const buffer = c.createBuffer(
+
+            1,
+
+            length,
+
+            c.sampleRate
+
+        );
+
+        const data = buffer.getChannelData(0);
+
+
+        for (let i = 0; i < length; i++) {
+
+            const t = i/c.sampleRate;
+
+            data[i] =
+
+                Math.sin(t*2*Math.PI*62)*.18 +
+
+                Math.sin(t*2*Math.PI*124)*.08 +
+
+                (Math.random()*2-1)*.19;
+
+        }
+
+
+        const source = c.createBufferSource();
+
+        const filter = c.createBiquadFilter();
+
+        const gain = c.createGain();
+
+
+        source.buffer = buffer;
+
+        source.loop = true;
+
+        filter.type = "lowpass";
+
+        filter.frequency.value = 720;
+
+        gain.gain.value = .13;
+
+
+        source.connect(filter);
+
+        filter.connect(gain);
+
+        gain.connect(master);
+
+        source.start();
+
+        motor = source;
+
+
+        ticks = setInterval(() => {
+
+            if (
+
+                document.hidden ||
+
+                window.BarcelonaFM?.debateLock
+
+            ) return;
+
+            click(.16);
+
+        },75);
+
+    }
+
+
+    function stopProjector() {
+
+        clearInterval(ticks);
+
+        ticks = null;
+
+        if (motor) {
+
+            try {
+
+                motor.stop();
+
+            } catch (e) {}
+
+            motor.disconnect();
+
+            motor = null;
+
+        }
+
+    }
+
+
+    /* АПЛОДИСМЕНТЫ ЗРИТЕЛЬНОГО ЗАЛА */
+
+    function applause() {
+
+        const c = unlock();
+
+        if (!c) return;
+
+        if (applauseNode) return;
+
+
+        const duration = 4.8;
+
+        const rate = c.sampleRate;
+
+        const buffer = c.createBuffer(
+
+            2,
+
+            Math.ceil(duration*rate),
+
+            rate
+
+        );
+
+
+        for (let person = 0; person < 38; person++) {
+
+            let time = Math.random()*.8;
+
+            const pace = .23 + Math.random()*.21;
+
+            const pan = Math.random();
+
+            const loudness =
+
+                .025 + Math.random()*.065;
+
+
+            while (time < duration-.12) {
+
+                const attack = Math.min(1,time/.65);
+
+                const release = Math.min(
+
+                    1,
+
+                    (duration-time)/1.35
+
+                );
+
+                const level =
+
+                    loudness *
+
+                    attack *
+
+                    release *
+
+                    (.7 + Math.random()*.6);
+
+
+                const start = Math.floor(time*rate);
+
+                const size = Math.floor(
+
+                    rate*(.035 + Math.random()*.035)
+
+                );
+
+
+                let smooth = 0;
+
+
+                for (let i = 0; i < size; i++) {
+
+                    const t = i/rate;
+
+                    const noise = Math.random()*2-1;
+
+                    smooth = smooth*.54 + noise*.46;
+
+                    const envelope =
+
+                        Math.exp(-t*82) +
+
+                        .38*Math.exp(-t*36);
+
+
+                    const sample =
+
+                        (noise*.7 + smooth*.3) *
+
+                        envelope *
+
+                        level;
+
+
+                    const left = buffer.getChannelData(0);
+
+                    const right = buffer.getChannelData(1);
+
+
+                    if (start+i < left.length) {
+
+                        left[start+i] +=
+
+                            sample*(1-pan*.7);
+
+                        right[start+i] +=
+
+                            sample*(.3+pan*.7);
+
+                    }
+
+                }
+
+                time += pace + (Math.random()-.5)*.11;
+
+            }
+
+        }
+
+
+        const source = c.createBufferSource();
+
+        const filter = c.createBiquadFilter();
+
+        const compressor =
+            c.createDynamicsCompressor();
+
+        const gain = c.createGain();
+
+
+        source.buffer = buffer;
+
+        filter.type = "highpass";
+
+        filter.frequency.value = 420;
+
+        compressor.threshold.value = -24;
+
+        compressor.ratio.value = 4;
+
+        gain.gain.value = 1.8;
+
+
+        source.connect(filter);
+
+        filter.connect(compressor);
+
+        compressor.connect(gain);
+
+        gain.connect(master);
+
+
+        source.onended = () => {
+
+            if (applauseNode === source) {
+
+                applauseNode = null;
+
+            }
+
+            source.disconnect();
+
+        };
+
+
+        applauseNode = source;
+
+        source.start();
+
+    }
+
+
+    function stopAll() {
+
+        stopProjector();
+
+        if (applauseNode) {
+
+            try {
+
+                applauseNode.stop();
+
+            } catch (e) {}
+
+            applauseNode = null;
+
+        }
+
+    }
+
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+            if (document.hidden) {
+
+                stopAll();
+
+            }
+
+        }
+
+    );
+
+
+    return {
+
+        unlock,
+
+        click,
+
+        projector,
+
+        stopProjector,
+
+        applause,
+
+        stopAll
+
+    };
+
+})();
+/* ==========================================
+   ПРЕМЬЕРА ГОСУДАРСТВЕННОГО ФИЛЬМА
+   ========================================== */
+
+.ar3-premiere-paper {
+
+    position: fixed;
+
+    top: max(14px,env(safe-area-inset-top));
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 999980;
+
+    width: min(390px,92vw);
+
+    max-height: 85dvh;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    padding: 19px 17px 13px;
+
+    color: #432d1d;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            #fff1cc,
+            #ead5a9 77%,
+            #d2b582
+        );
+
+    border: 4px double #937047;
+
+    box-shadow:
+
+        0 15px 40px #000b,
+
+        inset 0 0 22px #70421b25;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    animation: ar3PremiereEnter .55s ease-out;
+
+}
+
+.ar3-premiere-top {
+
+    font-size: 11px;
+
+    letter-spacing: 1.8px;
+
+    color: #70502d;
+
+    padding: 0 20px 10px;
+
+    border-bottom: 3px double #957444;
+
+}
+
+.ar3-premiere-badge {
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 2.5px;
+
+    color: #862f25;
+
+    margin: 11px 0;
+
+}
+
+.ar3-premiere-photo {
+
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    aspect-ratio: 2.18;
+
+    object-fit: cover;
+
+    border: 3px double #6f5635;
+
+    filter:
+
+        grayscale(100%)
+
+        sepia(25%)
+
+        brightness(.92)
+
+        contrast(.94)
+
+        blur(.8px);
+
+}
+
+.ar3-premiere-title {
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+    line-height: 1.2;
+
+    margin: 12px auto 6px;
+
+    color: #392619;
+
+}
+
+.ar3-premiere-director {
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    color: #6a4c30;
+
+    margin-bottom: 10px;
+
+}
+
+.ar3-premiere-description {
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    color: #4b3524;
+
+    margin-bottom: 13px;
+
+}
+
+.ar3-premiere-watch {
+
+    width: 100%;
+
+    padding: 13px 8px;
+
+    border: 1px solid #7d5030;
+
+    background:
+
+        linear-gradient(
+            #874838,
+            #54271f
+        );
+
+    box-shadow: inset 0 0 0 2px #c4906050;
+
+    color: #f8e6bf;
+
+    font: 16px Georgia, serif;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+}
+
+.ar3-premiere-later {
+
+    display: block;
+
+    border: none;
+
+    background: transparent;
+
+    margin: 9px auto 0;
+
+    color: #755a3c;
+
+    font: italic 14px Georgia, serif;
+
+    text-decoration: underline;
+
+    padding: 6px;
+
+    cursor: pointer;
+
+}
+
+.ar3-premiere-cross {
+
+    position: absolute;
+
+    right: 8px;
+
+    top: 7px;
+
+    width: 29px;
+
+    height: 29px;
+
+    padding: 0;
+
+    background: #dfc79c;
+
+    color: #793b27;
+
+    border: 1px solid #99764c;
+
+    font: 22px Georgia, serif;
+
+    cursor: pointer;
+
+}
+
+.ar3-premiere-time {
+
+    height: 2px;
+
+    margin-top: 9px;
+
+    background: #8d5c36;
+
+    transform-origin: left center;
+
+    animation: ar3PremiereTime 15s linear forwards;
+
+}
+
+@keyframes ar3PremiereEnter {
+
+    from {
+
+        transform: translate(-50%,-115%);
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        transform: translate(-50%,0);
+
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes ar3PremiereTime {
+
+    from { transform: scaleX(1); }
+
+    to { transform: scaleX(0); }
+
+}
+
+
+/* ==========================================
+   АПЛОДИСМЕНТЫ
+   ========================================== */
+
+.ar3-applause-box {
+
+    position: relative;
+
+    padding: 12px 0 17px;
+
+    text-align: center;
+
+}
+
+.ar3-applause {
+
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 14px 12px;
+
+    border: 2px double #d0ad67;
+
+    color: #f5e1b5;
+
+    background:
+
+        linear-gradient(
+            #78572e,
+            #422d19
+        );
+
+    font: 18px Georgia, serif;
+
+    letter-spacing: .5px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    animation: ar3ApplauseAppear .5s ease-out;
+
+}
+
+.ar3-applause:hover {
+
+    background:
+
+        linear-gradient(
+            #966d37,
+            #573a1d
+        );
+
+}
+
+.ar3-applause:disabled {
+
+    color: #cdb58c;
+
+    opacity: .8;
+
+    cursor: default;
+
+}
+
+.ar3-applause-note {
+
+    color: #c1a97b;
+
+    font: italic 14px Georgia, serif;
+
+    line-height: 1.5;
+
+    margin-top: 12px;
+
+}
+
+.ar3-floating-clap {
+
+    position: absolute;
+
+    bottom: 45px;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    opacity: 0;
+
+    animation: ar3ClapUp 1.5s ease-out forwards;
+
+}
+
+@keyframes ar3ClapUp {
+
+    0% {
+
+        transform: translateY(0) scale(.5);
+
+        opacity: 0;
+
+    }
+
+    20% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+
+            translateY(-145px)
+
+            rotate(15deg)
+
+            scale(1.3);
+
+        opacity: 0;
+
+    }
+
+}
+
+@keyframes ar3ApplauseAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@media (max-width:480px) {
+
+    .ar3-premiere-paper {
+
+        padding: 15px 13px 10px;
+
+    }
+
+    .ar3-premiere-title {
+
+        font-size: 21px;
+
+    }
+
+    .ar3-premiere-description {
+
+        font-size: 13px;
+
+    }
+
+    .ar3-premiere-top {
+
+        font-size: 10px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .ar3-floating-clap {
+
+        display: none;
+
+    }
+
+    .ar3-premiere-paper,
+    .ar3-applause {
+
+        animation: none;
+
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -24981,6 +26537,10 @@ window.EmpireChapterAdmin?.attach(
     block,
     data
 );
+window.EmpireDebate?.attach(
+    block,
+    data
+);
         }
 
         async function command(action) {
@@ -26646,6 +28206,7 @@ function stopPoliticalNoise() {
 }
 
 function startPoliticalNoise() {
+if (FM.debateLock) return;
 
     if (
         politicalNoise ||
@@ -27169,6 +28730,240 @@ async function playImperialBroadcast(
 
 }
     /* ОСТАНОВКА ТЕКУЩЕЙ ЗАПИСИ */
+/* =====================================
+   ПРЯМОЙ ЭФИР ДЕБАТОВ
+   ===================================== */
+
+FM.debateLock = false;
+
+FM.debateSource = null;
+
+FM.debateKey = "";
+
+FM.debateCache = new Map();
+
+
+FM.debatePrepare = async function (key) {
+
+    if (FM.debateCache.has(key)) {
+
+        return FM.debateCache.get(key);
+
+    }
+
+    const request = (async () => {
+
+        const address =
+
+            "https://raw.githubusercontent.com/" +
+
+            "musavinks464-rgb/-/main/" +
+
+            key + ".mp3";
+
+
+        const response = await fetch(address);
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Не найдена запись " + key + ".mp3"
+            );
+
+        }
+
+
+        const bytes = await response.arrayBuffer();
+
+        if (!ctx) {
+
+            const Engine =
+
+                window.AudioContext ||
+
+                window.webkitAudioContext;
+
+            ctx = new Engine();
+
+            master = ctx.createGain();
+
+            master.gain.value = FM.volume;
+
+            master.connect(ctx.destination);
+
+        }
+
+
+        return await ctx.decodeAudioData(bytes);
+
+    })();
+
+
+    FM.debateCache.set(key,request);
+
+
+    try {
+
+        return await request;
+
+    } catch (error) {
+
+        FM.debateCache.delete(key);
+
+        throw error;
+
+    }
+
+};
+
+
+FM.debateStop = function () {
+
+    if (FM.debateSource) {
+
+        try {
+
+            FM.debateSource.stop();
+
+        } catch (e) {}
+
+        FM.debateSource.disconnect();
+
+    }
+
+    FM.debateSource = null;
+
+    FM.debateKey = "";
+
+};
+
+
+FM.debateSilence = function () {
+
+    FM.debateLock = true;
+
+    silence();
+
+    FM.debateStop();
+
+};
+
+
+FM.debateRelease = function () {
+
+    FM.debateStop();
+
+    FM.debateLock = false;
+
+};
+
+
+FM.debatePlay = async function (
+
+    key,
+
+    start,
+
+    serverOffset
+
+) {
+
+    FM.debateLock = true;
+
+    silence();
+
+
+    const identity = key + "-" + start;
+
+    if (FM.debateKey === identity) return;
+
+    FM.debateStop();
+
+    FM.debateKey = identity;
+
+
+    try {
+
+        const buffer = await FM.debatePrepare(key);
+
+
+        if (
+
+            !FM.debateLock ||
+
+            FM.debateKey !== identity
+
+        ) return;
+
+
+        if (!ctx || ctx.state !== "running") {
+
+            FM.debateKey = "";
+
+            return;
+
+        }
+
+
+        const now =
+
+            Date.now() / 1000 +
+
+            serverOffset;
+
+
+        const elapsed = now - start;
+
+        if (elapsed >= buffer.duration) return;
+
+
+        const node = ctx.createBufferSource();
+
+        node.buffer = buffer;
+
+        node.connect(master);
+
+        FM.debateSource = node;
+
+
+        node.start(
+
+            ctx.currentTime +
+
+            Math.max(0,-elapsed),
+
+            Math.max(0,elapsed)
+
+        );
+
+
+        node.onended = function () {
+
+            node.disconnect();
+
+            if (FM.debateSource === node) {
+
+                FM.debateSource = null;
+
+            }
+
+        };
+
+    } catch (error) {
+
+        if (FM.debateKey === identity) {
+
+            FM.debateKey = "";
+
+        }
+
+        console.warn("Прямой эфир:",error);
+
+        throw error;
+
+    }
+
+};
 
    function silence() {
 
@@ -27423,6 +29218,7 @@ async function playImperialBroadcast(
     let updating = false;
 
     async function update() {
+if (FM.debateLock) return;
 
         if (
             updating ||
@@ -64182,20 +65978,39 @@ window.V3Radio = function (prefix, demo) {
 
             '</button>';
 
-        q(".vskip").onclick = () => {
+        q(".vskip").onclick = async () => {
 
-            if (confirm(
+    if (pending) return;
 
-                "Прекратить перехват? " +
-                "Улика не будет получена."
+    const accepted = await window.EmpireConfirm({
 
-            )) {
+        department:"СЛУЖБА ГОСУДАРСТВЕННОЙ СВЯЗИ",
 
-                save(2);
+        icon:"◆",
 
-            }
+        title:"Прекратить радиоперехват?",
 
-        };
+        text:
+            "Вы можете продолжить выполнение " +
+            "служебных заданий без расшифровки передачи.",
+
+        warning:
+            "Секретные сведения будут утрачены. " +
+            "Повторно перехватить сигнал не удастся.",
+
+        yes:"Прекратить перехват",
+
+        no:"Продолжить расшифровку"
+
+    });
+
+    if (accepted && box.isConnected) {
+
+        await save(2);
+
+    }
+
+};
 
     }
 
@@ -65474,46 +67289,88 @@ window.M3Hall = function (
 
     /* ОСОБАЯ СПОСОБНОСТЬ */
 
-    q(".m3source").onclick = () => {
+    q(".m3source").onclick = async () => {
 
-        if (
+    if (
 
-            can &&
+        !can ||
 
-            !q(".m3source").hidden &&
+        q(".m3source").hidden ||
 
-            confirm(
+        root.inert
 
-                "Использовать особую способность " +
-
-                "и получить оба документа?"
-
-            )
-
-        ) {
-
-            send(3);
-
-        }
-
-    };
+    ) return;
 
 
-    /* УЙТИ БЕЗ ДОКУМЕНТОВ */
+    const accepted = await window.EmpireConfirm({
 
-    q(".m3leave").onclick = () => {
+        department:"ЛИЧНАЯ СЕТЬ ОСВЕДОМИТЕЛЕЙ",
 
-        if (confirm(
+        icon:"✦",
 
-            "Покинуть приём без документов?"
+        title:"Из надёжных источников",
 
-        )) {
+        text:
+            "Ваш источник сможет получить " +
+            "оба документа до окончания приёма.",
 
-            send(4);
+        warning:
+            "Особая способность доступна " +
+            "только один раз за игру.",
 
-        }
+        yes:"Получить оба документа",
 
-    };
+        no:"Пока не стоит"
+
+    });
+
+
+    if (accepted && root.isConnected) {
+
+        await send(3);
+
+    }
+
+};
+
+
+/* УЙТИ БЕЗ ДОКУМЕНТОВ */
+
+q(".m3leave").onclick = async () => {
+
+    if (root.inert) return;
+
+
+    const accepted = await window.EmpireConfirm({
+
+        department:"ИМПЕРАТОРСКИЙ ДВОРЕЦ",
+
+        icon:"◆",
+
+        title:"Покинуть приём?",
+
+        text:
+            "Вы можете уйти, не привлекая " +
+            "к себе дополнительного внимания.",
+
+        warning:
+            "Получить документы после окончания " +
+            "приёма будет невозможно.",
+
+        yes:"Уйти без документов",
+
+        no:"Остаться на приёме"
+
+    });
+
+
+    if (accepted && root.isConnected) {
+
+        await send(4);
+
+    }
+
+};
 
 
     /* НАЧАЛЬНОЕ СОСТОЯНИЕ */
@@ -69125,7 +70982,7 @@ window.Ar3Film = (() => {
        ПРОСМОТР КИНОФИЛЬМА
        ===================================== */
 
-    function play(frames) {
+ function play(frames, previewOnly = false) {
 
         if (!valid(frames)) return;
 
@@ -69137,6 +70994,11 @@ window.Ar3Film = (() => {
 
 
         const film = [...frames];
+window.EmpireCinemaSound?.unlock();
+
+window.EmpireCinemaSound?.projector();
+
+let applauded = false;
 
         const dialog = create(
             "dialog",
@@ -69224,6 +71086,11 @@ window.Ar3Film = (() => {
             clearTimeout(timer);
 
             const slide = slides[index];
+if (slide.frame) {
+
+    window.EmpireCinemaSound?.click();
+
+}
 
             screen.replaceChildren();
 
@@ -69271,7 +71138,111 @@ screen.append(
 
             }
 
+/* АПЛОДИСМЕНТЫ ПОСЛЕ ТИТРОВ */
 
+dialog.querySelector(".ar3-applause-box")?.remove();
+
+
+if (index === slides.length - 1) {
+
+    window.EmpireCinemaSound?.stopProjector();
+
+
+    if (!previewOnly) {
+
+        const applauseBox = create(
+
+            "div",
+
+            "ar3-applause-box"
+
+        );
+
+
+        const applauseButton = button(
+
+            applauded
+
+                ? "👏 Вы уже аплодировали"
+
+                : "👏 Аплодировать",
+
+            () => {
+
+                if (applauded) return;
+
+                applauded = true;
+
+                window.EmpireCinemaSound?.applause();
+
+
+                applauseButton.disabled = true;
+
+                applauseButton.textContent =
+                    "👏 Браво!";
+
+
+                const note = create(
+
+                    "div",
+
+                    "ar3-applause-note",
+
+                    "Министерство культуры благодарит " +
+                    "Вас за проявленный энтузиазм."
+
+                );
+
+
+                applauseBox.append(note);
+
+
+                for (let i = 0; i < 12; i++) {
+
+                    const clap = create(
+
+                        "span",
+
+                        "ar3-floating-clap",
+
+                        "👏"
+
+                    );
+
+                    clap.style.left =
+
+                        (8 + Math.random()*84) + "%";
+
+                    clap.style.animationDelay =
+
+                        Math.random()*.9 + "s";
+
+                    applauseBox.append(clap);
+
+                    setTimeout(() => {
+
+                        clap.remove();
+
+                    },2600);
+
+                }
+
+            },
+
+            "ar3-applause"
+
+        );
+
+
+        applauseButton.disabled = applauded;
+
+        applauseBox.append(applauseButton);
+
+        actions.before(applauseBox);
+
+    }
+
+}
             if (slide.duration) {
 
                 timer = setTimeout(() => {
@@ -69289,13 +71260,17 @@ screen.append(
 
         actions.append(
 
-            button("↻ Сначала",() => {
+           button("↻ Сначала",() => {
 
-                index = 0;
+    window.EmpireCinemaSound?.stopAll();
 
-                show();
+    window.EmpireCinemaSound?.projector();
 
-            }),
+    index = 0;
+
+    show();
+
+}),
 
             button("Закрыть",() => {
 
@@ -69318,9 +71293,11 @@ screen.append(
 
             closed = true;
 
-            clearTimeout(timer);
+clearTimeout(timer);
 
-            dialog.remove();
+window.EmpireCinemaSound?.stopAll();
+
+dialog.remove();
 
         });
 
@@ -69422,7 +71399,7 @@ screen.append(
 
                     if (valid(frames)) {
 
-                        play(frames);
+                        play(frames,true);
 
                     }
 
@@ -69490,6 +71467,7 @@ screen.append(
 
                 [frames[i],frames[target]] =
                     [frames[target],frames[i]];
+window.EmpireCinemaSound?.click(.7);
 
                 paint();
 
@@ -69501,6 +71479,7 @@ screen.append(
                 if (busy || published) return;
 
                 frames.splice(i,1);
+window.EmpireCinemaSound?.click(.5);
 
                 paint();
 
@@ -69620,6 +71599,7 @@ screen.append(
                             } else if (frames.length < 3) {
 
                                 frames.push(n);
+window.EmpireCinemaSound?.click(.8);
 
                                 paint();
 
@@ -70132,7 +72112,550 @@ screen.append(
 
     }
 
+/* ==========================================
+   ВСЕИМПЕРСКАЯ КИНОПРЕМЬЕРА
+   ========================================== */
 
+let premiereBusy = false;
+
+let premierePaper = null;
+
+let premiereLast = 0;
+
+let premiereSession = "";
+
+let premiereDemoSeen = "";
+
+const premiereSeen = new Set();
+
+
+function premiereClose() {
+
+    if (premierePaper) {
+
+        premierePaper.remove();
+
+        premierePaper = null;
+
+    }
+
+}
+
+
+function premiereWasSeen(key) {
+
+    if (premiereSeen.has(key)) return true;
+
+    try {
+
+        return localStorage.getItem(key) === "1";
+
+    } catch (e) {
+
+        return false;
+
+    }
+
+}
+
+
+function premiereMark(key) {
+
+    premiereSeen.add(key);
+
+    try {
+
+        localStorage.setItem(key,"1");
+
+    } catch (e) {}
+
+}
+
+
+function premiereBlocked() {
+
+    return Boolean(
+
+        document.hidden ||
+
+        window.Empire?.newsShowing ||
+
+        window.EmpireStats?.busy ||
+
+        window.BarcelonaFM?.debateLock ||
+
+        document.querySelector(
+
+            ".empire-bulletin," +
+
+            "#imperial-bond," +
+
+            "#empire-politics-popup," +
+
+            "dialog[open]," +
+
+            ".agent-overlay," +
+
+            ".telegram-reader-overlay," +
+
+            ".mp-issue," +
+
+            ".db-blackout," +
+
+            ".db-stage"
+
+        )
+
+    );
+
+}
+
+
+function showPremiere(film,key,isDemo) {
+
+    if (
+
+        !film ||
+
+        !valid(film.frames) ||
+
+        premierePaper ||
+
+        premiereBlocked()
+
+    ) return;
+
+
+    if (isDemo) {
+
+        if (premiereDemoSeen === key) return;
+
+        premiereDemoSeen = key;
+
+    } else {
+
+        if (premiereWasSeen(key)) return;
+
+        premiereMark(key);
+
+    }
+
+
+    const paper = create(
+
+        "div",
+
+        "ar3-premiere-paper"
+
+    );
+
+    premierePaper = paper;
+
+
+    paper.setAttribute("role","region");
+
+    paper.setAttribute(
+        "aria-label",
+        "Премьера государственного фильма"
+    );
+
+
+    const top = create(
+
+        "div",
+
+        "ar3-premiere-top",
+
+        "БАРСЕЛОНСКИЕ ВЕДОМОСТИ"
+
+    );
+
+
+    const badge = create(
+
+        "div",
+
+        "ar3-premiere-badge",
+
+        "✦ КИНОПРЕМЬЕРА ✦"
+
+    );
+
+
+    const poster = picture(film.frames[0]);
+
+    poster.className = "ar3-premiere-photo";
+
+
+    const name = create(
+
+        "div",
+
+        "ar3-premiere-title",
+
+        "«" + title(film.frames) + "»"
+
+    );
+
+
+    const director = create(
+
+        "div",
+
+        "ar3-premiere-director",
+
+        "Режиссёр — Артём Двапутин"
+
+    );
+
+
+    const description = create(
+
+        "div",
+
+        "ar3-premiere-description",
+
+        "Новая картина государственной " +
+        "киностудии уже вышла в прокат."
+
+    );
+
+
+    const watch = button(
+
+        "▶ Смотреть премьеру",
+
+        () => {
+
+            premiereClose();
+
+            play(film.frames);
+
+        },
+
+        "ar3-premiere-watch"
+
+    );
+
+
+    const later = button(
+
+        "Посмотреть позже",
+
+        () => {
+
+            premiereClose();
+
+        },
+
+        "ar3-premiere-later"
+
+    );
+
+
+    const cross = button(
+
+        "×",
+
+        () => {
+
+            premiereClose();
+
+        },
+
+        "ar3-premiere-cross"
+
+    );
+
+
+    const line = create(
+
+        "div",
+
+        "ar3-premiere-time"
+
+    );
+
+
+    paper.append(
+
+        cross,
+
+        top,
+
+        badge,
+
+        poster,
+
+        name,
+
+        director,
+
+        description,
+
+        watch,
+
+        later,
+
+        line
+
+    );
+
+
+    document.body.append(paper);
+
+
+    window.EmpireSound?.letter?.();
+
+
+    setTimeout(() => {
+
+        if (premierePaper === paper) {
+
+            premiereClose();
+
+        }
+
+    },15000);
+
+}
+
+
+/* ==========================================
+   ПРОВЕРКА ПУБЛИКАЦИИ
+   ========================================== */
+
+async function checkPremiere() {
+
+    if (document.hidden) return;
+
+
+    if (
+
+        window.BarcelonaFM?.debateLock ||
+
+        document.querySelector(".db-stage")
+
+    ) {
+
+        premiereClose();
+
+        return;
+
+    }
+
+
+    if (rehearsal) {
+
+        if (!demoFilm) {
+
+            premiereDemoSeen = "";
+
+            premiereClose();
+
+            return;
+
+        }
+
+
+        if (premiereBlocked()) return;
+
+
+        try {
+
+            const film = JSON.parse(demoFilm);
+
+            showPremiere(
+
+                film,
+
+                "demo-" + demoFilm,
+
+                true
+
+            );
+
+        } catch (e) {}
+
+        return;
+
+    }
+
+
+    const mailbox =
+        window.Empire?.currentMailbox?.();
+
+
+    if (!mailbox?.db) return;
+
+
+    const isAdmin = mailbox.owner === "admin";
+
+
+    const chapter = Number(
+
+        isAdmin
+
+        ? document.querySelector(
+            "#shadow-office .control-chapter"
+          )?.textContent
+
+        : document.getElementById(
+            "empire-chapter-signal"
+          )?.textContent
+
+    );
+
+
+    if (chapter !== 3) {
+
+        if (chapter >= 4) premiereClose();
+
+        return;
+
+    }
+
+
+    let sessionNumber = null;
+
+
+    if (!isAdmin) {
+
+        try {
+
+            sessionNumber = session(prefix);
+
+        } catch (e) {
+
+            return;
+
+        }
+
+    }
+
+
+    const identity =
+
+        isAdmin
+
+        ? "admin"
+
+        : "player-" + sessionNumber;
+
+
+    if (identity !== premiereSession) {
+
+        premiereSession = identity;
+
+        premiereLast = 0;
+
+        premiereClose();
+
+    }
+
+
+    if (premiereBusy || premierePaper) return;
+
+    if (premiereBlocked()) return;
+
+
+    if (
+
+        !isAdmin &&
+
+        premiereWasSeen(
+
+            "empire-film-premiere-" +
+
+            sessionNumber +
+
+            "-player"
+
+        )
+
+    ) return;
+
+
+    if (Date.now()-premiereLast < 3500) return;
+
+
+    premiereBusy = true;
+
+    premiereLast = Date.now();
+
+    const currentGeneration = generation;
+
+
+    try {
+
+        const {data,error} = await mailbox.db.rpc(
+
+            "empire_film_iii",
+
+            {
+
+                p_session:sessionNumber,
+
+                p_frames:null
+
+            }
+
+        );
+
+
+        if (
+
+            error ||
+
+            currentGeneration !== generation ||
+
+            rehearsal ||
+
+            !data?.published ||
+
+            !valid(data.frames)
+
+        ) return;
+
+
+        const film = calculate(data.frames);
+
+
+        if (!isAdmin) {
+
+            cached = film;
+
+        }
+
+
+        const key =
+
+            "empire-film-premiere-" +
+
+            data.session +
+
+            "-" +
+
+            mailbox.owner;
+
+
+        showPremiere(film,key,false);
+
+
+    } catch (e) {
+
+        console.warn("Кинопремьера:",e);
+
+    } finally {
+
+        premiereBusy = false;
+
+    }
+
+}
+
+
+setInterval(checkPremiere,1500);
     setInterval(archive,1500);
 
 
@@ -70149,6 +72672,1995 @@ screen.append(
         title,
 
         ending
+
+    };
+
+})();
+/* =========================================
+   БАРСЕЛОНСКАЯ ИМПЕРИЯ
+   III½ — ВОПРОС ДОВЕРИЯ
+   ========================================= */
+
+window.EmpireDebate = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const questions = {
+
+        1:
+            "Должны ли граждане самостоятельно выбирать главу государства? " +
+            "Готовы ли вы признать победу своего оппонента?",
+
+        2:
+            "Готовы ли вы раскрыть сведения о своих доходах, расходах " +
+            "и использовании государственных средств?",
+
+        3:
+            "Где проходит граница между государственной безопасностью " +
+            "и преследованием политических оппонентов?",
+
+        4:
+            "Вопрос из зрительного зала"
+
+    };
+
+
+    const answers = {
+
+        "Артемий": {
+
+            1: [
+                "Я признаю любое решение граждан.",
+                "Государству необходима стабильность.",
+                "Давайте сначала проведём голосование."
+            ],
+
+            2: [
+                "Я готов к независимой проверке.",
+                "Эти сведения представляют государственную тайну.",
+                "Насколько мне известно, холодильник работает."
+            ],
+
+            3: [
+                "Критика власти необходима.",
+                "Свобода слова требует ответственности.",
+                "Этот вопрос находится в компетенции Романа."
+            ]
+
+        },
+
+        "Виктория": {
+
+            1: [
+                "Конечно. В этом и заключается смысл выборов.",
+                "Сначала необходимо сменить действующую власть.",
+                "Всё зависит от обстоятельств."
+            ],
+
+            2: [
+                "Граждане должны знать, куда уходят их деньги.",
+                "Имущество императорской семьи необходимо арестовать.",
+                "У меня есть встречный вопрос."
+            ],
+
+            3: [
+                "Политические убеждения не являются преступлением.",
+                "Тайную канцелярию необходимо распустить.",
+                "Давайте спросим у самих журналистов."
+            ]
+
+        }
+
+    };
+
+
+    const symbols = {
+
+        heart:"❤️",
+
+        laugh:"😂",
+
+        dislike:"👎",
+
+        shock:"😳"
+
+    };
+
+
+    const order = {
+
+        "Артемий": {
+
+            1:[2,1,3],
+
+            2:[3,2,1],
+
+            3:[1,3,2]
+
+        },
+
+        "Виктория": {
+
+            1:[3,1,2],
+
+            2:[2,3,1],
+
+            3:[2,1,3]
+
+        }
+
+    };
+
+
+    let root = null;
+
+    let admin = false;
+
+    let demo = false;
+
+    let session = null;
+
+    let running = false;
+
+    let timer = null;
+
+    let current = null;
+
+    let offset = 0;
+
+    let lastView = "";
+
+    let revision = -1;
+
+    let generation = 0;
+
+    let sending = false;
+
+    let readySent = false;
+
+    let opened = false;
+
+    let demoTimer = null;
+
+    let mutedWarning = false;
+
+
+    function node(tag,cls,text) {
+
+        const el = document.createElement(tag);
+
+        if (cls) el.className = cls;
+
+        if (text !== undefined) {
+
+            el.textContent = text;
+
+        }
+
+        return el;
+
+    }
+
+
+    function button(text,fn,cls = "db-answer") {
+
+        const b = node("button",cls,text);
+
+        b.type = "button";
+
+        b.onclick = fn;
+
+        return b;
+
+    }
+
+
+    function number(value) {
+
+        const m = String(value).match(
+            /^Empire-(\d+)-$/
+        );
+
+        if (!m) throw new Error(
+            "Не определён номер партии."
+        );
+
+        return Number(m[1]);
+
+    }
+
+
+    function clock() {
+
+        return Date.now()/1000 + offset;
+
+    }
+
+
+    function status(text) {
+
+        const el = document.getElementById(
+            "debate-loading-status"
+        ) || root?.querySelector(".db-error");
+
+        if (el) el.textContent = text;
+
+    }
+
+
+    function blackout(show) {
+
+        let el = document.getElementById(
+            "empire-debate-blackout"
+        );
+
+        if (show) {
+
+            if (!el) {
+
+                el = node("dialog","db-blackout");
+
+                el.id = "empire-debate-blackout";
+
+                el.addEventListener("cancel",e => {
+
+                    e.preventDefault();
+
+                });
+
+                document.body.append(el);
+
+                el.showModal();
+
+            }
+
+        } else if (el) {
+
+            el.close();
+
+            el.remove();
+
+        }
+
+    }
+
+
+    function stop() {
+
+        generation++;
+
+        clearTimeout(timer);
+
+        clearTimeout(demoTimer);
+
+        running = false;
+
+        current = null;
+
+        lastView = "";
+
+        revision = -1;
+
+        sending = false;
+
+        readySent = false;
+
+        opened = false;
+
+        mutedWarning = false;
+
+        blackout(false);
+
+    }
+
+
+    async function rpc(action,extra = {}) {
+
+        let db;
+
+        if (admin) {
+
+            await Empire.getAdminClient();
+
+            db = Empire.adminDb;
+
+        } else {
+
+            db = await Empire.connect();
+
+        }
+
+
+        const start = Date.now()/1000;
+
+        const {data,error} = await db.rpc(
+
+            "empire_debate",
+
+            {
+
+                p_session:session,
+
+                p_action:action,
+
+                ...extra
+
+            }
+
+        );
+
+
+        if (error) throw error;
+
+        if (!data?.success) {
+
+            throw new Error("Ошибка прямого эфира.");
+
+        }
+
+        const end = Date.now()/1000;
+
+        if (end-start < 4) {
+
+            offset =
+
+                Number(data.server_time) -
+
+                (start+end)/2;
+
+        }
+
+        return data;
+
+    }
+
+
+    function allClips() {
+
+        const list = [
+
+            "debati",
+
+            "debate-final"
+
+        ];
+
+        for (let q = 1; q <= 3; q++) {
+
+            list.push("debate-q"+q);
+
+            for (const role of ["a","v"]) {
+
+                for (let a = 1; a <= 3; a++) {
+
+                    list.push(
+
+                        "debate-" +
+
+                        role +
+
+                        q +
+
+                        "-" +
+
+                        a
+
+                    );
+
+                }
+
+            }
+
+        }
+
+        return list;
+
+    }
+
+
+    async function prepareAll(label) {
+
+        const keys = allClips();
+
+        const result = {};
+
+        let completed = 0;
+
+
+        async function worker() {
+
+            while (keys.length) {
+
+                const key = keys.shift();
+
+                const audio =
+                    await BarcelonaFM.debatePrepare(key);
+
+                result[key] = audio.duration;
+
+                completed++;
+
+                if (label?.isConnected) {
+
+                    label.textContent =
+
+                        "Подготовка эфира — " +
+
+                        completed +
+
+                        " / 23";
+
+                }
+
+            }
+
+        }
+
+        await Promise.all([
+
+            worker(),
+
+            worker(),
+
+            worker()
+
+        ]);
+
+        return result;
+
+    }
+
+
+    function preload(q) {
+
+        if (q < 1 || q > 3) return;
+
+        const list = ["debate-q"+q];
+
+        for (const role of ["a","v"]) {
+
+            for (let n = 1; n <= 3; n++) {
+
+                list.push(
+                    "debate-"+role+q+"-"+n
+                );
+
+            }
+
+        }
+
+        if (q === 3) {
+
+            list.push("debate-final");
+
+        }
+
+        list.forEach(key => {
+
+            BarcelonaFM.debatePrepare(key)
+                .catch(() => {});
+
+        });
+
+    }
+
+
+    async function send(action,extra) {
+
+        if (sending) return;
+
+        sending = true;
+
+        const token = generation;
+
+        try {
+
+            const data = await rpc(action,extra);
+
+            if (token === generation) {
+
+                draw(data);
+
+            }
+
+        } catch (e) {
+
+            status(e.message);
+
+        } finally {
+
+            sending = false;
+
+        }
+
+    }
+
+
+    function stage(data) {
+
+        const el = node("div","db-stage");
+
+        const tense =
+
+            data.question === 4 ||
+
+            data.question === 3;
+
+
+        const left = node(
+
+            "div",
+
+            "db-person db-imperator"
+
+        );
+
+        const right = node(
+
+            "div",
+
+            "db-person db-victoria"
+
+        );
+
+
+        const a = new Image();
+
+        a.src = base + (
+
+            tense
+
+            ? "debate-imperator.png"
+
+            : "debate-imperator-smile.png"
+
+        );
+
+        a.alt = "Артемий I";
+
+
+        const v = new Image();
+
+        v.src = base + (
+
+            tense
+
+            ? "debate-victoria.png"
+
+            : "debate-victoria-smile.png"
+
+        );
+
+        v.alt = "Виктория";
+
+
+        left.append(a);
+
+        right.append(v);
+
+
+        if (
+            data.speaker === "Артемий" ||
+            data.phase === "final"
+        ) {
+
+            left.classList.add("db-speaking");
+
+            right.classList.add("db-dim");
+
+        }
+
+
+        if (data.speaker === "Виктория") {
+
+            right.classList.add("db-speaking");
+
+            left.classList.add("db-dim");
+
+        }
+
+
+        el.append(
+
+            left,
+
+            right,
+
+            node("div","db-live","ПРЯМОЙ ЭФИР"),
+
+            node("div","db-channel","БТВ · I")
+
+        );
+
+
+        const names = node("div","db-names");
+
+        names.append(
+
+            node("div","db-name-a","АРТЕМИЙ I"),
+
+            node("div","db-name-v","ВИКТОРИЯ")
+
+        );
+
+        root.append(el,names);
+
+    }
+
+
+    function reactions(data) {
+
+        const box = node("div","db-reactions");
+
+        const candidate = Boolean(answers[data.me]);
+
+
+        for (const [key,icon] of Object.entries(symbols)) {
+
+            const b = button(
+
+                icon,
+
+                () => {
+
+                    if (demo) {
+
+                        if (data.my_count >= 3) return;
+
+                        data.my_count++;
+
+                        data.reactions[key] =
+
+                            (data.reactions[key] || 0) + 1;
+
+                        lastView = "";
+
+                        draw(data);
+
+                    } else {
+
+                        send("react",{
+
+                            p_question:data.question,
+
+                            p_speaker:data.speaker,
+
+                            p_reaction:key
+
+                        });
+
+                    }
+
+                },
+
+                "db-reaction"
+
+            );
+
+
+            b.append(
+
+                node(
+
+                    "span",
+
+                    "",
+
+                    String(data.reactions?.[key] || 0)
+
+                )
+
+            );
+
+
+            b.disabled =
+
+                candidate ||
+
+                data.my_count >= 3 ||
+
+                clock() < data.clip_start;
+
+
+            box.append(b);
+
+        }
+
+        root.append(box);
+
+
+        if (!candidate) {
+
+            root.append(
+
+                node(
+
+                    "div",
+
+                    "db-status",
+
+                    "Осталось реакций — " +
+
+                    Math.max(0,3-data.my_count)
+
+                )
+
+            );
+
+        }
+
+    }
+
+
+    function choices(data) {
+
+        const options = answers[data.me]?.[data.question];
+
+        if (!options) return;
+
+
+        if (data.answers?.[data.me]) {
+
+            root.append(
+
+                node(
+
+                    "div",
+
+                    "db-status",
+
+                    data.speaker === data.me
+
+                    ? "Ваше выступление."
+
+                    : "Ваш ответ зарегистрирован."
+
+                )
+
+            );
+
+            return;
+
+        }
+
+
+        root.append(
+
+            node(
+
+                "div",
+
+                "db-overline",
+
+                "Ваш ответ"
+
+            )
+
+        );
+
+
+        for (const n of order[data.me][data.question]) {
+
+            root.append(
+
+                button(
+
+                    options[n-1],
+
+                    () => {
+
+                        if (demo) {
+
+                            demoAnswer(n);
+
+                        } else {
+
+                            send("answer",{
+
+                                p_question:data.question,
+
+                                p_answer:n
+
+                            });
+
+                        }
+
+                    }
+
+                )
+
+            );
+
+        }
+
+    }
+
+
+    function finish() {
+
+        if (opened) return;
+
+        opened = true;
+
+        BarcelonaFM.debateSilence();
+
+        blackout(false);
+
+        clearTimeout(timer);
+
+
+        if (admin) {
+
+            root.replaceChildren(
+
+                node(
+
+                    "div",
+
+                    "martial-notice",
+
+                    "ВВЕДЕНО ВОЕННОЕ ПОЛОЖЕНИЕ. " +
+
+                    "Поддержка Императора — 100%."
+
+                )
+
+            );
+
+        } else {
+
+            const next = document.querySelector(
+
+                "#debate-next tw-link"
+
+            );
+
+            if (next) {
+
+                next.click();
+
+            } else {
+
+                opened = false;
+
+                status("Ожидание перехода к главе IV.");
+
+            }
+
+        }
+
+    }
+
+
+    function draw(data) {
+
+        if (!root?.isConnected) return;
+
+        if (Number(data.revision) < revision) return;
+
+        revision = Number(data.revision);
+
+        current = data;
+
+
+        if (data.phase === "waiting") {
+
+            const count = document.getElementById(
+
+                "debate-ready-count"
+
+            );
+
+
+            if (count) {
+
+                count.textContent =
+
+                    "Участники в студии — " +
+
+                    data.ready +
+
+                    " / 7";
+
+            }
+
+
+            if (admin) {
+
+                const open = root.querySelector(
+                    ".db-open"
+                );
+
+                if (open && !sending) {
+
+                    open.disabled = data.ready !== 7;
+
+                }
+
+            }
+
+            return;
+
+        }
+
+
+        const wait = document.getElementById(
+            "debate-waiting"
+        );
+
+        if (wait) wait.hidden = true;
+
+
+        if (data.phase === "martial") {
+
+            finish();
+
+            return;
+
+        }
+
+
+        if (
+
+            data.phase === "blackout" ||
+
+            (
+
+                data.phase === "final" &&
+
+                clock() >= data.clip_end
+
+            )
+
+        ) {
+
+            BarcelonaFM.debateSilence();
+
+            blackout(true);
+
+            return;
+
+        }
+
+
+        if (!BarcelonaFM.debateLock) {
+
+            BarcelonaFM.debateSilence();
+
+        }
+
+
+        if (
+
+            data.clip &&
+
+            ["intro","question","speech","final"]
+                .includes(data.phase)
+
+        ) {
+
+            BarcelonaFM.debatePlay(
+
+                data.clip,
+
+                Number(data.clip_start),
+
+                offset
+
+            ).catch(e => {
+
+                status(e.message);
+
+            });
+
+        }
+
+
+        const view = JSON.stringify([
+
+            data.revision,
+
+            data.answers,
+
+            data.reactions,
+
+            data.my_count,
+
+            data.clip_start
+                ? clock() >= data.clip_start
+                : false
+
+        ]);
+
+
+        if (lastView === view) return;
+
+        lastView = view;
+
+        root.replaceChildren();
+
+
+        stage(data);
+
+
+        if (data.phase === "intro") {
+
+            root.append(
+
+                node(
+
+                    "div",
+
+                    "db-question",
+
+                    "Публичные дебаты кандидатов " +
+
+                    "на пост главы государства"
+
+                )
+
+            );
+
+            preload(1);
+
+        }
+
+
+        if (data.question > 0) {
+
+            const q = node("div","db-question");
+
+
+            q.append(
+
+                node(
+
+                    "div",
+
+                    "db-overline",
+
+                    data.question === 4
+
+                    ? "ВОПРОС ИЗ ЗАЛА"
+
+                    : "ВОПРОС № " + data.question
+
+                )
+
+            );
+
+
+            q.append(
+
+                document.createTextNode(
+
+                    data.phase === "final"
+
+                    ? "Ваше Величество, у меня вопрос непосредственно к Вам…"
+
+                    : questions[data.question]
+
+                )
+
+            );
+
+            root.append(q);
+
+        }
+
+
+        if (data.phase === "question") {
+
+            preload(data.question);
+
+            root.append(
+
+                node(
+
+                    "div",
+
+                    "db-status",
+
+                    "В студии говорит ведущий…"
+
+                )
+
+            );
+
+        }
+
+
+        if (
+
+            data.phase === "speech" ||
+
+            data.phase === "reaction"
+
+        ) {
+
+            const selected =
+                data.answers[data.speaker];
+
+
+            const text =
+
+                answers[data.speaker]
+
+                    ?.[data.question]
+
+                    ?.[selected-1];
+
+
+            const speech = node(
+
+                "div",
+
+                "db-speech" +
+
+                (
+
+                    data.speaker === "Виктория"
+
+                    ? " db-purple"
+
+                    : ""
+
+                )
+
+            );
+
+
+            speech.append(
+
+                node(
+
+                    "div",
+
+                    "db-overline",
+
+                    data.speaker
+
+                ),
+
+                document.createTextNode(
+
+                    "«" + (text || "") + "»"
+
+                )
+
+            );
+
+
+            root.append(speech);
+
+            reactions(data);
+
+            preload(data.question+1);
+
+        }
+
+
+        if (
+
+            ["choose","speech","reaction"]
+                .includes(data.phase)
+
+        ) {
+
+            choices(data);
+
+
+            if (
+
+                data.phase === "choose" &&
+
+                !answers[data.me]
+
+            ) {
+
+                root.append(
+
+                    node(
+
+                        "div",
+
+                        "db-status",
+
+                        "Кандидаты готовят ответы…"
+
+                    )
+
+                );
+
+            }
+
+        }
+
+
+        if (data.phase === "final") {
+
+            root.append(
+
+                node(
+
+                    "div",
+
+                    "db-status",
+
+                    "В зрительном зале передают микрофон."
+
+                )
+
+            );
+
+        }
+
+
+        root.append(
+
+            node("div","db-error db-status")
+
+        );
+
+
+        const audioButton = button(
+
+            "♫ Включить звук трансляции",
+
+            async () => {
+
+                await BarcelonaFM.unlock();
+
+                mutedWarning = false;
+
+                if (current?.clip) {
+
+                    BarcelonaFM.debateKey = "";
+
+                    lastView = "";
+
+                    draw(current);
+
+                }
+
+            },
+
+            "db-arm"
+
+        );
+
+
+        if (!mutedWarning) {
+
+            audioButton.style.fontSize = "13px";
+
+        }
+
+        root.append(audioButton);
+
+    }
+
+
+    async function poll() {
+
+        if (
+
+            !running ||
+
+            !root?.isConnected ||
+
+            demo ||
+
+            opened
+
+        ) return;
+
+
+        const token = generation;
+
+        try {
+
+            const action =
+
+                !admin && !readySent
+
+                ? "ready"
+
+                : "status";
+
+
+            const data = await rpc(action);
+
+            if (token !== generation) return;
+
+            if (action === "ready") {
+
+                readySent = true;
+
+            }
+
+            draw(data);
+
+        } catch (e) {
+
+            status(e.message);
+
+        } finally {
+
+            if (
+
+                token === generation &&
+
+                running &&
+
+                !opened
+
+            ) {
+
+                timer = setTimeout(
+
+                    poll,
+
+                    current?.phase === "waiting"
+
+                    ? 2000
+
+                    : 850
+
+                );
+
+            }
+
+        }
+
+    }
+
+
+    function startSound() {
+
+        BarcelonaFM.unlock().catch(() => {
+
+            mutedWarning = true;
+
+        });
+
+    }
+
+
+    function player(prefix,playerName,isDemo) {
+
+        stop();
+
+        admin = false;
+
+        demo = isDemo === true;
+
+        offset = 0;
+
+        const token = generation;
+
+
+        setTimeout(() => {
+
+            if (generation !== token) return;
+
+            root = document.getElementById(
+                "debate-player-root"
+            );
+
+            if (!root) return;
+
+
+            if (demo) {
+
+                demoStart(playerName);
+
+                return;
+
+            }
+
+
+            session = number(prefix);
+
+            running = true;
+
+
+            const wait = document.getElementById(
+                "debate-waiting"
+            );
+
+
+            wait?.append(
+
+                button(
+
+                    "♫ Подключиться к прямому эфиру",
+
+                    async event => {
+
+                        await BarcelonaFM.unlock();
+
+                        event.currentTarget;
+
+                        status("Приёмник подключён.");
+
+                    },
+
+                    "db-arm"
+
+                )
+
+            );
+
+
+            BarcelonaFM.debatePrepare(
+                "debati"
+            ).catch(() => {});
+
+            preload(1);
+
+            poll();
+
+        },50);
+
+    }
+
+
+    function attach(control,state) {
+
+        if (
+
+            !control ||
+
+            !state?.started ||
+
+            state.finished ||
+
+            ![3,4].includes(Number(state.chapter))
+
+        ) {
+
+            if (admin && running) {
+
+                stop();
+
+                BarcelonaFM.debateRelease();
+
+            }
+
+            return;
+
+        }
+
+
+        if (
+
+            admin &&
+
+            root?.isConnected &&
+
+            session === Number(state.session)
+
+        ) return;
+
+
+        stop();
+
+        admin = true;
+
+        demo = false;
+
+        offset = 0;
+
+        session = Number(state.session);
+
+        root = node("div","db-admin");
+
+
+        const count = node(
+
+            "div",
+
+            "db-status",
+
+            "Ожидание участников…"
+
+        );
+
+        count.id = "debate-ready-count";
+
+
+        const info = node(
+            "div",
+            "db-status"
+        );
+
+        info.id = "debate-loading-status";
+
+
+        const open = button(
+
+            "Начать публичные дебаты",
+
+            async () => {
+
+                if (sending) return;
+
+                sending = true;
+
+                open.disabled = true;
+
+
+                try {
+
+                    await BarcelonaFM.unlock();
+
+                    const durations = await prepareAll(info);
+
+                    const data = await rpc(
+
+                        "open",
+
+                        {
+
+                            p_durations:durations
+
+                        }
+
+                    );
+
+                    draw(data);
+
+                } catch (e) {
+
+                    info.textContent = e.message;
+
+                    open.disabled = false;
+
+                } finally {
+
+                    sending = false;
+
+                }
+
+            },
+
+            "db-answer db-open"
+
+        );
+
+
+        open.disabled = true;
+
+
+        root.append(
+
+            node(
+
+                "h3",
+
+                "",
+
+                "◆ Вопрос доверия ◆"
+
+            ),
+
+            count,
+
+            open,
+
+            info
+
+        );
+
+
+        const finishButton =
+            control.querySelector(".control-finish");
+
+
+        if (finishButton) {
+
+            finishButton.before(root);
+
+        } else {
+
+            control.append(root);
+
+        }
+
+
+        running = true;
+
+        poll();
+
+    }
+
+
+    /* РЕПЕТИЦИЯ */
+
+    let demoRole = "";
+
+    let demoQuestion = 1;
+
+    let demoQueue = [];
+
+
+    function demoStart(role) {
+
+        demoRole = role;
+
+        const wait = document.getElementById(
+            "debate-waiting"
+        );
+
+        if (wait) wait.hidden = true;
+
+
+        root.replaceChildren(
+
+            node(
+
+                "div",
+
+                "db-status",
+
+                "РЕПЕТИЦИЯ ПУБЛИЧНЫХ ДЕБАТОВ"
+
+            )
+
+        );
+
+
+        for (const name of [
+
+            "Артемий",
+
+            "Виктория",
+
+            "Зритель"
+
+        ]) {
+
+            root.append(
+
+                button(
+
+                    "Начать за роль — " + name,
+
+                    async () => {
+
+                        demoRole = name;
+
+                        demoQuestion = 1;
+
+                        try {
+
+                            await BarcelonaFM.unlock();
+
+                        } catch (e) {}
+
+                        demoClip(
+
+                            "intro",
+
+                            "debati",
+
+                            null,
+
+                            demoNextQuestion
+
+                        );
+
+                    }
+
+                )
+
+            );
+
+        }
+
+    }
+
+
+    async function demoClip(phase,key,speaker,next) {
+
+        const token = generation;
+
+        let duration = 4;
+
+
+        try {
+
+            const audio =
+                await BarcelonaFM.debatePrepare(key);
+
+            duration = audio.duration;
+
+        } catch (e) {
+
+            duration = phase === "final" ? 7 : 4;
+
+        }
+
+
+        if (token !== generation) return;
+
+
+        const start = Date.now()/1000 + .2;
+
+
+        const state = {
+
+            phase,
+
+            question:
+
+                phase === "intro"
+
+                ? 0
+
+                : demoQuestion,
+
+            me:demoRole,
+
+            speaker,
+
+            answers:current?.answers || {},
+
+            reactions:{},
+
+            my_count:0,
+
+            revision:revision+1,
+
+            clip:key,
+
+            clip_start:start,
+
+            clip_end:start+duration
+
+        };
+
+
+        draw(state);
+
+
+        clearTimeout(demoTimer);
+
+        demoTimer = setTimeout(() => {
+
+            if (token !== generation) return;
+
+            next();
+
+        },(duration+.25)*1000);
+
+    }
+
+
+    function demoNextQuestion() {
+
+        if (demoQuestion > 3) {
+
+            demoQuestion = 4;
+
+            demoClip(
+
+                "final",
+
+                "debate-final",
+
+                null,
+
+                () => {
+
+                    BarcelonaFM.debateSilence();
+
+                    blackout(true);
+
+                    demoTimer = setTimeout(
+
+                        finish,
+
+                        20000
+
+                    );
+
+                }
+
+            );
+
+            return;
+
+        }
+
+
+        current = null;
+
+        demoClip(
+
+            "question",
+
+            "debate-q"+demoQuestion,
+
+            null,
+
+            () => {
+
+                draw({
+
+                    phase:"choose",
+
+                    question:demoQuestion,
+
+                    revision:revision+1,
+
+                    me:demoRole,
+
+                    speaker:null,
+
+                    answers:{},
+
+                    reactions:{},
+
+                    my_count:0
+
+                });
+
+
+                if (demoRole === "Зритель") {
+
+                    demoAnswer(1);
+
+                }
+
+            }
+
+        );
+
+    }
+
+
+    function demoAnswer(n) {
+
+        const other =
+
+            demoRole === "Артемий"
+
+            ? "Виктория"
+
+            : "Артемий";
+
+
+        const first =
+
+            demoRole === "Зритель"
+
+            ? "Виктория"
+
+            : demoRole;
+
+
+        current.answers = {
+
+            [first]:n,
+
+            [other]:Math.floor(Math.random()*3)+1
+
+        };
+
+
+        demoQueue = [first,other];
+
+        demoSpeak();
+
+    }
+
+
+    function demoSpeak() {
+
+        if (!demoQueue.length) {
+
+            demoQuestion++;
+
+            demoNextQuestion();
+
+            return;
+
+        }
+
+
+        const speaker = demoQueue.shift();
+
+        const choice = current.answers[speaker];
+
+
+        const key =
+
+            "debate-" +
+
+            (speaker === "Артемий" ? "a" : "v") +
+
+            demoQuestion +
+
+            "-" +
+
+            choice;
+
+
+        demoClip(
+
+            "speech",
+
+            key,
+
+            speaker,
+
+            () => {
+
+                current.phase = "reaction";
+
+                current.revision++;
+
+                draw(current);
+
+                demoTimer = setTimeout(
+                    demoSpeak,
+                    5000
+                );
+
+            }
+
+        );
+
+
+        setTimeout(() => {
+
+            if (demo && current?.phase === "speech") {
+
+                lastView = "";
+
+                draw(current);
+
+            }
+
+        },700);
+
+    }
+
+
+    setInterval(() => {
+
+        if (
+
+            current?.phase === "final" &&
+
+            clock() >= current.clip_end &&
+
+            !opened &&
+
+            root?.isConnected
+
+        ) {
+
+            BarcelonaFM.debateSilence();
+
+            blackout(true);
+
+        }
+
+    },150);
+
+
+    return {
+
+        player,
+
+        attach,
+
+        stop
 
     };
 
@@ -70683,6 +75195,17 @@ screen.append(
 (set: $ar3Protocol to false)
 (set: $ar3Protection to false)
 (set: $ar3Completed to false)
+(set: $debateEntered to false)
+
+(set: $debateFinished to false)
+
+(set: $martialLaw to false)
+
+(set: $debateSavedRating to 50)
+
+(set: $debateDemoRole to &quot;&quot;)
+
+(set: $chapterFourStarted to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -71052,6 +75575,42 @@ window.Ar3Film?.sync(
 );
 
 &lt;/script&gt;
+}
+{
+(if: $storyChapter is 4)[
+
+&lt;script&gt;
+
+window.BarcelonaFM?.debateSilence();
+
+&lt;/script&gt;
+
+]
+
+(if: $storyChapter is 1 or $storyChapter is 2 or $storyChapter is 5)[
+
+&lt;script&gt;
+
+window.EmpireDebate?.stop();
+
+window.BarcelonaFM?.debateRelease();
+
+&lt;/script&gt;
+
+]
+}
+{
+(if: $storyChapter is 3 and (passage:)&#39;s name is not &quot;III — Вопрос доверия&quot;)[
+
+&lt;script&gt;
+
+window.EmpireDebate?.stop();
+
+window.BarcelonaFM?.debateRelease();
+
+&lt;/script&gt;
+
+]
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
 &lt;div class=&quot;agent-dialog&quot;&gt;
 
@@ -84285,7 +88844,7 @@ setTimeout(() =&gt; {
 (display: &quot;Артемий — Законотворчество&quot;)
 (display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1575,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1600,600" size="100,100">{
 (set: $agentInterface to true)
 (set: $storyChapter to 3)
 (set: $thirdAirDone to false)
@@ -84591,7 +89150,7 @@ if (after !== before) {
 &lt;/p&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1700,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1725,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -84836,7 +89395,7 @@ window.EmpireThirdIntro.start(
 );
 
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="102" name="III — Кадровые решения" tags="" position="1825,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="102" name="III — Кадровые решения" tags="" position="1850,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -91597,6 +96156,8 @@ data-hint=&quot;authority power friendship&quot;&gt;
 
 &lt;/div&gt;
 
+(display: &quot;III — Завершение&quot;)
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="130" name="Роман — Посетитель" tags="" position="2375,850" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -93210,6 +97771,8 @@ setTimeout(() =&gt; {
 &lt;/div&gt;
 
 (set: $r3Completed to true)
+
+(display: &quot;III — Завершение&quot;)
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="138" name="Алла — Камера номер шесть" tags="" position="1875,850" size="100,100">{
@@ -94987,6 +99550,8 @@ setTimeout(() =&gt; {
 
 (set: $al3Completed to true)
 
+(display: &quot;III — Завершение&quot;)
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="146" name="III — Дополнительное решение" tags="" position="2400,600" size="100,100">{
 &lt;div class=&quot;chapter-note story-choice-status&quot;
@@ -95500,6 +100065,8 @@ data-hint=&quot;power resources friendship&quot;&gt;
 
 (set: $v3Completed to true)
 
+(display: &quot;III — Завершение&quot;)
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="149" name="Мария — Вчерашние новости" tags="" position="2125,1475" size="100,100">{
 (set: $extraKey to &quot;m3_deadline&quot;)
@@ -95829,6 +100396,8 @@ data-hint=&quot;authority resources friendship&quot;&gt;
 &lt;/div&gt;
 
 (set: $m3Completed to true)
+
+(display: &quot;III — Завершение&quot;)
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="151" name="Артемий — Авторская редакция" tags="" position="2000,850" size="100,100">{
@@ -96839,6 +101408,8 @@ data-hint=&quot;awareness resources friendship&quot;&gt;
 &lt;/div&gt;
 
 (set: $t3Completed to true)
+
+(display: &quot;III — Завершение&quot;)
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="157" name="Артём — Новая профессия" tags="" position="1750,850" size="100,100">{
@@ -98688,6 +103259,427 @@ data-hint=&quot;authority power friendship&quot;&gt;
 &lt;/div&gt;
 
 (set: $ar3Completed to true)
+
+(display: &quot;III — Завершение&quot;)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="164" name="III — Завершение" tags="" position="2000,525" size="100,100">{
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ГОСУДАРСТВЕННОЕ ВЕЩАНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Всеобщая политическая дискуссия
+начнётся через несколько минут.
+&lt;/p&gt;
+
+&lt;p&gt;
+Участники правительства и представители
+общественности приглашены в центральную
+студию государственного вещания.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые в истории Барселонской Империи
+действующий правитель и представитель
+оппозиции встретятся в прямом эфире.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Пройти в студию&quot;)[
+
+(set: $debateEntered to true)
+
+(go-to: &quot;III — Вопрос доверия&quot;)
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="165" name="III — Вопрос доверия" tags="" position="2000,400" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $debateEntered to true)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:45 · ЦЕНТРАЛЬНАЯ СТУДИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Вопрос доверия
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div id=&quot;debate-waiting&quot;&gt;
+
+&lt;p&gt;
+Вы прибыли в студию
+государственного вещания.
+&lt;/p&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Перед Вами устанавливают микрофон.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сотрудник редакции передаёт Вам
+список предполагаемых вопросов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В последней строке от руки дописано
+«Вопросы из зала».
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В зрительном зале постепенно
+занимают свои места представители
+правительства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня Вы сможете выразить своё мнение
+непосредственно во время выступлений.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПОДГОТОВКА К ПРЯМОМУ ЭФИРУ
+&lt;/div&gt;
+
+&lt;div id=&quot;debate-ready-count&quot;&gt;
+Регистрация участников…
+&lt;/div&gt;
+
+&lt;div id=&quot;debate-loading-status&quot;
+class=&quot;chapter-note&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;debate-player-root&quot;&gt;&lt;/div&gt;
+
+&lt;span id=&quot;debate-next&quot; hidden&gt;
+
+(link-repeat: &quot;Продолжить&quot;)[
+
+(set: $debateFinished to true)
+
+(set: $martialLaw to true)
+
+(set: $debateSavedRating to $imperialRating)
+
+(set: $imperialRating to 100)
+
+(set: $storyChapter to 4)
+
+(go-to: &quot;IV — Чрезвычайные обстоятельства&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+window.EmpireDebate.player(
+
+    $sessionPrefix,
+
+    $player,
+
+    $rehearsal
+
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="166" name="IV — Чрезвычайные обстоятельства" tags="" position="3100,350" size="100,100">{
+(set: $storyChapter to 4)
+
+(set: $martialLaw to true)
+
+(set: $chapterFourStarted to true)
+
+(set: $imperialRating to 100)
+
+&lt;script&gt;
+
+window.BarcelonaFM?.debateSilence();
+
+&lt;/script&gt;
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:00 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Чрезвычайные обстоятельства
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Эфир не возобновляется.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы переключаете радиостанцию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем ещё одну.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На всех частотах тишина.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+За окнами раздаётся гул
+проезжающей техники.
+&lt;/p&gt;
+
+&lt;p&gt;
+На несколько секунд
+помещение освещают фары.
+&lt;/p&gt;
+
+&lt;p&gt;
+По коридору проходят люди
+в военной форме.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вам передают экземпляр
+экстренного правительственного сообщения.
+&lt;/p&gt;
+
+&lt;div class=&quot;martial-notice&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;h2&gt;
+Военное положение
+&lt;/h2&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В связи с возникновением непосредственной
+угрозы безопасности государства,
+суверенитету и территориальной целостности
+Барселонской Империи постановляю:
+&lt;/p&gt;
+
+&lt;p&gt;
+I. Ввести военное положение
+на всей территории государства.
+&lt;/p&gt;
+
+&lt;p&gt;
+II. Приостановить проведение
+публичных политических мероприятий.
+&lt;/p&gt;
+
+&lt;p&gt;
+III. Ввести предварительное согласование
+публикаций средств массовой информации.
+&lt;/p&gt;
+
+&lt;p&gt;
+IV. Приостановить деятельность
+избирательной комиссии.
+&lt;/p&gt;
+
+&lt;p&gt;
+V. Наделить Тайную канцелярию
+чрезвычайными полномочиями.
+&lt;/p&gt;
+
+&lt;p&gt;
+VI. Обеспечить выявление лиц,
+представляющих угрозу действующей власти.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Настоящий указ вступает в силу
+с момента официального опубликования.
+&lt;/p&gt;
+
+&lt;div class=&quot;martial-seal&quot;&gt;
+К ИСПОЛНЕНИЮ
+&lt;/div&gt;
+
+&lt;p&gt;
+Артемий I Великий
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+МИНИСТЕРСТВО ПРАВДЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Согласно результатам экстренного
+исследования общественного мнения,
+решение Императора поддержали
+&lt;/p&gt;
+
+&lt;div class=&quot;martial-rating&quot;&gt;
+100%
+&lt;/div&gt;
+
+&lt;p&gt;
+граждан Барселонской Империи.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Погрешность исследования отсутствует.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Вы рассматриваете документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Подпись действительно Ваша.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Однако Вы не помните,
+чтобы отдавали распоряжение
+о прекращении дебатов.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+К Вам подходит сотрудник
+Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Господин канцлер,
+первая группа уже выехала.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Куда?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— По адресу Вашей регистрации.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Вам передают список лиц,
+подлежащих проверке.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Первую фамилию Вы узнаёте сразу.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+Дверь редакции открывается.
+&lt;/p&gt;
+
+&lt;p&gt;
+На пороге стоят двое
+в незнакомой форме.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Артём Двапутин?
+Проследуйте с нами.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p&gt;
+Ваш источник должен был выйти
+на связь ещё десять минут назад.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вместо него приходит телеграмма.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Маш, уничтожь всё, что я тебе передавал».
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+В центральной системе связи
+появляется новое распоряжение.
+&lt;/p&gt;
+
+&lt;p&gt;
+Все негосударственные каналы
+подлежат немедленному отключению.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Выполнение поручено лично Вам.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p&gt;
+На столе лежит ещё один экземпляр указа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы находите предусмотренное
+для Вашей подписи место.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оно уже заполнено.
+&lt;/p&gt;
+
+]
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
