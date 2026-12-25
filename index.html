@@ -17314,6 +17314,1097 @@ dialog.empire-confirm::backdrop {
 
     }
 
+}
+/* ======================================
+   АСЯ — МАСТЕРСКАЯ
+   ====================================== */
+
+#a3desk {
+
+    width: 100%;
+
+    margin: 15px auto;
+
+    color: #e4d1ae;
+
+    text-align: center;
+
+}
+
+#a3desk * {
+
+    box-sizing: border-box;
+
+}
+
+.a3table {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 470px;
+
+    aspect-ratio: 3 / 4;
+
+    margin: 12px auto;
+
+    border: 2px solid #977546;
+
+    background:
+
+        #51331e
+
+        url("https://raw.githubusercontent.com/musavinks464-rgb/-/main/asya-workshop.png")
+
+        center / cover no-repeat;
+
+    box-shadow:
+
+        0 7px 20px #0009,
+
+        inset 0 0 26px #0007;
+
+    overflow: hidden;
+
+}
+
+.a3sheet {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 390px;
+
+    aspect-ratio: 3 / 4;
+
+    margin: 12px auto;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            #81633505 0px,
+            #81633505 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            ellipse,
+            #f5e8c5,
+            #ebd8a8 75%,
+            #d3b67d
+        );
+
+    border: 1px solid #9a7946;
+
+    box-shadow:
+
+        3px 6px 12px #160c0588,
+
+        inset 0 0 18px #98693233;
+
+    container-type: inline-size;
+
+}
+
+.a3table .a3sheet {
+
+    position: absolute;
+
+    top: 21%;
+
+    left: 16%;
+
+    width: 68%;
+
+    height: 68%;
+
+    margin: 0;
+
+    touch-action: none;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+    -webkit-touch-callout: none;
+
+}
+
+.a3sheet::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 3%;
+
+    border: 1px solid #74542f88;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.a3sheet::after {
+
+    content: "БАРСЕЛОНСКАЯ ИМПЕРИЯ";
+
+    position: absolute;
+
+    bottom: 1%;
+
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: #84603c;
+
+    font-family: "Courier New",monospace;
+
+    font-size: 2.2cqw;
+
+    letter-spacing: .15em;
+
+    pointer-events: none;
+
+}
+
+.a3sheet > b {
+
+    display: block;
+
+    position: absolute;
+
+    top: 5%;
+
+    left: 5%;
+
+    width: 90%;
+
+    color: #572a1a;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    font-family: Georgia,serif;
+
+    font-weight: bold;
+
+    font-size: 6.1cqw;
+
+    line-height: 1.05;
+
+    letter-spacing: .02em;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+}
+
+.a3sheet > img {
+
+    display: block;
+
+    position: absolute;
+
+    height: auto;
+
+    max-width: none;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: grab;
+
+    filter: drop-shadow(1px 2px 2px #331e1055);
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+    -webkit-user-drag: none;
+
+    touch-action: none;
+
+}
+
+.a3sheet > img:active {
+
+    cursor: grabbing;
+
+}
+
+.a3sheet > img.a3sel {
+
+    outline: 1px dashed #7b3424;
+
+    outline-offset: 3px;
+
+    filter:
+
+        drop-shadow(2px 4px 3px #331e1077)
+
+        brightness(1.05);
+
+}
+
+.a3tray {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5,minmax(0,1fr));
+
+    gap: 7px;
+
+    padding: 10px;
+
+    margin: 15px 0;
+
+    border: 1px solid #8e7147;
+
+    background:
+
+        linear-gradient(
+            #211812,
+            #3d2c20
+        );
+
+    box-shadow:
+        inset 0 0 12px #0009;
+
+}
+
+.a3tray button {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    min-width: 0;
+
+    padding: 3px;
+
+    margin: 0;
+
+    background: #e5ce9e13;
+
+    border: 1px solid #9d7d4b77;
+
+    cursor: pointer;
+
+    transition: background .15s;
+
+}
+
+.a3tray button img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+}
+
+.a3tray button[aria-pressed="true"] {
+
+    background: #ae8b4e44;
+
+    border-color: #e5c27c;
+
+}
+
+.a3tray button[aria-pressed="true"]::after {
+
+    content: "✓";
+
+    position: absolute;
+
+    right: 1px;
+
+    bottom: 1px;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 17px;
+
+    height: 17px;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+
+    background: #43522f;
+
+    color: #f3e5b8;
+
+    border: 1px solid #afad76;
+
+}
+
+.a3toolbar {
+
+    border: 1px solid #8b7149;
+
+    padding: 13px;
+
+    background: #211a1666;
+
+}
+
+.a3toolbar label {
+
+    display: block;
+
+    margin: 7px 0 12px;
+
+    font-size: 14px;
+
+    color: #dbc18d;
+
+    text-align: left;
+
+}
+
+.a3toolbar input[type="range"] {
+
+    display: block;
+
+    width: 100%;
+
+    height: 28px;
+
+    accent-color: #bf9958;
+
+    margin-top: 5px;
+
+}
+
+#a3desk select {
+
+    width: 100%;
+
+    min-height: 45px;
+
+    background: #31251d;
+
+    color: #ecd5aa;
+
+    border: 1px solid #a68a56;
+
+    font-family: Georgia,serif;
+
+    font-size: 16px;
+
+    padding: 9px;
+
+    text-align: center;
+
+}
+
+.a3tools {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+
+}
+
+.a3tools button,
+#a3desk .a3print {
+
+    min-height: 46px;
+
+    padding: 11px 6px;
+
+    color: #ead4a6;
+
+    background:
+
+        linear-gradient(
+            #624c32,
+            #35291b
+        );
+
+    border: 1px solid #ac8b52;
+
+    font-family: Georgia,serif;
+
+    font-size: 14px;
+
+    box-shadow: inset 0 0 0 2px #302318;
+
+    cursor: pointer;
+
+}
+
+#a3desk .a3del {
+
+    color: #efbfaa;
+
+}
+
+#a3desk .a3print {
+
+    width: 100%;
+
+    margin: 18px 0 0;
+
+    min-height: 56px;
+
+    font-size: 17px;
+
+    letter-spacing: .5px;
+
+    background:
+
+        linear-gradient(
+            #894c39,
+            #4b231b
+        );
+
+    box-shadow: inset 0 0 0 3px #49251c;
+
+}
+
+#a3desk button:disabled {
+
+    opacity: .4;
+
+    cursor: default;
+
+}
+
+.a3info {
+
+    margin: 12px 0;
+
+    color: #dabf8a;
+
+    font-style: italic;
+
+    font-size: 14px;
+
+    min-height: 22px;
+
+}
+
+.a3issue {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 15px auto;
+
+    padding: 12px;
+
+    background: #ead5a7;
+
+    color: #452c19;
+
+    border: 1px solid #9b7344;
+
+    border-top: 3px solid #873624;
+
+    box-shadow: 0 3px 7px #3a211b33;
+
+    box-sizing: border-box;
+
+}
+
+.a3issue summary {
+
+    cursor: pointer;
+
+    font-family: Georgia,serif;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+}
+
+.a3issue .a3sheet img,
+.a3proof .a3sheet img {
+
+    pointer-events: none;
+
+    cursor: default;
+
+}
+
+.a3proof {
+
+    max-width: 350px;
+
+    margin: 20px auto;
+
+    transform: rotate(-1deg);
+
+}
+
+.a3-ability {
+
+    border: 1px solid #b993c0;
+
+    padding: 16px;
+
+    margin: 20px 0;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #53365b55,
+            #241b2b66
+        );
+
+}
+
+.a3-ability .chapter-task-title {
+
+    color: #e0b5e3;
+
+}
+
+.a3-ability .chapter-choice button {
+
+    background:
+
+        linear-gradient(
+            #754b78,
+            #402343
+        );
+
+}
+
+.a3-ability .chapter-choice {
+
+    border-color: #b38ab9;
+
+}
+
+@media (max-width: 380px) {
+
+    .a3tray {
+
+        gap: 4px;
+
+        padding: 6px;
+
+    }
+
+    .a3tools button {
+
+        font-size: 13px;
+
+    }
+
+}
+/* АСЯ — компактная панель редактирования плаката */
+
+#a3desk .a3info {
+    margin: 8px 0 !important;
+    font-size: 13px !important;
+}
+
+#a3desk .a3size,
+#a3desk .a3turn {
+    display: block;
+    width: 100%;
+    margin: 5px 0 9px !important;
+    height: 20px;
+    accent-color: #c6a363;
+}
+
+#a3desk .a3tray {
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+/* =====================================
+   РОМАН — ДОПРОС
+===================================== */
+
+.r3-room {
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #302a21,
+            #151411 75%
+        );
+
+    padding: 12px;
+
+    border: 1px solid #806b45;
+
+    box-shadow:
+        inset 0 0 35px #0009,
+        0 8px 26px #0008;
+
+    border-radius: 5px;
+
+    margin: 15px 0;
+
+    text-align: left;
+}
+
+.r3-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    color: #b7a481;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    padding: 3px 2px 10px;
+}
+
+.r3-rec {
+
+    color: #cc7464;
+}
+
+.r3-rec::before {
+
+    content: "";
+
+    display: inline-block;
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #d34b35;
+
+    margin-right: 6px;
+
+    box-shadow: 0 0 7px #d34b35;
+
+    animation: r3blink 1.6s infinite;
+}
+
+@keyframes r3blink {
+
+    50% {
+        opacity: .25;
+    }
+}
+
+.r3-camera {
+
+    position: relative;
+
+    overflow: hidden;
+
+    aspect-ratio: 4 / 3;
+
+    background: #100e0b;
+
+    border: 1px solid #6c5735;
+}
+
+.r3-camera img {
+
+    display: block;
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    max-width: none !important;
+
+    object-fit: cover;
+
+    margin: 0 !important;
+
+    transition: opacity .55s ease;
+}
+
+.r3-camera::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 47%,
+            #0008 100%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            #0000000c 4px
+        );
+
+    animation: r3light 8s infinite;
+}
+
+@keyframes r3light {
+
+    0%, 90%, 94%, 100% {
+        opacity: .85;
+    }
+
+    92%, 96% {
+        opacity: .55;
+    }
+}
+
+.r3-subject {
+
+    color: #cbb88f;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    text-align: center;
+
+    padding: 8px 0;
+
+    letter-spacing: 1px;
+}
+
+.r3-meter-label {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #dac99e;
+
+    font-size: 13px;
+
+    margin: 4px 0 7px;
+}
+
+.r3-meter {
+
+    position: relative;
+
+    height: 12px;
+
+    border: 1px solid #6d5d42;
+
+    padding: 2px;
+
+    background: #0e0e0d;
+}
+
+.r3-meter-fill {
+
+    height: 100%;
+
+    width: 0;
+
+    background: #9f9256;
+
+    transition:
+        width .85s ease,
+        background-color .7s ease;
+
+    box-shadow: 0 0 6px #b6965444;
+}
+
+.r3-state {
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-style: italic;
+
+    color: #b9a784;
+
+    margin: 8px 0 12px;
+}
+
+.r3-dialogue {
+
+    min-height: 88px;
+
+    background: #0003;
+
+    border-left: 2px solid #927344;
+
+    padding: 13px;
+
+    color: #eee1c6;
+
+    font-size: 16px;
+
+    line-height: 1.55;
+
+    margin-bottom: 12px;
+}
+
+.r3-speaker {
+
+    color: #c8a772;
+
+    text-transform: uppercase;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.r3-round {
+
+    color: #a79571;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    margin: 10px 0;
+
+    letter-spacing: 1px;
+}
+
+.r3-options {
+
+    display: grid;
+
+    gap: 8px;
+}
+
+.r3-options button,
+.r3-next,
+.r3-seal-button {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #8e754a;
+
+    background:
+        linear-gradient(
+            #403127,
+            #291f19
+        );
+
+    color: #ead9b5;
+
+    font: inherit;
+
+    font-size: 15px;
+
+    line-height: 1.4;
+
+    padding: 12px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        border-color .2s;
+}
+
+.r3-options button:hover,
+.r3-next:hover,
+.r3-seal-button:hover {
+
+    background: #56412f;
+
+    border-color: #d4ae69;
+}
+
+.r3-options button:disabled {
+
+    opacity: .45;
+
+    cursor: default;
+}
+
+.r3-options small {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #c2b08b;
+
+    margin-top: 5px;
+}
+
+.r3-next {
+
+    text-align: center;
+
+    margin-top: 6px;
+}
+
+.r3-stop {
+
+    display: block;
+
+    margin: 17px auto 5px;
+
+    background: transparent;
+
+    border: none;
+
+    text-decoration: underline;
+
+    font: inherit;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    color: #b7a483;
+
+    cursor: pointer;
+}
+
+.r3-clue {
+
+    border: 1px solid #a48b56;
+
+    padding: 12px;
+
+    background: #171912;
+
+    color: #d4d0a6;
+
+    margin: 12px 0;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.r3-hidden {
+
+    display: none !important;
+}
+
+.r3-seal-button {
+
+    text-align: center;
+
+    margin: 6px 0;
+
+    background:
+        linear-gradient(
+            #66416c,
+            #352238
+        );
+
+    border-color: #98729b;
+}
+
+.r3-seal-button:hover {
+
+    background: #704877;
+}
+
+@media (max-width: 500px) {
+
+    .r3-room {
+        padding: 8px;
+    }
+
+    .r3-dialogue {
+        font-size: 15px;
+        min-height: 70px;
+    }
+
+    .r3-options button {
+        font-size: 14px;
+        padding: 11px;
+    }
+
+    .r3-header {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .r3-camera::after,
+    .r3-rec::before {
+
+        animation: none;
+    }
+
+    .r3-camera img,
+    .r3-meter-fill {
+
+        transition: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -45333,6 +46424,234 @@ window.EmpireStory = (() => {
     /* Решения для режима репетиции */
 
     const rehearsalChoices = {
+/* РОМАН — ГЛАВА III */
+
+"3|Роман|r3_interrogation": {
+
+    1:{
+        outcome:"silence",
+        stats:{authority:-1,awareness:1},
+        relations:{}
+    },
+
+    2:{
+        outcome:"partial",
+        stats:{awareness:1,influence:1},
+        relations:{}
+    },
+
+    3:{
+        outcome:"victoria",
+        stats:{awareness:2,power:1},
+        relations:{}
+    },
+
+    4:{
+        outcome:"both",
+        stats:{awareness:2,power:2,authority:1},
+        relations:{}
+    }
+
+},
+
+"3|Роман|r3_witness": {
+
+    1:{
+        outcome:"custody",
+        stats:{power:1,authority:-1},
+        relations:{"Артемий":1,"Виктория":-1}
+    },
+
+    2:{
+        outcome:"release",
+        stats:{influence:1,power:-1},
+        relations:{"Виктория":1}
+    },
+
+    3:{
+        outcome:"recruit",
+        stats:{cunning:2,resources:-1},
+        relations:{"Алла":1}
+    },
+
+    4:{
+        outcome:"protection",
+        stats:{authority:2,resources:2},
+        relations:{"Виктория":2,"Артемий":1}
+    },
+
+    5:{
+        outcome:"journalist",
+        stats:{influence:2,awareness:2},
+        relations:{"Мария":2,"Виктория":1}
+    }
+
+},
+
+"3|Роман|r3_side": {
+
+    1:{
+        outcome:"empire",
+        stats:{power:2,authority:1},
+        relations:{"Артемий":2,"Виктория":-2}
+    },
+
+    2:{
+        outcome:"neutral",
+        stats:{cunning:1,influence:1},
+        relations:{"Ася":1}
+    },
+
+    3:{
+        outcome:"opposition",
+        stats:{influence:2,power:-1},
+        relations:{"Виктория":2,"Артемий":-2}
+    },
+
+    4:{
+        outcome:"negotiation",
+        stats:{authority:3,resources:2},
+        relations:{"Виктория":2,"Артемий":2}
+    },
+
+    5:{
+        outcome:"independent",
+        stats:{power:2,cunning:2},
+        relations:{"Алла":2,"Артемий":-1}
+    }
+
+},
+
+"3|Роман|r3_guarantee": {
+
+    1:{
+        outcome:"protect_victoria",
+        stats:{authority:2,power:1},
+        relations:{"Виктория":2,"Артемий":1}
+    },
+
+    2:{
+        outcome:"reserve",
+        stats:{awareness:1},
+        relations:{}
+    },
+
+    3:{
+        outcome:"protect_emperor",
+        stats:{authority:2,influence:1},
+        relations:{"Артемий":2,"Виктория":1}
+    }
+
+},
+/* АСЯ — ГЛАВА III */
+
+"3|Ася|a3_order": {
+
+    1:{
+        outcome:"artem",
+        stats:{influence:2,resources:-1},
+        relations:{"Артём":2}
+    },
+
+    2:{
+        outcome:"independent",
+        stats:{authority:1,cunning:1},
+        relations:{"Артемий":-1}
+    },
+
+    3:{
+        outcome:"husband",
+        stats:{power:1,authority:-1},
+        relations:{"Артемий":2}
+    },
+
+    4:{
+        outcome:"victoria",
+        stats:{influence:2,awareness:1},
+        relations:{"Виктория":2}
+    },
+
+    5:{
+        outcome:"department",
+        stats:{resources:3,power:2},
+        relations:{"Мария":1}
+    }
+
+},
+
+"3|Ася|a3_veto": {
+
+    1:{
+        outcome:"accepted",
+        stats:{authority:-1,resources:2},
+        relations:{"Артемий":2}
+    },
+
+    2:{
+        outcome:"appeal",
+        stats:{influence:2,power:-1},
+        relations:{"Виктория":1}
+    },
+
+    3:{
+        outcome:"negotiation",
+        stats:{power:2,authority:1},
+        relations:{"Артемий":-1}
+    },
+
+    4:{
+        outcome:"veto",
+        stats:{power:3,influence:2},
+        relations:{"Артемий":-2,"Виктория":1}
+    },
+
+    5:{
+        outcome:"legal",
+        stats:{authority:3,resources:2},
+        relations:{"Роман":1}
+    }
+
+},
+
+"3|Ася|a3_future": {
+
+    1:{
+        outcome:"imperial",
+        stats:{power:2,cunning:-1},
+        relations:{"Артемий":2,"Виктория":-1}
+    },
+
+    2:{
+        outcome:"opposition",
+        stats:{influence:2,authority:-1},
+        relations:{"Виктория":2,"Артемий":-1}
+    },
+
+    3:{
+        outcome:"women",
+        stats:{authority:2,influence:1},
+        relations:{"Мария":1,"Алла":1}
+    },
+
+    4:{
+        outcome:"both",
+        stats:{power:2,resources:2,authority:1},
+        relations:{"Артемий":1,"Виктория":1}
+    },
+
+    5:{
+        outcome:"law",
+        stats:{authority:3,power:2},
+        relations:{"Мария":2,"Алла":2}
+    },
+
+    6:{
+        outcome:"private",
+        stats:{cunning:2,resources:1},
+        relations:{"Артемий":-1}
+    }
+
+},
 /* МАРИЯ — ГЛАВА III */
 
 "3|Мария|m3_entry": {
@@ -55049,6 +56368,26 @@ window.EmpirePersonalGoals = (() => {
 );
 
 if (
+    player === "Ася" &&
+    Array.isArray(demoGoals)
+) {
+
+    for (const n of demoGoals) {
+
+        if (
+            Number(n) === 1 ||
+            Number(n) === 2
+        ) {
+
+            visibleCompleted.add(Number(n));
+
+        }
+
+    }
+
+}
+
+if (
     player === "Мария" &&
     Array.isArray(demoGoals)
 ) {
@@ -61863,7 +63202,1739 @@ window.EmpireConfirm = function (options = {}) {
 
     });
 
-};</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
+};
+/* =========================================
+   АСЯ — МОНУМЕНТАЛЬНАЯ ПРОПАГАНДА
+   ========================================= */
+
+window.A3 = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/musavinks464-rgb/-/main/asya-";
+
+    const names = [
+
+        "Артемий",
+        "Корона",
+        "Гвардия",
+        "Дворец",
+        "Императорский герб",
+
+        "Виктория",
+        "Разорванные цепи",
+        "Горожане",
+        "Бюллетень",
+        "Голубь"
+
+    ];
+
+    const words = [
+
+        "Судьба Барселоны",
+
+        "Кому вы доверяете?",
+
+        "Ваш голос решает",
+
+        "За нами будущее"
+
+    ];
+
+    const url = i =>
+
+        base +
+
+        (i < 6 ? "gold-" : "purple-") +
+
+        ((i - 1) % 5 + 1) +
+
+        ".png";
+
+
+    let saved = null;
+
+    let demo = false;
+
+    let demoText = "";
+
+    let busy = false;
+
+    let until = 0;
+
+
+    /* =====================================
+       ОТРИСОВКА ГОТОВОГО МАКЕТА
+       ===================================== */
+
+    function draw(el,d,sel = 0) {
+
+        el.replaceChildren();
+
+        const title =
+            document.createElement("b");
+
+        title.textContent =
+            words[d.s - 1];
+
+        el.append(title);
+
+
+        for (const a of d.items) {
+
+            const im =
+                document.createElement("img");
+
+            im.src = url(a.i);
+
+            im.alt = names[a.i - 1];
+
+            im.draggable = false;
+
+            im.dataset.id = a.i;
+
+            im.classList.toggle(
+                "a3sel",
+                a.i === sel
+            );
+
+            Object.assign(im.style,{
+
+                left: a.x + "%",
+
+                top: a.y + "%",
+
+                width: a.w + "%",
+
+                transform:
+
+                    "translate(-50%,-50%) rotate(" +
+
+                    a.r +
+
+                    "deg)"
+
+            });
+
+            el.append(im);
+
+        }
+
+    }
+
+
+    /* =====================================
+       РЕДАКТОР
+       ===================================== */
+
+    function edit(prefix,isDemo) {
+
+        const root =
+            document.getElementById("a3desk");
+
+        if (!root || root.dataset.init) return;
+
+        root.dataset.init = "1";
+
+        const q =
+            s => root.querySelector(s);
+
+        const sheet = q(".a3sheet");
+
+        const tray = q(".a3tray");
+
+        const info = q(".a3info");
+/* Перенос инструментов непосредственно под стол */
+
+setTimeout(() => {
+
+    const panel = size.closest("div");
+
+    const heading = tray.previousElementSibling;
+
+    if (!panel || !heading || !info) return;
+
+    let controls = panel;
+
+    while (
+        controls.parentElement &&
+        controls.parentElement !== root &&
+        !controls.querySelector(".a3del")
+    ) {
+        controls = controls.parentElement;
+    }
+
+    if (
+        controls.contains(tray) ||
+        controls.contains(heading) ||
+        !controls.querySelector(".a3del") ||
+        heading.parentElement !== controls.parentElement
+    ) return;
+
+    heading.before(info);
+    heading.before(controls);
+
+}, 50);
+
+        const size = q(".a3size");
+
+        const turn = q(".a3turn");
+
+
+        const d = {
+
+            s: 1,
+
+            items: []
+
+        };
+
+        let sel = 0;
+
+        let drag = null;
+
+        let locked = false;
+
+
+        const active = () =>
+
+            d.items.find(a => a.i === sel);
+
+
+        /* ГРАНИЦЫ ЛИСТА */
+
+        function fit(a) {
+
+            const m = a.w * .65;
+
+            a.x = Math.round(
+
+                Math.max(
+
+                    m,
+
+                    Math.min(100 - m,a.x)
+
+                )
+
+            );
+
+            a.y = Math.round(
+
+                Math.max(
+
+                    16 + m * .75,
+
+                    Math.min(
+                        100 - m * .75,
+                        a.y
+                    )
+
+                )
+
+            );
+
+        }
+
+
+        /* ОБНОВЛЕНИЕ ИНТЕРФЕЙСА */
+
+        function paint() {
+
+            draw(sheet,d,sel);
+
+            const a = active();
+
+            if (a) {
+
+                size.value = a.w;
+
+                turn.value = a.r;
+
+            }
+
+            size.disabled = !a;
+
+            turn.disabled = !a;
+
+            q(".a3del").disabled = !a;
+
+            q(".a3front").disabled = !a;
+
+            q(".a3print").disabled =
+                !d.items.length;
+
+            [...tray.children].forEach(
+
+                (b,k) => {
+
+                    b.setAttribute(
+
+                        "aria-pressed",
+
+                        String(
+
+                            d.items.some(
+
+                                t => t.i === k + 1
+
+                            )
+
+                        )
+
+                    );
+
+                }
+
+            );
+
+            info.textContent = a
+
+                ? names[sel - 1] +
+
+                  " · Вырезок на листе — " +
+
+                  d.items.length
+
+                : "Выберите вырезку под плакатом.";
+
+        }
+
+
+        /* ДЕСЯТЬ ВЫРЕЗОК */
+
+        names.forEach((name,k) => {
+
+            const i = k + 1;
+
+            const b =
+                document.createElement("button");
+
+            b.type = "button";
+
+            b.title = name;
+
+            b.innerHTML =
+
+                '<img alt="' +
+
+                name +
+
+                '" src="' +
+
+                url(i) +
+
+                '">';
+
+            b.onclick = () => {
+
+                sel = i;
+
+                if (!active()) {
+
+                    const n = d.items.length;
+
+                    const item = {
+
+                        i,
+
+                        x:[
+                            25,75,50,24,76,
+                            50,22,78,42,60
+                        ][n],
+
+                        y:[
+                            34,34,53,72,72,
+                            84,53,53,30,70
+                        ][n],
+
+                        w:n < 2 ? 34 : 24,
+
+                        r:0
+
+                    };
+
+                    fit(item);
+
+                    d.items.push(item);
+
+                }
+
+                paint();
+
+            };
+
+            tray.append(b);
+
+        });
+
+
+        /* =====================================
+           ПЕРЕМЕЩЕНИЕ ПАЛЬЦЕМ И МЫШКОЙ
+           ===================================== */
+
+        sheet.onpointerdown = e => {
+
+            if (
+
+                !e.target.dataset.id ||
+
+                drag ||
+
+                e.button !== 0
+
+            ) return;
+
+            sel = Number(e.target.dataset.id);
+
+            const a = active();
+
+            const r =
+                sheet.getBoundingClientRect();
+
+            drag = {
+
+                id:e.pointerId,
+
+                x:e.clientX,
+
+                y:e.clientY,
+
+                a,
+
+                x0:a.x,
+
+                y0:a.y,
+
+                r
+
+            };
+
+            sheet.setPointerCapture(
+                e.pointerId
+            );
+
+            paint();
+
+        };
+
+
+        sheet.onpointermove = e => {
+
+            if (drag?.id !== e.pointerId) return;
+
+            const {
+
+                a,x,y,x0,y0,r
+
+            } = drag;
+
+            a.x =
+
+                x0 +
+
+                100 * (e.clientX - x) /
+
+                r.width;
+
+            a.y =
+
+                y0 +
+
+                100 * (e.clientY - y) /
+
+                r.height;
+
+            fit(a);
+
+            const im =
+                sheet.querySelector(
+
+                    '[data-id="' + sel + '"]'
+
+                );
+
+            if (!im) return;
+
+            im.style.left = a.x + "%";
+
+            im.style.top = a.y + "%";
+
+        };
+
+
+        sheet.onpointerup =
+
+        sheet.onpointercancel =
+
+        sheet.onlostpointercapture = () => {
+
+            drag = null;
+
+        };
+
+
+        /* МАСШТАБ И ПОВОРОТ */
+
+        size.oninput =
+
+        turn.oninput = () => {
+
+            const a = active();
+
+            if (!a) return;
+
+            a.w = Number(size.value);
+
+            a.r = Number(turn.value);
+
+            fit(a);
+
+            paint();
+
+        };
+
+
+        /* УДАЛЕНИЕ */
+
+        q(".a3del").onclick = () => {
+
+            d.items = d.items.filter(
+
+                a => a.i !== sel
+
+            );
+
+            sel = 0;
+
+            paint();
+
+        };
+
+
+        /* ПЕРЕДНИЙ ПЛАН */
+
+        q(".a3front").onclick = () => {
+
+            const a = active();
+
+            if (a) {
+
+                d.items = d.items.filter(
+
+                    t => t !== a
+
+                );
+
+                d.items.push(a);
+
+                paint();
+
+            }
+
+        };
+
+
+        /* ЛОЗУНГИ */
+
+        words.forEach((w,k) => {
+
+            q("select").add(
+
+                new Option(w,k + 1)
+
+            );
+
+        });
+
+        q("select").onchange = e => {
+
+            d.s = Number(e.target.value);
+
+            paint();
+
+        };
+
+
+        /* =====================================
+           ПЕРЕДАЧА В ТИПОГРАФИЮ
+           ===================================== */
+
+        q(".a3print").onclick = async () => {
+
+            if (locked || !d.items.length) return;
+
+            const next =
+                q(".a3next tw-link");
+
+            if (!next) {
+
+                info.textContent =
+                    "Не найден переход к оттиску.";
+
+                return;
+
+            }
+
+            sel = 0;
+
+            paint();
+
+            locked = true;
+
+            try {
+
+                const approved =
+                    await window.EmpireConfirm({
+
+                        department:
+                            "Государственная типография",
+
+                        title:
+                            "Утвердить плакат?",
+
+                        icon:"✒",
+
+                        text:
+
+                            "Этот макет появится в «Барселонских ведомостях».",
+
+                        warning:
+
+                            "После передачи в печать изменить композицию будет невозможно.",
+
+                        yes:
+
+                            "Утвердить и отправить в печать",
+
+                        no:
+
+                            "Вернуться к макету"
+
+                    });
+
+                if (!approved) return;
+
+                if (!root.isConnected) return;
+
+                root.inert = true;
+
+                info.textContent =
+                    "Типография принимает заказ…";
+
+
+                /* РЕПЕТИЦИЯ */
+
+                if (isDemo) {
+
+                    const gold =
+
+                        d.items.filter(
+
+                            a => a.i <= 5
+
+                        ).length;
+
+                    const purple =
+                        d.items.length - gold;
+
+                    const score = [
+
+                        0,4,7,10,13,16
+
+                    ];
+
+                    saved = {
+
+                        design:d,
+
+                        delta:
+
+                            score[gold] -
+
+                            score[purple],
+
+                        gold,
+
+                        purple
+
+                    };
+
+                } else {
+
+
+                    /* НАСТОЯЩАЯ ПАРТИЯ */
+
+                    const m =
+
+                        /^Empire-(\d+)-$/
+
+                        .exec(prefix);
+
+                    if (!m) {
+
+                        throw Error(
+                            "Не определена партия."
+                        );
+
+                    }
+
+                    const db =
+                        await Empire.connect();
+
+                    const {data,error} =
+
+                        await db.rpc(
+
+                            "empire_asya_print",
+
+                            {
+
+                                p_session:
+                                    Number(m[1]),
+
+                                p_design:d
+
+                            }
+
+                        );
+
+                    if (error) throw error;
+
+                    if (!data?.design) {
+
+                        throw Error(
+
+                            "Нет подтверждения типографии."
+
+                        );
+
+                    }
+
+                    saved = data;
+
+                }
+
+                if (root.isConnected) {
+
+                    next.click();
+
+                }
+
+            } catch (e) {
+
+                info.textContent =
+
+                    e.message ||
+
+                    "Нет связи с типографией.";
+
+            } finally {
+
+                root.inert = false;
+
+                locked = false;
+
+            }
+
+        };
+
+        paint();
+
+    }
+
+
+    /* =====================================
+       ПУБЛИКАЦИЯ В ГАЗЕТЕ
+       ===================================== */
+
+    async function archive() {
+
+        const anchor =
+
+            document.querySelector(
+                "#empire-news-archive"
+            )
+
+            ||
+
+            document.querySelector(
+                "#shadow-office .shadow-track"
+            )
+
+            ||
+
+            document.querySelector(
+                ".agent-dialog .rating-candidates"
+            );
+
+        if (
+
+            !anchor ||
+
+            !anchor.isConnected ||
+
+            busy ||
+
+            document.hidden
+
+        ) return;
+
+
+        const old =
+
+            anchor.parentElement
+            .querySelector(".a3issue");
+
+        if (old) return;
+
+        let d;
+
+
+        if (demo) {
+
+            if (!demoText) return;
+
+            d = JSON.parse(demoText).design;
+
+        } else {
+
+            const db =
+
+                window.Empire
+                ?.currentMailbox?.()
+                ?.db;
+
+            if (!db || Date.now() < until) return;
+
+            busy = true;
+
+            until = Date.now() + 5000;
+
+            try {
+
+                const r = await db.rpc(
+
+                    "empire_asya_print",
+
+                    {}
+
+                );
+
+                if (r.error) throw r.error;
+
+                if (
+
+                    demo ||
+
+                    !anchor.isConnected ||
+
+                    db !== window.Empire
+                        ?.currentMailbox?.()
+                        ?.db
+
+                ) return;
+
+                d = r.data?.design;
+
+            } catch (e) {
+
+                console.warn(
+                    "Плакат:",
+                    e
+                );
+
+                return;
+
+            } finally {
+
+                busy = false;
+
+            }
+
+        }
+
+        if (!d) return;
+
+
+        const issue =
+            document.createElement("details");
+
+        issue.className = "a3issue";
+
+        issue.innerHTML = `
+
+            <summary>
+
+                Вкладыш № 19 · Плакат дня
+
+            </summary>
+
+            <div style="
+                text-align:center;
+                font-size:13px;
+                font-style:italic;
+                margin:12px auto;
+            ">
+
+                Государственная агитационная мастерская
+
+            </div>
+
+            <div class="a3sheet"></div>
+
+            <div style="
+                text-align:center;
+                font-size:12px;
+                margin-top:15px;
+                font-style:italic;
+            ">
+
+                Утверждено Департаментом
+                общественных инициатив.
+
+            </div>
+
+        `;
+
+        draw(
+
+            issue.querySelector(".a3sheet"),
+
+            d
+
+        );
+
+        anchor.before(issue);
+
+    }
+
+
+    setInterval(archive,1600);
+
+
+    return {
+
+        edit,
+
+        read: () => JSON.stringify(saved),
+
+        view: (el,s) => {
+
+            if (el && s) {
+
+                draw(el,JSON.parse(s).design);
+
+            }
+
+        },
+
+        sync: (mode,s) => {
+
+            if (
+
+                mode !== demo ||
+
+                s !== demoText
+
+            ) {
+
+                document.querySelectorAll(
+                    ".a3issue"
+                ).forEach(n => n.remove());
+
+                until = 0;
+
+            }
+
+            demo = mode;
+
+            demoText = s;
+
+            archive();
+
+        }
+
+    };
+
+})();
+/* =====================================
+   РОМАН — ДОПРОС МИГЕЛЯ
+===================================== */
+
+window.R3Interrogation = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/" +
+        "roman-interrogation-";
+
+    function start(config) {
+
+        setTimeout(() => {
+
+            const root =
+                document.getElementById("r3-room");
+
+            if (!root || root.dataset.ready) return;
+
+            root.dataset.ready = "1";
+
+            const q = s => root.querySelector(s);
+
+            let score = 10;
+
+            let round = 0;
+
+            let busy = false;
+
+            let finished = false;
+
+            let lastFace = 1;
+
+            let contradiction = false;
+
+            let discoveredOrder = false;
+
+            const images = [];
+
+            const camera = q(".r3-camera");
+
+            for (let n = 1; n <= 5; n++) {
+
+                const img = new Image();
+
+                img.src = base + n + ".png";
+
+                img.alt = "Мигель Сольер";
+
+                img.style.opacity = n === 1 ? "1" : "0";
+
+                img.draggable = false;
+
+                camera.appendChild(img);
+
+                images.push(img);
+            }
+
+            const dialogue = q(".r3-text");
+
+            const state = q(".r3-state");
+
+            const meter = q(".r3-meter-fill");
+
+            const percentage = q(".r3-percent");
+
+            const options = q(".r3-options");
+
+            const counter = q(".r3-round");
+
+            const stop = q(".r3-stop");
+
+            function face(n) {
+
+                if (n === lastFace) return;
+
+                const target = images[n - 1];
+
+                const show = () => {
+
+                    if (!root.isConnected) return;
+
+                    if (lastFace !== n) return;
+
+                    images.forEach((img, i) => {
+
+                        img.style.opacity =
+                            i === n - 1 ? "1" : "0";
+
+                    });
+                };
+
+                lastFace = n;
+
+                if (target.complete &&
+                    target.naturalWidth > 0) {
+
+                    show();
+
+                } else {
+
+                    target.addEventListener(
+                        "load",
+                        show,
+                        {once:true}
+                    );
+                }
+            }
+
+            function update() {
+
+                score = Math.max(
+                    0,
+                    Math.min(100,score)
+                );
+
+                meter.style.width = score + "%";
+
+                percentage.textContent = score + "%";
+
+                if (score < 10) {
+
+                    face(2);
+
+                    state.textContent =
+                        "Мигель чувствует себя уверенно.";
+
+                    meter.style.backgroundColor =
+                        "#7e9668";
+
+                } else if (score < 30) {
+
+                    face(1);
+
+                    state.textContent =
+                        "Сохраняет спокойствие.";
+
+                    meter.style.backgroundColor =
+                        "#a4965c";
+
+                } else if (score < 55) {
+
+                    face(3);
+
+                    state.textContent =
+                        "Избегает зрительного контакта.";
+
+                    meter.style.backgroundColor =
+                        "#bf924c";
+
+                } else if (score < 80) {
+
+                    face(4);
+
+                    state.textContent =
+                        "С трудом сохраняет самообладание.";
+
+                    meter.style.backgroundColor =
+                        "#ba623d";
+
+                } else {
+
+                    face(5);
+
+                    state.textContent =
+                        "Готов дать показания.";
+
+                    meter.style.backgroundColor =
+                        "#a4352b";
+                }
+            }
+
+            function say(text) {
+
+                dialogue.textContent = text;
+
+                if (dialogue.animate) {
+
+                    dialogue.animate(
+
+                        [
+                            {opacity:.15},
+                            {opacity:1}
+                        ],
+
+                        {
+                            duration:350,
+                            easing:"ease-out"
+                        }
+                    );
+                }
+            }
+
+            function getRounds() {
+
+                return [
+
+                    /* РАУНД 1 */
+
+                    [
+
+                        {
+                            text:
+                            "Господин Сольер, " +
+                            "позвольте предложить Вам воды.",
+
+                            delta:8,
+
+                            reply:
+                            "— Благодарю. Я полагал, " +
+                            "что беседа будет несколько иной."
+                        },
+
+                        {
+                            text:
+                            "Вы укрываете у себя " +
+                            "врагов Барселонской Империи?",
+
+                            delta:16,
+
+                            reply:
+                            "— Простите?.. " +
+                            "Я всего лишь сдаю помещение."
+                        },
+
+                        {
+                            text:
+                            "Наши сотрудники уже знают всё. " +
+                            "Вам остаётся только подтвердить.",
+
+                            delta:-12,
+
+                            reply:
+                            "— В таком случае я не понимаю, " +
+                            "зачем понадобилось моё присутствие."
+                        },
+
+                        {
+                            text:
+                            "Вы владеете помещением " +
+                            "на улице Бисбе с 1948 года. " +
+                            "Кому Вы передали ключи сегодня?",
+
+                            delta:22,
+
+                            locked:config.awareness < 6,
+
+                            hint:"Осведомлённость — 6",
+
+                            reply:
+                            "— Откуда Вы... " +
+                            "Да. Ключи действительно " +
+                            "были у другого человека."
+                        }
+
+                    ],
+
+                    /* РАУНД 2 */
+
+                    [
+
+                        {
+                            text:
+                            "Сколько человек находилось " +
+                            "в помещении?",
+
+                            delta:9,
+
+                            reply:
+                            "— Около двадцати. " +
+                            "Может быть, чуть больше."
+                        },
+
+                        {
+                            text:
+                            "В регистрационном журнале " +
+                            "указаны вымышленные имена. " +
+                            "По чьему распоряжению?",
+
+                            delta:
+                                config.anonymous ? 22 : 4,
+
+                            locked:!config.anonymous,
+
+                            hint:
+                            "Необходим соответствующий " +
+                            "рапорт Аллы",
+
+                            reply:
+                            "— Меня попросили " +
+                            "не проверять документы. " +
+                            "Лично."
+                        },
+
+                        {
+                            text:
+                            "Здесь список присутствовавших. " +
+                            "Вы уверены, что хотите " +
+                            "продолжать врать?",
+
+                            delta:23,
+
+                            locked:!config.full,
+
+                            hint:
+                            "Необходим список участников",
+
+                            reply:
+                            "— Они обещали, " +
+                            "что этих списков не будет..."
+                        },
+
+                        {
+                            text:
+                            "Мой агент видел Вас " +
+                            "у служебного входа.",
+
+                            delta:config.street ? 19 : -10,
+
+                            reply:config.street ?
+
+                            "— Я не знал, что за зданием " +
+                            "велось наблюдение."
+
+                            :
+
+                            "— У этого здания " +
+                            "нет отдельного служебного входа, " +
+                            "господин канцлер."
+                        }
+
+                    ],
+
+                    /* РАУНД 3 */
+
+                    [
+
+                        {
+                            text:
+                            "На записи камеры № 17 " +
+                            "Вы передаёте кому-то конверт.",
+
+                            delta:25,
+
+                            locked:!config.video ||
+                                   !config.street,
+
+                            hint:
+                            "Необходимы запись камеры " +
+                            "и агент на Бисбе",
+
+                            flag:"contradiction",
+
+                            reply:
+                            "— Это были списки. " +
+                            "Мне велели передать их " +
+                            "после окончания собрания."
+                        },
+
+                        {
+                            text:
+                            "Вы утверждаете, что просто " +
+                            "сдавали помещение. " +
+                            "Кто оплатил аренду?",
+
+                            delta:17,
+
+                            flag:"contradiction",
+
+                            reply:
+                            "— Никто. Помещение было " +
+                            "предоставлено бесплатно."
+                        },
+
+                        {
+                            text:
+                            "Мне известно, что Вы " +
+                            "регулярно посещали архив.",
+
+                            delta:22,
+
+                            locked:!config.archive,
+
+                            hint:
+                            "Необходим агент в архиве",
+
+                            flag:"order",
+
+                            reply:
+                            "— Я получал копии распоряжений. " +
+                            "Среди них был один документ " +
+                            "с императорской печатью."
+                        },
+
+                        {
+                            text:
+                            "Я могу приказать закрыть " +
+                            "Ваше заведение уже сегодня.",
+
+                            delta:
+                                config.power >= 7 ? 14 : -8,
+
+                            reply:
+                                config.power >= 7 ?
+
+                            "— У меня там работают " +
+                            "двенадцать человек. " +
+                            "Они к этому не имеют отношения."
+
+                            :
+
+                            "— Боюсь, для этого Вам " +
+                            "понадобятся дополнительные " +
+                            "полномочия."
+                        }
+
+                    ],
+
+                    /* РАУНД 4 */
+
+                    [
+
+                        {
+                            text:
+                            "Кто именно попросил Вас " +
+                            "предоставить помещение?",
+
+                            delta:11,
+
+                            reply:
+                            "— Женщина. " +
+                            "Она представляла " +
+                            "общественную инициативу."
+                        },
+
+                        {
+                            text:
+                            "Виктория. Я хочу услышать, " +
+                            "как Вы произнесёте это имя.",
+
+                            delta:
+                                config.named ? 24 : 8,
+
+                            reply:
+                                config.named ?
+
+                            "— Да. Виктория. " +
+                            "Но Вы ведь и сами это знали."
+
+                            :
+
+                            "— Вы уверены, " +
+                            "что хотите услышать ответ?"
+                        },
+
+                        {
+                            text:
+                            "Сначала Вы сказали, " +
+                            "что сдавали помещение. " +
+                            "Теперь выяснилось, " +
+                            "что денег Вы не получали.",
+
+                            delta:25,
+
+                            locked:!contradiction,
+
+                            hint:
+                            "Необходимо обнаружить " +
+                            "противоречие в показаниях",
+
+                            reply:
+                            "— Хорошо. Я помогал им. " +
+                            "Я знал, для чего " +
+                            "они собираются."
+                        },
+
+                        {
+                            text:
+                            "Виктория — моя жена. " +
+                            "Подумайте, прежде чем " +
+                            "отвечать на следующий вопрос.",
+
+                            delta:-9,
+
+                            reply:
+                            "— Именно поэтому я до сих пор " +
+                            "ничего Вам не рассказал."
+                        }
+
+                    ],
+
+                    /* РАУНД 5 */
+
+                    [
+
+                        {
+                            text:
+                            "Что происходило в помещении " +
+                            "после окончания собрания?",
+
+                            delta:12,
+
+                            reply:
+                            "— Обсуждали состав " +
+                            "будущего правительства."
+                        },
+
+                        {
+                            text:
+                            "Почему распоряжение " +
+                            "о задержаниях было подготовлено " +
+                            "раньше самого собрания?",
+
+                            delta:27,
+
+                            locked:!discoveredOrder,
+
+                            hint:
+                            "Необходимо узнать " +
+                            "о распоряжении из архива",
+
+                            reply:
+                            "— Потому что результаты " +
+                            "выборов интересовали " +
+                            "не только оппозицию."
+                        },
+
+                        {
+                            text:
+                            "Я могу гарантировать, " +
+                            "что Ваше имя не появится " +
+                            "в утренних газетах.",
+
+                            delta:21,
+
+                            locked:config.influence < 6,
+
+                            hint:"Влияние — 6",
+
+                            reply:
+                            "— Если Вы сдержите слово, " +
+                            "я расскажу Вам всё, что знаю."
+                        },
+
+                        {
+                            text:
+                            "Закрыть папку и молча " +
+                            "дождаться, пока Мигель " +
+                            "продолжит сам.",
+
+                            delta:
+                                score >= 45 ? 23 : -5,
+
+                            reply:
+                                score >= 45 ?
+
+                            "— Подождите... " +
+                            "Есть ещё кое-что. " +
+                            "Касательно Императора."
+
+                            :
+
+                            "— Значит, я могу идти?"
+                        }
+
+                    ]
+
+                ];
+            }
+
+            function finish() {
+
+                if (finished) return;
+
+                finished = true;
+
+                options.replaceChildren();
+
+                stop.style.display = "none";
+
+                counter.textContent =
+                    "ДОПРОС ЗАВЕРШЁН";
+
+                const answer =
+
+                    score >= 80 ? 4 :
+
+                    score >= 55 ? 3 :
+
+                    score >= 30 ? 2 : 1;
+
+                root.dataset.result = String(answer);
+
+                root.dataset.score = String(score);
+
+                const next =
+                    document.createElement("button");
+
+                next.type = "button";
+
+                next.className = "r3-next";
+
+                next.textContent =
+                    "Ознакомиться с показаниями";
+
+                next.onclick = () => {
+
+                    const hidden =
+                        root.closest("#story-choice")
+                            ?.querySelector(
+                                'button[data-answer="' +
+                                answer +
+                                '"]'
+                            );
+
+                    if (hidden) hidden.click();
+                };
+
+                options.appendChild(next);
+            }
+
+            function render() {
+
+                if (finished) return;
+
+                if (round >= 5) {
+
+                    finish();
+
+                    return;
+                }
+
+                options.replaceChildren();
+
+                counter.textContent =
+                    "ВОПРОС " +
+                    (round + 1) +
+                    " ИЗ 5";
+
+                const choices = getRounds()[round];
+
+                choices.forEach(choice => {
+
+                    const button =
+                        document.createElement("button");
+
+                    button.type = "button";
+
+                    button.textContent = choice.text;
+
+                    if (choice.locked) {
+
+                        button.disabled = true;
+
+                        const small =
+                            document.createElement("small");
+
+                        small.textContent =
+                            "◆ " + choice.hint;
+
+                        button.appendChild(small);
+                    }
+
+                    button.onclick = () => {
+
+                        if (
+                            busy ||
+                            finished ||
+                            choice.locked
+                        ) return;
+
+                        busy = true;
+
+                        stop.disabled = true;
+
+                        options.replaceChildren();
+
+                        if (
+                            choice.flag === "contradiction"
+                        ) {
+                            contradiction = true;
+                        }
+
+                        if (choice.flag === "order") {
+
+                            discoveredOrder = true;
+                        }
+
+                        score += choice.delta;
+
+                        update();
+
+                        say(choice.reply);
+
+                        round++;
+
+                        const next =
+                            document.createElement("button");
+
+                        next.type = "button";
+
+                        next.className = "r3-next";
+
+                        next.textContent =
+                            round < 5
+                                ? "Продолжить допрос"
+                                : "Завершить допрос";
+
+                        next.onclick = () => {
+
+                            busy = false;
+
+                            stop.disabled = false;
+
+                            render();
+                        };
+
+                        options.appendChild(next);
+                    };
+
+                    options.appendChild(button);
+                });
+            }
+
+            stop.onclick = async () => {
+
+                if (busy || finished) return;
+
+                busy = true;
+
+                try {
+
+                    const accepted =
+                        await window.EmpireConfirm({
+
+                            department:
+                            "ТАЙНАЯ КАНЦЕЛЯРИЯ",
+
+                            icon:"◆",
+
+                            title:
+                            "Завершить допрос?",
+
+                            text:
+                            "Мигеля выведут из кабинета.",
+
+                            warning:
+                            "Дополнительные показания " +
+                            "получить не удастся.",
+
+                            yes:"Завершить допрос",
+
+                            no:"Продолжить беседу"
+
+                        });
+
+                    if (accepted && root.isConnected) {
+
+                        finish();
+                    }
+
+                } finally {
+
+                    busy = false;
+                }
+            };
+
+            update();
+
+            render();
+
+        },100);
+    }
+
+    return {start};
+
+})();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
 Устанавливаем связь с канцелярией…
@@ -62357,6 +65428,28 @@ window.EmpireConfirm = function (options = {}) {
 (set: $m3Independent to false)
 
 (set: $m3AsyaAgreement to false)
+(set: $a3OrderAnswer to 0)
+(set: $a3OrderOutcome to &quot;&quot;)
+
+(set: $a3VetoAnswer to 0)
+(set: $a3VetoOutcome to &quot;&quot;)
+
+(set: $a3FutureAnswer to 0)
+(set: $a3FutureOutcome to &quot;&quot;)
+
+(set: $a3DecisionKey to &quot;&quot;)
+(set: $a3NextPassage to &quot;&quot;)
+
+(set: $a3Poster to &quot;&quot;)
+(set: $a3PosterGold to 0)
+(set: $a3PosterPurple to 0)
+(set: $a3PosterDelta to 0)
+(set: $a3PosterPublished to false)
+
+(set: $a3DecreeBlocked to false)
+(set: $a3VetoLaw to false)
+(set: $a3Guarantee to &quot;&quot;)
+(set: $a3Completed to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -62696,6 +65789,19 @@ if (window.BarcelonaFM) {
         $artemSpeechAnswer
     );
 }
+
+&lt;/script&gt;
+}
+{
+&lt;script&gt;
+
+window.A3?.sync(
+
+    $rehearsal,
+
+    $a3Poster
+
+);
 
 &lt;/script&gt;
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
@@ -78609,6 +81715,38 @@ window.EmpireStory.start(
 
 (set: $thirdConsequencesRead to true)
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь приносит очередную папку.
+&lt;/p&gt;
+
+&lt;p&gt;
+На этот раз на обложке стоит печать
+Министерства пропаганды.
+&lt;/p&gt;
+
+&lt;p&gt;
+В связи с предстоящим голосованием
+Департаменту поручено подготовить
+официальные агитационные материалы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Содержание плаката оставлено
+на Ваше усмотрение.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Ознакомиться с поручением&quot;)[
+
+(go-to: &quot;Ася — Государственный заказ&quot;)
+
+]
+
+&lt;/div&gt;
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="110" name="Роман — Глава 3" tags="" position="2375,725" size="100,100">{
 (set: $storyChapter to 3)
@@ -78905,47 +82043,66 @@ window.EmpireStory.start(
 (if: $thirdArrest is &quot;arrest&quot;)[
 
 &lt;p&gt;
-Дежурный сообщает, что задержанный
-доставлен в комнату допросов.
+Дворцовая гвардия ожидает подтверждения
+приказа о задержании Виктории.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+До получения дополнительных распоряжений
+приказ не приведён в исполнение.
 &lt;/p&gt;
 
 ](else-if: $thirdArrest is &quot;release&quot;)[
 
 &lt;p&gt;
-Гражданин, которого Вы распорядились отпустить,
-согласился дать дополнительные показания.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Добровольно. Пока что.
-&lt;/p&gt;
-
-](else-if: $thirdArrest is &quot;protective&quot;)[
-
-&lt;p&gt;
-Лицо, взятое под государственную защиту,
-просит лично поговорить с Вами.
+Наблюдение за Викторией прекращено
+по Вашему личному распоряжению.
 &lt;/p&gt;
 
 ](else:)[
 
 &lt;p&gt;
-В приёмной Вас ожидает свидетель
-по делу о собрании на Бисбе.
+Виктория находится под Вашей
+личной ответственностью.
 &lt;/p&gt;
 
 ]
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
 &lt;p&gt;
-Вы просите подготовить помещение.
+Раздаётся стук в дверь.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Господин канцлер.
+Владелец помещения на Бисбе доставлен.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Он знает, зачем его вызвали?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Полагает, что речь идёт
+о нарушении правил пожарной безопасности.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-До Нового года ещё можно успеть
-кому-нибудь его испортить.
+— Не будем пока его разубеждать.
 &lt;/p&gt;
 
 (set: $thirdConsequencesRead to true)
+
+(set: $r3InterviewOutcome to &quot;&quot;)
+(set: $r3WitnessOutcome to &quot;&quot;)
+(set: $r3SideOutcome to &quot;&quot;)
+(set: $r3GuaranteeOutcome to &quot;&quot;)
+(set: $r3Score to 0)
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Пригласить посетителя-&gt;Роман — Посетитель]]
+&lt;/div&gt;
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="111" name="II — Завершение" tags="" position="800,2125" size="100,100">{
@@ -81330,6 +84487,3270 @@ data-hint=&quot;authority influence friendship&quot;&gt;
 &lt;/p&gt;
 
 ]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="123" name="Ася — Обработка решения 3" tags="" position="1625,850" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Зарегистрировать решение&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($a3DecisionKey) {
+
+    case &quot;a3_order&quot;:
+
+        $a3OrderAnswer = r.answer;
+
+        $a3OrderOutcome = r.outcome;
+
+        break;
+
+    case &quot;a3_veto&quot;:
+
+        $a3VetoAnswer = r.answer;
+
+        $a3VetoOutcome = r.outcome;
+
+        $a3DecreeBlocked =
+            r.outcome === &quot;veto&quot;;
+
+        if (r.outcome === &quot;veto&quot;) {
+
+            $abilityUsed = true;
+
+            $asyaVetoUsed = true;
+
+        }
+
+        break;
+
+    case &quot;a3_future&quot;:
+
+        $a3FutureAnswer = r.answer;
+
+        $a3FutureOutcome = r.outcome;
+
+        $a3Guarantee = r.outcome;
+
+        $a3VetoLaw =
+            r.outcome === &quot;law&quot;;
+
+        break;
+
+}
+
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+]
+
+]
+
+(if: $a3VetoLaw is true)[
+
+(unless: $personalGoals contains 1)[
+(set: $personalGoals to it + (a: 1))
+]
+
+(unless: $personalGoals contains 2)[
+(set: $personalGoals to it + (a: 2))
+]
+
+]
+
+(go-to: $a3NextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    3,
+
+    $a3DecisionKey,
+
+    $rehearsal
+
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="124" name="Ася — Государственный заказ" tags="" position="1625,975" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $a3DecisionKey to &quot;a3_order&quot;)
+
+(set: $a3NextPassage to &quot;Ася — Мастерская&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:58 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Государственный заказ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 019&lt;/span&gt;
+&lt;span&gt;23:58&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В связи с предстоящим голосованием
+необходимо подготовить единый образец
+государственного агитационного плаката.
+
+&lt;br&gt;&lt;br&gt;
+
+Утверждённый макет будет направлен
+в городские типографии и редакцию
+«Барселонских ведомостей».
+
+&lt;br&gt;&lt;br&gt;
+
+Тираж — 12 000 экземпляров.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Министерство пропаганды
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $thirdBlackout is true)[
+
+&lt;p&gt;
+К распоряжению приложена служебная записка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+До восстановления радиовещания печатная
+продукция становится основным средством
+информирования населения.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Первые экземпляры должны появиться
+на улицах города до начала голосования.
+&lt;/p&gt;
+
+]
+
+(if: $asyaForgeryAnswer is 2)[
+
+&lt;p&gt;
+Вы вспоминаете недавнюю договорённость с Артёмом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Министр пропаганды по-прежнему Вам обязан.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Кого привлечь к подготовке материалов?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Подготовить макет самостоятельно.
+Ответственность за содержание Вы готовы взять на себя.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Обсудить с Артемием, каким он видит
+будущее государства.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Потребовать от Артёма предоставить
+материалы Министерства пропаганды.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Связаться с Викторией и запросить
+предложения от представителей оппозиции.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $authority &gt;= 6 and $relationMaria &gt;= 6)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+
+Организовать совместную работу
+Департамента и редакции Марии.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Получить в распоряжение Департамента
+ресурсы редакции.
+
+&lt;small&gt;
+
+(if: $authority &lt; 6)[
+Авторитет — (print: $authority)/6
+&lt;br&gt;
+]
+
+(if: $relationMaria &lt; 6)[
+Отношения с Марией — (print: $relationMaria)/6
+]
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Ася — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="125" name="Ася — Мастерская" tags="" position="1625,1100" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ГОСУДАРСТВЕННАЯ АГИТАЦИОННАЯ МАСТЕРСКАЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Монументальная пропаганда
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $a3OrderOutcome is &quot;artem&quot;)[
+
+&lt;p&gt;
+Артём передаёт Вам папку
+с утверждёнными изображениями.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Только давай в этот раз без монтажа.
+&lt;/p&gt;
+
+](else-if: $a3OrderOutcome is &quot;independent&quot;)[
+
+&lt;p&gt;
+Вы просите сотрудников оставить Вас одну.
+&lt;/p&gt;
+
+&lt;p&gt;
+На столе лежат материалы обеих сторон.
+&lt;/p&gt;
+
+](else-if: $a3OrderOutcome is &quot;husband&quot;)[
+
+&lt;p&gt;
+Артемий задерживается возле Вашего стола.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Мне нравится вот этот портрет.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Он указывает на собственный.
+&lt;/p&gt;
+
+](else-if: $a3OrderOutcome is &quot;victoria&quot;)[
+
+&lt;p&gt;
+Виктория присылает несколько вырезок
+из агитационных материалов оппозиции.
+&lt;/p&gt;
+
+&lt;p&gt;
+К ним приложена короткая записка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Асенька, я оставляю решение за тобой».
+&lt;/p&gt;
+
+](else-if: $a3OrderOutcome is &quot;department&quot;)[
+
+&lt;p&gt;
+Мария передаёт Вам архив редакционных материалов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь в Вашем распоряжении находятся
+изображения обеих политических сторон.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПОДГОТОВЬТЕ АГИТАЦИОННЫЙ ПЛАКАТ
+&lt;/div&gt;
+
+&lt;p&gt;
+Выберите изображения под рабочим столом.
+Перемещайте их по листу,
+изменяйте размер и угол наклона.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Можно использовать любое количество вырезок.
+Каждая существует в единственном экземпляре.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;a3desk&quot;&gt;
+
+&lt;div class=&quot;a3table&quot;&gt;
+
+&lt;div class=&quot;a3sheet&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+МАТЕРИАЛЫ ТИПОГРАФИИ
+&lt;/div&gt;
+
+&lt;div class=&quot;a3tray&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;a3info&quot; role=&quot;status&quot;&gt;
+Подготовка мастерской…
+&lt;/div&gt;
+
+&lt;div class=&quot;a3toolbar&quot;&gt;
+
+&lt;label&gt;
+
+Размер изображения
+
+&lt;input
+class=&quot;a3size&quot;
+type=&quot;range&quot;
+min=&quot;15&quot;
+max=&quot;65&quot;
+value=&quot;34&quot;&gt;
+
+&lt;/label&gt;
+
+&lt;label&gt;
+
+Угол наклона
+
+&lt;input
+class=&quot;a3turn&quot;
+type=&quot;range&quot;
+min=&quot;-30&quot;
+max=&quot;30&quot;
+value=&quot;0&quot;&gt;
+
+&lt;/label&gt;
+
+&lt;div class=&quot;a3tools&quot;&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;a3front&quot;&gt;
+На передний план
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;a3del&quot;&gt;
+Убрать вырезку
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+АГИТАЦИОННЫЙ ЛОЗУНГ
+&lt;/div&gt;
+
+&lt;select aria-label=&quot;Лозунг плаката&quot;&gt;&lt;/select&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;a3print&quot;
+disabled&gt;
+
+Утвердить макет
+
+&lt;/button&gt;
+
+&lt;span class=&quot;a3next&quot; hidden&gt;
+
+(link-repeat: &quot;Получить пробный оттиск&quot;)[
+
+&lt;script&gt;
+
+const raw = window.A3.read();
+
+const result = JSON.parse(raw);
+
+$a3Poster = raw;
+
+$a3PosterGold = Number(result.gold);
+
+$a3PosterPurple = Number(result.purple);
+
+$a3PosterDelta = Number(result.delta);
+
+$a3PosterPublished = true;
+
+&lt;/script&gt;
+
+(if: $rehearsal is true)[
+
+(unless: $storyApplied contains &quot;demo-asya-poster-3&quot;)[
+
+(set: $storyApplied to it + (a: &quot;demo-asya-poster-3&quot;))
+
+&lt;script&gt;
+
+const before = Number($imperialRating);
+
+const after = Math.max(
+
+    0,
+
+    Math.min(
+
+        100,
+
+        before + Number($a3PosterDelta)
+
+    )
+
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+const time = new Date().toLocaleTimeString(
+
+    &quot;ru-RU&quot;,
+
+    {
+        timeZone:&quot;Europe/Madrid&quot;,
+        hour:&quot;2-digit&quot;,
+        minute:&quot;2-digit&quot;,
+        second:&quot;2-digit&quot;
+    }
+
+);
+
+if (after !== before) {
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+
+            &quot; · Глава III · А &quot; +
+
+            after +
+
+            &quot;% · В &quot; +
+
+            (100-after) +
+
+            &quot;%&quot;,
+
+            after-before
+
+        ]
+
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        3
+    );
+
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+(go-to: &quot;Ася — Пробный оттиск&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+window.A3.edit(
+
+    $sessionPrefix,
+
+    $rehearsal
+
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="126" name="Ася — Пробный оттиск" tags="" position="1625,1225" size="100,100">{
+(set: $storyChapter to 3)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:59 · ГОСУДАРСТВЕННАЯ ТИПОГРАФИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Пробный оттиск
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Печатник осторожно снимает первый экземпляр
+и кладёт его перед Вами.
+&lt;/p&gt;
+
+&lt;div class=&quot;a3proof&quot;&gt;
+
+&lt;div class=&quot;a3sheet&quot;
+id=&quot;a3-final-poster&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+window.A3.view(
+
+    document.getElementById(&quot;a3-final-poster&quot;),
+
+    $a3Poster
+
+);
+
+&lt;/script&gt;
+
+(if: $a3PosterGold is 5 and $a3PosterPurple is 0)[
+
+&lt;p&gt;
+Артемий долго рассматривает плакат.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ась, он прекрасен.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы редко видели мужа настолько довольным
+результатами Вашей работы.
+&lt;/p&gt;
+
+](else-if: $a3PosterPurple is 5 and $a3PosterGold is 0)[
+
+&lt;p&gt;
+Печатник рассматривает макет.
+Затем переводит взгляд на Вашу подпись.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Императорское Высочество,
+Вы уверены, что это должно уйти в печать?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Печатайте.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Он молча запускает станок.
+&lt;/p&gt;
+
+](else-if: $a3PosterGold &gt; $a3PosterPurple)[
+
+&lt;p&gt;
+Первые экземпляры направляют
+в государственные учреждения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Императорская канцелярия просит
+увеличить тираж.
+&lt;/p&gt;
+
+](else-if: $a3PosterPurple &gt; $a3PosterGold)[
+
+&lt;p&gt;
+Представители оппозиции запрашивают
+дополнительные экземпляры плаката.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В приёмной Императора уже интересуются,
+кто утверждал макет.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Обе политические стороны благодарят Вас
+за поддержку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Каждая увидела на плакате то, что хотела.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ТИРАЖ УТВЕРЖДЁН
+&lt;/div&gt;
+
+&lt;p&gt;
+12 000 экземпляров направлены
+в городские типографии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Плакат опубликован в «Барселонских ведомостях».
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вернувшись во дворец, Вы обнаруживаете
+на своём столе копию нового указа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Документ уже подписан.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вашего согласования никто не запрашивал.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Ознакомиться с указом&quot;)[
+
+(go-to: &quot;Ася — Последнее слово&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="127" name="Ася — Последнее слово" tags="" position="1625,1350" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $a3DecisionKey to &quot;a3_veto&quot;)
+
+(set: $a3NextPassage to &quot;Ася — Право голоса&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:59 · ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Последнее слово
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+УКАЗ № 19
+&lt;/div&gt;
+
+&lt;p&gt;
+О порядке передачи государственных полномочий
+&lt;/p&gt;
+
+&lt;p&gt;
+С момента официального объявления результатов
+голосования полномочия временных государственных
+департаментов прекращаются.
+&lt;/p&gt;
+
+&lt;p&gt;
+Решение о дальнейшем существовании
+указанных органов принимается
+избранным главой государства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Настоящий указ вступает в силу
+с момента подписания.
+&lt;/p&gt;
+
+&lt;p style=&quot;text-align:right;font-style:italic;&quot;&gt;
+Артемий I
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+УТВЕРЖДЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете список ведомств,
+на которые распространяется распоряжение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Ваш Департамент указан первым.
+&lt;/p&gt;
+
+(if: $thirdEmperorPosition is &quot;joint&quot;)[
+
+&lt;p&gt;
+Ещё несколько минут назад Артемий согласился
+разделить с Вами право принимать
+государственные решения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь становится понятно,
+на какой именно срок.
+&lt;/p&gt;
+
+](else-if: $thirdEmperorPosition is &quot;people&quot;)[
+
+&lt;p&gt;
+Даже победа оппозиции не гарантирует
+сохранения Ваших полномочий.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+После окончания голосования
+от Вашего Департамента может остаться
+только табличка на двери.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что Вы предпримете?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Принять распоряжение. Обсудить с Артемием
+своё положение после выборов.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Передать копию указа Виктории
+и добиться публичного обсуждения.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationImperator &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Потребовать от Артемия письменных гарантий
+сохранения Департамента.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Провести личные переговоры с Императором.
+
+&lt;small&gt;
+Отношения с Артемием —
+(print: $relationImperator)/7
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $authority &gt;= 8 and $awareness &gt;= 4)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+
+Найти противоречие между новым указом
+и действующим законодательством.
+Потребовать юридического заключения Романа.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Оспорить законность распоряжения.
+
+&lt;small&gt;
+
+(if: $authority &lt; 8)[
+Авторитет — (print: $authority)/8
+&lt;br&gt;
+]
+
+(if: $awareness &lt; 4)[
+Осведомлённость — (print: $awareness)/4
+]
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $hasAbility is true and $abilityUsed is false and $asyaVetoUsed is false)[
+
+&lt;div class=&quot;a3-ability&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Право на внеочередное возмущение»
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы вправе наложить вето
+на уже подписанный Императором указ.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Способность можно использовать
+только один раз за игру.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+id=&quot;a3-veto-confirm&quot;&gt;
+
+Наложить вето на указ № 19
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div hidden&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Вето
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Право на внеочередное возмущение»
+&lt;/p&gt;
+
+&lt;p&gt;
+Здесь Вы могли бы воспользоваться
+правом вето.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы уже воспользовались этой возможностью.
+Злоупотреблять возмущением не стоит.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Ася — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+const vetoButton =
+    document.getElementById(&quot;a3-veto-confirm&quot;);
+
+if (vetoButton) {
+
+    vetoButton.onclick = async () =&gt; {
+
+        const approved =
+            await window.EmpireConfirm({
+
+                department:
+                    &quot;Особые полномочия&quot;,
+
+                title:
+                    &quot;Наложить вето?&quot;,
+
+                icon:&quot;♛&quot;,
+
+                text:
+
+                    &quot;Действие указа № 19 будет прекращено. Император получит уведомление о Вашем решении.&quot;,
+
+                warning:
+
+                    &quot;После этого воспользоваться особой способностью повторно будет невозможно.&quot;,
+
+                yes:
+
+                    &quot;Наложить вето&quot;,
+
+                no:
+
+                    &quot;Сохранить полномочия на потом&quot;
+
+            });
+
+        if (!approved) return;
+
+        const target =
+
+            document.querySelector(
+
+                &#39;#story-choice button[data-answer=&quot;4&quot;]&#39;
+
+            );
+
+        if (
+
+            vetoButton.isConnected &amp;&amp;
+
+            target &amp;&amp;
+
+            !target.disabled
+
+        ) {
+
+            target.click();
+
+        }
+
+    };
+
+}
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="128" name="Ася — Право голоса" tags="" position="1625,1475" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $a3DecisionKey to &quot;a3_future&quot;)
+
+(set: $a3NextPassage to &quot;Ася — Государственный интерес&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ДЕПАРТАМЕНТ ОБЩЕСТВЕННЫХ ИНИЦИАТИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Право голоса
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $a3VetoOutcome is &quot;veto&quot;)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+УВЕДОМЛЕНИЕ КАНЦЕЛЯРИИ
+&lt;/div&gt;
+
+&lt;p&gt;
+В соответствии с предоставленными
+Вам особыми полномочиями действие
+указа № 19 прекращено.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ВЕТО ПРИНЯТО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Император появляется в дверях кабинета
+раньше, чем Вы успеваете убрать печать.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ась, ты отменила мой указ?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Да.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за сегодняшний вечер последнее слово
+действительно осталось за Вами.
+&lt;/p&gt;
+
+](else-if: $a3VetoOutcome is &quot;legal&quot;)[
+
+&lt;p&gt;
+Роман возвращает документ
+с приложенным юридическим заключением.
+&lt;/p&gt;
+
+&lt;p&gt;
+Статус Вашего Департамента не соответствует
+определению временного государственного органа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Действие указа на Вас не распространяется.
+&lt;/p&gt;
+
+](else-if: $a3VetoOutcome is &quot;negotiation&quot;)[
+
+&lt;p&gt;
+Артемий соглашается письменно подтвердить
+сохранение Ваших полномочий.
+&lt;/p&gt;
+
+&lt;p&gt;
+Внизу документа имеется небольшое примечание.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«При условии сохранения действующего главы государства».
+&lt;/p&gt;
+
+](else-if: $a3VetoOutcome is &quot;appeal&quot;)[
+
+&lt;p&gt;
+Виктория подтверждает получение документа.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Ась, я готова поднять этот вопрос на дебатах.
+
+&lt;br&gt;&lt;br&gt;
+
+Но сначала скажи, чего именно
+ты хочешь добиться.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Канцелярия начинает подготовку
+к передаче полномочий.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вашим сотрудникам предлагают составить
+список незавершённых дел.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+За время существования Департамента
+Вы неоднократно добивались пересмотра
+государственных решений.
+&lt;/p&gt;
+
+&lt;p&gt;
+Однако каждый раз это зависело
+от Вашего личного положения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь у Вас есть возможность изменить
+сам порядок принятия решений.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Чьей поддержкой Вы заручитесь?
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Собрать подписи Марии и Аллы
+под совместным обращением женщин правительства.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Заключить соглашение с Артемием
+о сохранении Департамента после его победы.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationImperator &gt;= 7 and $relationVictoria &gt;= 6)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power resources authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Добиться письменных гарантий от обоих
+кандидатов до начала дебатов.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Получить гарантии от обоих кандидатов.
+
+&lt;small&gt;
+
+(if: $relationImperator &lt; 7)[
+
+Отношения с Артемием —
+(print: $relationImperator)/7
+
+&lt;br&gt;
+
+]
+
+(if: $relationVictoria &lt; 6)[
+
+Отношения с Викторией —
+(print: $relationVictoria)/6
+
+]
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Предложить Виктории поддержку
+в обмен на сохранение полномочий Департамента.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+
+Пока не брать на себя обязательств.
+Дождаться результатов дебатов.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: ($a3DecreeBlocked is true or $a3VetoOutcome is &quot;legal&quot; or $thirdEmperorPosition is &quot;joint&quot;) and $authority &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+
+Воспользоваться действующими полномочиями
+и закрепить за Департаментом постоянное
+право политического вето.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Законодательно закрепить право
+политического вето.
+
+&lt;small&gt;
+
+(if: $authority &lt; 7)[
+
+Авторитет — (print: $authority)/7
+
+&lt;br&gt;
+
+]
+
+(if: $a3DecreeBlocked is false and $a3VetoOutcome is not &quot;legal&quot; and $thirdEmperorPosition is not &quot;joint&quot;)[
+
+Необходимо сохранить юридические полномочия Департамента.
+
+]
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Ася — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="129" name="Ася — Государственный интерес" tags="" position="1625,1600" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $a3Completed to true)
+
+(set: $thirdMissionCompleted to true)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Государственный интерес
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $a3FutureOutcome is &quot;imperial&quot;)[
+
+&lt;p&gt;
+Артемий подписывает соглашение
+о сохранении полномочий Департамента.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы убираете документ в личную папку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь Ваша политическая судьба
+напрямую зависит от его победы.
+&lt;/p&gt;
+
+](else-if: $a3FutureOutcome is &quot;opposition&quot;)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Я согласна на твои условия.
+
+&lt;br&gt;&lt;br&gt;
+
+После выборов Департамент продолжит работу
+в прежнем составе.
+
+&lt;br&gt;&lt;br&gt;
+
+Надеюсь, на дебатах мы поймём друг друга.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Виктория
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы складываете телеграмму
+и убираете её в ящик стола.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Артемию об этой договорённости
+пока знать необязательно.
+&lt;/p&gt;
+
+](else-if: $a3FutureOutcome is &quot;women&quot;)[
+
+&lt;p&gt;
+Под обращением появляются подписи
+Марии Нескромной и Аллы Благонадёжной.
+&lt;/p&gt;
+
+&lt;p&gt;
+Впервые за время существования правительства
+женщины выступают с единой политической инициативой.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СОВМЕСТНОЕ ОБРАЩЕНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Вопрос о предоставлении постоянного права вето
+подлежит рассмотрению в следующей главе.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else-if: $a3FutureOutcome is &quot;both&quot;)[
+
+&lt;p&gt;
+Перед Вами лежат два документа.
+&lt;/p&gt;
+
+&lt;p&gt;
+На одном подпись Артемия.
+На другом — Виктории.
+&lt;/p&gt;
+
+&lt;p&gt;
+Оба кандидата гарантируют сохранение
+Департамента независимо от исхода голосования.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь Вы можете позволить себе
+собственное политическое мнение.
+&lt;/p&gt;
+
+](else-if: $a3FutureOutcome is &quot;law&quot;)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ДОПОЛНЕНИЕ К ГОСУДАРСТВЕННОМУ УСТАВУ
+&lt;/div&gt;
+
+&lt;p&gt;
+За Департаментом общественных инициатив
+закрепляется право приостанавливать действие
+политических распоряжений главы государства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Право вето осуществляется представительницами
+Департамента посредством коллективного решения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Изменение формы государственного управления
+не является основанием для прекращения
+настоящих полномочий.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ЗАРЕГИСТРИРОВАНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Право женщин на политическое вето
+закреплено законодательно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Осталось сохранить Департамент
+при окончательном формировании власти.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы отказываетесь подписывать
+предложенные соглашения.
+&lt;/p&gt;
+
+&lt;p&gt;
+До начала дебатов каждый из кандидатов
+ещё может предложить Вам другие условия.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Из соседнего кабинета доносятся голоса.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сотрудники Министерства пропаганды
+обсуждают предстоящий прямой эфир.
+&lt;/p&gt;
+
+&lt;p&gt;
+На этот раз перед гражданами выступят
+оба претендента на государственную власть.
+&lt;/p&gt;
+
+(if: $a3PosterPurple &gt; $a3PosterGold)[
+
+&lt;p&gt;
+В дверях появляется Артемий.
+&lt;/p&gt;
+
+&lt;p&gt;
+В руках он держит свежий экземпляр
+Вашего плаката.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Ась, нам нужно поговорить.
+&lt;/p&gt;
+
+](else-if: $a3PosterGold &gt; $a3PosterPurple)[
+
+&lt;p&gt;
+Артемий просит Вас присутствовать
+при подготовке к дебатам.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Он по-прежнему рассчитывает на Вашу поддержку.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+На Ваше имя поступили приглашения
+в оба предвыборных штаба.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Агитационные материалы опубликованы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Политическая позиция Департамента определена.
+&lt;/p&gt;
+
+(if: $abilityUsed is false)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Право на внеочередное возмущение сохранено.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Особая способность использована.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="130" name="Роман — Посетитель" tags="" position="2375,850" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:59 · ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Обычная формальность
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ЛИЧНОЕ ДЕЛО № 417
+&lt;/div&gt;
+
+&lt;p&gt;
+&lt;strong&gt;Мигель Сольер&lt;/strong&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+Возраст — 43 года.
+&lt;/p&gt;
+
+&lt;p&gt;
+Род деятельности — владелец
+небольшой типографии на улице Бисбе.
+&lt;/p&gt;
+
+&lt;p&gt;
+Судимости отсутствуют.
+&lt;/p&gt;
+
+&lt;p&gt;
+Женат. Две дочери.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ВЫЗВАН ДЛЯ ДАЧИ ПОКАЗАНИЙ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы откладываете личное дело.
+&lt;/p&gt;
+
+&lt;p&gt;
+Мигель сидит напротив Вас,
+положив обе руки на стол.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Прошу прощения, господин канцлер.
+Я действительно собирался заменить
+проводку после праздников.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Проводку?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Мне сообщили, что поступила жалоба.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы наливаете себе воды.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Жалоба действительно поступила.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЗАДАНИЕ ТАЙНОЙ КАНЦЕЛЯРИИ
+&lt;/div&gt;
+
+&lt;p&gt;
+Установите обстоятельства собрания
+на улице Бисбе.
+&lt;/p&gt;
+
+&lt;p&gt;
+Получите сведения о его организаторах
+и целях мероприятия.
+&lt;/p&gt;
+
+(if: $thirdStreetAgent is true)[
+&lt;p class=&quot;chapter-note&quot;&gt;
+Получено донесение наружного наблюдения.
+&lt;/p&gt;
+]
+
+(if: $thirdArchiveAgent is true)[
+&lt;p class=&quot;chapter-note&quot;&gt;
+Доступны материалы государственного архива.
+&lt;/p&gt;
+]
+
+(if: $thirdPressAgent is true)[
+&lt;p class=&quot;chapter-note&quot;&gt;
+Получены сведения из редакции.
+&lt;/p&gt;
+]
+
+(if: $thirdVictoriaNamed is true)[
+&lt;p class=&quot;chapter-note&quot;&gt;
+В материалах дела фигурирует имя Виктории.
+&lt;/p&gt;
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Реакция свидетеля зависит от Ваших вопросов
+и имеющихся доказательств.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вы можете закончить допрос в любой момент.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Включить запись-&gt;Роман — Допрос]]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="131" name="Роман — Допрос" tags="" position="2375,975" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $romanDecisionKey to &quot;r3_interrogation&quot;)
+
+(set: $romanNextPassage to &quot;Роман — Показания&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+КОМНАТА № 4
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Допрос
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;r3-room&quot; id=&quot;r3-room&quot;&gt;
+
+&lt;div class=&quot;r3-header&quot;&gt;
+
+&lt;span&gt;ДЕЛО № 417&lt;/span&gt;
+
+&lt;span class=&quot;r3-rec&quot;&gt;
+ЗАПИСЬ
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-camera&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;r3-subject&quot;&gt;
+МИГЕЛЬ СОЛЬЕР · 43 ГОДА
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-meter-label&quot;&gt;
+
+&lt;span&gt;Сломленность&lt;/span&gt;
+
+&lt;strong class=&quot;r3-percent&quot;&gt;10%&lt;/strong&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-meter&quot;&gt;
+&lt;div class=&quot;r3-meter-fill&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-state&quot;&gt;
+Сохраняет спокойствие.
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-dialogue&quot;&gt;
+
+&lt;div class=&quot;r3-speaker&quot;&gt;
+Мигель Сольер
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-text&quot;&gt;
+— Разумеется, господин канцлер.
+Я отвечу на все Ваши вопросы.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-round&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;r3-options&quot;&gt;&lt;/div&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;r3-stop&quot;&gt;
+Закончить допрос досрочно
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-hidden&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Отказ от показаний
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Частичные показания
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Показания против Виктории
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Полные показания
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Роман — Обработка решения 3&quot;)
+
+&lt;script&gt;
+
+window.R3Interrogation.start({
+
+    awareness: Number($awareness),
+
+    power: Number($power),
+
+    influence: Number($influence),
+
+    video: $thirdVideo === true,
+
+    street: $thirdStreetAgent === true,
+
+    archive: $thirdArchiveAgent === true,
+
+    named: $thirdVictoriaNamed === true,
+
+    full: $thirdReport === &quot;full&quot;,
+
+    anonymous: $thirdReport === &quot;anonymous&quot;
+
+});
+
+&lt;/script&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="132" name="Роман — Обработка решения 3" tags="" position="2375,1100" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($romanDecisionKey) {
+
+    case &quot;r3_interrogation&quot;:
+
+        $r3InterviewOutcome = r.outcome;
+
+        $r3Score = Number(
+
+            document.getElementById(
+                &quot;r3-room&quot;
+            )?.dataset.score || 0
+
+        );
+
+        break;
+
+    case &quot;r3_witness&quot;:
+
+        $r3WitnessOutcome = r.outcome;
+
+        break;
+
+    case &quot;r3_side&quot;:
+
+        $r3SideOutcome = r.outcome;
+
+        break;
+
+    case &quot;r3_guarantee&quot;:
+
+        $r3GuaranteeOutcome = r.outcome;
+
+        break;
+}
+
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $romanDecisionKey is &quot;r3_guarantee&quot; and $r3GuaranteeOutcome is not &quot;reserve&quot;)[
+
+(set: $abilityUsed to true)
+
+(unless: $personalGoals contains 1)[
+(set: $personalGoals to it + (a: 1))
+]
+
+]
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+(if: $romanDecisionKey is &quot;r3_interrogation&quot;)[
+
+(if: $r3InterviewOutcome is &quot;victoria&quot; or $r3InterviewOutcome is &quot;both&quot;)[
+
+(unless: $evidence contains &quot;№ 305 · Показания Мигеля Сольера — Виктория&quot;)[
+
+(set: $evidence to it + (a: &quot;№ 305 · Показания Мигеля Сольера — Виктория&quot;))
+
+]
+
+]
+
+(if: $r3InterviewOutcome is &quot;both&quot;)[
+
+(unless: $evidence contains &quot;№ 306 · Закрытое распоряжение № 41 — Артемий&quot;)[
+
+(set: $evidence to it + (a: &quot;№ 306 · Закрытое распоряжение № 41 — Артемий&quot;))
+
+]
+
+]
+
+]
+
+(if: $romanDecisionKey is &quot;r3_side&quot; or $romanDecisionKey is &quot;r3_guarantee&quot;)[
+
+&lt;script&gt;
+
+const changes = {
+
+    empire:12,
+
+    opposition:-12,
+
+    independent:-4,
+
+    protect_victoria:7,
+
+    protect_emperor:-7
+};
+
+const result =
+
+    $romanDecisionKey === &quot;r3_side&quot;
+
+    ? $r3SideOutcome
+
+    : $r3GuaranteeOutcome;
+
+const delta = changes[result] || 0;
+
+const before = Number($imperialRating);
+
+const after = Math.max(
+    0,
+    Math.min(100,before + delta)
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+if (after !== before) {
+
+    const time =
+        new Date().toLocaleTimeString(
+
+            &quot;ru-RU&quot;,
+
+            {
+                timeZone:&quot;Europe/Madrid&quot;
+            }
+        );
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+            &quot; · Глава III · А &quot; +
+            after +
+            &quot;% · В &quot; +
+            (100-after) +
+            &quot;%&quot;,
+
+            after-before
+
+        ]
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        3
+    );
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+]
+
+(go-to: $romanNextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    $storyChapter,
+
+    $romanDecisionKey,
+
+    $rehearsal
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="133" name="Роман — Показания" tags="" position="2375,1225" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ · ДЕЛО № 417
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Под запись
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $r3InterviewOutcome is &quot;silence&quot;)[
+
+&lt;p&gt;
+Мигель отодвигает стакан.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Господин канцлер, я хотел бы
+продолжить разговор в присутствии адвоката.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы выключаете запись.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+За всё время разговора он так
+и не произнёс ни одного имени.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+РЕЗУЛЬТАТ ДОПРОСА
+&lt;/div&gt;
+
+&lt;p&gt;
+Полученных сведений недостаточно
+для предъявления обвинений.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else-if: $r3InterviewOutcome is &quot;partial&quot;)[
+
+&lt;p&gt;
+— Мне сказали, что это будет
+обычное собрание.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А чем оно оказалось?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Они обсуждали, кто займёт
+министерские должности после выборов.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Кто именно?
+&lt;/p&gt;
+
+&lt;p&gt;
+Мигель опускает глаза.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Этого я не знаю.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПОЛУЧЕНЫ СВЕДЕНИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Представители оппозиции заранее
+обсуждали состав будущего правительства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Для передачи дела в парламент
+необходимы дополнительные доказательства.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+— Виктория принесла список лично.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы перестаёте писать.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Какой список?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Новое правительство.
+Министры. Руководители департаментов.
+Имена тех, кого собираются отстранить.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Когда это произошло?
+&lt;/p&gt;
+
+&lt;p&gt;
+— За два дня до объявления выборов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Моя фамилия там была?
+&lt;/p&gt;
+
+&lt;p&gt;
+Мигель некоторое время молчит.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Была.
+&lt;/p&gt;
+
+&lt;div class=&quot;r3-clue&quot;&gt;
+
+&lt;strong&gt;
+◆ ПОЛУЧЕНА УЛИКА № 305
+&lt;/strong&gt;
+
+&lt;p&gt;
+Показания Мигеля Сольера
+&lt;/p&gt;
+
+&lt;p&gt;
+Фигурант — Виктория.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $r3InterviewOutcome is &quot;both&quot;)[
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы собираетесь выключить запись.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Господин канцлер.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Что ещё?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы ведь тоже могли оказаться
+в этом списке.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я уже понял.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Нет. В другом.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Из показаний Мигеля следует,
+что несколько дней назад в типографию
+поступил ещё один заказ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Двенадцать экземпляров закрытого
+распоряжения о задержании
+руководителей оппозиции.
+&lt;/p&gt;
+
+&lt;p&gt;
+Документ должен был вступить в силу
+в случае поражения Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Чья подпись?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Его Величества.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А моя?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Для Вашей оставили место.
+&lt;/p&gt;
+
+&lt;div class=&quot;r3-clue&quot;&gt;
+
+&lt;strong&gt;
+◆ ПОЛУЧЕНА УЛИКА № 306
+&lt;/strong&gt;
+
+&lt;p&gt;
+Закрытое распоряжение № 41
+&lt;/p&gt;
+
+&lt;p&gt;
+Фигурант — Артемий.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Допрос завершён.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Выключить запись-&gt;Роман — Цена молчания]]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="134" name="Роман — Цена молчания" tags="" position="2375,1350" size="100,100">{
+(set: $romanDecisionKey to &quot;r3_witness&quot;)
+
+(set: $romanNextPassage to &quot;Роман — Два имени&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Цена молчания
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Мигель смотрит на погасшую лампочку
+записывающего устройства.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Теперь можно спросить?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Разумеется.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я сегодня вернусь домой?
+&lt;/p&gt;
+
+(if: $r3InterviewOutcome is &quot;both&quot;)[
+
+&lt;p&gt;
+Вы смотрите на два лежащих
+перед Вами документа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь этот человек опасен
+для обоих претендентов на власть.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+За дверью ждёт сотрудник охраны.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как распорядиться судьбой свидетеля?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Предложить Мигелю дальнейшее
+сотрудничество с Тайной канцелярией.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Оставить под стражей
+до выяснения обстоятельств.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $authority &gt;= 6 and $awareness &gt;= 6)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Предоставить государственную защиту
+Мигелю и членам его семьи.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Включить свидетеля
+в программу государственной защиты.
+
+&lt;small&gt;
+Авторитет — (print: $authority)/6
+&lt;br&gt;
+Осведомлённость — (print: $awareness)/6
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Отпустить под обязательство
+не покидать Барселону.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationMaria &gt;= 7 or $thirdPressAgent is true)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Организовать встречу с Марией.
+Пусть свидетель самостоятельно
+решит, что рассказать прессе.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Связаться с независимым журналистом.
+
+&lt;small&gt;
+Отношения с Марией — (print: $relationMaria)/7
+&lt;br&gt;
+Или присутствие агента в редакции.
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Роман — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="135" name="Роман — Два имени" tags="" position="2375,1475" size="100,100">{
+(set: $romanDecisionKey to &quot;r3_side&quot;)
+
+(set: $romanNextPassage to &quot;Роман — Последняя гарантия&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+КАБИНЕТ ВЕРХОВНОГО КАНЦЛЕРА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Два имени
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $r3WitnessOutcome is &quot;custody&quot;)[
+
+&lt;p&gt;
+Мигеля уводят в помещение
+временного содержания.
+&lt;/p&gt;
+
+](else-if: $r3WitnessOutcome is &quot;release&quot;)[
+
+&lt;p&gt;
+Через несколько минут Мигель
+покидает здание Канцелярии.
+&lt;/p&gt;
+
+](else-if: $r3WitnessOutcome is &quot;recruit&quot;)[
+
+&lt;p&gt;
+Мигель получает номер,
+по которому сможет связаться
+с Вашим ведомством.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Его первое задание начнётся утром.
+&lt;/p&gt;
+
+](else-if: $r3WitnessOutcome is &quot;protection&quot;)[
+
+&lt;p&gt;
+Охрана получает распоряжение
+обеспечить безопасность семьи Сольер.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Мария подтверждает,
+что готова встретиться со свидетелем.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На Вашем столе лежат две телеграммы.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Ром, мне необходимо знать,
+на кого я могу рассчитывать.
+
+&lt;br&gt;&lt;br&gt;
+
+Сейчас особенно.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Я не буду просить тебя
+предавать друга.
+
+&lt;br&gt;&lt;br&gt;
+
+Но очень надеюсь, что тебе
+не придётся выбирать между нами.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $r3InterviewOutcome is &quot;both&quot;)[
+
+&lt;p&gt;
+Вы кладёте телеграммы рядом
+с полученными показаниями.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оба забыли сообщить Вам
+кое-что важное.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Заместитель ожидает распоряжений
+относительно дальнейших действий
+Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Отозвать сотрудников,
+наблюдающих за деятельностью оппозиции.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationVictoria &gt;= 7 and $relationImperator &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Организовать закрытую встречу
+Артемия и Виктории.
+Лично выступить посредником.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Организовать личные переговоры.
+
+&lt;small&gt;
+Артемий — (print: $relationImperator)/7
+&lt;br&gt;
+Виктория — (print: $relationVictoria)/7
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Предоставить дворцовой гвардии
+все имеющиеся подразделения Канцелярии.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Приостановить исполнение политических
+распоряжений до объявления результатов.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $power &gt;= 7 and $cunning &gt;= 6)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+Перевести подразделения Канцелярии
+в своё непосредственное подчинение.
+Распоряжения остальных ведомств
+считать недействительными.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Установить самостоятельное
+управление Канцелярией.
+
+&lt;small&gt;
+Власть — (print: $power)/7
+&lt;br&gt;
+Хитрость — (print: $cunning)/6
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Роман — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="136" name="Роман — Последняя гарантия" tags="" position="2375,1600" size="100,100">{
+(set: $romanDecisionKey to &quot;r3_guarantee&quot;)
+
+(set: $romanNextPassage to &quot;Роман — До полуночи&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+СОВЕРШЕННО СЕКРЕТНО
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Последняя гарантия
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $r3SideOutcome is &quot;empire&quot;)[
+
+&lt;p&gt;
+Подразделения Тайной канцелярии
+переданы в распоряжение дворцовой гвардии.
+&lt;/p&gt;
+
+&lt;p&gt;
+От Артемия приходит сообщение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Спасибо, друг».
+&lt;/p&gt;
+
+](else-if: $r3SideOutcome is &quot;opposition&quot;)[
+
+&lt;p&gt;
+Наружное наблюдение прекращено.
+&lt;/p&gt;
+
+&lt;p&gt;
+Через несколько минут
+приходит телеграмма от Виктории.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Я заметила. Спасибо».
+&lt;/p&gt;
+
+](else-if: $r3SideOutcome is &quot;negotiation&quot;)[
+
+&lt;p&gt;
+Оба участника согласились
+на закрытую встречу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+При условии Вашего присутствия.
+&lt;/p&gt;
+
+](else-if: $r3SideOutcome is &quot;independent&quot;)[
+
+&lt;p&gt;
+Отныне ни одно подразделение
+Тайной канцелярии не вправе действовать
+без Вашего распоряжения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Включая распоряжения Императора.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Сотрудникам приказано сохранять
+политический нейтралитет.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Какой бы результат ни объявили
+после голосования,
+кто-то из них проиграет.
+&lt;/p&gt;
+
+&lt;p&gt;
+И Вы прекрасно знаете,
+что происходит с проигравшими.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В большинстве случаев соответствующие
+приказы подписывали именно Вы.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Именем Императора»
+&lt;/p&gt;
+
+(if: $abilityUsed is true or $thirdRomanDecree is &quot;protect_victoria&quot; or $thirdRomanDecree is &quot;protect_emperor&quot;)[
+
+(if: $thirdRomanDecree is &quot;protect_victoria&quot;)[
+
+&lt;p&gt;
+Виктории уже предоставлены гарантии
+личной неприкосновенности.
+&lt;/p&gt;
+
+](else-if: $thirdRomanDecree is &quot;protect_emperor&quot;)[
+
+&lt;p&gt;
+Артемию уже предоставлены гарантии
+личной неприкосновенности.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Здесь Вы могли бы воспользоваться
+императорской печатью.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Однако злоупотреблять полномочиями
+даже Верховному канцлеру не рекомендуется.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы можете издать распоряжение
+о предоставлении личной неприкосновенности
+одному из претендентов на власть.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Способность доступна один раз за игру.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+(if: $abilityUsed is false and $thirdRomanDecree is not &quot;protect_victoria&quot; and $thirdRomanDecree is not &quot;protect_emperor&quot;)[
+
+&lt;button type=&quot;button&quot;
+class=&quot;r3-seal-button&quot;
+id=&quot;r3-protect-v&quot;&gt;
+
+♛ Гарантировать безопасность Виктории
+в случае сохранения Империи.
+
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;r3-seal-button&quot;
+id=&quot;r3-protect-a&quot;&gt;
+
+♛ Гарантировать безопасность Артемия
+в случае победы оппозиции.
+
+&lt;/button&gt;
+
+&lt;div class=&quot;r3-hidden&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Гарантии Виктории
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Гарантии Артемию
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Оставить печать до более подходящего момента.
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+setTimeout(() =&gt; {
+
+    const box =
+        document.getElementById(&quot;story-choice&quot;);
+
+    if (!box) return;
+
+    let busy = false;
+
+    async function seal(answer,name) {
+
+        if (busy) return;
+
+        busy = true;
+
+        try {
+
+            const accepted =
+                await window.EmpireConfirm({
+
+                    department:
+                    &quot;ТАЙНАЯ КАНЦЕЛЯРИЯ&quot;,
+
+                    icon:&quot;♛&quot;,
+
+                    title:
+                    &quot;Именем Императора&quot;,
+
+                    text:
+                    &quot;Предоставить гарантии &quot; +
+                    &quot;личной неприкосновенности &quot; +
+                    name + &quot;?&quot;,
+
+                    warning:
+                    &quot;Императорская печать &quot; +
+                    &quot;может быть использована &quot; +
+                    &quot;только один раз за игру.&quot;,
+
+                    yes:&quot;Скрепить указ печатью&quot;,
+
+                    no:&quot;Отложить документ&quot;
+
+                });
+
+            if (accepted &amp;&amp; box.isConnected) {
+
+                box.querySelector(
+                    &#39;button[data-answer=&quot;&#39; +
+                    answer +
+                    &#39;&quot;]&#39;
+                )?.click();
+            }
+
+        } finally {
+
+            busy = false;
+        }
+    }
+
+    box.querySelector(&quot;#r3-protect-v&quot;)
+        ?.addEventListener(
+            &quot;click&quot;,
+            () =&gt; seal(1,&quot;Виктории&quot;)
+        );
+
+    box.querySelector(&quot;#r3-protect-a&quot;)
+        ?.addEventListener(
+            &quot;click&quot;,
+            () =&gt; seal(3,&quot;Артемию&quot;)
+        );
+
+},120);
+
+&lt;/script&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Закрыть сейф&quot;)[
+(set: $r3GuaranteeOutcome to $thirdRomanDecree)
+(go-to: &quot;Роман — До полуночи&quot;)
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $abilityUsed is false and $thirdRomanDecree is not &quot;protect_victoria&quot; and $thirdRomanDecree is not &quot;protect_emperor&quot;)[
+
+(display: &quot;Роман — Обработка решения 3&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="137" name="Роман — До полуночи" tags="" position="2375,1725" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ЛИЧНЫЕ МАТЕРИАЛЫ ВЕРХОВНОГО КАНЦЛЕРА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+До полуночи
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $r3GuaranteeOutcome is &quot;protect_victoria&quot; or $thirdRomanDecree is &quot;protect_victoria&quot;)[
+
+(unless: $personalGoals contains 1)[
+(set: $personalGoals to it + (a: 1))
+]
+
+&lt;p&gt;
+Виктория не подлежит уголовному
+преследованию за участие
+в политической деятельности.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+По крайней мере, пока закон
+ещё имеет какую-то силу.
+&lt;/p&gt;
+
+](else-if: $r3GuaranteeOutcome is &quot;protect_emperor&quot; or $thirdRomanDecree is &quot;protect_emperor&quot;)[
+
+(unless: $personalGoals contains 1)[
+(set: $personalGoals to it + (a: 1))
+]
+
+&lt;p&gt;
+Даже в случае поражения
+Артемий сможет беспрепятственно
+покинуть дворец.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы надеетесь, что этого будет достаточно.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Императорская печать остаётся в сейфе.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ни один из претендентов пока
+не получил гарантий безопасности.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Привести к власти одного из претендентов,
+обеспечив личную неприкосновенность
+проигравшей стороны.
+&lt;/p&gt;
+
+(if: $personalGoals contains 1)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✓ Гарантии неприкосновенности получены.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Возможность предоставить гарантии
+сохраняется до окончания четвёртой главы,
+если печать ещё не использована.
+&lt;/p&gt;
+
+]
+
+(if: $r3SideOutcome is &quot;empire&quot;)[
+
+&lt;p&gt;
+Вы распорядились поддержать
+действующего Императора.
+&lt;/p&gt;
+
+](else-if: $r3SideOutcome is &quot;opposition&quot;)[
+
+&lt;p&gt;
+Ваши действия способствуют
+приходу к власти Виктории.
+&lt;/p&gt;
+
+](else-if: $r3SideOutcome is &quot;negotiation&quot;)[
+
+&lt;p&gt;
+Подготовлена встреча обоих претендентов.
+&lt;/p&gt;
+
+](else-if: $r3SideOutcome is &quot;independent&quot;)[
+
+&lt;p&gt;
+Тайная канцелярия выведена
+из подчинения дворцу.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Окончательная политическая позиция
+не определена.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы убираете материалы дела в сейф.
+&lt;/p&gt;
+
+(if: $r3InterviewOutcome is &quot;both&quot;)[
+
+&lt;p&gt;
+В одном отделении лежат доказательства
+против Вашей жены.
+&lt;/p&gt;
+
+&lt;p&gt;
+В другом — против Вашего лучшего друга.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Ключ от обоих отделений один.
+&lt;/p&gt;
+
+](else-if: $r3InterviewOutcome is &quot;victoria&quot;)[
+
+&lt;p&gt;
+Вы задерживаете взгляд
+на имени Виктории.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня дома предстоит разговор.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Дело о собрании на Бисбе
+остаётся открытым.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Дежурный приносит последнюю телеграмму.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Ром, ты скоро?
+
+&lt;br&gt;&lt;br&gt;
+
+И хлеб всё-таки купи, пожалуйста.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Вика
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На этот раз Вы записываете.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Материалы расследования сохранены.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Дальнейшие распоряжения ожидаются
+после начала публичных дебатов.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(set: $r3Completed to true)
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
