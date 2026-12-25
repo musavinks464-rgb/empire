@@ -19176,6 +19176,1276 @@ dialog.empire-confirm::backdrop {
 
         animation: none !important;
     }
+}
+/* ======================================
+   АРТЁМ ДВАПУТИН — КИНОСТУДИЯ
+   ====================================== */
+
+.ar3-studio {
+
+    position: relative;
+
+    margin: 20px auto;
+
+    padding: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #30251d,
+            #171513 60%,
+            #29211b
+        );
+
+    border: 2px solid #977749;
+
+    border-radius: 9px;
+
+    box-shadow:
+        inset 0 0 25px #000,
+        0 10px 24px #0007;
+
+    box-sizing: border-box;
+
+    color: #e2c99a;
+
+    text-align: center;
+
+}
+
+.ar3-projector {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid #80613d;
+
+    border-radius: 5px;
+
+    background: #100e0b;
+
+}
+
+.ar3-projector img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+}
+
+.ar3-projector::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 40%,
+            #0006 100%
+        );
+
+}
+
+.ar3-label {
+
+    margin: 14px 0 10px;
+
+    font: 12px Georgia, serif;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: #d7bb82;
+
+}
+
+.ar3-strip {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,minmax(0,1fr));
+
+    gap: 5px;
+
+    padding: 16px 5px;
+
+    position: relative;
+
+    background: #0c0b09;
+
+    border: 1px solid #695639;
+
+}
+
+.ar3-strip::before,
+.ar3-strip::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+
+    right: 5px;
+
+    height: 7px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #b7a481 0,
+            #b7a481 7px,
+            transparent 7px,
+            transparent 13px
+        );
+
+    opacity: .7;
+
+}
+
+.ar3-strip::before {
+
+    top: 4px;
+
+}
+
+.ar3-strip::after {
+
+    bottom: 4px;
+
+}
+
+.ar3-slot {
+
+    position: relative;
+
+    min-width: 0;
+
+    aspect-ratio: 2.18;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #282520;
+
+    color: #a18b68;
+
+    border: 1px dashed #766141;
+
+    font: 19px Georgia, serif;
+
+}
+
+.ar3-slot img,
+.ar3-frame img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+}
+
+.ar3-film-tools {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,minmax(0,1fr));
+
+    gap: 5px;
+
+    margin: 5px 0 12px;
+
+}
+
+.ar3-film-tools > div {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 3px;
+
+}
+
+.ar3-studio button,
+.ar3-issue button,
+.ar3-cinema button {
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    touch-action: manipulation;
+
+}
+
+.ar3-film-tools button {
+
+    padding: 5px 7px;
+
+    min-width: 25px;
+
+    min-height: 31px;
+
+    border: 1px solid #80653f;
+
+    background: #30261c;
+
+    color: #ebd5a9;
+
+    font-size: 15px;
+
+}
+
+.ar3-library {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,minmax(0,1fr));
+
+    gap: 8px;
+
+    margin: 10px 0;
+
+}
+
+.ar3-frame {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 4px;
+
+    border: 1px solid #826b48;
+
+    background: #100f0d;
+
+    transition:
+        transform .18s,
+        border-color .18s,
+        opacity .18s;
+
+}
+
+.ar3-frame img {
+
+    aspect-ratio: 2.18;
+
+}
+
+.ar3-frame:hover {
+
+    border-color: #e9c987;
+
+}
+
+.ar3-frame:active {
+
+    transform: scale(.97);
+
+}
+
+.ar3-frame.ar3-selected {
+
+    border-color: #dcbd79;
+
+    box-shadow: 0 0 8px #e6ba6638;
+
+}
+
+.ar3-frame.ar3-selected img {
+
+    opacity: .46;
+
+}
+
+.ar3-index {
+
+    position: absolute;
+
+    right: 6px;
+
+    bottom: 6px;
+
+    background: #c3a265;
+
+    color: #261b12;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    border-radius: 50%;
+
+    width: 24px;
+
+    height: 24px;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+.ar3-counter {
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    color: #d8c49b;
+
+    margin: 12px auto;
+
+}
+
+.ar3-action {
+
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 13px 10px;
+
+    margin: 8px 0;
+
+    border: 1px solid #a48a56;
+
+    background:
+        linear-gradient(
+            #51402c,
+            #2e241b
+        );
+
+    color: #f0dbaf;
+
+    font-size: 15px;
+
+}
+
+.ar3-action.ar3-publish {
+
+    background:
+        linear-gradient(
+            #864737,
+            #4b241c
+        );
+
+    border-color: #be9361;
+
+}
+
+.ar3-studio button:disabled {
+
+    opacity: .4;
+
+    cursor: default;
+
+}
+
+.ar3-status {
+
+    min-height: 18px;
+
+    margin-top: 10px;
+
+    color: #c8b58c;
+
+    font: italic 13px Georgia, serif;
+
+}
+
+.ar3-cinema {
+
+    box-sizing: border-box;
+
+    width: min(94vw,760px);
+
+    max-width: 760px;
+
+    padding: 12px;
+
+    margin: auto;
+
+    background: #100e0c;
+
+    color: #eee1c6;
+
+    border: 2px solid #a48552;
+
+    text-align: center;
+
+    box-shadow: 0 0 60px #000;
+
+    overflow: auto;
+
+    max-height: 92dvh;
+
+}
+
+.ar3-cinema::backdrop {
+
+    background: #050302ed;
+
+}
+
+.ar3-screen {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 2.18;
+
+    background: #080808;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #746347;
+
+    box-sizing: border-box;
+
+}
+
+.ar3-screen img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    animation: ar3FilmFrame 2.7s ease-out both;
+
+}
+
+.ar3-screen::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 81px,
+            #ffffff0d 82px,
+            transparent 84px
+        );
+
+    animation: ar3Scratches .24s steps(2) infinite;
+
+}
+
+.ar3-screen::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse,
+            transparent 48%,
+            #0009 100%
+        );
+
+    animation: ar3Flicker .15s steps(2) infinite;
+
+}
+
+.ar3-intertitle {
+
+    padding: 12px;
+
+    color: #e5d7b6;
+
+    font: italic clamp(15px,4vw,27px) Georgia, serif;
+
+    line-height: 1.4;
+
+    white-space: pre-line;
+
+}
+
+.ar3-credits {
+
+    margin: 12px 0;
+
+    font: 12px Georgia, serif;
+
+    letter-spacing: 1.5px;
+
+    color: #c7af84;
+
+}
+
+.ar3-cinema-actions {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+.ar3-cinema-actions button {
+
+    flex: 1;
+
+    padding: 11px;
+
+    border: 1px solid #9a7b49;
+
+    color: #dfc79c;
+
+    background: #30241a;
+
+}
+
+.ar3-issue {
+
+    margin: 16px 0;
+
+    padding: 13px;
+
+    border-top: 3px double #76512e;
+
+    border-bottom: 3px double #76512e;
+
+    background: #f4e3ba;
+
+    color: #402d1e;
+
+    font-family: Georgia, serif;
+
+    text-align: center;
+
+}
+
+.ar3-issue h3 {
+
+    margin: 9px auto;
+
+    color: #402d1e;
+
+    font: bold 22px Georgia, serif;
+
+}
+
+.ar3-issue p {
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #493422;
+
+}
+
+.ar3-issue img {
+
+    width: 100%;
+
+    display: block;
+
+    margin: 10px auto;
+
+    filter: sepia(.24);
+
+}
+
+.ar3-issue button {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 11px;
+
+    color: #f3e4bd;
+
+    background: #513827;
+
+    border: 1px solid #82603f;
+
+    font-size: 15px;
+
+}
+
+@keyframes ar3FilmFrame {
+
+    0% {
+        opacity: .2;
+        transform: scale(1);
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.025);
+    }
+
+}
+
+@keyframes ar3Flicker {
+
+    0% { opacity: .74; }
+
+    100% { opacity: 1; }
+
+}
+
+@keyframes ar3Scratches {
+
+    0% { transform: translateX(0); }
+
+    100% { transform: translateX(3px); }
+
+}
+
+@media (max-width:480px) {
+
+    .ar3-studio {
+
+        padding: 8px;
+
+    }
+
+    .ar3-library {
+
+        gap: 6px;
+
+    }
+
+    .ar3-film-tools button {
+
+        padding: 4px;
+
+        min-width: 23px;
+
+    }
+
+    .ar3-label {
+
+        font-size: 11px;
+
+        letter-spacing: 1px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .ar3-screen img,
+    .ar3-screen::before,
+    .ar3-screen::after {
+
+        animation: none;
+
+    }
+
+}
+/* ======================================
+   АРХИВНАЯ КИНОХРОНИКА
+   БАРСЕЛОНСКАЯ ИМПЕРИЯ
+   ====================================== */
+
+/* КАДРЫ В АРХИВЕ */
+
+.ar3-frame {
+
+    overflow: hidden;
+
+    background: #100e0b;
+
+    box-shadow:
+        inset 0 0 12px #000b,
+        0 2px 5px #0007;
+
+}
+
+.ar3-frame img {
+
+    filter:
+        grayscale(100%)
+        sepia(13%)
+        contrast(91%)
+        brightness(88%)
+        blur(.85px);
+
+    transform: scale(1.025);
+
+}
+
+.ar3-frame::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 3px;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            #120e0866 90%,
+            #080604bb 100%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            #0000000c 3px
+        );
+
+}
+
+.ar3-index {
+
+    z-index: 5;
+
+}
+
+/* КАДРЫ НА МОНТАЖНОЙ ЛЕНТЕ */
+
+.ar3-slot {
+
+    overflow: hidden;
+
+}
+
+.ar3-slot img {
+
+    filter:
+        grayscale(100%)
+        sepia(14%)
+        contrast(93%)
+        brightness(90%)
+        blur(.65px);
+
+    transform: scale(1.025);
+
+}
+
+.ar3-slot::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            transparent 35%,
+            #0008 100%
+        );
+
+}
+
+/* ЭКРАН КИНОТЕАТРА */
+
+.ar3-screen {
+
+    background: #15130f;
+
+    isolation: isolate;
+
+    box-shadow:
+
+        inset 0 0 40px #000,
+
+        0 0 25px #d4b77a12;
+
+}
+
+.ar3-screen img {
+
+    filter:
+        grayscale(100%)
+        sepia(12%)
+        contrast(94%)
+        brightness(91%)
+        blur(1.35px);
+
+    animation:
+
+        ar3OldFrame 2.7s ease-out both,
+
+        ar3FilmShake .24s steps(2) infinite;
+
+}
+
+/* ЦАРАПИНЫ И ПОВРЕЖДЕНИЯ ПЛЁНКИ */
+
+.ar3-screen::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -10%;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            transparent 0%,
+
+            transparent 13.2%,
+
+            #ffffff25 13.3%,
+
+            transparent 13.6%,
+
+            transparent 48%,
+
+            #ffffff16 48.15%,
+
+            transparent 48.4%,
+
+            transparent 79%,
+
+            #ffffff22 79.1%,
+
+            transparent 79.35%
+
+        ),
+
+        repeating-linear-gradient(
+
+            0deg,
+
+            transparent 0px,
+
+            transparent 3px,
+
+            #0000000b 4px
+
+        );
+
+    animation:
+
+        ar3OldScratches .42s steps(3) infinite;
+
+}
+
+/* ВИНЬЕТКА И МЕРЦАНИЕ */
+
+.ar3-screen::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at center,
+
+            transparent 26%,
+
+            #160f0812 51%,
+
+            #09070455 78%,
+
+            #050402bc 100%
+
+        ),
+
+        linear-gradient(
+
+            100deg,
+
+            #e8d5a809,
+
+            transparent 45%,
+
+            #ffebc311
+
+        );
+
+    animation:
+
+        ar3OldExposure .34s steps(3) infinite;
+
+}
+
+/* НАСТОЯЩЕЕ ПЛЁНОЧНОЕ ЗЕРНО */
+
+.ar3-grain {
+
+    position: absolute;
+
+    inset: -35%;
+
+    width: 170%;
+
+    height: 170%;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    opacity: .20;
+
+    mix-blend-mode: soft-light;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+
+    background-size: 165px 165px;
+
+    animation:
+
+        ar3GrainMove .35s steps(4) infinite;
+
+}
+
+/* ТИТРЫ НЕМОГО КИНО */
+
+.ar3-intertitle {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 88%;
+
+    padding: 16px 10px;
+
+    color: #e4d9c0;
+
+    border-top: 3px double #cabb9570;
+
+    border-bottom: 3px double #cabb9570;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    letter-spacing: .5px;
+
+    text-shadow: 0 0 3px #f4e3bf42;
+
+    filter: blur(.25px);
+
+}
+
+/* ФОТОГРАФИЯ В ГАЗЕТЕ */
+
+.ar3-issue img {
+
+    filter:
+
+        grayscale(100%)
+
+        sepia(25%)
+
+        contrast(90%)
+
+        brightness(94%)
+
+        blur(1px);
+
+    border: 2px solid #735b3d;
+
+    box-sizing: border-box;
+
+}
+
+/* ПОЯВЛЕНИЕ КАДРА */
+
+@keyframes ar3OldFrame {
+
+    0% {
+
+        opacity: .12;
+
+    }
+
+    5% {
+
+        opacity: .85;
+
+    }
+
+    10% {
+
+        opacity: 1;
+
+    }
+
+    93% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        opacity: .75;
+
+    }
+
+}
+
+/* ДРОЖАНИЕ КИНОПЛЁНКИ */
+
+@keyframes ar3FilmShake {
+
+    0% {
+
+        transform:
+            scale(1.025)
+            translate(0,0);
+
+    }
+
+    25% {
+
+        transform:
+            scale(1.025)
+            translate(.4px,-.8px);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.025)
+            translate(-.5px,.6px);
+
+    }
+
+    75% {
+
+        transform:
+            scale(1.025)
+            translate(.3px,.3px);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1.025)
+            translate(0,-.4px);
+
+    }
+
+}
+
+/* ДВИЖЕНИЕ ЗЕРНА */
+
+@keyframes ar3GrainMove {
+
+    0% {
+
+        transform: translate(0,0);
+
+    }
+
+    25% {
+
+        transform: translate(-8%,5%);
+
+    }
+
+    50% {
+
+        transform: translate(5%,-8%);
+
+    }
+
+    75% {
+
+        transform: translate(-4%,-6%);
+
+    }
+
+    100% {
+
+        transform: translate(8%,4%);
+
+    }
+
+}
+
+/* ПОВРЕЖДЕНИЯ ПЛЁНКИ */
+
+@keyframes ar3OldScratches {
+
+    0% {
+
+        opacity: .35;
+
+        transform: translateX(0);
+
+    }
+
+    35% {
+
+        opacity: .75;
+
+        transform: translateX(4px);
+
+    }
+
+    65% {
+
+        opacity: .25;
+
+        transform: translateX(-3px);
+
+    }
+
+    100% {
+
+        opacity: .55;
+
+        transform: translateX(1px);
+
+    }
+
+}
+
+/* НЕРАВНОМЕРНОСТЬ ОСВЕЩЕНИЯ */
+
+@keyframes ar3OldExposure {
+
+    0% { opacity: .82; }
+
+    25% { opacity: .98; }
+
+    50% { opacity: .89; }
+
+    75% { opacity: 1; }
+
+    100% { opacity: .92; }
+
+}
+
+@media (max-width:480px) {
+
+    .ar3-screen img {
+
+        filter:
+
+            grayscale(100%)
+
+            sepia(12%)
+
+            contrast(94%)
+
+            brightness(91%)
+
+            blur(1px);
+
+    }
+
+    .ar3-frame img {
+
+        filter:
+
+            grayscale(100%)
+
+            sepia(13%)
+
+            contrast(91%)
+
+            brightness(88%)
+
+            blur(.65px);
+
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .ar3-screen img,
+    .ar3-screen::before,
+    .ar3-screen::after,
+    .ar3-grain {
+
+        animation: none;
+
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -67559,6 +68829,1329 @@ window.T3Control = (() => {
         summary
     };
 
+})();
+/* =========================================
+   АРТЁМ ДВАПУТИН
+   ГОСУДАРСТВЕННАЯ КИНОСТУДИЯ
+   ГЛАВА III
+   ========================================= */
+
+window.Ar3Film = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const library = [
+        5, 9, 2, 8,
+        10, 3, 7, 1,
+        11, 6, 4, 12
+    ];
+
+    const names = {
+
+        1: "Выступление Императора",
+
+        2: "Семья на праздничной площади",
+
+        3: "Военный парад",
+
+        4: "Установка памятника",
+
+        5: "Встреча с рабочими",
+
+        6: "Новогодний салют",
+
+        7: "Закрытый избирательный участок",
+
+        8: "Выступление Виктории",
+
+        9: "Рабочий на улице",
+
+        10: "Торжественный приём",
+
+        11: "Городская демонстрация",
+
+        12: "Демонтаж памятника"
+
+    };
+
+    let result = "";
+
+    let rehearsal = false;
+
+    let demoFilm = "";
+
+    let prefix = "";
+
+    let cached = null;
+
+    let loading = false;
+
+    let lastRequest = 0;
+
+    let generation = 0;
+
+
+    function url(n) {
+
+        return base +
+            "film-" +
+            String(n).padStart(2,"0") +
+            ".png";
+
+    }
+
+
+    function session(value) {
+
+        const match = String(value).match(
+            /^Empire-(\d+)-$/
+        );
+
+        if (!match) {
+
+            throw new Error(
+                "Не удалось определить номер партии."
+            );
+
+        }
+
+        return Number(match[1]);
+
+    }
+
+
+    function valid(frames) {
+
+        return Array.isArray(frames) &&
+
+            frames.length === 3 &&
+
+            new Set(frames).size === 3 &&
+
+            frames.every(n =>
+                Number.isInteger(n) &&
+                n >= 1 &&
+                n <= 12
+            );
+
+    }
+
+
+    function calculate(frames) {
+
+        const gold = frames.filter(
+            n => n <= 6
+        ).length;
+
+        const purple = 3 - gold;
+
+        const delta = [-17,-8,8,17][gold];
+
+        return {
+
+            frames: [...frames],
+
+            gold,
+
+            purple,
+
+            delta
+
+        };
+
+    }
+
+
+    function title(frames) {
+
+        const gold = calculate(frames).gold;
+
+        if (
+            frames.includes(4) &&
+            frames.includes(12)
+        ) {
+
+            return "Жизнь замечательных памятников";
+
+        }
+
+        if (
+            frames.includes(9) &&
+            frames.includes(10)
+        ) {
+
+            return "Один день из жизни страны";
+
+        }
+
+        if (
+            frames.includes(7) &&
+            frames.includes(8)
+        ) {
+
+            return "Право голоса";
+
+        }
+
+        if (
+            frames.includes(1) &&
+            frames.includes(8)
+        ) {
+
+            return "Две Барселоны";
+
+        }
+
+        return [
+
+            "Город просыпается",
+
+            "Время перемен",
+
+            "Страна больших возможностей",
+
+            "Спасибо за наше настоящее!"
+
+        ][gold];
+
+    }
+
+
+    function ending(frames) {
+
+        const gold = calculate(frames).gold;
+
+        if (
+            frames.includes(4) &&
+            frames.includes(12)
+        ) {
+
+            return frames.indexOf(4) <
+                frames.indexOf(12)
+
+                ? "Некоторые проекты требуют пересмотра."
+
+                : "История повторяется.";
+
+        }
+
+        if (
+            frames.includes(9) &&
+            frames.includes(10)
+        ) {
+
+            return "Благосостояние граждан растёт.\n" +
+                "Некоторых — особенно быстро.";
+
+        }
+
+        if (
+            frames.includes(7) &&
+            frames.includes(8)
+        ) {
+
+            return "Однажды эти двери откроются.";
+
+        }
+
+        return [
+
+            "Будущее принадлежит тем,\n" +
+            "кто его выбирает.",
+
+            "У каждого гражданина есть голос.",
+
+            "Вместе мы построим будущее.",
+
+            "Да здравствует Барселонская Империя!"
+
+        ][gold];
+
+    }
+
+
+    function create(tag, className, text) {
+
+        const node = document.createElement(tag);
+
+        if (className) {
+
+            node.className = className;
+
+        }
+
+        if (text !== undefined) {
+
+            node.textContent = text;
+
+        }
+
+        return node;
+
+    }
+
+
+    function button(text, fn, className = "") {
+
+        const b = create("button",className,text);
+
+        b.type = "button";
+
+        b.addEventListener("click",fn);
+
+        return b;
+
+    }
+
+
+    function picture(n) {
+
+        const img = new Image();
+
+        img.src = url(n);
+
+        img.alt = names[n];
+
+        img.draggable = false;
+
+        return img;
+
+    }
+
+
+    /* =====================================
+       ПРОСМОТР КИНОФИЛЬМА
+       ===================================== */
+
+    function play(frames) {
+
+        if (!valid(frames)) return;
+
+        if (
+            document.querySelector(
+                "dialog.ar3-cinema[open]"
+            )
+        ) return;
+
+
+        const film = [...frames];
+
+        const dialog = create(
+            "dialog",
+            "ar3-cinema"
+        );
+
+        const heading = create(
+
+            "div",
+
+            "ar3-credits",
+
+            "БАРСЕЛОНСКАЯ КИНОХРОНИКА"
+
+        );
+
+        const screen = create(
+            "div",
+            "ar3-screen"
+        );
+
+        const credits = create(
+
+            "div",
+
+            "ar3-credits",
+
+            "Режиссёр — Артём Двапутин"
+
+        );
+
+        const actions = create(
+            "div",
+            "ar3-cinema-actions"
+        );
+
+        let timer = null;
+
+        let index = 0;
+
+        let closed = false;
+
+
+        const slides = [
+
+            {
+
+                text: title(film),
+
+                duration: 2300
+
+            },
+
+            ...film.map(n => ({
+
+                frame: n,
+
+                duration: 2700
+
+            })),
+
+            {
+
+                text: ending(film),
+
+                duration: 3000
+
+            },
+
+            {
+
+                text: "КОНЕЦ",
+
+                duration: 0
+
+            }
+
+        ];
+
+
+        function show() {
+
+            if (closed) return;
+
+            clearTimeout(timer);
+
+            const slide = slides[index];
+
+            screen.replaceChildren();
+
+
+            if (slide.frame) {
+
+                const img = picture(slide.frame);
+
+                img.onerror = () => {
+
+                    if (!img.isConnected) return;
+
+                    screen.replaceChildren(
+
+                        create(
+
+                            "div",
+
+                            "ar3-intertitle",
+
+                            "Кадр временно недоступен"
+
+                        )
+
+                    );
+
+                };
+
+                screen.append(img);
+screen.append(
+    create("div","ar3-grain")
+);
+
+            } else {
+
+                screen.append(
+
+                    create(
+                        "div",
+                        "ar3-intertitle",
+                        slide.text
+                    )
+
+                );
+
+            }
+
+
+            if (slide.duration) {
+
+                timer = setTimeout(() => {
+
+                    index++;
+
+                    show();
+
+                },slide.duration);
+
+            }
+
+        }
+
+
+        actions.append(
+
+            button("↻ Сначала",() => {
+
+                index = 0;
+
+                show();
+
+            }),
+
+            button("Закрыть",() => {
+
+                dialog.close();
+
+            })
+
+        );
+
+
+        dialog.append(
+            heading,
+            screen,
+            credits,
+            actions
+        );
+
+
+        dialog.addEventListener("close",() => {
+
+            closed = true;
+
+            clearTimeout(timer);
+
+            dialog.remove();
+
+        });
+
+
+        document.body.append(dialog);
+
+        dialog.showModal();
+
+        film.forEach(n => {
+
+            const preload = new Image();
+
+            preload.src = url(n);
+
+        });
+
+        show();
+
+    }
+
+
+    /* =====================================
+       МОНТАЖ
+       ===================================== */
+
+    function edit(sessionPrefix, isDemo) {
+
+        setTimeout(() => {
+
+            const root = document.querySelector(
+
+                "#ar3-editor"
+
+            );
+
+            if (!root || root.dataset.ready) return;
+
+            root.dataset.ready = "1";
+
+            const frames = [];
+
+            let busy = false;
+
+            let published = false;
+
+            result = "";
+
+
+            const projector = create(
+                "div",
+                "ar3-projector"
+            );
+
+            const machine = new Image();
+
+            machine.src = base + "artem-projector.png";
+
+            machine.alt = "Кинопроектор";
+
+            projector.append(machine);
+
+
+            const strip = create(
+                "div",
+                "ar3-strip"
+            );
+
+            const tools = create(
+                "div",
+                "ar3-film-tools"
+            );
+
+            const tray = create(
+                "div",
+                "ar3-library"
+            );
+
+            const counter = create(
+                "div",
+                "ar3-counter"
+            );
+
+            const status = create(
+                "div",
+                "ar3-status"
+            );
+
+            status.setAttribute(
+                "role",
+                "status"
+            );
+
+
+            const preview = button(
+
+                "▶ Закрытый просмотр",
+
+                () => {
+
+                    if (valid(frames)) {
+
+                        play(frames);
+
+                    }
+
+                },
+
+                "ar3-action"
+
+            );
+
+
+            const publish = button(
+
+                "Утвердить фильм и выпустить в прокат",
+
+                submit,
+
+                "ar3-action ar3-publish"
+
+            );
+
+
+            root.append(
+
+                projector,
+
+                create(
+                    "div",
+                    "ar3-label",
+                    "Монтажная лента"
+                ),
+
+                strip,
+
+                tools,
+
+                counter,
+
+                preview,
+
+                create(
+                    "div",
+                    "ar3-label",
+                    "Архив кинохроники"
+                ),
+
+                tray,
+
+                publish,
+
+                status
+
+            );
+
+
+            function move(i, direction) {
+
+                if (busy || published) return;
+
+                const target = i + direction;
+
+                if (
+                    target < 0 ||
+                    target >= frames.length
+                ) return;
+
+                [frames[i],frames[target]] =
+                    [frames[target],frames[i]];
+
+                paint();
+
+            }
+
+
+            function remove(i) {
+
+                if (busy || published) return;
+
+                frames.splice(i,1);
+
+                paint();
+
+            }
+
+
+            function paint() {
+
+                strip.replaceChildren();
+
+                tools.replaceChildren();
+
+                tray.replaceChildren();
+
+
+                for (let i = 0; i < 3; i++) {
+
+                    const slot = create(
+                        "div",
+                        "ar3-slot"
+                    );
+
+                    const controls = create("div");
+
+
+                    if (frames[i]) {
+
+                        slot.append(picture(frames[i]));
+
+
+                        const left = button(
+
+                            "←",
+
+                            () => move(i,-1)
+
+                        );
+
+                        const del = button(
+
+                            "×",
+
+                            () => remove(i)
+
+                        );
+
+                        const right = button(
+
+                            "→",
+
+                            () => move(i,1)
+
+                        );
+
+                        left.setAttribute(
+                            "aria-label",
+                            "Переместить влево"
+                        );
+
+                        del.setAttribute(
+                            "aria-label",
+                            "Удалить кадр"
+                        );
+
+                        right.setAttribute(
+                            "aria-label",
+                            "Переместить вправо"
+                        );
+
+                        left.disabled =
+                            busy || published || i === 0;
+
+                        right.disabled =
+                            busy ||
+                            published ||
+                            i === frames.length - 1;
+
+                        del.disabled =
+                            busy || published;
+
+                        controls.append(
+                            left,
+                            del,
+                            right
+                        );
+
+                    } else {
+
+                        slot.textContent =
+                            ["I","II","III"][i];
+
+                    }
+
+                    strip.append(slot);
+
+                    tools.append(controls);
+
+                }
+
+
+                for (const n of library) {
+
+                    const selected = frames.indexOf(n);
+
+                    const item = button(
+
+                        "",
+
+                        () => {
+
+                            if (busy || published) return;
+
+                            if (frames.includes(n)) {
+
+                                remove(frames.indexOf(n));
+
+                            } else if (frames.length < 3) {
+
+                                frames.push(n);
+
+                                paint();
+
+                            } else {
+
+                                status.textContent =
+                                    "Сначала освободите место на ленте.";
+
+                            }
+
+                        },
+
+                        "ar3-frame"
+
+                    );
+
+                    item.disabled = busy || published;
+
+                    item.append(picture(n));
+
+                    item.setAttribute(
+                        "aria-label",
+                        names[n]
+                    );
+
+
+                    if (selected !== -1) {
+
+                        item.classList.add(
+                            "ar3-selected"
+                        );
+
+                        item.append(
+
+                            create(
+
+                                "span",
+
+                                "ar3-index",
+
+                                String(selected + 1)
+
+                            )
+
+                        );
+
+                    }
+
+                    tray.append(item);
+
+                }
+
+
+                counter.textContent =
+
+                    "Выбрано кадров — " +
+
+                    frames.length +
+
+                    " из 3";
+
+
+                preview.disabled =
+
+                    frames.length !== 3 ||
+
+                    busy;
+
+
+                publish.disabled =
+
+                    frames.length !== 3 ||
+
+                    busy ||
+
+                    published;
+
+
+                if (!busy && !published) {
+
+                    status.textContent =
+
+                        frames.length === 3
+
+                        ? "Монтаж завершён."
+
+                        : "Выберите материалы из архива.";
+
+                }
+
+            }
+
+
+            async function submit() {
+
+                if (
+                    busy ||
+                    published ||
+                    !valid(frames)
+                ) return;
+
+                busy = true;
+
+                paint();
+
+                try {
+
+                    const confirmed =
+                        await window.EmpireConfirm({
+
+                            department:
+                                "ГОСУДАРСТВЕННАЯ КИНОСТУДИЯ",
+
+                            icon: "◆",
+
+                            title:
+                                "Утвердить окончательный монтаж?",
+
+                            text:
+                                "Фильм «" +
+                                title(frames) +
+                                "» будет передан во все кинотеатры Империи.",
+
+                            warning:
+                                "После выхода в прокат изменить монтаж будет невозможно.",
+
+                            yes: "Выпустить в прокат",
+
+                            no: "Вернуться к монтажу"
+
+                        });
+
+
+                    if (!confirmed || !root.isConnected) {
+
+                        return;
+
+                    }
+
+
+                    status.textContent =
+                        "Изготавливаются копии киноленты…";
+
+
+                    let finalFrames = [...frames];
+
+
+                    if (!isDemo) {
+
+                        const db = await Empire.connect();
+
+                        const {data,error} = await db.rpc(
+
+                            "empire_film_iii",
+
+                            {
+
+                                p_session:
+                                    session(sessionPrefix),
+
+                                p_frames: [...frames]
+
+                            }
+
+                        );
+
+                        if (error) throw error;
+
+                        if (
+                            !data?.published ||
+                            !valid(data.frames)
+                        ) {
+
+                            throw new Error(
+                                "Киностудия не подтвердила публикацию."
+                            );
+
+                        }
+
+                        finalFrames = data.frames;
+
+                    }
+
+
+                    if (!root.isConnected) return;
+
+
+                    const next = root.parentElement
+                        .querySelector(
+                            ".ar3-next tw-link"
+                        );
+
+
+                    if (!next) {
+
+                        throw new Error(
+                            "Не найден переход к премьере."
+                        );
+
+                    }
+
+
+                    result = JSON.stringify(
+                        calculate(finalFrames)
+                    );
+
+
+                    if (isDemo) {
+
+                        demoFilm = result;
+
+                    } else {
+
+                        cached = JSON.parse(result);
+
+                    }
+
+
+                    published = true;
+
+                    status.textContent =
+                        "Фильм выпущен в прокат.";
+
+                    next.click();
+
+                } catch (error) {
+
+                    console.warn(
+                        "Киностудия:",
+                        error
+                    );
+
+                    status.textContent =
+
+                        error.message ||
+
+                        "Не удалось передать фильм. Повторите отправку.";
+
+                } finally {
+
+                    busy = false;
+
+                    if (root.isConnected) {
+
+                        const message = status.textContent;
+
+                        paint();
+
+                        status.textContent = message;
+
+                    }
+
+                }
+
+            }
+
+            paint();
+
+        },30);
+
+    }
+
+
+    /* =====================================
+       ПУБЛИКАЦИЯ В ГАЗЕТЕ
+       ===================================== */
+
+    function issue(anchor,film) {
+
+        if (!valid(film.frames)) return;
+
+        if (
+            anchor.parentElement
+                .querySelector(".ar3-issue")
+        ) return;
+
+
+        const gold = calculate(film.frames).gold;
+
+        const article = create(
+            "div",
+            "ar3-issue"
+        );
+
+
+        const descriptions = [
+
+            "После премьеры зрители вышли на улицы. " +
+            "Министерство культуры просит считать " +
+            "это частью рекламной кампании.",
+
+            "Зрители высоко оценили работу режиссёра. " +
+            "Представители Дворца попросили " +
+            "предоставить им режиссёрскую версию.",
+
+            "Картина получила положительные отзывы " +
+            "и рекомендована к просмотру " +
+            "в государственных учреждениях.",
+
+            "Министерство пропаганды признало фильм " +
+            "лучшим отечественным фильмом года. " +
+            "Других пока не сняли."
+
+        ];
+
+
+        article.append(
+
+            create(
+                "div",
+                "",
+                "КУЛЬТУРА · КИНОПРЕМЬЕРА"
+            ),
+
+            create(
+                "h3",
+                "",
+                "«" + title(film.frames) + "»"
+            ),
+
+            picture(film.frames[0]),
+
+            create(
+                "p",
+                "",
+                descriptions[gold]
+            ),
+
+            create(
+                "p",
+                "",
+                "Режиссёр — Артём Двапутин"
+            ),
+
+            button(
+
+                "▶ Посмотреть фильм",
+
+                () => play(film.frames)
+
+            )
+
+        );
+
+        anchor.before(article);
+
+    }
+
+
+    async function archive() {
+
+        const anchor =
+
+            document.querySelector(
+                "#empire-news-archive"
+            )
+
+            ||
+
+            document.querySelector(
+                "#shadow-office .shadow-track"
+            )
+
+            ||
+
+            document.querySelector(
+                ".agent-dialog .rating-candidates"
+            );
+
+
+        if (
+            !anchor ||
+            !anchor.isConnected ||
+            document.hidden ||
+            loading
+        ) return;
+
+
+        if (
+            anchor.parentElement
+                .querySelector(".ar3-issue")
+        ) return;
+
+
+        if (rehearsal) {
+
+            if (!demoFilm) return;
+
+            try {
+
+                issue(anchor,JSON.parse(demoFilm));
+
+            } catch (e) {
+
+                console.warn(e);
+
+            }
+
+            return;
+
+        }
+
+
+        if (cached) {
+
+            issue(anchor,cached);
+
+            return;
+
+        }
+
+
+        if (!prefix) return;
+
+        if (Date.now() - lastRequest < 6000) return;
+
+
+        loading = true;
+
+        lastRequest = Date.now();
+
+        const current = generation;
+
+
+        try {
+
+            const db = await Empire.connect();
+
+            const {data,error} = await db.rpc(
+
+                "empire_film_iii",
+
+                {
+
+                    p_session: session(prefix),
+
+                    p_frames: null
+
+                }
+
+            );
+
+
+            if (
+                error ||
+                current !== generation ||
+                !data?.published ||
+                !valid(data.frames)
+            ) return;
+
+
+            cached = calculate(data.frames);
+
+
+            if (anchor.isConnected) {
+
+                issue(anchor,cached);
+
+            }
+
+        } catch (e) {
+
+            console.warn("Киноархив:",e);
+
+        } finally {
+
+            loading = false;
+
+        }
+
+    }
+
+
+    function sync(isDemo,film,sessionPrefix) {
+
+        const nextDemo = isDemo === true;
+
+        const nextPrefix = String(sessionPrefix || "");
+
+        const nextFilm =
+            typeof film === "string" ? film : "";
+
+
+        if (
+            nextDemo !== rehearsal ||
+            nextPrefix !== prefix ||
+            (nextDemo && nextFilm !== demoFilm)
+        ) {
+
+            generation++;
+
+            cached = null;
+
+            lastRequest = 0;
+
+            document.querySelectorAll(
+                ".ar3-issue"
+            ).forEach(node => node.remove());
+
+        }
+
+
+        rehearsal = nextDemo;
+
+        prefix = nextPrefix;
+
+        demoFilm = nextFilm;
+
+        archive();
+
+    }
+
+
+    setInterval(archive,1500);
+
+
+    return {
+
+        edit,
+
+        play,
+
+        sync,
+
+        read: () => result,
+
+        title,
+
+        ending
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -68075,6 +70668,21 @@ window.T3Control = (() => {
 (set: $a3VetoLaw to false)
 (set: $a3Guarantee to &quot;&quot;)
 (set: $a3Completed to false)
+(set: $ar3Studio to &quot;&quot;)
+(set: $ar3Source to &quot;&quot;)
+(set: $ar3Vote to &quot;&quot;)
+(set: $ar3Family to &quot;&quot;)
+
+(set: $ar3Film to &quot;&quot;)
+(set: $ar3FilmDelta to 0)
+(set: $ar3Gold to 0)
+(set: $ar3Purple to 0)
+
+(set: $ar3Published to false)
+(set: $ar3Secret to false)
+(set: $ar3Protocol to false)
+(set: $ar3Protection to false)
+(set: $ar3Completed to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -68425,6 +71033,21 @@ window.A3?.sync(
     $rehearsal,
 
     $a3Poster
+
+);
+
+&lt;/script&gt;
+}
+{
+&lt;script&gt;
+
+window.Ar3Film?.sync(
+
+    $rehearsal,
+
+    $ar3Film,
+
+    $sessionPrefix
 
 );
 
@@ -82952,6 +85575,12 @@ window.EmpireStory.start(
 
 (set: $thirdConsequencesRead to true)
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Поинтересоваться условиями трудоустройства-&gt;Артём — Новая профессия]]
+&lt;/div&gt;
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="105" name="Алла — Глава 3" tags="" position="1875,725" size="100,100">{
 (set: $storyChapter to 3)
@@ -94210,6 +96839,1855 @@ data-hint=&quot;awareness resources friendship&quot;&gt;
 &lt;/div&gt;
 
 (set: $t3Completed to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="157" name="Артём — Новая профессия" tags="" position="1750,850" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $artemDecisionKey to &quot;ar3_studio&quot;)
+
+(set: $artemNextPassage to &quot;Артём — Закрытый показ&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:04 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Новая профессия
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $thirdBlackout is true)[
+
+&lt;p&gt;
+— Подождите. Меня же только что
+отстранили от работы.
+&lt;/p&gt;
+
+&lt;p&gt;
+— От работы на радио.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А здесь?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Здесь звука нет.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+— У Вас есть опыт работы в кинематографе?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я смотрел довольно много фильмов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Директор киностудии делает отметку
+в Вашем личном деле.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Имеет профильное образование».
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+МИНИСТЕРСТВО КУЛЬТУРЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В связи с предстоящими политическими
+мероприятиями поручаю Вам подготовить
+короткометражный документальный фильм
+о жизни граждан Барселонской Империи.
+
+&lt;br&gt;&lt;br&gt;
+
+Картина должна способствовать
+укреплению общественного доверия
+и формированию положительного образа
+действующей власти.
+
+&lt;br&gt;&lt;br&gt;
+
+Материалы государственной кинохроники
+предоставляются в полном объёме.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете последнее предложение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В полном объёме.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А кто-нибудь проверял,
+что у вас там хранится?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Конечно.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Кто?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— С сегодняшнего дня Вы.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На каких условиях Вы согласитесь
+приступить к работе?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Потребовать отдельный бюджет
+на производство картины.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+
+Попросить Марию предоставить доступ
+к материалам, не вошедшим
+в официальную кинохронику.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Сохранить прежнюю редакцию.
+Люди уже достаточно натерпелись
+из-за моего творчества.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationImperator &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Обратиться непосредственно к Артемию
+и получить в распоряжение
+императорскую киностудию.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Получить в распоряжение
+императорскую киностудию.
+
+&lt;small&gt;
+
+Отношения с Артемием —
+(print: $relationImperator)/7
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Потребовать исключительное право
+на утверждение окончательного монтажа
+без участия Тайной канцелярии.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="158" name="Артём — Закрытый показ" tags="" position="1750,975" size="100,100">{
+(set: $artemDecisionKey to &quot;ar3_source&quot;)
+
+(set: $artemNextPassage to &quot;Артём — Киностудия&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:08 · ГОСУДАРСТВЕННАЯ КИНОСТУДИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Закрытый показ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $ar3Studio is &quot;budget&quot;)[
+
+&lt;p&gt;
+Министерство финансов согласовало
+дополнительное финансирование.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+По предварительным расчётам,
+его хватит на три кадра.
+&lt;/p&gt;
+
+](else-if: $ar3Studio is &quot;team&quot;)[
+
+&lt;p&gt;
+Сотрудники редакции благодарят Вас
+за сохранение рабочих мест.
+&lt;/p&gt;
+
+&lt;p&gt;
+Звукооператор интересуется,
+чем ему заниматься в немом кино.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы назначаете его ответственным за тишину.
+&lt;/p&gt;
+
+](else-if: $ar3Studio is &quot;control&quot;)[
+
+&lt;p&gt;
+Представителей Тайной канцелярии
+просят покинуть монтажную.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Один из них уходит.
+Второго Вы раньше принимали за оператора.
+&lt;/p&gt;
+
+](else-if: $ar3Studio is &quot;palace&quot;)[
+
+&lt;p&gt;
+Император предоставляет Вам
+личную киностудию.
+&lt;/p&gt;
+
+&lt;p&gt;
+На стенах висят фотографии Артемия.
+&lt;/p&gt;
+
+&lt;p&gt;
+На столе лежат фотографии Артемия.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы открываете архив.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Мария передаёт Вам несколько
+неучтённых коробок с киноплёнкой.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Откуда они у тебя?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Ты же журналист.
+Должен понимать.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Прежде чем приступить к монтажу,
+Вы замечаете на столе служебную записку.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В случае повторного нарушения
+утверждённой информационной политики
+руководствоваться ранее подготовленным
+распоряжением № 42.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Тайная канцелярия
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+О существовании этого распоряжения
+Вам до сих пор ничего не сообщали.
+&lt;/p&gt;
+
+(if: $thirdPressAgent is true)[
+
+&lt;p&gt;
+Вы вспоминаете сотрудника,
+который приходил в редакцию
+перед началом радиоэфира.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь его интерес к списку сотрудников
+выглядит несколько иначе.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;div class=&quot;empire-ability-card&quot;&gt;
+
+&lt;div class=&quot;empire-ability-symbol&quot;&gt;
+✦
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-heading&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-name&quot;&gt;
+Из надёжных источников
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-description&quot;&gt;
+
+Ваш источник в Канцелярии может выяснить,
+когда было подготовлено распоряжение
+и кого оно касается.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;empire-ability-warning&quot;&gt;
+
+Способность доступна один раз за игру.
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ИЗ НАДЁЖНЫХ ИСТОЧНИКОВ
+&lt;/div&gt;
+
+&lt;p&gt;
+Здесь Вы могли бы обратиться
+к своему источнику.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впрочем, злоупотреблять доверием
+не стоит.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Особая способность уже использована.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Отложить записку.
+Сначала нужно закончить фильм.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $hasAbility is true and $abilityUsed is false)[
+
+&lt;div class=&quot;chapter-choice special-ability&quot;
+data-hint=&quot;awareness cunning&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+data-answer=&quot;1&quot;
+id=&quot;ar3-source-button&quot;&gt;
+
+✦ Узнать содержание распоряжения № 42.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $relationAlla &gt;= 8)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Связаться с Аллой и попросить её
+выяснить, что происходит.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Обратиться к Алле.
+
+&lt;small&gt;
+Отношения с Аллой —
+(print: $relationAlla)/8
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+setTimeout(() =&gt; {
+
+    const b = document.getElementById(
+        &quot;ar3-source-button&quot;
+    );
+
+    if (!b) return;
+
+    let approved = false;
+
+    b.addEventListener(&quot;click&quot;,async event =&gt; {
+
+        if (approved) return;
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        const ok = await window.EmpireConfirm({
+
+            department:&quot;МИНИСТЕРСТВО ПРОПАГАНДЫ&quot;,
+
+            icon:&quot;✦&quot;,
+
+            title:&quot;Из надёжных источников&quot;,
+
+            text:
+                &quot;Обратиться к источнику в Тайной канцелярии?&quot;,
+
+            warning:
+                &quot;Повторно воспользоваться способностью будет невозможно.&quot;,
+
+            yes:&quot;Связаться с источником&quot;,
+
+            no:&quot;Отказаться&quot;
+
+        });
+
+        if (ok &amp;&amp; b.isConnected) {
+
+            approved = true;
+
+            b.click();
+
+            approved = false;
+
+        }
+
+    },true);
+
+},60);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="159" name="Артём — Киностудия" tags="" position="1750,1100" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:12 · МОНТАЖНАЯ № 1
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Искусство кино
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $ar3Source is &quot;used&quot;)[
+
+&lt;p&gt;
+Ваш источник выходит на связь.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+СОВЕРШЕННО СЕКРЕТНО
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Распоряжение № 42.
+
+&lt;br&gt;&lt;br&gt;
+
+В случае выхода в эфир материалов,
+не соответствующих утверждённой редакции,
+обеспечить незамедлительное задержание
+ответственных сотрудников.
+
+&lt;br&gt;&lt;br&gt;
+
+1. Артём Двапутин.
+
+&lt;br&gt;
+
+2. Ответственный редактор.
+
+&lt;br&gt;
+
+3. Дежурный звукооператор.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Тайная канцелярия
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы обращаете внимание на дату.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Распоряжение подготовили ещё до того,
+как Вы получили запись Императора.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+◆ ПОЛУЧЕНА СЕКРЕТНАЯ ИНФОРМАЦИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Предварительный список задержаний
+сотрудников радиостанции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Эти сведения можно будет использовать
+при подготовке к выборам.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else-if: $ar3Source is &quot;alla&quot;)[
+
+&lt;p&gt;
+Вы отправляете Алле короткую записку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Если случайно увидишь мою фамилию
+в каких-нибудь списках,
+уточни, пожалуйста, в каких именно».
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответ пока не поступает.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы убираете служебную записку в ящик стола.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+До настоящего момента этот способ
+решения проблем работал безупречно.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Перед Вами двенадцать фрагментов
+государственной кинохроники.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из них необходимо собрать
+короткометражный фильм.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А сколько у меня времени?
+&lt;/p&gt;
+
+&lt;p&gt;
+— До начала сеанса.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А когда начало?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Зрители уже сидят.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+МОНТАЖ КИНОХРОНИКИ
+&lt;/div&gt;
+
+&lt;p&gt;
+Выберите три разных кадра
+в той последовательности,
+в которой их увидят граждане.
+&lt;/p&gt;
+
+&lt;p&gt;
+Стрелками можно изменить
+порядок кадров.
+&lt;/p&gt;
+
+&lt;p&gt;
+Крестик удаляет выбранный кадр.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+До утверждения фильма доступен
+закрытый просмотр.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;ar3-studio&quot; id=&quot;ar3-editor&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;ar3-next&quot; hidden&gt;
+
+(link-repeat: &quot;Открыть премьеру&quot;)[
+
+&lt;script&gt;
+
+const raw = window.Ar3Film.read();
+
+const film = JSON.parse(raw);
+
+$ar3Film = raw;
+
+$ar3FilmDelta = Number(film.delta);
+
+$ar3Gold = Number(film.gold);
+
+$ar3Purple = Number(film.purple);
+
+$ar3Published = true;
+
+&lt;/script&gt;
+
+(if: $rehearsal is true)[
+
+(unless: $storyApplied contains &quot;demo-artem-film-3&quot;)[
+
+(set: $storyApplied to it + (a: &quot;demo-artem-film-3&quot;))
+
+&lt;script&gt;
+
+const before = Number($imperialRating);
+
+const after = Math.max(
+
+    0,
+
+    Math.min(
+
+        100,
+
+        before + Number($ar3FilmDelta)
+
+    )
+
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+const time = new Date().toLocaleTimeString(
+
+    &quot;ru-RU&quot;,
+
+    {
+        timeZone:&quot;Europe/Madrid&quot;,
+        hour:&quot;2-digit&quot;,
+        minute:&quot;2-digit&quot;,
+        second:&quot;2-digit&quot;
+    }
+
+);
+
+if (after !== before) {
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+
+            &quot; · Глава III · А &quot; +
+
+            after +
+
+            &quot;% · В &quot; +
+
+            (100-after) +
+
+            &quot;%&quot;,
+
+            after-before
+
+        ]
+
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        3
+    );
+
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+(go-to: &quot;Артём — Премьера&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+window.Ar3Film.edit(
+
+    $sessionPrefix,
+
+    $rehearsal
+
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="160" name="Артём — Премьера" tags="" position="1750,1225" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:18 · ЦЕНТРАЛЬНЫЙ КИНОТЕАТР
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Премьера
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В зрительном зале гаснет свет.
+&lt;/p&gt;
+
+&lt;p&gt;
+Начинается показ Вашей картины.
+&lt;/p&gt;
+
+&lt;div id=&quot;ar3-premiere&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $ar3Gold is 3)[
+
+&lt;p&gt;
+После окончания фильма
+зрители поднимаются со своих мест.
+&lt;/p&gt;
+
+&lt;p&gt;
+Раздаются продолжительные аплодисменты.
+&lt;/p&gt;
+
+&lt;p&gt;
+Император первым встаёт
+и поворачивается к залу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Аплодисменты становятся
+ещё продолжительнее.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Картина произвела на меня
+неизгладимое впечатление.
+
+&lt;br&gt;&lt;br&gt;
+
+Особенно понравился главный герой.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;p&gt;
+Спустя минуту поступает
+дополнительная телеграмма.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Так я всё-таки Император?»
+&lt;/p&gt;
+
+]
+
+](else-if: $ar3Gold is 2)[
+
+&lt;p&gt;
+Премьера проходит успешно.
+&lt;/p&gt;
+
+&lt;p&gt;
+Представители правительства
+особенно отмечают художественную
+ценность двух кадров.
+&lt;/p&gt;
+
+&lt;p&gt;
+Относительно третьего решено
+провести служебное совещание.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кинокритики называют Вашу работу
+многогранной.
+&lt;/p&gt;
+
+](else-if: $ar3Gold is 1)[
+
+&lt;p&gt;
+Во время показа в зрительном зале
+несколько раз раздаются аплодисменты.
+&lt;/p&gt;
+
+&lt;p&gt;
+К сожалению, не в тех местах,
+где предполагало Министерство культуры.
+&lt;/p&gt;
+
+&lt;p&gt;
+После окончания сеанса
+к Вам подходит представитель Дворца.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артём, Вы вообще читали
+техническое задание?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Конечно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А что тогда произошло?
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+После окончания фильма
+в зале несколько секунд царит тишина.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем кто-то начинает аплодировать.
+&lt;/p&gt;
+
+&lt;p&gt;
+Через минуту аплодирует
+весь зал.
+&lt;/p&gt;
+
+&lt;p&gt;
+На выходе из кинотеатра
+уже собираются люди.
+&lt;/p&gt;
+
+&lt;p&gt;
+Один из них поднимает
+фиолетовый флаг.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+СРОЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Артём.
+
+&lt;br&gt;&lt;br&gt;
+
+Я просил тебя снять фильм
+про нашу страну.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы долго думаете,
+как объяснить ему,
+что именно это и сделали.
+&lt;/p&gt;
+
+(if: $thirdBlackout is true)[
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На экстренном заседании правительства
+рассматривается вопрос
+о Вашем дальнейшем трудоустройстве.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Может быть, позволим ему
+заниматься литературой?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вы с ума сошли?
+Он же умеет писать.
+&lt;/p&gt;
+
+]
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+КАРТИНА ВЫПУЩЕНА В ПРОКАТ
+&lt;/div&gt;
+
+&lt;p&gt;
+Фильм опубликован
+в «Барселонских ведомостях».
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Посмотреть его можно
+во вкладке «Рейтинг».
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Вернуться в редакцию-&gt;Артём — Волеизъявление]]
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+const film = JSON.parse($ar3Film);
+
+setTimeout(() =&gt; {
+
+    const root = document.getElementById(
+        &quot;ar3-premiere&quot;
+    );
+
+    if (!root) return;
+
+    const name = document.createElement(&quot;p&quot;);
+
+    name.className = &quot;chapter-gold&quot;;
+
+    name.textContent =
+        &quot;«&quot; +
+        window.Ar3Film.title(film.frames) +
+        &quot;»&quot;;
+
+    const b = document.createElement(&quot;button&quot;);
+
+    b.type = &quot;button&quot;;
+
+    b.className = &quot;ar3-action&quot;;
+
+    b.textContent = &quot;▶ Посмотреть премьеру&quot;;
+
+    b.onclick = () =&gt; {
+
+        window.Ar3Film.play(film.frames);
+
+    };
+
+    root.append(name,b);
+
+},30);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="161" name="Артём — Волеизъявление" tags="" position="1750,1350" size="100,100">{
+(set: $artemDecisionKey to &quot;ar3_vote&quot;)
+
+(set: $artemNextPassage to &quot;Артём — Последний сеанс&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:24 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Волеизъявление
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вернувшись в редакцию,
+Вы обнаруживаете на столе
+два запечатанных конверта.
+&lt;/p&gt;
+
+&lt;p&gt;
+На первом написано
+«Вскрыть после окончания голосования».
+&lt;/p&gt;
+
+&lt;p&gt;
+На втором — то же самое.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы вскрываете оба.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЭКСТРЕННЫЙ ВЫПУСК
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+По итогам всеобщего голосования
+граждане Барселонской Империи
+выразили безоговорочную поддержку
+действующему Императору Артемию I.
+
+&lt;br&gt;&lt;br&gt;
+
+За него проголосовало
+97,4% населения.
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы открываете второй конверт.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЭКСТРЕННЫЙ ВЫПУСК
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+По итогам всеобщего голосования
+граждане Барселонской Империи
+выразили безоговорочную поддержку
+действующему Императору Артемию I.
+
+&lt;br&gt;&lt;br&gt;
+
+За него проголосовало
+98,2% населения.
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+— А зачем два варианта?
+&lt;/p&gt;
+
+&lt;p&gt;
+— На случай непредвиденных обстоятельств.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Голосование ещё даже не началось.
+&lt;/p&gt;
+
+(if: $artemSignatureOutcome is &quot;withdrawn&quot;)[
+
+&lt;p&gt;
+Вы уже однажды сняли с публикации
+материал, подлинность которого
+не удалось подтвердить.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Похоже, редакция начинает
+вырабатывать полезную привычку.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы вспоминаете историю
+с подписью Аси.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На этот раз речь идёт
+о значительно большем количестве подписей.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Обеспечить официальное подтверждение
+результатов волеизъявления граждан.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Принятое сейчас решение определит,
+какие возможности будут доступны Вам
+при подведении итогов голосования.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Передать оба выпуска в типографию.
+Окончательный вариант выберут
+после голосования.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Снять копии обоих документов
+и передать их Марии.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationRoman &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Договориться с Романом
+о совместном присутствии
+при подсчёте голосов.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Заручиться поддержкой
+главы Тайной канцелярии.
+
+&lt;small&gt;
+
+Отношения с Романом —
+(print: $relationRoman)/7
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Запретить публикацию результатов
+до получения официального протокола
+избирательной комиссии.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $influence &gt;= 7 and $authority &gt;= 3)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+
+Добиться допуска независимых наблюдателей
+и открытой публикации протокола
+подсчёта голосов.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Организовать независимое наблюдение.
+
+&lt;small&gt;
+
+Влияние —
+(print: $influence)/7
+
+&lt;br&gt;
+
+Авторитет —
+(print: $authority)/3
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $ar3Secret is true)[
+
+&lt;div class=&quot;chapter-choice special-ability&quot;
+data-hint=&quot;authority awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;6&quot;&gt;
+
+Предъявить Канцелярии сведения
+о распоряжении № 42 и потребовать
+гарантий независимости редакции
+при освещении выборов.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="162" name="Артём — Последний сеанс" tags="" position="1750,1475" size="100,100">{
+(set: $artemDecisionKey to &quot;ar3_family&quot;)
+
+(set: $artemNextPassage to &quot;Артём — После титров&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:29 · РЕДАКЦИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Последний сеанс
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $ar3Vote is &quot;prepared&quot;)[
+
+&lt;p&gt;
+Оба выпуска переданы в типографию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Для удобства сотрудников
+Вы подписываете конверты.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Победа» и «Убедительная победа».
+&lt;/p&gt;
+
+](else-if: $ar3Vote is &quot;copies&quot;)[
+
+&lt;p&gt;
+Мария получает копии документов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Через несколько минут
+возвращается короткая записка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Артём, я даже не буду спрашивать».
+&lt;/p&gt;
+
+](else-if: $ar3Vote is &quot;roman&quot;)[
+
+&lt;p&gt;
+Роман согласен лично присутствовать
+при подсчёте голосов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Заодно он интересуется,
+кто передал Вам документы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы обещаете уточнить.
+&lt;/p&gt;
+
+](else-if: $ar3Vote is &quot;independent&quot;)[
+
+&lt;p&gt;
+Представители нескольких ведомств
+соглашаются направить наблюдателей.
+&lt;/p&gt;
+
+&lt;p&gt;
+Результаты голосования должны быть
+опубликованы вместе с протоколом.
+&lt;/p&gt;
+
+](else-if: $ar3Vote is &quot;expose&quot;)[
+
+&lt;p&gt;
+После упоминания распоряжения № 42
+Канцелярия неожиданно соглашается
+с необходимостью независимой прессы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Иногда журналисту достаточно
+задать один вопрос.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Типография получает распоряжение
+приостановить выпуск газеты
+до получения подлинного протокола.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за долгое время
+результаты выборов неизвестны заранее.
+&lt;/p&gt;
+
+]
+
+(if: $ar3Protocol is true)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы обеспечили возможность
+проверки официальных результатов
+голосования.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Осталось дождаться самого голосования.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Редакция постепенно пустеет.
+&lt;/p&gt;
+
+&lt;p&gt;
+Перед уходом Вы замечаете
+на своём столе фотографию Аллы.
+&lt;/p&gt;
+
+(if: $thirdOriginalAlla is true)[
+
+&lt;p&gt;
+У неё до сих пор находится оригинал
+новогоднего обращения Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Если начнётся расследование,
+вопросы могут возникнуть и к ней.
+&lt;/p&gt;
+
+](else-if: $ar3Secret is true)[
+
+&lt;p&gt;
+Вы вспоминаете распоряжение № 42.
+&lt;/p&gt;
+
+&lt;p&gt;
+Среди сотрудников Канцелярии
+Алла наверняка знает больше,
+чем может Вам рассказать.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Последние несколько часов
+Вы практически не разговаривали.
+&lt;/p&gt;
+
+&lt;p&gt;
+О том, чем именно она занимается
+сегодня ночью, Вы знаете немного.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за весь вечер Вы задумываетесь,
+чем всё это может закончиться
+для вас двоих.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы берёте бланк личной телеграммы.
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+«Алл, когда освободишься,
+давай встретимся.
+Мне нужно тебе кое-что рассказать».
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Убрать бланк.
+Чем меньше она знает о моей работе,
+тем лучше.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationAlla &gt;= 9 and $cunning &gt;= 6)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+«Алл, на всякий случай я договорился
+насчёт двух билетов.
+Потом объясню».
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Подготовить запасной план для двоих.
+
+&lt;small&gt;
+
+Отношения с Аллой —
+(print: $relationAlla)/9
+
+&lt;br&gt;
+
+Хитрость —
+(print: $cunning)/6
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+«Если кто-нибудь будет спрашивать
+про мою работу, ты ничего не знала.
+Я всё подтвержу».
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Артём — Обработка решения&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="163" name="Артём — После титров" tags="" position="1750,1600" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+00:32 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+После титров
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $ar3Family is &quot;protect&quot;)[
+
+&lt;p&gt;
+Вы отправляете телеграмму.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь в случае расследования
+Вы готовы взять ответственность
+на себя.
+&lt;/p&gt;
+
+](else-if: $ar3Family is &quot;trust&quot;)[
+
+&lt;p&gt;
+Телеграмма отправлена.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вам остаётся надеяться,
+что у Аллы найдётся свободная минута.
+&lt;/p&gt;
+
+](else-if: $ar3Family is &quot;escape&quot;)[
+
+&lt;p&gt;
+Два билета лежат во внутреннем
+кармане Вашего пиджака.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы ещё раз проверяете дату отправления.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На всякий случай.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы оставляете бланк незаполненным.
+&lt;/p&gt;
+
+&lt;p&gt;
+Всё, что произошло сегодня,
+пока останется между Вами
+и сотрудниками редакции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+А также несколькими тысячами зрителей.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $ar3FilmDelta is -17 and $thirdBlackout is true)[
+
+&lt;p&gt;
+Когда Вы уже собираетесь уходить,
+в кабинет заглядывает секретарь.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артём, тут из Дворца спрашивают.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Что ещё?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы случайно не планируете
+заниматься телевидением?
+&lt;/p&gt;
+
+&lt;p&gt;
+— А у нас есть телевидение?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Теперь уже нет.
+&lt;/p&gt;
+
+](else-if: $ar3FilmDelta is 17 and $thirdSpeech is &quot;absolute&quot;)[
+
+&lt;p&gt;
+Из Дворца поступает распоряжение
+представить Вас к государственной награде.
+&lt;/p&gt;
+
+&lt;p&gt;
+Редакции поручено подготовить материал
+о Ваших профессиональных достижениях.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Автором материала назначены Вы.
+&lt;/p&gt;
+
+](else-if: $ar3FilmDelta &lt; 0)[
+
+&lt;p&gt;
+Министерство культуры запрашивает
+все сохранившиеся копии фильма.
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно официальной формулировке,
+для дополнительного изучения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы оставляете себе одну.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+На Вашем столе появляется программа
+следующего киносеанса.
+&lt;/p&gt;
+
+&lt;p&gt;
+Картина будет показана
+во всех государственных кинотеатрах.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вход свободный.
+Посещение обязательное.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Документальный фильм выпущен в прокат.
+&lt;/p&gt;
+
+&lt;p&gt;
+Редакция подготовлена
+к освещению предстоящих выборов.
+&lt;/p&gt;
+
+(if: $ar3Protocol is true)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Получена возможность проверить
+официальные результаты голосования.
+&lt;/p&gt;
+
+]
+
+(if: $ar3Secret is true)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Сохранены сведения
+о распоряжении № 42.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+(set: $ar3Completed to true)
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
