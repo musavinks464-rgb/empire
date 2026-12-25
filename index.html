@@ -18405,6 +18405,343 @@ dialog.empire-confirm::backdrop {
 
         transition: none;
     }
+}
+/* =====================================
+   АЛЛА — КАМЕРА № 6
+===================================== */
+
+.al3-room {
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #34382f,
+            #171916 75%
+        );
+
+    border-color: #837955;
+
+    position: relative;
+}
+
+.al3-room .r3-camera {
+
+    border-color: #776d50;
+}
+
+.al3-room .r3-camera::after {
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 40%,
+            #0008 100%
+        );
+
+    animation: none;
+}
+
+.al3-room .r3-meter-fill {
+
+    background:
+        linear-gradient(
+            90deg,
+            #65784d,
+            #9db97b
+        );
+
+    box-shadow: 0 0 8px #8eae6544;
+}
+
+.al3-room .r3-dialogue {
+
+    min-height: 76px;
+
+    border-left-color: #86916b;
+}
+
+.al3-room .r3-speaker {
+
+    color: #b7c497;
+}
+
+.al3-inventory-title {
+
+    text-align: center;
+
+    color: #cabb94;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    margin: 12px 0 8px;
+}
+
+.al3-inventory {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,minmax(0,1fr));
+
+    gap: 6px;
+
+    margin: 0 0 14px;
+}
+
+.al3-item {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    min-width: 0;
+
+    padding: 5px 3px 7px;
+
+    border: 1px solid #736746;
+
+    background:
+        linear-gradient(
+            145deg,
+            #38352a,
+            #211f19
+        );
+
+    color: #dacba9;
+
+    cursor: pointer;
+
+    font: inherit;
+
+    font-size: 11px;
+
+    transition:
+        transform .2s,
+        border-color .2s,
+        opacity .3s;
+}
+
+.al3-item:hover {
+
+    transform: translateY(-3px);
+
+    border-color: #c5aa6b;
+}
+
+.al3-item img {
+
+    display: block;
+
+    width: 100% !important;
+
+    height: auto !important;
+
+    aspect-ratio: 1;
+
+    object-fit: contain;
+
+    margin: 0 auto 5px !important;
+
+    filter: drop-shadow(0 3px 4px #0008);
+}
+
+.al3-item span {
+
+    text-align: center;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.al3-item.al3-used {
+
+    opacity: .35;
+
+    filter: grayscale(1);
+
+    cursor: default;
+}
+
+.al3-item.al3-used::after {
+
+    content: "✓";
+
+    position: absolute;
+
+    right: 4px;
+
+    top: 3px;
+
+    color: #bae09c;
+
+    font-size: 16px;
+}
+
+.al3-item:disabled {
+
+    transform: none;
+}
+
+.al3-room .r3-options button {
+
+    background:
+        linear-gradient(
+            #37382d,
+            #25261f
+        );
+
+    border-color: #817650;
+}
+
+.al3-room .r3-options button:hover {
+
+    background: #454736;
+}
+
+.al3-room .r3-state {
+
+    color: #aaba92;
+}
+
+.al3-item-note {
+
+    font-size: 12px;
+
+    color: #baad8d;
+
+    text-align: center;
+
+    font-style: italic;
+
+    margin: 6px 0 10px;
+}
+
+.al3-secret {
+
+    background: #1d211a;
+
+    border: 1px solid #758356;
+
+    padding: 13px;
+
+    color: #d3ddbc;
+
+    margin: 15px 0;
+
+    line-height: 1.5;
+}
+
+.al3-vote {
+
+    background:
+        linear-gradient(
+            110deg,
+            #cfb78c,
+            #f2e5c4,
+            #d3ba8e
+        );
+
+    padding: 18px;
+
+    margin: 18px auto;
+
+    color: #493324;
+
+    border: 3px double #88704a;
+
+    box-shadow: 0 5px 16px #0006;
+
+    font-family: Georgia,serif;
+
+    transform: rotate(-.6deg);
+}
+
+.al3-vote-title {
+
+    text-transform: uppercase;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    border-bottom: 3px double #846d47;
+
+    padding-bottom: 10px;
+
+    margin-bottom: 12px;
+}
+
+.al3-vote-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 11px 0;
+
+    border-bottom: 1px solid #99825c;
+
+    font-size: 15px;
+}
+
+.al3-vote-row strong {
+
+    font-size: 24px;
+}
+
+.al3-vote-seal {
+
+    display: inline-block;
+
+    border: 3px double #993f31;
+
+    color: #993f31;
+
+    font-family: "Courier New",monospace;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    padding: 6px 9px;
+
+    margin-top: 16px;
+
+    transform: rotate(-4deg);
+}
+
+@media (max-width: 420px) {
+
+    .al3-inventory {
+        gap: 4px;
+    }
+
+    .al3-item {
+        font-size: 10px;
+        padding: 4px 2px 6px;
+    }
+
+    .al3-room .r3-dialogue {
+        min-height: 62px;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -46424,6 +46761,127 @@ window.EmpireStory = (() => {
     /* Решения для режима репетиции */
 
     const rehearsalChoices = {
+/* АЛЛА — ГЛАВА III */
+
+"3|Алла|al3_contact": {
+
+    1:{
+        outcome:"refused",
+        stats:{authority:-1,awareness:1},
+        relations:{}
+    },
+
+    2:{
+        outcome:"partial",
+        stats:{awareness:1,resources:1},
+        relations:{}
+    },
+
+    3:{
+        outcome:"victoria",
+        stats:{awareness:2,power:1},
+        relations:{}
+    },
+
+    4:{
+        outcome:"both",
+        stats:{awareness:3,authority:2},
+        relations:{}
+    }
+},
+
+"3|Алла|al3_carmen": {
+
+    1:{
+        outcome:"betray",
+        stats:{power:2,authority:1},
+        relations:{"Роман":2,"Виктория":-1}
+    },
+
+    2:{
+        outcome:"conceal",
+        stats:{awareness:1,authority:-1},
+        relations:{"Виктория":2,"Роман":-1}
+    },
+
+    3:{
+        outcome:"recruit",
+        stats:{resources:2,power:1},
+        relations:{"Роман":1}
+    },
+
+    4:{
+        outcome:"release",
+        stats:{authority:2,resources:2},
+        relations:{"Роман":2,"Виктория":2}
+    },
+
+    5:{
+        outcome:"press",
+        stats:{awareness:2,influence:1},
+        relations:{"Мария":2,"Артемий":-1}
+    }
+},
+
+"3|Алла|al3_artem": {
+
+    1:{
+        outcome:"warn",
+        stats:{awareness:1,authority:-1},
+        relations:{"Артём":2,"Артемий":-1}
+    },
+
+    2:{
+        outcome:"loyal",
+        stats:{power:2,authority:1},
+        relations:{"Артемий":2,"Артём":-3}
+    },
+
+    3:{
+        outcome:"roman",
+        stats:{authority:1,resources:1},
+        relations:{"Роман":2,"Артём":1}
+    },
+
+    4:{
+        outcome:"bargain",
+        stats:{power:3,resources:2},
+        relations:{"Артём":2,"Артемий":2}
+    },
+
+    5:{
+        outcome:"destroy",
+        stats:{cunning:1,awareness:2},
+        relations:{"Артём":2,"Роман":-2}
+    }
+},
+
+"3|Алла|al3_vote": {
+
+    1:{
+        outcome:"honest",
+        stats:{authority:2,power:-1},
+        relations:{"Виктория":2,"Артемий":-1}
+    },
+
+    2:{
+        outcome:"delay",
+        stats:{resources:1,awareness:1},
+        relations:{"Артемий":1}
+    },
+
+    3:{
+        outcome:"interference",
+        stats:{power:3,authority:-1},
+        relations:{"Артемий":2,"Виктория":-3}
+    },
+
+    4:{
+        outcome:"challenge",
+        stats:{authority:3,resources:2},
+        relations:{"Артемий":2,"Роман":1}
+    }
+},
 /* РОМАН — ГЛАВА III */
 
 "3|Роман|r3_interrogation": {
@@ -56366,6 +56824,36 @@ window.EmpirePersonalGoals = (() => {
     data.completed.map(Number)
 
 );
+/* ГЛАВА III — РОМАН И АЛЛА */
+
+if (
+
+    (player === "Роман" ||
+     player === "Алла") &&
+
+    Array.isArray(demoGoals)
+
+) {
+
+    for (const n of demoGoals) {
+
+        const id = Number(n);
+
+        if (
+
+            (player === "Роман" && id === 1)
+
+            ||
+
+            (player === "Алла" &&
+             (id === 1 || id === 2))
+
+        ) {
+
+            visibleCompleted.add(id);
+        }
+    }
+}
 
 if (
     player === "Ася" &&
@@ -63414,27 +63902,27 @@ setTimeout(() => {
 
                     Math.min(100 - m,a.x)
 
-                )
+               function fit(a) {
 
-            );
+    a.x = Math.round(
 
-            a.y = Math.round(
+        Math.max(
+            3,
+            Math.min(97,a.x)
+        )
 
-                Math.max(
+    );
 
-                    16 + m * .75,
+    a.y = Math.round(
 
-                    Math.min(
-                        100 - m * .75,
-                        a.y
-                    )
+        Math.max(
+            3,
+            Math.min(97,a.y)
+        )
 
-                )
+    );
 
-            );
-
-        }
-
+}
 
         /* ОБНОВЛЕНИЕ ИНТЕРФЕЙСА */
 
@@ -64922,6 +65410,983 @@ window.R3Interrogation = (() => {
                 } finally {
 
                     busy = false;
+                }
+            };
+
+            update();
+
+            render();
+
+        },100);
+    }
+
+    return {start};
+
+})();
+/* =====================================
+   АЛЛА — ЧЕЛОВЕЧЕСКИЙ ПОДХОД
+===================================== */
+
+window.AllaPrison = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    function start(config) {
+
+        setTimeout(() => {
+
+            const root =
+                document.getElementById("al3-room");
+
+            if (!root || root.dataset.ready) return;
+
+            root.dataset.ready = "1";
+
+            const q = s => root.querySelector(s);
+
+            let trust = 5;
+
+            let round = 0;
+
+            let busy = false;
+
+            let finished = false;
+
+            let currentFace = 1;
+
+            let promised = false;
+
+            let admitted = false;
+
+            let knewMiguel = false;
+
+            const used = new Set();
+
+            const pictures = [];
+
+            const camera = q(".r3-camera");
+
+            const inventory = q(".al3-inventory");
+
+            const options = q(".r3-options");
+
+            const dialogue = q(".r3-text");
+
+            const state = q(".r3-state");
+
+            const counter = q(".r3-round");
+
+            const meter = q(".r3-meter-fill");
+
+            const percentage = q(".r3-percent");
+
+            const stop = q(".r3-stop");
+
+
+            /* ИЗОБРАЖЕНИЯ КАРМЕН */
+
+            for (let i = 1; i <= 4; i++) {
+
+                const img = new Image();
+
+                img.src =
+                    base +
+                    "alla-prison-" +
+                    i +
+                    ".png";
+
+                img.alt = "Кармен Риос";
+
+                img.draggable = false;
+
+                img.style.opacity =
+                    i === 1 ? "1" : "0";
+
+                camera.appendChild(img);
+
+                pictures.push(img);
+            }
+
+
+            function face(n) {
+
+                if (currentFace === n) return;
+
+                currentFace = n;
+
+                const target = pictures[n-1];
+
+                const show = () => {
+
+                    if (!root.isConnected) return;
+
+                    if (currentFace !== n) return;
+
+                    pictures.forEach((img,i) => {
+
+                        img.style.opacity =
+                            i === n-1 ? "1" : "0";
+                    });
+                };
+
+                if (
+                    target.complete &&
+                    target.naturalWidth > 0
+                ) {
+
+                    show();
+
+                } else {
+
+                    target.addEventListener(
+                        "load",
+                        show,
+                        {once:true}
+                    );
+                }
+            }
+
+
+            function update() {
+
+                trust = Math.max(
+                    0,
+                    Math.min(100,trust)
+                );
+
+                percentage.textContent =
+                    trust + "%";
+
+                meter.style.width =
+                    trust + "%";
+
+                if (trust < 25) {
+
+                    face(1);
+
+                    state.textContent =
+                        "Кармен держится на расстоянии.";
+
+                } else if (trust < 50) {
+
+                    face(2);
+
+                    state.textContent =
+                        "Кармен начинает прислушиваться.";
+
+                } else if (trust < 80) {
+
+                    face(3);
+
+                    state.textContent =
+                        "Кармен подходит к решётке.";
+
+                } else {
+
+                    face(4);
+
+                    state.textContent =
+                        "Кармен готова поделиться секретом.";
+                }
+            }
+
+
+            function say(text) {
+
+                dialogue.textContent = text;
+
+                if (dialogue.animate) {
+
+                    dialogue.animate(
+
+                        [
+                            {
+                                opacity:0,
+                                transform:"translateY(4px)"
+                            },
+                            {
+                                opacity:1,
+                                transform:"translateY(0)"
+                            }
+                        ],
+
+                        {
+                            duration:400,
+                            easing:"ease-out"
+                        }
+                    );
+                }
+            }
+
+
+            /* ПРЕДМЕТЫ */
+
+            const items = [
+
+                {
+                    id:1,
+                    name:"Сигареты",
+
+                    action() {
+
+                        if (trust < 25) {
+
+                            return {
+
+                                delta:-5,
+
+                                text:
+                                "— Я не курю. " +
+                                "И Вам не советую."
+                            };
+                        }
+
+                        return {
+
+                            delta:8,
+
+                            text:
+                            "— Я бросила три года назад. " +
+                            "Хотя сегодня была близка " +
+                            "к тому, чтобы начать снова."
+                        };
+                    }
+                },
+
+                {
+                    id:2,
+                    name:"Пирог",
+
+                    action() {
+
+                        return {
+
+                            delta:trust < 30 ? 18 : 10,
+
+                            text:
+                            "— Вы сами пекли?.. " +
+                            "Спасибо. Меня забрали " +
+                            "ещё до ужина."
+                        };
+                    }
+                },
+
+                {
+                    id:3,
+                    name:"Удостоверение",
+
+                    action() {
+
+                        admitted = true;
+
+                        if (trust < 45) {
+
+                            return {
+
+                                delta:-20,
+
+                                text:
+                                "— Так Вы всё-таки из Канцелярии. " +
+                                "Я больше ничего не скажу."
+                            };
+                        }
+
+                        return {
+
+                            delta:12,
+
+                            text:
+                            "— Вы могли бы и дальше " +
+                            "скрывать это от меня. " +
+                            "Спасибо, что сказали правду."
+                        };
+                    }
+                },
+
+                {
+                    id:4,
+                    name:"Ключи",
+
+                    action() {
+
+                        if (
+                            trust >= 55 &&
+                            promised
+                        ) {
+
+                            return {
+
+                                delta:22,
+
+                                text:
+                                "— Значит, Вы действительно " +
+                                "можете мне помочь?.. " +
+                                "Тогда послушайте."
+                            };
+                        }
+
+                        if (trust >= 40) {
+
+                            return {
+
+                                delta:5,
+
+                                text:
+                                "— Откуда у Вас ключи " +
+                                "от моей камеры?"
+                            };
+                        }
+
+                        return {
+
+                            delta:-15,
+
+                            text:
+                            "— Если Вы пришли " +
+                            "меня куда-то переводить, " +
+                            "скажите сразу."
+                        };
+                    }
+                }
+
+            ];
+
+
+            function setInventory(enabled) {
+
+                inventory.querySelectorAll(
+                    "button"
+                ).forEach(button => {
+
+                    const id = Number(
+                        button.dataset.item
+                    );
+
+                    button.disabled =
+
+                        !enabled ||
+                        used.has(id) ||
+                        finished;
+                });
+            }
+
+
+            items.forEach(item => {
+
+                const b =
+                    document.createElement("button");
+
+                b.type = "button";
+
+                b.className = "al3-item";
+
+                b.dataset.item = item.id;
+
+                const img = new Image();
+
+                img.src =
+                    base +
+                    "alla-item-" +
+                    item.id +
+                    ".png";
+
+                img.alt = item.name;
+
+                img.draggable = false;
+
+                const label =
+                    document.createElement("span");
+
+                label.textContent = item.name;
+
+                b.append(img,label);
+
+                b.onclick = () => {
+
+                    if (
+                        busy ||
+                        finished ||
+                        used.has(item.id)
+                    ) return;
+
+                    used.add(item.id);
+
+                    b.classList.add("al3-used");
+
+                    b.disabled = true;
+
+                    const result = item.action();
+
+                    trust += result.delta;
+
+                    update();
+
+                    say(result.text);
+
+                    render();
+                };
+
+                inventory.appendChild(b);
+            });
+
+
+            /* ДИАЛОГИ */
+
+            function rounds() {
+
+                return [
+
+                    /* 1. ЗНАКОМСТВО */
+
+                    [
+
+                        {
+                            text:
+                            "Я ненадолго. Просто хотела " +
+                            "узнать, как Вы.",
+
+                            delta:10,
+
+                            reply:
+                            "— Странный вопрос для человека, " +
+                            "который стоит по ту сторону решётки."
+                        },
+
+                        {
+                            text:
+                            "Говорят, Вы лучший наборщик " +
+                            "во всей Барселоне.",
+
+                            delta:17,
+
+                            reply:
+                            "— Кто Вам сказал?.. " +
+                            "Хотя нет, наверное, " +
+                            "я действительно неплохо работаю."
+                        },
+
+                        {
+                            text:
+                            "Меня прислали выяснить, " +
+                            "что произошло на Бисбе.",
+
+                            delta:-8,
+
+                            reply:
+                            "— Тогда можете возвращаться."
+                        },
+
+                        {
+                            text:
+                            "Вы исправили ошибку " +
+                            "в последнем выпуске газеты. " +
+                            "Я заметила.",
+
+                            delta:23,
+
+                            locked:config.awareness < 3,
+
+                            hint:"Осведомлённость — 3",
+
+                            reply:
+                            "— Кроме меня её вообще " +
+                            "кто-нибудь заметил?"
+                        }
+
+                    ],
+
+                    /* 2. МИГЕЛЬ */
+
+                    [
+
+                        {
+                            text:
+                            "Мигеля сейчас допрашивает " +
+                            "Верховный канцлер.",
+
+                            delta:6,
+
+                            flag:"miguel",
+
+                            reply:
+                            "— Мигеля тоже забрали?"
+                        },
+
+                        {
+                            text:
+                            "Ваш начальник очень " +
+                            "переживает за Вас.",
+
+                            delta:15,
+
+                            flag:"miguel",
+
+                            reply:
+                            "— Он хороший человек. " +
+                            "Ему не стоило во всё это " +
+                            "ввязываться."
+                        },
+
+                        {
+                            text:
+                            "Наверное, неприятно " +
+                            "оказаться здесь из-за чужих решений.",
+
+                            delta:12,
+
+                            reply:
+                            "— Вы даже не представляете, " +
+                            "насколько."
+                        },
+
+                        {
+                            text:
+                            "Я тоже присутствовала " +
+                            "на собрании. Помните меня?",
+
+                            delta:
+                                config.anonymous ? 20 : 5,
+
+                            reply:
+                                config.anonymous ?
+
+                            "— Вы та женщина, которая " +
+                            "разрешила нам не указывать фамилии?"
+
+                            :
+
+                            "— Да. Вы записывали наши имена."
+                        }
+
+                    ],
+
+                    /* 3. ПРОСЬБА */
+
+                    [
+
+                        {
+                            text:
+                            "У Вас дома кто-нибудь " +
+                            "остался один?",
+
+                            delta:15,
+
+                            reply:
+                            "— Мама. Она не знает, " +
+                            "где я. Наверное, уже " +
+                            "обошла все больницы."
+                        },
+
+                        {
+                            text:
+                            "Я постараюсь добиться " +
+                            "Вашего освобождения.",
+
+                            delta:16,
+
+                            flag:"promise",
+
+                            reply:
+                            "— Вы правда можете?"
+                        },
+
+                        {
+                            text:
+                            "Мне достаточно одного имени, " +
+                            "и я уйду.",
+
+                            delta:-12,
+
+                            reply:
+                            "— Все вы так говорите."
+                        },
+
+                        {
+                            text:
+                            "Я могу организовать передачу " +
+                            "телеграммы Вашей матери.",
+
+                            delta:24,
+
+                            locked:config.authority < 2,
+
+                            hint:"Авторитет — 2",
+
+                            flag:"promise",
+
+                            reply:
+                            "— Пожалуйста. " +
+                            "Только скажите ей, " +
+                            "что со мной всё хорошо."
+                        }
+
+                    ],
+
+                    /* 4. ОБЩАЯ ТАЙНА */
+
+                    [
+
+                        {
+                            text:
+                            "Знаете, мой молодой человек " +
+                            "сегодня тоже мог оказаться здесь.",
+
+                            delta:18,
+
+                            reply:
+                            "— Он работает на радио?"
+                        },
+
+                        {
+                            text:
+                            "Вам ведь поручили напечатать " +
+                            "что-то помимо объявлений?",
+
+                            delta:
+                                trust >= 40 ? 15 : -7,
+
+                            reply:
+                                trust >= 40 ?
+
+                            "— Да. И я очень жалею, " +
+                            "что согласилась."
+
+                            :
+
+                            "— Я уже отвечала на этот вопрос."
+                        },
+
+                        {
+                            text:
+                            "Мигель не сможет защитить Вас. " +
+                            "А я смогу.",
+
+                            delta:
+                                knewMiguel ? 13 : -5,
+
+                            flag:"promise",
+
+                            reply:
+                                knewMiguel ?
+
+                            "— Если я расскажу, " +
+                            "его тоже отпустят?"
+
+                            :
+
+                            "— Откуда Вы вообще знаете Мигеля?"
+                        },
+
+                        {
+                            text:
+                            "Вы можете довериться мне. " +
+                            "Я уже рассказала Вам, кто я.",
+
+                            delta:22,
+
+                            locked:!admitted,
+
+                            hint:
+                            "Необходимо показать удостоверение",
+
+                            reply:
+                            "— Хорошо. Но пообещайте, " +
+                            "что это останется между нами."
+                        }
+
+                    ],
+
+                    /* 5. СЕКРЕТ */
+
+                    [
+
+                        {
+                            text:
+                            "Кто заказал тираж?",
+
+                            delta:8,
+
+                            reply:
+                            "— У нас было два заказа. " +
+                            "В один и тот же день."
+                        },
+
+                        {
+                            text:
+                            "Мне нужно знать, " +
+                            "грозит ли опасность Артёму.",
+
+                            delta:
+                                trust >= 50 ? 22 : 4,
+
+                            reply:
+                                trust >= 50 ?
+
+                            "— Его зовут Артём Двапутин?.. " +
+                            "Господи, я помню это имя."
+
+                            :
+
+                            "— Я не знаю Вашего Артёма."
+                        },
+
+                        {
+                            text:
+                            "Если Вы не хотите говорить, " +
+                            "я пойму.",
+
+                            delta:
+                                trust >= 35 ? 17 : 3,
+
+                            reply:
+                                trust >= 35 ?
+
+                            "— Подождите. " +
+                            "Вы должны кое-что знать."
+
+                            :
+
+                            "— Тогда спасибо, что пришли."
+                        },
+
+                        {
+                            text:
+                            "Я знаю, кому передать сведения, " +
+                            "чтобы Вас не тронули.",
+
+                            delta:25,
+
+                            locked:config.roman < 5,
+
+                            hint:"Отношения с Романом — 5",
+
+                            flag:"promise",
+
+                            reply:
+                            "— Хорошо. " +
+                            "Тогда подойдите поближе."
+                        }
+
+                    ]
+
+                ];
+            }
+
+
+            function finish() {
+
+                if (finished) return;
+
+                finished = true;
+
+                setInventory(false);
+
+                stop.style.display = "none";
+
+                options.replaceChildren();
+
+                counter.textContent =
+                    "БЕСЕДА ЗАВЕРШЕНА";
+
+                const result =
+
+                    trust >= 80 ? 4 :
+
+                    trust >= 50 ? 3 :
+
+                    trust >= 25 ? 2 : 1;
+
+                root.dataset.trust = String(trust);
+
+                root.dataset.promised =
+                    promised ? "1" : "0";
+
+                root.dataset.items =
+                    [...used].join(",");
+
+                const next =
+                    document.createElement("button");
+
+                next.type = "button";
+
+                next.className = "r3-next";
+
+                next.textContent =
+                    "Закончить беседу";
+
+                next.onclick = () => {
+
+                    const box =
+                        root.closest("#story-choice");
+
+                    box?.querySelector(
+
+                        'button[data-answer="' +
+                        result +
+                        '"]'
+
+                    )?.click();
+                };
+
+                options.appendChild(next);
+            }
+
+
+            function render() {
+
+                if (finished) return;
+
+                if (round >= 5) {
+
+                    finish();
+
+                    return;
+                }
+
+                options.replaceChildren();
+
+                counter.textContent =
+                    "БЕСЕДА · " +
+                    (round + 1) +
+                    " / 5";
+
+                const choices = rounds()[round];
+
+                choices.forEach(choice => {
+
+                    const b =
+                        document.createElement("button");
+
+                    b.type = "button";
+
+                    b.textContent = choice.text;
+
+                    if (choice.locked) {
+
+                        b.disabled = true;
+
+                        const small =
+                            document.createElement("small");
+
+                        small.textContent =
+                            "◆ " + choice.hint;
+
+                        b.appendChild(small);
+                    }
+
+                    b.onclick = () => {
+
+                        if (
+                            busy ||
+                            finished ||
+                            choice.locked
+                        ) return;
+
+                        busy = true;
+
+                        setInventory(false);
+
+                        stop.disabled = true;
+
+                        if (choice.flag === "promise") {
+
+                            promised = true;
+                        }
+
+                        if (choice.flag === "miguel") {
+
+                            knewMiguel = true;
+                        }
+
+                        trust += choice.delta;
+
+                        update();
+
+                        say(choice.reply);
+
+                        round++;
+
+                        options.replaceChildren();
+
+                        const next =
+                            document.createElement("button");
+
+                        next.type = "button";
+
+                        next.className = "r3-next";
+
+                        next.textContent =
+                            round < 5
+
+                            ? "Продолжить разговор"
+
+                            : "Выслушать Кармен";
+
+                        next.onclick = () => {
+
+                            busy = false;
+
+                            stop.disabled = false;
+
+                            setInventory(true);
+
+                            render();
+                        };
+
+                        options.appendChild(next);
+                    };
+
+                    options.appendChild(b);
+                });
+            }
+
+
+            stop.onclick = async () => {
+
+                if (busy || finished) return;
+
+                busy = true;
+
+                setInventory(false);
+
+                try {
+
+                    const accepted =
+                        await window.EmpireConfirm({
+
+                            department:
+                            "СЛУЖБА ОБЩЕСТВЕННОГО ПОРЯДКА",
+
+                            icon:"◆",
+
+                            title:
+                            "Покинуть камеру?",
+
+                            text:
+                            "Вы можете завершить разговор " +
+                            "с уже полученными сведениями.",
+
+                            warning:
+                            "Вернуться к Кармен " +
+                            "сегодня не удастся.",
+
+                            yes:"Уйти",
+
+                            no:"Остаться"
+                        });
+
+                    if (accepted && root.isConnected) {
+
+                        finish();
+                    }
+
+                } finally {
+
+                    busy = false;
+
+                    if (!finished) setInventory(true);
                 }
             };
 
@@ -80557,6 +82022,22 @@ window.EmpireStory.start(
 
 (set: $thirdConsequencesRead to true)
 
+(set: $al3ContactOutcome to &quot;&quot;)
+(set: $al3CarmenOutcome to &quot;&quot;)
+(set: $al3ArtemOutcome to &quot;&quot;)
+(set: $al3VoteOutcome to &quot;&quot;)
+
+(set: $al3Trust to 0)
+(set: $al3Promised to false)
+(set: $al3Items to &quot;&quot;)
+
+(set: $al3VictoriaProof to false)
+(set: $al3EmperorProof to false)
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Спуститься в тюремный корпус-&gt;Алла — Камера номер шесть]]
+&lt;/div&gt;
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="106" name="Артемий — Глава 3" tags="" position="2000,725" size="100,100">{
 (set: $storyChapter to 3)
@@ -83331,7 +84812,7 @@ window.EmpireStory.start(
 
 &lt;br&gt;&lt;br&gt;
 
-ТРЕБУЕМЫЙ УРОВЕНЬ ВЛАСТИ · 6
+ТРЕБУЕМЫЙ УРОВЕНЬ ВЛАСТИ · 4
 
 &lt;br&gt;
 
@@ -83339,7 +84820,7 @@ window.EmpireStory.start(
 
 &lt;/div&gt;
 
-(if: $power &gt;= 6)[
+(if: $power &gt;= 4)[
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
 Ваших должностных полномочий достаточно
@@ -86973,7 +88454,7 @@ data-hint=&quot;influence power friendship&quot;&gt;
 
 &lt;/div&gt;
 
-(if: $relationMaria &gt;= 7 or $thirdPressAgent is true)[
+(if: $relationMaria &gt;= 6 or $thirdPressAgent is true)[
 
 &lt;div class=&quot;chapter-choice&quot;
 data-hint=&quot;influence awareness friendship&quot;&gt;
@@ -86993,7 +88474,7 @@ data-hint=&quot;influence awareness friendship&quot;&gt;
 ♙ Связаться с независимым журналистом.
 
 &lt;small&gt;
-Отношения с Марией — (print: $relationMaria)/7
+Отношения с Марией — (print: $relationMaria)/6
 &lt;br&gt;
 Или присутствие агента в редакции.
 &lt;/small&gt;
@@ -87202,7 +88683,7 @@ data-hint=&quot;cunning influence friendship&quot;&gt;
 
 &lt;/div&gt;
 
-(if: $power &gt;= 7 and $cunning &gt;= 6)[
+(if: $power &gt;= 7 and $cunning &gt;= 5)[
 
 &lt;div class=&quot;chapter-choice&quot;
 data-hint=&quot;power cunning friendship&quot;&gt;
@@ -87226,7 +88707,7 @@ data-hint=&quot;power cunning friendship&quot;&gt;
 &lt;small&gt;
 Власть — (print: $power)/7
 &lt;br&gt;
-Хитрость — (print: $cunning)/6
+Хитрость — (print: $cunning)/5
 &lt;/small&gt;
 
 &lt;/div&gt;
@@ -87751,6 +89232,1782 @@ setTimeout(() =&gt; {
 &lt;/div&gt;
 
 (set: $r3Completed to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="138" name="Алла — Камера номер шесть" tags="" position="1875,850" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+23:59 · ТЮРЕМНЫЙ КОРПУС
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Камера № 6
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В коридоре пахнет сыростью
+и дешёвым табаком.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сотрудник охраны останавливается
+у последней двери.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Шестая. С самого вечера
+ни с кем не разговаривает.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Даже с канцлером?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Особенно с канцлером.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ЛИЧНОЕ ДЕЛО № 418
+&lt;/div&gt;
+
+&lt;p&gt;
+&lt;strong&gt;Кармен Риос&lt;/strong&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+Возраст — 35 лет.
+&lt;/p&gt;
+
+&lt;p&gt;
+Место работы — типография
+Мигеля Сольера.
+&lt;/p&gt;
+
+&lt;p&gt;
+Должность — наборщица.
+&lt;/p&gt;
+
+&lt;p&gt;
+Основание задержания — участие
+в подготовке несанкционированных
+политических материалов.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ОТ ПОКАЗАНИЙ ОТКАЗАЛАСЬ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Охранник протягивает Вам ключи.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Если понадоблюсь, я в конце коридора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы просите его оставить Вас наедине.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНОЕ ЗАДАНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Добейтесь доверия Кармен.
+Установите содержание последних
+заказов типографии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+В Вашей сумке находятся предметы,
+которые могут пригодиться в разговоре.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Каждый предмет можно использовать
+один раз. Реакция Кармен зависит
+от момента его использования.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+За решёткой сидит женщина.
+&lt;/p&gt;
+
+&lt;p&gt;
+Она поднимает голову.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я уже всё сказала Вашим коллегам.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Присесть рядом с решёткой-&gt;Алла — Человеческий подход]]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="139" name="Алла — Человеческий подход" tags="" position="1875,975" size="100,100">{
+(set: $storyChapter to 3)
+
+(set: $allaDecisionKey to &quot;al3_contact&quot;)
+
+(set: $allaNextPassage to &quot;Алла — Между нами&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ТЮРЕМНЫЙ КОРПУС · КАМЕРА № 6
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Человеческий подход
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;r3-room al3-room&quot; id=&quot;al3-room&quot;&gt;
+
+&lt;div class=&quot;r3-header&quot;&gt;
+
+&lt;span&gt;ДЕЛО № 418&lt;/span&gt;
+
+&lt;span&gt;БЕЗ ПРОТОКОЛА&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-camera&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;r3-subject&quot;&gt;
+КАРМЕН РИОС · 35 ЛЕТ
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-meter-label&quot;&gt;
+
+&lt;span&gt;Доверие&lt;/span&gt;
+
+&lt;strong class=&quot;r3-percent&quot;&gt;5%&lt;/strong&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-meter&quot;&gt;
+
+&lt;div class=&quot;r3-meter-fill&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-state&quot;&gt;
+Кармен держится на расстоянии.
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-dialogue&quot;&gt;
+
+&lt;div class=&quot;r3-speaker&quot;&gt;
+Кармен Риос
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-text&quot;&gt;
+— Если Вы тоже пришли задавать вопросы,
+можете не тратить время.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-inventory-title&quot;&gt;
+СОДЕРЖИМОЕ СУМКИ
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-inventory&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;al3-item-note&quot;&gt;
+Нажмите на предмет, чтобы использовать его.
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-round&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;r3-options&quot;&gt;&lt;/div&gt;
+
+&lt;button class=&quot;r3-stop&quot; type=&quot;button&quot;&gt;
+Закончить разговор
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-hidden&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+Отказалась говорить
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Частичные сведения
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Сведения о Виктории
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+Полные сведения
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;Алла — Обработка решения 3&quot;)
+
+&lt;script&gt;
+
+window.AllaPrison.start({
+
+    awareness:Number($awareness),
+
+    authority:Number($authority),
+
+    roman:Number($relationRoman),
+
+    anonymous:$thirdReport === &quot;anonymous&quot;
+
+});
+
+&lt;/script&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="140" name="Алла — Обработка решения 3" tags="" position="1875,1100" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($allaDecisionKey) {
+
+    case &quot;al3_contact&quot;: {
+
+        const room =
+            document.getElementById(&quot;al3-room&quot;);
+
+        $al3ContactOutcome = r.outcome;
+
+        $al3Trust = Number(
+            room?.dataset.trust || 0
+        );
+
+        $al3Promised =
+            room?.dataset.promised === &quot;1&quot;;
+
+        $al3Items =
+            room?.dataset.items || &quot;&quot;;
+
+        $al3VictoriaProof =
+            r.outcome === &quot;victoria&quot; ||
+            r.outcome === &quot;both&quot;;
+
+        $al3EmperorProof =
+            r.outcome === &quot;both&quot;;
+
+        break;
+    }
+
+    case &quot;al3_carmen&quot;:
+
+        $al3CarmenOutcome = r.outcome;
+
+        break;
+
+    case &quot;al3_artem&quot;:
+
+        $al3ArtemOutcome = r.outcome;
+
+        break;
+
+    case &quot;al3_vote&quot;:
+
+        $al3VoteOutcome = r.outcome;
+
+        break;
+}
+
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $allaDecisionKey is &quot;al3_vote&quot;)[
+
+(if: $al3VoteOutcome is &quot;interference&quot;)[
+
+(set: $abilityUsed to true)
+
+]
+
+(if: $al3VoteOutcome is &quot;interference&quot; or $al3VoteOutcome is &quot;challenge&quot;)[
+
+(unless: $personalGoals contains 2)[
+(set: $personalGoals to it + (a: 2))
+]
+
+]
+
+]
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+(if: $allaDecisionKey is &quot;al3_contact&quot;)[
+
+(if: $al3VictoriaProof is true)[
+
+(unless: $evidence contains &quot;№ 308 · Показания сотрудницы типографии — Виктория&quot;)[
+
+(set: $evidence to it + (a: &quot;№ 308 · Показания сотрудницы типографии — Виктория&quot;))
+
+]
+
+]
+
+(if: $al3EmperorProof is true)[
+
+(unless: $evidence contains &quot;№ 307 · Предварительный список задержаний — Артемий&quot;)[
+
+(set: $evidence to it + (a: &quot;№ 307 · Предварительный список задержаний — Артемий&quot;))
+
+]
+
+]
+
+]
+
+(if: $allaDecisionKey is &quot;al3_vote&quot; or $allaDecisionKey is &quot;al3_artem&quot;)[
+
+&lt;script&gt;
+
+const changes = {
+
+    honest:-8,
+
+    delay:3,
+
+    interference:16,
+
+    challenge:9,
+
+    loyal:6,
+
+    destroy:-6,
+
+    bargain:4
+};
+
+const result =
+
+    $allaDecisionKey === &quot;al3_vote&quot;
+
+    ? $al3VoteOutcome
+
+    : $al3ArtemOutcome;
+
+const delta = changes[result] || 0;
+
+const before = Number($imperialRating);
+
+const after = Math.max(
+    0,
+    Math.min(100,before + delta)
+);
+
+$imperialRating = after;
+
+$lastRatingDelta = after - before;
+
+if (after !== before) {
+
+    const time =
+        new Date().toLocaleTimeString(
+
+            &quot;ru-RU&quot;,
+
+            {
+                timeZone:&quot;Europe/Madrid&quot;
+            }
+        );
+
+    $ratingLog = [
+
+        ...$ratingLog,
+
+        [
+
+            time +
+            &quot; · Глава III · А &quot; +
+            after +
+            &quot;% · В &quot; +
+            (100-after) +
+            &quot;%&quot;,
+
+            after-before
+
+        ]
+    ];
+
+    window.EmpirePolitics?.demo(
+        before,
+        after,
+        3
+    );
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+]
+
+(go-to: $allaNextPassage)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    $storyChapter,
+
+    $allaDecisionKey,
+
+    $rehearsal
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="141" name="Алла — Между нами" tags="" position="1875,1225" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+КАМЕРА № 6
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Между нами
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $al3ContactOutcome is &quot;refused&quot;)[
+
+&lt;p&gt;
+Кармен отворачивается к стене.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Позовите охранника.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы ждёте ещё несколько секунд.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Больше она не произносит ни слова.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+РЕЗУЛЬТАТ БЕСЕДЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Получить дополнительные сведения не удалось.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else-if: $al3ContactOutcome is &quot;partial&quot;)[
+
+&lt;p&gt;
+— Мы печатали материалы для обеих сторон.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Каких сторон?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Для дворца и для людей Виктории.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Что именно?
+&lt;/p&gt;
+
+&lt;p&gt;
+Кармен замечает охранника
+в конце коридора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Мне больше нечего сказать.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПОЛУЧЕНЫ СВЕДЕНИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Типография одновременно выполняла
+заказы дворца и оппозиции.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Кармен подходит ближе.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Два дня назад нам принесли
+макет праздничного выпуска газеты.
+&lt;/p&gt;
+
+&lt;p&gt;
+— И что в нём было?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Поздравление граждан
+с победой Виктории.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Но выборы ещё не состоялись.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я тоже об этом спросила.
+&lt;/p&gt;
+
+&lt;div class=&quot;al3-secret&quot;&gt;
+
+&lt;strong&gt;
+◆ ПОЛУЧЕНА УЛИКА № 308
+&lt;/strong&gt;
+
+&lt;p&gt;
+Показания сотрудницы типографии.
+&lt;/p&gt;
+
+&lt;p&gt;
+Фигурант — Виктория.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $al3EmperorProof is true)[
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Кармен оглядывается.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы сказали, что Ваш молодой человек
+работает на радио?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Да.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Как его зовут?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артём.
+&lt;/p&gt;
+
+&lt;p&gt;
+Она несколько секунд смотрит на Вас.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Двапутин?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Кармен достаёт из подкладки кардигана
+сложенный вчетверо лист.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Распоряжение № 42
+&lt;/p&gt;
+
+&lt;p&gt;
+В случае выхода в эфир материалов,
+не соответствующих утверждённой редакции,
+обеспечить незамедлительное задержание
+ответственных сотрудников.
+&lt;/p&gt;
+
+&lt;p&gt;
+&lt;strong&gt;
+1. Артём Двапутин.
+&lt;/strong&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+2. Ответственный редактор.
+&lt;/p&gt;
+
+&lt;p&gt;
+3. Дежурный звукооператор.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ПОДГОТОВЛЕНО К ИСПОЛНЕНИЮ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы смотрите на дату.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вчерашнее число.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вчера Артём ещё даже
+не получил запись обращения.
+&lt;/p&gt;
+
+&lt;div class=&quot;al3-secret&quot;&gt;
+
+&lt;strong&gt;
+◆ ПОЛУЧЕНА УЛИКА № 307
+&lt;/strong&gt;
+
+&lt;p&gt;
+Предварительный список задержаний.
+&lt;/p&gt;
+
+&lt;p&gt;
+Фигурант — Артемий.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $al3Promised is true)[
+
+&lt;p&gt;
+Когда Вы собираетесь уходить,
+Кармен окликает Вас.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вы ведь не забудете,
+что обещали мне?
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В конце коридора появляется охранник.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Вернуться к охране-&gt;Алла — Обещание]]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="142" name="Алла — Обещание" tags="" position="1875,1350" size="100,100">{
+(set: $allaDecisionKey to &quot;al3_carmen&quot;)
+
+(set: $allaNextPassage to &quot;Алла — Очень хороший мальчик&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ТЮРЕМНЫЙ КОРПУС
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Обещание
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Охранник открывает журнал посещений.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ну что, разговорилась?
+&lt;/p&gt;
+
+(if: $al3Promised is true)[
+
+&lt;p&gt;
+Из камеры доносится тихий голос.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Спасибо Вам.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы не оборачиваетесь.
+&lt;/p&gt;
+
+]
+
+(if: $al3Trust &gt;= 80)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кармен доверила Вам всё, что знала.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Что сообщить охране?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Сказать, что заключённая
+не располагает полезными сведениями.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Потребовать продолжить задержание.
+Передать материалы беседы Роману.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationRoman &gt;= 5 and $al3Trust &gt;= 50)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Связаться с Романом и лично
+поручиться за Кармен.
+Добиться её освобождения.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Добиться освобождения Кармен.
+
+&lt;small&gt;
+
+Отношения с Романом —
+(print: $relationRoman)/5
+
+&lt;br&gt;
+
+Доверие Кармен —
+(print: $al3Trust)% из 50%
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Предложить Кармен постоянную работу
+в интересах Тайной канцелярии.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $awareness &gt;= 4 and $al3Trust &gt;= 50)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+
+Организовать встречу Кармен
+с Марией до составления протокола.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Привлечь внимание прессы.
+
+&lt;small&gt;
+
+Осведомлённость —
+(print: $awareness)/4
+
+&lt;br&gt;
+
+Доверие Кармен —
+(print: $al3Trust)% из 50%
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Алла — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="143" name="Алла — Очень хороший мальчик" tags="" position="1875,1475" size="100,100">{
+(set: $allaDecisionKey to &quot;al3_artem&quot;)
+
+(set: $allaNextPassage to &quot;Алла — По многочисленным просьбам&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+СЛУЖБА ОБЩЕСТВЕННОГО ПОРЯДКА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Очень хороший мальчик
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $al3CarmenOutcome is &quot;betray&quot;)[
+
+&lt;p&gt;
+Охранник закрывает дверь камеры.
+&lt;/p&gt;
+
+(if: $al3Promised is true)[
+
+&lt;p&gt;
+— Вы же обещали...
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы ускоряете шаг.
+&lt;/p&gt;
+
+]
+
+](else-if: $al3CarmenOutcome is &quot;release&quot;)[
+
+&lt;p&gt;
+Роман подписывает распоряжение
+об освобождении Кармен.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Надеюсь, ты знаешь, что делаешь.
+&lt;/p&gt;
+
+](else-if: $al3CarmenOutcome is &quot;recruit&quot;)[
+
+&lt;p&gt;
+Кармен предлагает провести
+следующую встречу в типографии.
+&lt;/p&gt;
+
+](else-if: $al3CarmenOutcome is &quot;press&quot;)[
+
+&lt;p&gt;
+Мария просит оставить Кармен
+в комнате для посетителей.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В журнале появляется отметка
+об отсутствии значимых сведений.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $al3EmperorProof is true)[
+
+&lt;p&gt;
+Вы снова разворачиваете
+распоряжение № 42.
+&lt;/p&gt;
+
+&lt;p&gt;
+В первой строке по-прежнему
+стоит знакомое имя.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В приёмной Вас догоняет
+сотрудник дворцовой гвардии.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы ведь знакомы
+с министром пропаганды?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Знакома.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Нам поручено установить
+его местонахождение.
+&lt;/p&gt;
+
+]
+
+(if: $thirdBlackout is true)[
+
+&lt;p&gt;
+— Это связано с обращением Императора?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы сами его слышали.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+— С ним что-то случилось?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Обычная служебная проверка.
+&lt;/p&gt;
+
+]
+
+(if: $thirdOriginalAlla is true)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНЫЕ МАТЕРИАЛЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+В вашем распоряжении находится
+оригинальная запись обращения Артемия.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Она может изменить ход расследования.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как поступить?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Сообщить сотрудникам гвардии,
+где сейчас находится Артём.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Отправить Артёму телеграмму
+и предупредить о проверке.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $al3EmperorProof is true and $relationImperator &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Добиться личной аудиенции у Артемия.
+Предложить сохранить распоряжение № 42
+в тайне в обмен на безопасность Артёма.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Договориться с Императором.
+
+&lt;small&gt;
+
+Отношения с Артемием —
+(print: $relationImperator)/7
+
+&lt;br&gt;
+
+Необходимо распоряжение № 42.
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Попросить Романа лично разобраться
+в обстоятельствах проверки.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $thirdOriginalAlla is true)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;5&quot;&gt;
+
+Уничтожить полученную от Артёма
+оригинальную запись до проведения обыска.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Уничтожить оригинал записи.
+
+&lt;small&gt;
+Артём не передал Вам оригинальную плёнку.
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;Алла — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="144" name="Алла — По многочисленным просьбам" tags="" position="1875,1600" size="100,100">{
+(set: $allaDecisionKey to &quot;al3_vote&quot;)
+
+(set: $allaNextPassage to &quot;Алла — Государственная служба&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ЧРЕЗВЫЧАЙНОЕ ЗАСЕДАНИЕ КОМИССИИ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+По многочисленным просьбам
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $al3ArtemOutcome is &quot;warn&quot;)[
+
+&lt;p&gt;
+Артём отвечает почти сразу.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Алл, я могу всё объяснить».
+&lt;/p&gt;
+
+](else-if: $al3ArtemOutcome is &quot;loyal&quot;)[
+
+&lt;p&gt;
+Гвардия подтверждает получение сведений.
+&lt;/p&gt;
+
+&lt;p&gt;
+Через несколько минут
+Артём перестаёт отвечать.
+&lt;/p&gt;
+
+](else-if: $al3ArtemOutcome is &quot;bargain&quot;)[
+
+&lt;p&gt;
+Артемий внимательно изучает
+предъявленный Вами документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Алла, я правильно понимаю,
+что Вы сейчас меня шантажируете?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Что Вы, Ваше Величество.
+Я прошу Вас о небольшой услуге.
+&lt;/p&gt;
+
+](else-if: $al3ArtemOutcome is &quot;destroy&quot;)[
+
+&lt;p&gt;
+Магнитная лента медленно
+сворачивается над пламенем.
+&lt;/p&gt;
+
+&lt;p&gt;
+От оригинальной записи остаётся
+небольшая горстка пепла.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Роман обещает лично заняться проверкой.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь комиссии передаёт Вам
+результаты закрытого голосования.
+&lt;/p&gt;
+
+&lt;p&gt;
+После сегодняшних событий
+часть представителей правительства
+потребовала временно отстранить
+Артемия от исполнения обязанностей.
+&lt;/p&gt;
+
+&lt;div class=&quot;al3-vote&quot;&gt;
+
+&lt;div class=&quot;al3-vote-title&quot;&gt;
+ПРОТОКОЛ № 74
+&lt;/div&gt;
+
+Временное отстранение
+действующего Императора
+до завершения выборов.
+
+&lt;div class=&quot;al3-vote-row&quot;&gt;
+&lt;span&gt;За отстранение&lt;/span&gt;
+&lt;strong&gt;18&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-vote-row&quot;&gt;
+&lt;span&gt;Против&lt;/span&gt;
+&lt;strong&gt;15&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-vote-row&quot;&gt;
+&lt;span&gt;Всего голосов&lt;/span&gt;
+&lt;strong&gt;33&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-vote-seal&quot;&gt;
+ОЖИДАЕТ УТВЕРЖДЕНИЯ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«По многочисленным просьбам трудящихся»
+&lt;/p&gt;
+
+(if: $abilityUsed is false and $thirdBallot is not &quot;interference&quot;)[
+
+&lt;p&gt;
+Вы можете единолично изменить
+результат голосования
+в пользу действующего Императора.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Повторная проверка протокола
+может выявить вмешательство.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Здесь Вы могли бы изменить
+результаты голосования.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Однако Вы уже воспользовались
+доверием трудящихся.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Злоупотреблять им повторно не стоит.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources awareness friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Потребовать повторного подсчёта
+и отложить утверждение протокола.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $authority &gt;= 3 and $awareness &gt;= 4)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Установить нарушение процедуры голосования
+и добиться признания заседания
+недействительным.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Оспорить законность заседания.
+
+&lt;small&gt;
+
+Авторитет — (print: $authority)/3
+
+&lt;br&gt;
+
+Осведомлённость —
+(print: $awareness)/4
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Утвердить протокол
+в представленном виде.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $abilityUsed is false and $thirdBallot is not &quot;interference&quot;)[
+
+&lt;button type=&quot;button&quot;
+class=&quot;r3-seal-button&quot;
+id=&quot;al3-special&quot;&gt;
+
+◆ Воспользоваться особыми полномочиями
+
+&lt;/button&gt;
+
+&lt;div class=&quot;r3-hidden&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+Изменить решение комиссии
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+setTimeout(() =&gt; {
+
+    const b =
+        document.getElementById(&quot;al3-special&quot;);
+
+    if (!b) return;
+
+    b.onclick = async () =&gt; {
+
+        const accepted =
+            await window.EmpireConfirm({
+
+                department:
+                &quot;ИЗБИРАТЕЛЬНАЯ КОМИССИЯ&quot;,
+
+                icon:&quot;◆&quot;,
+
+                title:
+                &quot;Особые полномочия&quot;,
+
+                text:
+                &quot;Изменить результаты голосования &quot; +
+                &quot;в пользу Артемия?&quot;,
+
+                warning:
+                &quot;Способность будет использована. &quot; +
+                &quot;Обнаружение вмешательства &quot; +
+                &quot;может вызвать политический кризис.&quot;,
+
+                yes:&quot;Исправить протокол&quot;,
+
+                no:&quot;Оставить как есть&quot;
+            });
+
+        if (accepted &amp;&amp; b.isConnected) {
+
+            b.closest(&quot;#story-choice&quot;)
+                ?.querySelector(
+                    &#39;button[data-answer=&quot;3&quot;]&#39;
+                )
+                ?.click();
+        }
+    };
+
+},120);
+
+&lt;/script&gt;
+
+]
+
+(display: &quot;Алла — Обработка решения 3&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="145" name="Алла — Государственная служба" tags="" position="1875,1725" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ИЗБИРАТЕЛЬНАЯ КОМИССИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Государственная служба
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $al3VoteOutcome is &quot;interference&quot;)[
+
+&lt;p&gt;
+Вы просите секретаря
+ненадолго оставить Вас одну.
+&lt;/p&gt;
+
+&lt;div class=&quot;al3-vote&quot;&gt;
+
+&lt;div class=&quot;al3-vote-title&quot;&gt;
+ПРОТОКОЛ № 74
+&lt;/div&gt;
+
+Временное отстранение
+действующего Императора.
+
+&lt;div class=&quot;al3-vote-row&quot;&gt;
+
+&lt;span&gt;За отстранение&lt;/span&gt;
+
+&lt;strong&gt;
+&lt;del style=&quot;color:#9e4939;font-size:15px&quot;&gt;18&lt;/del&gt;
+14
+&lt;/strong&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-vote-row&quot;&gt;
+
+&lt;span&gt;Против&lt;/span&gt;
+
+&lt;strong&gt;
+&lt;del style=&quot;color:#9e4939;font-size:15px&quot;&gt;15&lt;/del&gt;
+19
+&lt;/strong&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-vote-row&quot;&gt;
+
+&lt;span&gt;Всего голосов&lt;/span&gt;
+
+&lt;strong&gt;33&lt;/strong&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;al3-vote-seal&quot;&gt;
+РЕШЕНИЕ ОТКЛОНЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Полномочия Артемия сохранены.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Четыре человека неожиданно
+пересмотрели свои политические взгляды.
+&lt;/p&gt;
+
+](else-if: $al3VoteOutcome is &quot;challenge&quot;)[
+
+&lt;p&gt;
+По Вашему требованию секретарь
+повторно проверяет список присутствующих.
+&lt;/p&gt;
+
+&lt;p&gt;
+Два члена комиссии не имели
+права участвовать в заседании.
+&lt;/p&gt;
+
+&lt;p&gt;
+Предусмотренного регламентом
+кворума не было.
+&lt;/p&gt;
+
+&lt;div class=&quot;al3-vote&quot;&gt;
+
+&lt;div class=&quot;al3-vote-title&quot;&gt;
+ПРОТОКОЛ № 74
+&lt;/div&gt;
+
+Решение чрезвычайного заседания
+не имеет юридической силы.
+
+&lt;div class=&quot;al3-vote-seal&quot;&gt;
+АННУЛИРОВАНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Полномочия Артемия сохранены.
+&lt;/p&gt;
+
+](else-if: $al3VoteOutcome is &quot;delay&quot;)[
+
+&lt;p&gt;
+Секретарь назначает повторную проверку.
+&lt;/p&gt;
+
+&lt;p&gt;
+До её окончания действие решения
+приостановлено.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Император остаётся у власти.
+Пока.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы ставите подпись
+под результатами голосования.
+&lt;/p&gt;
+
+&lt;div class=&quot;al3-vote&quot;&gt;
+
+&lt;div class=&quot;al3-vote-title&quot;&gt;
+ПРОТОКОЛ № 74
+&lt;/div&gt;
+
+Рекомендовать временному совету
+отстранение Артемия
+от исполнения полномочий.
+
+&lt;div class=&quot;al3-vote-seal&quot;&gt;
+ПЕРЕДАНО НА РАССМОТРЕНИЕ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Окончательное решение будет принято
+на следующем заседании.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Сохранить действующего Императора
+у власти независимо от его популярности
+и легитимности.
+&lt;/p&gt;
+
+(if: $personalGoals contains 1)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✓ Личности участников собрания установлены,
+сведения переданы властям.
+&lt;/p&gt;
+
+]
+
+(if: $personalGoals contains 2)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✓ Попытка отстранения Императора
+предотвращена.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вопрос об отстранении Императора
+остаётся открытым.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+Впереди публичные дебаты
+и окончательное голосование.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $al3ArtemOutcome is &quot;loyal&quot;)[
+
+&lt;p&gt;
+На столе лежит телеграмма от Артёма.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Алл, это ты им сказала?»
+&lt;/p&gt;
+
+](else-if: $al3ArtemOutcome is &quot;warn&quot;)[
+
+&lt;p&gt;
+Артём присылает ещё одну телеграмму.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Я дома. Всё нормально. Жду тебя».
+&lt;/p&gt;
+
+](else-if: $al3ArtemOutcome is &quot;destroy&quot;)[
+
+&lt;p&gt;
+Артём спрашивает,
+в порядке ли его плёнка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете ответить ему лично.
+&lt;/p&gt;
+
+](else-if: $al3ArtemOutcome is &quot;bargain&quot;)[
+
+&lt;p&gt;
+Из дворца поступает распоряжение
+прекратить проверку министра пропаганды.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Артём пока не знает,
+чего Вам это стоило.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Роман сообщает, что проверка
+временно приостановлена.
+&lt;/p&gt;
+
+]
+
+(if: $al3Promised is true and $al3CarmenOutcome is &quot;betray&quot;)[
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Из тюремного корпуса
+передают небольшую записку.
+&lt;/p&gt;
+
+&lt;p&gt;
+«Если увидите мою маму,
+скажите, пожалуйста, что я задержусь».
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кармен.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Материалы переданы
+на рассмотрение Канцелярии.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(set: $al3Completed to true)
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
