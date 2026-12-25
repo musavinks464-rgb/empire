@@ -47195,6 +47195,131 @@ window.EmpireStory = (() => {
     /* Решения для режима репетиции */
 
     const rehearsalChoices = {
+/* АРТЁМ — ГЛАВА III */
+
+"3|Артём|ar3_studio": {
+
+    1:{
+        outcome:"budget",
+        stats:{resources:2,authority:-1},
+        relations:{"Артемий":-1}
+    },
+
+    2:{
+        outcome:"team",
+        stats:{influence:1,authority:1},
+        relations:{"Алла":1}
+    },
+
+    3:{
+        outcome:"control",
+        stats:{power:2,cunning:1},
+        relations:{"Роман":-1}
+    },
+
+    4:{
+        outcome:"palace",
+        stats:{resources:3,power:2},
+        relations:{"Артемий":2}
+    },
+
+    5:{
+        outcome:"archive",
+        stats:{awareness:2,resources:-1},
+        relations:{"Мария":2}
+    }
+
+},
+
+"3|Артём|ar3_source": {
+
+    1:{
+        outcome:"used",
+        stats:{awareness:2,cunning:1},
+        relations:{}
+    },
+
+    2:{
+        outcome:"private",
+        stats:{resources:1},
+        relations:{}
+    },
+
+    3:{
+        outcome:"alla",
+        stats:{awareness:1,influence:1},
+        relations:{"Алла":2}
+    }
+
+},
+
+"3|Артём|ar3_vote": {
+
+    1:{
+        outcome:"prepared",
+        stats:{power:2,authority:-1},
+        relations:{"Артемий":2,"Виктория":-2}
+    },
+
+    2:{
+        outcome:"official",
+        stats:{authority:2,influence:1},
+        relations:{"Виктория":1,"Артемий":-1}
+    },
+
+    3:{
+        outcome:"copies",
+        stats:{resources:2,cunning:1},
+        relations:{"Мария":2}
+    },
+
+    4:{
+        outcome:"roman",
+        stats:{power:2,authority:2},
+        relations:{"Роман":2,"Артемий":-1}
+    },
+
+    5:{
+        outcome:"independent",
+        stats:{authority:3,influence:2},
+        relations:{"Виктория":2,"Ася":2}
+    },
+
+    6:{
+        outcome:"expose",
+        stats:{authority:2,awareness:2},
+        relations:{"Роман":-2,"Алла":1}
+    }
+
+},
+
+"3|Артём|ar3_family": {
+
+    1:{
+        outcome:"protect",
+        stats:{authority:1,power:-1},
+        relations:{"Алла":2}
+    },
+
+    2:{
+        outcome:"trust",
+        stats:{awareness:1,influence:1},
+        relations:{"Алла":1}
+    },
+
+    3:{
+        outcome:"silence",
+        stats:{cunning:2,resources:1},
+        relations:{"Алла":-2}
+    },
+
+    4:{
+        outcome:"escape",
+        stats:{resources:3,cunning:2},
+        relations:{"Алла":2,"Роман":-1}
+    }
+
+},
 /* АЛЛА — ГЛАВА III */
 
 "3|Алла|al3_contact": {
@@ -57479,6 +57604,15 @@ window.EmpirePersonalGoals = (() => {
     data.completed.map(Number)
 
 );
+/* ГЛАВА III — АРТЕМИЙ */
+
+if (
+    player === "Артемий" &&
+    Array.isArray(demoGoals) &&
+    demoGoals.map(Number).includes(1)
+) {
+    visibleCompleted.add(1);
+}
 /* ГЛАВА III — РОМАН И АЛЛА */
 
 if (
