@@ -18742,6 +18742,440 @@ dialog.empire-confirm::backdrop {
     .al3-room .r3-dialogue {
         min-height: 62px;
     }
+}
+/* =====================================
+   АРТЕМИЙ — ЧРЕЗВЫЧАЙНОЕ УПРАВЛЕНИЕ
+===================================== */
+
+.t3-panel {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 470px;
+
+    aspect-ratio: 3 / 4;
+
+    margin: 15px auto;
+
+    overflow: hidden;
+
+    border: 1px solid #81643a;
+
+    box-shadow:
+        0 10px 24px #000b,
+        0 0 15px #8f693133;
+
+    border-radius: 6px;
+
+    container-type: inline-size;
+
+    user-select: none;
+}
+
+.t3-panel-bg {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    max-width: none !important;
+
+    object-fit: fill;
+
+    margin: 0 !important;
+
+    display: block;
+
+    pointer-events: none;
+}
+
+.t3-alert-bg {
+
+    opacity: 0;
+
+    transition: opacity .45s ease;
+}
+
+.t3-panel.t3-overload .t3-alert-bg {
+
+    opacity: 1;
+}
+
+.t3-panel.t3-overload {
+
+    box-shadow:
+        0 0 26px #a32c1c88,
+        0 10px 24px #000b;
+}
+
+.t3-row {
+
+    position: absolute;
+
+    left: 17.5%;
+
+    width: 65.5%;
+
+    height: 7%;
+
+    border: none;
+
+    padding: 0;
+
+    margin: 0;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    touch-action: manipulation;
+}
+
+.t3-row:focus-visible {
+
+    outline: 2px solid #f4d68b;
+}
+
+.t3-label {
+
+    display: flex;
+
+    width: 53%;
+
+    height: 100%;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: Georgia,serif;
+
+    font-weight: bold;
+
+    font-size: 3.1cqw;
+
+    line-height: 1.05;
+
+    color: #38240f;
+
+    text-shadow: 0 1px #e6ca8b99;
+
+    text-align: center;
+}
+
+.t3-switch-area {
+
+    position: relative;
+
+    display: flex;
+
+    width: 43%;
+
+    height: 100%;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 2cqw;
+}
+
+.t3-lamp {
+
+    width: 3.5cqw;
+
+    height: 3.5cqw;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #625247,
+            #281f18
+        );
+
+    border: .5cqw solid #756348;
+
+    box-shadow:
+        inset 0 0 4px #000,
+        0 1px 3px #000;
+}
+
+.t3-row[aria-pressed="true"] .t3-lamp {
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #e2ffc5,
+            #6bb84a 35%,
+            #345b26
+        );
+
+    box-shadow:
+        0 0 8px #8ae961,
+        0 0 14px #9bdd6944;
+}
+
+.t3-switch {
+
+    position: relative;
+
+    width: 13cqw;
+
+    height: 5.8cqw;
+
+    border-radius: 1.2cqw;
+
+    background:
+        linear-gradient(
+            #0d0e0b,
+            #322d22
+        );
+
+    border: .45cqw solid #8b7552;
+
+    box-shadow: inset 0 2px 6px #000;
+}
+
+.t3-lever {
+
+    position: absolute;
+
+    left: 3%;
+
+    top: 5%;
+
+    width: 42%;
+
+    height: 90%;
+
+    border-radius: .7cqw;
+
+    background:
+        linear-gradient(
+            90deg,
+            #544b3c,
+            #e6d6ad,
+            #8b7b62,
+            #c5b797,
+            #493c2d
+        );
+
+    box-shadow:
+        0 2px 4px #000a,
+        inset 0 1px #fff8;
+
+    transition: left .22s ease;
+}
+
+.t3-row[aria-pressed="true"] .t3-lever {
+
+    left: 55%;
+}
+
+.t3-overload
+.t3-row[aria-pressed="true"]
+.t3-lamp {
+
+    background: #e53a22;
+
+    box-shadow:
+        0 0 10px #ff3921,
+        0 0 18px #ff392166;
+
+    animation: t3warning .75s infinite;
+}
+
+@keyframes t3warning {
+
+    50% {
+        opacity: .4;
+    }
+}
+
+.t3-red {
+
+    position: absolute;
+
+    left: 41.5%;
+
+    top: 80.8%;
+
+    width: 17%;
+
+    height: 12.8%;
+
+    padding: 0;
+
+    margin: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: transparent !important;
+
+    cursor: pointer;
+
+    transition: box-shadow .25s;
+}
+
+.t3-red.t3-ready {
+
+    box-shadow:
+        inset 0 0 18px #ff603d66,
+        0 0 20px #ec371966;
+
+    animation: t3ready 2s infinite;
+}
+
+@keyframes t3ready {
+
+    50% {
+
+        box-shadow:
+            inset 0 0 24px #ff603daa,
+            0 0 27px #ec3719aa;
+    }
+}
+
+.t3-red:active {
+
+    box-shadow: inset 0 0 20px #000;
+}
+
+.t3-status {
+
+    background: #161b15;
+
+    color: #b7cda2;
+
+    font-family: "Courier New",monospace;
+
+    font-size: 13px;
+
+    border: 1px solid #78724c;
+
+    padding: 13px;
+
+    margin: 12px 0;
+
+    text-align: center;
+
+    line-height: 1.5;
+}
+
+.t3-status.t3-danger {
+
+    background: #2a1714;
+
+    border-color: #ae4c35;
+
+    color: #e89579;
+}
+
+.t3-capacity {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    margin: 8px auto;
+}
+
+.t3-capacity span {
+
+    width: 32px;
+
+    height: 9px;
+
+    border: 1px solid #746443;
+
+    background: #2d2b20;
+}
+
+.t3-capacity span.active {
+
+    background: #8dba6b;
+
+    box-shadow: 0 0 6px #95d85644;
+}
+
+.t3-danger .t3-capacity span.active {
+
+    background: #b84431;
+}
+
+.t3-summary {
+
+    border-top: 1px solid #826e45;
+
+    border-bottom: 1px solid #826e45;
+
+    margin: 16px 0;
+
+    padding: 8px 0;
+}
+
+.t3-summary-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 4px;
+
+    border-bottom: 1px solid #96794b33;
+
+    text-align: left;
+
+    font-size: 14px;
+}
+
+.t3-online {
+
+    color: #a9c897;
+}
+
+.t3-offline {
+
+    color: #d78c75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .t3-lever,
+    .t3-alert-bg {
+
+        transition: none;
+    }
+
+    .t3-lamp,
+    .t3-red {
+
+        animation: none !important;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -49320,6 +49754,227 @@ Object.entries(romanOptions).forEach(
         }
     };
 });
+/* =====================================
+   ГЛАВА III — ДОПОЛНИТЕЛЬНЫЕ РЕШЕНИЯ
+===================================== */
+
+const more = [
+
+    ["Артемий","t3_air",[
+
+        [
+            "live",
+            {authority:1,resources:-1},
+            {"Артём":1}
+        ],
+
+        [
+            "inquiry",
+            {power:1,influence:-1},
+            {"Роман":1,"Артём":-1}
+        ],
+
+        [
+            "joint",
+            {influence:2,power:-1},
+            {"Ася":2,"Артём":1}
+        ]
+
+    ]],
+
+    ["Артемий","t3_guest",[
+
+        [
+            "roman",
+            {awareness:1,resources:-1},
+            {"Роман":2}
+        ],
+
+        [
+            "asya",
+            {authority:1,power:-1},
+            {"Ася":2}
+        ],
+
+        [
+            "artem",
+            {influence:1,cunning:-1},
+            {"Артём":2}
+        ],
+
+        [
+            "open",
+            {authority:2,resources:-2},
+            {"Мария":2,"Валерий":2}
+        ]
+
+    ]],
+
+    ["Валерий","v3_login",[
+
+        ["direct",{authority:1},{}],
+
+        [
+            "override",
+            {resources:-2,cunning:1},
+            {}
+        ],
+
+        ["public",{awareness:1},{}]
+
+    ]],
+
+    ["Валерий","v3_clock",[
+
+        [
+            "wife",
+            {influence:1},
+            {"Мария":2}
+        ],
+
+        [
+            "commission",
+            {authority:2},
+            {"Роман":1}
+        ],
+
+        [
+            "mirror",
+            {power:2,resources:1},
+            {"Виктория":1}
+        ]
+
+    ]],
+
+    ["Мария","m3_reply",[
+
+        [
+            "trust",
+            {resources:1},
+            {"Валерий":2}
+        ],
+
+        [
+            "source",
+            {authority:1},
+            {"Валерий":-1}
+        ],
+
+        [
+            "pair",
+            {resources:2,influence:1},
+            {"Валерий":2}
+        ]
+
+    ]],
+
+    ["Мария","m3_deadline",[
+
+        [
+            "print",
+            {influence:2,resources:-1},
+            {"Артём":1}
+        ],
+
+        [
+            "hold",
+            {cunning:1},
+            {"Валерий":1}
+        ],
+
+        [
+            "both",
+            {authority:2,resources:1},
+            {"Ася":1}
+        ]
+
+    ]]
+
+];
+
+for (const [who,key,rows] of more) {
+
+    const table = {};
+
+    rows.forEach(
+
+        ([outcome,stats,relations],i) => {
+
+            table[i+1] = {
+                outcome,
+                stats,
+                relations
+            };
+
+        }
+    );
+
+    rehearsalChoices[
+        "3|" + who + "|" + key
+    ] = table;
+
+}
+
+
+/* ПУЛЬТ АРТЕМИЯ */
+
+const board = {};
+
+for (let m = 1; m < 64; m++) {
+
+    const bits = [1,2,4,8,16,32];
+
+    if (
+        bits.filter(b => m & b).length !== 3
+    ) continue;
+
+    const stats = {};
+
+    const relations = {};
+
+    [
+        "power",
+        "influence",
+        "awareness",
+        "cunning",
+        "authority",
+        "resources"
+
+    ].forEach((k,i) => {
+
+        stats[k] =
+            (m & bits[i]) ? 1 : -1;
+    });
+
+    [
+        "Роман",
+        "Артём",
+        "Валерий",
+        "Алла",
+        "Ася",
+        "Мария"
+
+    ].forEach((k,i) => {
+
+        if (m & bits[i]) {
+
+            relations[k] = 1;
+        }
+    });
+
+    board[m] = {
+
+        outcome:"grid_" + m,
+
+        stats,
+
+        relations
+    };
+}
+
+rehearsalChoices[
+    "3|Артемий|t3_grid"
+] = board;
     function start(prefix, player, chapter, key, rehearsal) {
 
         setTimeout(() => {
@@ -63892,38 +64547,21 @@ setTimeout(() => {
 
         function fit(a) {
 
-            const m = a.w * .65;
-
-            a.x = Math.round(
-
-                Math.max(
-
-                    m,
-
-                    Math.min(100 - m,a.x)
-
-               function fit(a) {
-
     a.x = Math.round(
-
         Math.max(
             3,
             Math.min(97,a.x)
         )
-
     );
 
     a.y = Math.round(
-
         Math.max(
             3,
             Math.min(97,a.y)
         )
-
     );
 
 }
-
         /* ОБНОВЛЕНИЕ ИНТЕРФЕЙСА */
 
         function paint() {
@@ -66398,6 +67036,394 @@ window.AllaPrison = (() => {
     }
 
     return {start};
+
+})();
+/* =====================================
+   АРТЕМИЙ — РУЧНОЕ УПРАВЛЕНИЕ
+===================================== */
+
+window.T3Control = (() => {
+
+    const departments = [
+
+        {
+            name:"Безопасность",
+            person:"Роман",
+            top:29.8,
+            bit:1
+        },
+
+        {
+            name:"Радиовещание",
+            person:"Артём",
+            top:37.9,
+            bit:2
+        },
+
+        {
+            name:"Система связи",
+            person:"Валерий",
+            top:46,
+            bit:4
+        },
+
+        {
+            name:"Выборы",
+            person:"Алла",
+            top:54.1,
+            bit:8
+        },
+
+        {
+            name:"Законодательство",
+            person:"Ася",
+            top:62.2,
+            bit:16
+        },
+
+        {
+            name:"Пресса",
+            person:"Мария",
+            top:70.3,
+            bit:32
+        }
+
+    ];
+
+
+    function start() {
+
+        setTimeout(() => {
+
+            const panel =
+                document.getElementById("t3-panel");
+
+            if (!panel || panel.dataset.ready) return;
+
+            panel.dataset.ready = "1";
+
+            const box =
+                panel.closest("#story-choice");
+
+            const status =
+                document.getElementById("t3-status");
+
+            const message =
+                document.getElementById("t3-message");
+
+            const capacity =
+                document.getElementById("t3-capacity");
+
+            const red =
+                panel.querySelector(".t3-red");
+
+            let mask = 0;
+
+            let busy = false;
+
+            const controls = [];
+
+
+            function selected() {
+
+                return departments.filter(
+                    d => mask & d.bit
+                );
+            }
+
+
+            function render() {
+
+                const active = selected();
+
+                const count = active.length;
+
+                controls.forEach((b,i) => {
+
+                    b.setAttribute(
+
+                        "aria-pressed",
+
+                        String(
+                            Boolean(
+                                mask & departments[i].bit
+                            )
+                        )
+                    );
+                });
+
+                panel.classList.toggle(
+                    "t3-overload",
+                    count > 3
+                );
+
+                status.classList.toggle(
+                    "t3-danger",
+                    count > 3
+                );
+
+                red.classList.toggle(
+                    "t3-ready",
+                    count === 3
+                );
+
+                capacity.replaceChildren();
+
+                for (let i = 0; i < 6; i++) {
+
+                    const cell =
+                        document.createElement("span");
+
+                    if (i < count) {
+
+                        cell.className = "active";
+                    }
+
+                    capacity.appendChild(cell);
+                }
+
+
+                if (count === 0) {
+
+                    message.textContent =
+                        "СИСТЕМА ОЖИДАЕТ РАСПОРЯЖЕНИЙ";
+
+                } else if (count < 3) {
+
+                    message.textContent =
+                        "ЗАДЕЙСТВОВАНО КАНАЛОВ · " +
+                        count +
+                        " ИЗ 3";
+
+                } else if (count === 3) {
+
+                    message.textContent =
+                        "СИСТЕМА ГОТОВА · " +
+                        "НАЖМИТЕ КРАСНУЮ КНОПКУ";
+
+                } else {
+
+                    message.textContent =
+                        "ПЕРЕГРУЗКА · ОТКЛЮЧИТЕ " +
+                        (count-3) +
+                        " КАНАЛ(А)";
+                }
+            }
+
+
+            departments.forEach(d => {
+
+                const button =
+                    document.createElement("button");
+
+                button.type = "button";
+
+                button.className = "t3-row";
+
+                button.style.top = d.top + "%";
+
+                button.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+                button.setAttribute(
+
+                    "aria-label",
+
+                    d.name + " · " + d.person
+                );
+
+                button.title =
+                    d.name + " · " + d.person;
+
+                button.innerHTML =
+
+                    '<span class="t3-label">' +
+
+                    d.name +
+
+                    '</span>' +
+
+                    '<span class="t3-switch-area">' +
+
+                    '<span class="t3-lamp"></span>' +
+
+                    '<span class="t3-switch">' +
+
+                    '<span class="t3-lever"></span>' +
+
+                    '</span>' +
+
+                    '</span>';
+
+
+                button.onclick = () => {
+
+                    if (busy) return;
+
+                    mask ^= d.bit;
+
+                    render();
+                };
+
+                controls.push(button);
+
+                panel.appendChild(button);
+            });
+
+
+            red.onclick = async () => {
+
+                if (busy) return;
+
+                const active = selected();
+
+                if (active.length !== 3) {
+
+                    message.textContent =
+
+                        active.length > 3
+
+                        ? "ОШИБКА · ПЕРЕГРУЗКА СИСТЕМЫ"
+
+                        : "НЕОБХОДИМО ВЫБРАТЬ ТРИ НАПРАВЛЕНИЯ";
+
+                    return;
+                }
+
+                busy = true;
+
+                try {
+
+                    const accepted =
+                        await window.EmpireConfirm({
+
+                            department:
+                            "ИМПЕРАТОРСКОЕ УПРАВЛЕНИЕ",
+
+                            icon:"♛",
+
+                            title:
+                            "Чрезвычайное распоряжение",
+
+                            text:
+
+                                "Обеспечить работу " +
+
+                                "следующих направлений — " +
+
+                                active.map(
+                                    d => d.name
+                                ).join(", ") +
+
+                                ".",
+
+                            warning:
+
+                                "Остальные подразделения " +
+
+                                "будут временно переведены " +
+
+                                "в режим ограниченной работы.",
+
+                            yes:"Ввести распоряжение",
+
+                            no:"Изменить решение"
+                        });
+
+                    if (
+                        !accepted ||
+                        !panel.isConnected
+                    ) return;
+
+                    const choice =
+                        box.querySelector(
+
+                            'button[data-answer="' +
+                            mask +
+                            '"]'
+                        );
+
+                    if (choice) {
+
+                        choice.click();
+
+                    } else {
+
+                        message.textContent =
+                            "ОШИБКА РЕГИСТРАЦИИ";
+                    }
+
+                } finally {
+
+                    busy = false;
+                }
+            };
+
+            render();
+
+        },100);
+    }
+
+
+    function summary(mask) {
+
+        setTimeout(() => {
+
+            const box =
+                document.getElementById(
+                    "t3-summary"
+                );
+
+            if (!box) return;
+
+            box.replaceChildren();
+
+            departments.forEach(d => {
+
+                const active =
+                    Boolean(Number(mask) & d.bit);
+
+                const row =
+                    document.createElement("div");
+
+                row.className =
+                    "t3-summary-row";
+
+                const name =
+                    document.createElement("span");
+
+                name.textContent =
+                    d.name;
+
+                const result =
+                    document.createElement("span");
+
+                result.className = active
+
+                    ? "t3-online"
+
+                    : "t3-offline";
+
+                result.textContent = active
+
+                    ? "● Работает"
+
+                    : "○ Ограничено";
+
+                row.append(name,result);
+
+                box.appendChild(row);
+            });
+
+        },80);
+    }
+
+    return {
+        start,
+        summary
+    };
 
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
@@ -80502,7 +81528,7 @@ setTimeout(() =&gt; {
 (display: &quot;Артемий — Законотворчество&quot;)
 (display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1725,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1575,600" size="100,100">{
 (set: $agentInterface to true)
 (set: $storyChapter to 3)
 (set: $thirdAirDone to false)
@@ -80808,7 +81834,7 @@ if (after !== before) {
 &lt;/p&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1850,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1700,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -81053,7 +82079,7 @@ window.EmpireThirdIntro.start(
 );
 
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="102" name="III — Кадровые решения" tags="" position="1975,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="102" name="III — Кадровые решения" tags="" position="1825,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -81249,7 +82275,7 @@ window.EmpireThirdIntro.start(
 ]
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="103" name="III — Доверенное лицо" tags="" position="2100,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="103" name="III — Доверенное лицо" tags="" position="2150,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -82362,6 +83388,14 @@ window.EmpireStory.start(
 &lt;/p&gt;
 
 (set: $thirdConsequencesRead to true)
+
+(set: $t3Air to &quot;&quot;)
+(set: $t3Grid to 0)
+(set: $t3Guest to &quot;&quot;)
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Вызвать министра пропаганды-&gt;Артемий — Авторская редакция]]
+&lt;/div&gt;
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="107" name="Валерий — Глава 3" tags="" position="2250,725" size="100,100">{
@@ -83701,7 +84735,7 @@ window.EmpireChapterGate.start(
 &lt;/script&gt;
 
 ]
-}</tw-passagedata><tw-passagedata pid="112" name="III — Ответ Императору" tags="" position="2225,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="112" name="III — Ответ Императору" tags="" position="2275,600" size="100,100">{
 (if: $thirdConfidant is true and $thirdSupportAnswer &gt; 0)[
 
 (if: $thirdSupportAnswer is 1)[
@@ -84881,7 +85915,114 @@ window.EmpireStory.start(
 &lt;/p&gt;
 
 ]
+(set: $extraKey to &quot;v3_login&quot;)
+(set: $extraNext to &quot;Валерий — Нулевой протокол&quot;)
 
+(set: $v3Login to &quot;&quot;)
+(set: $v3Clock to &quot;&quot;)
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+(if: $power &gt;= 4)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Войти под собственной учётной записью.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else-if: $abilityUsed is false and $hasAbility is true and $resources &gt;= 6)[
+
+&lt;button type=&quot;button&quot;
+class=&quot;r3-seal-button&quot;
+id=&quot;v3-extra-ability&quot;&gt;
+
+◆ Без административных прав
+
+&lt;/button&gt;
+
+&lt;div class=&quot;r3-hidden&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+Использовать ресурсы
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+setTimeout(() =&gt; {
+
+    const b =
+        document.getElementById(
+            &quot;v3-extra-ability&quot;
+        );
+
+    if (!b) return;
+
+    b.onclick = async () =&gt; {
+
+        const ok =
+            await window.EmpireConfirm({
+
+                department:
+                &quot;ДЕПАРТАМЕНТ ГОСУДАРСТВЕННОЙ СВЯЗИ&quot;,
+
+                icon:&quot;◆&quot;,
+
+                title:
+                &quot;Без административных прав&quot;,
+
+                text:
+                &quot;Использовать особую способность &quot; +
+                &quot;для получения доступа?&quot;,
+
+                warning:
+                &quot;Будут израсходованы 2 единицы &quot; +
+                &quot;ресурсов. Повторно воспользоваться &quot; +
+                &quot;способностью нельзя.&quot;,
+
+                yes:&quot;Получить доступ&quot;,
+
+                no:&quot;Отказаться&quot;
+            });
+
+        if (ok &amp;&amp; b.isConnected) {
+
+            b.closest(&quot;#story-choice&quot;)
+             .querySelector(
+                 &#39;button[data-answer=&quot;2&quot;]&#39;
+             )
+             .click();
+        }
+    };
+
+},100);
+
+&lt;/script&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Ознакомиться с общедоступной
+частью системы.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;III — Дополнительное решение&quot;)
+
+&lt;/div&gt;
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="118" name="Мария — Приглашение" tags="" position="2125,850" size="100,100">{
 (set: $storyChapter to 3)
@@ -85968,7 +87109,81 @@ data-hint=&quot;authority influence friendship&quot;&gt;
 &lt;/p&gt;
 
 ]
+(set: $extraKey to &quot;m3_reply&quot;)
+(set: $extraNext to &quot;Мария — Вчерашние новости&quot;)
 
+(set: $m3Reply to &quot;&quot;)
+(set: $m3Deadline to &quot;&quot;)
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Что ответить Валерию?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+«Валер, если это касается моей работы,
+то источники я не раскрываю».
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationValera &gt;= 8 and $m3HasProof is true)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+«Приезжай в редакцию.
+У меня тоже есть кое-что интересное».
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Предложить совместное расследование.
+
+&lt;small&gt;
+
+Отношения с Валерием —
+(print: $relationValera)/8
+
+&lt;br&gt;
+
+Необходим хотя бы один полученный документ.
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+«Я ещё здесь. Что случилось?»
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;III — Дополнительное решение&quot;)
+
+&lt;/div&gt;
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="123" name="Ася — Обработка решения 3" tags="" position="1625,850" size="100,100">{
 &lt;div class=&quot;chapter-note story-choice-status&quot;
@@ -91008,6 +92223,1859 @@ setTimeout(() =&gt; {
 &lt;/div&gt;
 
 (set: $al3Completed to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="146" name="III — Дополнительное решение" tags="" position="2400,600" size="100,100">{
+&lt;div class=&quot;chapter-note story-choice-status&quot;
+role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;span class=&quot;decision-apply&quot; hidden&gt;
+
+(link-repeat: &quot;Учесть решение&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireStory.read();
+
+$decisionId = r.id;
+
+$decisionDelta = r.delta;
+
+$decisionFriendship = r.friendship;
+
+switch ($extraKey) {
+
+    case &quot;v3_login&quot;:
+
+        $v3Login = r.outcome;
+
+        break;
+
+    case &quot;v3_clock&quot;:
+
+        $v3Clock = r.outcome;
+
+        break;
+
+    case &quot;m3_reply&quot;:
+
+        $m3Reply = r.outcome;
+
+        break;
+
+    case &quot;m3_deadline&quot;:
+
+        $m3Deadline = r.outcome;
+
+        break;
+
+    case &quot;t3_air&quot;:
+
+        $t3Air = r.outcome;
+
+        break;
+
+    case &quot;t3_grid&quot;:
+
+        $t3Grid = Number(r.answer);
+
+        break;
+
+    case &quot;t3_guest&quot;:
+
+        $t3Guest = r.outcome;
+
+        break;
+}
+
+&lt;/script&gt;
+
+(unless: $storyApplied contains $decisionId)[
+
+(set: $storyApplied to it + (a: $decisionId))
+
+(set: $statChange to $decisionDelta)
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $extraKey is &quot;v3_login&quot; and $v3Login is &quot;override&quot;)[
+
+(set: $abilityUsed to true)
+
+]
+
+(if: $rehearsal is true)[
+
+(set: $demoEvent to &quot;choice&quot;)
+
+(display: &quot;Репетиция — Дружба&quot;)
+
+&lt;script&gt;
+
+const result = window.EmpireStory.read();
+
+let delta = 0;
+
+if ($extraKey === &quot;t3_grid&quot;) {
+
+    const m = Number(result.answer);
+
+    const points = [6,5,-3,4,-2,-4];
+
+    points.forEach((value,i) =&gt; {
+
+        if (m &amp; (1 &lt;&lt; i)) {
+
+            delta += value;
+        }
+    });
+}
+
+if ($extraKey === &quot;m3_deadline&quot;) {
+
+    delta = {
+
+        print:-5,
+
+        both:-3
+
+    }[result.outcome] || 0;
+}
+
+if ($extraKey === &quot;v3_clock&quot;) {
+
+    delta = {
+
+        commission:4,
+
+        mirror:-7
+
+    }[result.outcome] || 0;
+}
+
+if (delta !== 0) {
+
+    const before = Number($imperialRating);
+
+    const after = Math.max(
+        0,
+        Math.min(100,before + delta)
+    );
+
+    $imperialRating = after;
+
+    $lastRatingDelta = after - before;
+
+    if (after !== before) {
+
+        const time =
+            new Date().toLocaleTimeString(
+
+                &quot;ru-RU&quot;,
+
+                {
+                    timeZone:&quot;Europe/Madrid&quot;
+                }
+            );
+
+        $ratingLog = [
+
+            ...$ratingLog,
+
+            [
+
+                time +
+                &quot; · Глава III · А &quot; +
+                after +
+                &quot;% · В &quot; +
+                (100-after) +
+                &quot;%&quot;,
+
+                after-before
+            ]
+        ];
+
+        window.EmpirePolitics?.demo(
+            before,
+            after,
+            3
+        );
+    }
+}
+
+&lt;/script&gt;
+
+]
+
+]
+
+(go-to: $extraNext)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+window.EmpireStory.start(
+
+    $sessionPrefix,
+
+    $player,
+
+    3,
+
+    $extraKey,
+
+    $rehearsal
+);
+
+&lt;/script&gt;
+}</tw-passagedata><tw-passagedata pid="147" name="Валерий — Нулевой протокол" tags="" position="2250,1475" size="100,100">{
+(set: $extraKey to &quot;v3_clock&quot;)
+(set: $extraNext to &quot;Валерий — Время создания&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ЦЕНТРАЛЬНАЯ ИЗБИРАТЕЛЬНАЯ СИСТЕМА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Нулевой протокол
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $v3Login is &quot;public&quot;)[
+
+&lt;p&gt;
+В открытом разделе системы
+доступна общая статистика.
+&lt;/p&gt;
+
+&lt;p&gt;
+Зарегистрированных голосов — 0.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сформированных протоколов — 1.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы перечитываете последнюю строку.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Система открывает служебный журнал.
+&lt;/p&gt;
+
+&lt;div class=&quot;v3-clearance&quot;&gt;
+
+ЦЕНТРАЛЬНЫЙ РЕЕСТР
+
+&lt;br&gt;&lt;br&gt;
+
+ПРОТОКОЛ № 0000
+
+&lt;br&gt;&lt;br&gt;
+
+СТАТУС · СФОРМИРОВАН
+
+&lt;br&gt;
+
+ВРЕМЯ СОЗДАНИЯ · 21:17
+
+&lt;br&gt;
+
+ПОЛУЧЕНО ГОЛОСОВ · 0
+
+&lt;br&gt;&lt;br&gt;
+
+ПОЛУЧАТЕЛЬ · ГОСУДАРСТВЕННАЯ ПЕЧАТЬ
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы проверяете системное время.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем повторно открываете журнал.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+С результатами всё в порядке.
+Осталось провести выборы.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В соседнем окне остаётся открытой
+телеграмма для Марии.
+&lt;/p&gt;
+
+&lt;p&gt;
+«Маш, ты ещё в редакции?
+Нам нужно поговорить».
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как распорядиться обнаруженными сведениями?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Передать сведения Роману.
+Потребовать официальной проверки.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Сообщить Марии время создания протокола.
+Попросить проверить редакционный архив.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $v3Login is not &quot;public&quot; and $awareness &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Подготовить независимую копию журнала
+и предложить Виктории собственную
+систему наблюдения за подсчётом.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Организовать независимый контроль.
+
+&lt;small&gt;
+
+Осведомлённость —
+(print: $awareness)/7
+
+&lt;br&gt;
+
+Необходим полный доступ к системе.
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;III — Дополнительное решение&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="148" name="Валерий — Время создания" tags="" position="2250,1600" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ДЕПАРТАМЕНТ ГОСУДАРСТВЕННОЙ СВЯЗИ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+21:17
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $v3Clock is &quot;wife&quot;)[
+
+&lt;p&gt;
+Телеграмма доставлена в редакцию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы впервые за сегодняшний вечер
+рассказываете жене практически всё.
+&lt;/p&gt;
+
+(if: $thirdArchive is &quot;reported&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Остаётся надеяться, что она
+ещё захочет с Вами разговаривать.
+&lt;/p&gt;
+
+]
+
+](else-if: $v3Clock is &quot;commission&quot;)[
+
+&lt;p&gt;
+Роман подтверждает получение сведений.
+&lt;/p&gt;
+
+&lt;p&gt;
+К журналу будет предоставлен доступ
+сотрудникам Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Включая сведения о том,
+кто запрашивал его последним.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Валер, договорились.
+
+&lt;br&gt;&lt;br&gt;
+
+Если мы победим, я хочу,
+чтобы системой государственной связи
+руководил человек, которому я доверяю.
+
+&lt;br&gt;&lt;br&gt;
+
+Подумай.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Виктория
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы уже подумали.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Добиться смены власти и занять
+руководящую государственную должность.
+&lt;/p&gt;
+
+(if: $v3Clock is &quot;mirror&quot; or $v3InformationOutcome is &quot;bargain&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Получено предварительное предложение
+о назначении.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Для вступления в должность
+необходима победа оппозиции.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Вопрос о Вашем назначении
+пока остаётся открытым.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Сведения о предварительном протоколе сохранены.
+&lt;/p&gt;
+
+&lt;p&gt;
+Окончательный подсчёт ещё не начался.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(set: $v3Completed to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="149" name="Мария — Вчерашние новости" tags="" position="2125,1475" size="100,100">{
+(set: $extraKey to &quot;m3_deadline&quot;)
+(set: $extraNext to &quot;Мария — Право знать&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+РЕДАКЦИЯ БАРСЕЛОНСКИХ ВЕДОМОСТЕЙ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Вчерашние новости
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m3Reply is &quot;pair&quot;)[
+
+&lt;p&gt;
+Вы освобождаете вторую половину
+рабочего стола.
+&lt;/p&gt;
+
+&lt;p&gt;
+На ней появляются две чашки
+и дополнительная настольная лампа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Последний раз Вы вместе разбирались
+в устройстве холодильника.
+&lt;/p&gt;
+
+](else-if: $m3Reply is &quot;source&quot;)[
+
+&lt;p&gt;
+Вы откладываете личную переписку.
+&lt;/p&gt;
+
+&lt;p&gt;
+Рабочий день ещё не закончился.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Телеграмма отправлена.
+&lt;/p&gt;
+
+&lt;p&gt;
+В ожидании ответа Вы возвращаетесь
+к материалам редакции.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Среди подготовленных публикаций
+обнаруживается праздничный спецвыпуск.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+БАРСЕЛОНСКИЕ ВЕДОМОСТИ
+&lt;/div&gt;
+
+&lt;p&gt;
+Специальный выпуск.
+&lt;/p&gt;
+
+&lt;p&gt;
+&lt;strong&gt;
+Народ сделал свой выбор!
+&lt;/strong&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+В соответствии с официальными результатами
+голосования главой государства избран...
+&lt;/p&gt;
+
+&lt;p&gt;
+________________________
+&lt;/p&gt;
+
+&lt;p&gt;
+Время создания макета — 21:17.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+К ПЕЧАТИ ПО РАСПОРЯЖЕНИЮ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Сам по себе заранее подготовленный
+макет газеты Вас не удивляет.
+&lt;/p&gt;
+
+&lt;p&gt;
+Удивляет приложенный к нему номер
+официального протокола.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+№ 0000.
+&lt;/p&gt;
+
+(if: $m3VictoriaProof is true)[
+
+&lt;p&gt;
+Вы сравниваете макет с документами,
+полученными на приёме.
+&lt;/p&gt;
+
+&lt;p&gt;
+Номер заказа совпадает.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Что сделать с находкой?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Отложить материал.
+Сначала выяснить происхождение протокола.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Передать материал в печать
+под собственным именем.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $m3VictoriaProof is true and $m3EmperorProof is true)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Подготовить расследование
+о действиях обоих претендентов.
+Потребовать от них публичного ответа
+на дебатах.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Подготовить независимое расследование.
+
+&lt;small&gt;
+Необходимы документы против
+обоих претендентов на власть.
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;III — Дополнительное решение&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="150" name="Мария — Право знать" tags="" position="2125,1600" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+БАРСЕЛОНСКИЕ ВЕДОМОСТИ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Право знать
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m3Deadline is &quot;print&quot;)[
+
+&lt;p&gt;
+Редактор принимает Ваш материал.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Мария, Вы понимаете, что завтра
+придётся объяснять каждую строчку?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Я на это и рассчитываю.
+&lt;/p&gt;
+
+](else-if: $m3Deadline is &quot;both&quot;)[
+
+&lt;p&gt;
+Вы готовите два одинаковых приглашения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Одно — Императору.
+&lt;/p&gt;
+
+&lt;p&gt;
+Второе — Виктории.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вопросы к каждому будут разные.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы забираете макет с собой.
+&lt;/p&gt;
+
+&lt;p&gt;
+До объявления результатов
+остаётся достаточно времени,
+чтобы установить его происхождение.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Собрать материалы против обоих претендентов
+и самостоятельно определить,
+кто достоин власти.
+&lt;/p&gt;
+
+(if: $personalGoals contains 1)[
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✓ Получены доказательства против Артемия.
+&lt;/p&gt;
+]
+
+(if: $personalGoals contains 2)[
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✓ Получены доказательства против Виктории.
+&lt;/p&gt;
+]
+
+(if: $personalGoals contains 1 and $personalGoals contains 2)[
+
+&lt;p&gt;
+Теперь Вам предстоит решить,
+как ими распорядиться.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Возможность получить дополнительные
+сведения сохраняется.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m3Reply is &quot;pair&quot;)[
+
+&lt;p&gt;
+Вы смотрите на часы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Чай в обеих чашках уже остыл.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Валера всё ещё не приехал.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Редакция ожидает начала публичных дебатов.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(set: $m3Completed to true)
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="151" name="Артемий — Авторская редакция" tags="" position="2000,850" size="100,100">{
+(set: $extraKey to &quot;t3_air&quot;)
+
+(set: $extraNext to &quot;Артемий — Чрезвычайное положение&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Авторская редакция
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На стол ложится расшифровка
+праздничного радиообращения.
+&lt;/p&gt;
+
+(if: $thirdSpeech is &quot;abdication&quot;)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+СТЕНОГРАММА ОБРАЩЕНИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+«Я добровольно отказываюсь
+от своих полномочий».
+&lt;/p&gt;
+
+&lt;p&gt;
+«И передаю всю полноту
+государственной власти Виктории».
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ПЕРЕДАНО В ЭФИР
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+— Кто это написал?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы, Ваше Величество.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А кто решил, что на этом
+я закончил?
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;elections&quot;)[
+
+&lt;p&gt;
+Секретарь просит уточнить,
+следует ли уже считать Вас
+доверенным лицом Виктории.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите его выйти.
+&lt;/p&gt;
+
+](else-if: $thirdSpeech is &quot;absolute&quot;)[
+
+&lt;p&gt;
+Канцелярия сообщает о росте поддержки
+действующего правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+При этом из обращения исчезло
+несколько абзацев.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В том числе праздничное поздравление.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Подданные благодарят Вас
+за обещание провести выборы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы пытаетесь вспомнить,
+в какой момент дали это обещание.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На связи появляется
+министр пропаганды.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Артём, у меня к тебе вопрос.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество,
+я действовал исключительно
+в интересах государства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Какого именно?
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;power influence friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Поручить Роману провести проверку
+работы Министерства пропаганды.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Потребовать предоставить
+возможность лично выступить
+в прямом эфире.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $relationAsya &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Пригласить Асю.
+Совместно подготовить официальное
+разъяснение и согласовать его с Артёмом.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Заручиться поддержкой супруги.
+
+&lt;small&gt;
+Отношения с Асей —
+(print: $relationAsya)/7
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+(display: &quot;III — Дополнительное решение&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="152" name="Артемий — Чрезвычайное положение" tags="" position="2000,975" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ОСОБЫЙ КАБИНЕТ ИМПЕРАТОРА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Чрезвычайное положение
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $t3Air is &quot;inquiry&quot;)[
+
+&lt;p&gt;
+Тайная канцелярия принимает
+распоряжение к исполнению.
+&lt;/p&gt;
+
+](else-if: $t3Air is &quot;joint&quot;)[
+
+&lt;p&gt;
+Ася забирает у Вас стенограмму.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я сначала прочитаю оригинал.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы неожиданно понимаете,
+насколько это разумная идея.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Сотрудники радио начинают подготовку
+к прямому включению.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В кабинете одновременно
+раздаются несколько звонков.
+&lt;/p&gt;
+
+&lt;p&gt;
+Начальник дворцовой гвардии
+запрашивает дополнительные подразделения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Министерство пропаганды требует
+предоставить резервные передатчики.
+&lt;/p&gt;
+
+&lt;p&gt;
+Избирательная комиссия сообщает
+о нарушениях.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь кладёт перед Вами
+сводку Министерства финансов.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ГОСУДАРСТВЕННЫЙ РЕЗЕРВ
+&lt;/div&gt;
+
+&lt;p&gt;
+Запрошено направлений — 6.
+&lt;/p&gt;
+
+&lt;p&gt;
+Доступно финансирование — 3.
+&lt;/p&gt;
+
+&lt;p&gt;
+Дополнительное финансирование
+до окончания выборов невозможно.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+КРИТИЧЕСКИЙ ДЕФИЦИТ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы достаёте из внутреннего
+кармана небольшой ключ.
+&lt;/p&gt;
+
+&lt;p&gt;
+За портретом первого Императора
+обнаруживается металлическая дверца.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Пульт чрезвычайного управления
+государством.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ИМПЕРАТОРСКИЕ ПОЛНОМОЧИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Выберите три направления,
+работа которых должна быть обеспечена
+в полном объёме.
+&lt;/p&gt;
+
+&lt;p&gt;
+Остальным подразделениям придётся
+действовать в условиях ограниченного
+финансирования.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Ваше решение повлияет на состояние
+государства и отношения
+с ответственными лицами.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Повернуть ключ-&gt;Артемий — Ручное управление]]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="153" name="Артемий — Ручное управление" tags="" position="2000,1100" size="100,100">{
+(set: $extraKey to &quot;t3_grid&quot;)
+
+(set: $extraNext to &quot;Артемий — Обратная связь&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ДОСТУП ПЕРВОГО УРОВНЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Ручное управление
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Активируйте три переключателя.
+Затем нажмите красную кнопку.
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;t3-panel&quot; id=&quot;t3-panel&quot;&gt;
+
+&lt;img
+class=&quot;t3-panel-bg&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/imperator-control.png&quot;
+alt=&quot;Пульт чрезвычайного управления&quot;&gt;
+
+&lt;img
+class=&quot;t3-panel-bg t3-alert-bg&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/imperator-control-alert.png&quot;
+alt=&quot;&quot;&gt;
+
+&lt;button
+type=&quot;button&quot;
+class=&quot;t3-red&quot;
+aria-label=&quot;Подтвердить распоряжения&quot;&gt;
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;t3-status&quot; id=&quot;t3-status&quot;&gt;
+
+&lt;div id=&quot;t3-message&quot;&gt;
+СИСТЕМА ОЖИДАЕТ РАСПОРЯЖЕНИЙ
+&lt;/div&gt;
+
+&lt;div class=&quot;t3-capacity&quot; id=&quot;t3-capacity&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;r3-hidden&quot;&gt;
+
+&lt;button data-answer=&quot;7&quot; type=&quot;button&quot;&gt;7&lt;/button&gt;
+&lt;button data-answer=&quot;11&quot; type=&quot;button&quot;&gt;11&lt;/button&gt;
+&lt;button data-answer=&quot;13&quot; type=&quot;button&quot;&gt;13&lt;/button&gt;
+&lt;button data-answer=&quot;14&quot; type=&quot;button&quot;&gt;14&lt;/button&gt;
+&lt;button data-answer=&quot;19&quot; type=&quot;button&quot;&gt;19&lt;/button&gt;
+&lt;button data-answer=&quot;21&quot; type=&quot;button&quot;&gt;21&lt;/button&gt;
+&lt;button data-answer=&quot;22&quot; type=&quot;button&quot;&gt;22&lt;/button&gt;
+&lt;button data-answer=&quot;25&quot; type=&quot;button&quot;&gt;25&lt;/button&gt;
+&lt;button data-answer=&quot;26&quot; type=&quot;button&quot;&gt;26&lt;/button&gt;
+&lt;button data-answer=&quot;28&quot; type=&quot;button&quot;&gt;28&lt;/button&gt;
+&lt;button data-answer=&quot;35&quot; type=&quot;button&quot;&gt;35&lt;/button&gt;
+&lt;button data-answer=&quot;37&quot; type=&quot;button&quot;&gt;37&lt;/button&gt;
+&lt;button data-answer=&quot;38&quot; type=&quot;button&quot;&gt;38&lt;/button&gt;
+&lt;button data-answer=&quot;41&quot; type=&quot;button&quot;&gt;41&lt;/button&gt;
+&lt;button data-answer=&quot;42&quot; type=&quot;button&quot;&gt;42&lt;/button&gt;
+&lt;button data-answer=&quot;44&quot; type=&quot;button&quot;&gt;44&lt;/button&gt;
+&lt;button data-answer=&quot;49&quot; type=&quot;button&quot;&gt;49&lt;/button&gt;
+&lt;button data-answer=&quot;50&quot; type=&quot;button&quot;&gt;50&lt;/button&gt;
+&lt;button data-answer=&quot;52&quot; type=&quot;button&quot;&gt;52&lt;/button&gt;
+&lt;button data-answer=&quot;56&quot; type=&quot;button&quot;&gt;56&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;III — Дополнительное решение&quot;)
+
+&lt;script&gt;
+window.T3Control.start();
+&lt;/script&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОТВЕТСТВЕННЫЕ ЛИЦА
+&lt;/div&gt;
+
+&lt;p&gt;Безопасность — Роман&lt;/p&gt;
+&lt;p&gt;Радиовещание — Артём&lt;/p&gt;
+&lt;p&gt;Система связи — Валерий&lt;/p&gt;
+&lt;p&gt;Контроль выборов — Алла&lt;/p&gt;
+&lt;p&gt;Законодательство — Ася&lt;/p&gt;
+&lt;p&gt;Государственная пресса — Мария&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="154" name="Артемий — Обратная связь" tags="" position="2000,1225" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ИМПЕРАТОРСКИЙ ЦЕНТР УПРАВЛЕНИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Обратная связь
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;t3-summary&quot; id=&quot;t3-summary&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+window.T3Control.summary($t3Grid);
+
+$t3Security = Boolean($t3Grid &amp; 1);
+
+$t3Radio = Boolean($t3Grid &amp; 2);
+
+$t3Connection = Boolean($t3Grid &amp; 4);
+
+$t3Election = Boolean($t3Grid &amp; 8);
+
+$t3Law = Boolean($t3Grid &amp; 16);
+
+$t3Press = Boolean($t3Grid &amp; 32);
+
+&lt;/script&gt;
+
+&lt;p&gt;
+Первые донесения поступают
+через несколько минут.
+&lt;/p&gt;
+
+(if: $t3Security is true)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+Личный состав приведён
+в полную готовность.
+Дворец под охраной.
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Роман
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Роман сообщает о невозможности
+обеспечить охрану всех
+правительственных объектов.
+&lt;/p&gt;
+
+]
+
+(if: $t3Radio is true)[
+
+&lt;p&gt;
+Министерство пропаганды получило
+резервное оборудование.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Артём уже предложил снять фильм.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Артём просит уточнить,
+за чей счёт ему теперь
+осуществлять государственную пропаганду.
+&lt;/p&gt;
+
+]
+
+(if: $t3Connection is true)[
+
+&lt;p&gt;
+Валерий подтверждает готовность
+системы подсчёта голосов.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Департамент связи предупреждает
+о возможных перебоях
+при передаче результатов.
+&lt;/p&gt;
+
+]
+
+(if: $t3Election is true)[
+
+&lt;p&gt;
+Алла направляет дополнительных
+сотрудников в избирательную комиссию.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Избирательная комиссия переходит
+на сокращённый состав.
+&lt;/p&gt;
+
+]
+
+(if: $t3Law is true)[
+
+&lt;p&gt;
+Ася благодарит Вас за доверие
+и запрашивает доступ
+ко всем новым распоряжениям.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+От Аси приходит короткая записка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Очень интересно».
+&lt;/p&gt;
+
+]
+
+(if: $t3Press is true)[
+
+&lt;p&gt;
+Редакция получает возможность
+продолжить выпуск газет.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Мария сообщает, что продолжит работу
+за собственный счёт.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+По какой-то причине Вас
+это беспокоит ещё больше.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+[[Перейти в личный кабинет-&gt;Артемий — Круг доверия]]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="155" name="Артемий — Круг доверия" tags="" position="2000,1350" size="100,100">{
+(set: $extraKey to &quot;t3_guest&quot;)
+
+(set: $extraNext to &quot;Артемий — Личная преданность&quot;)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ЛИЧНЫЙ КАБИНЕТ ИМПЕРАТОРА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Круг доверия
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь убирает со стола
+последние документы.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество,
+до начала публичных дебатов
+у Вас осталось немного свободного времени.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Насколько немного?
+&lt;/p&gt;
+
+&lt;p&gt;
+— На одну личную встречу.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы смотрите на список
+членов правительства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впрочем, с некоторыми из них
+Вас связывает гораздо больше,
+чем государственная служба.
+&lt;/p&gt;
+
+&lt;div id=&quot;story-choice&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority power friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;2&quot;&gt;
+
+Попросить Асю остаться.
+Обсудить, что будет с вами обоими
+в случае поражения.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;influence cunning friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;3&quot;&gt;
+
+Позвать Артёма.
+Поговорить без секретарей,
+протоколов и записывающих устройств.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(if: $awareness &gt;= 7 and $resources &gt;= 5)[
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;authority resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;4&quot;&gt;
+
+Пригласить Марию и Валерия.
+Предоставить им доступ к материалам
+для независимой проверки голосования.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;v3-locked&quot;&gt;
+
+♙ Организовать независимую проверку.
+
+&lt;small&gt;
+
+Осведомлённость —
+(print: $awareness)/7
+
+&lt;br&gt;
+
+Ресурсы —
+(print: $resources)/5
+
+&lt;/small&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;
+data-hint=&quot;awareness resources friendship&quot;&gt;
+
+&lt;button type=&quot;button&quot; data-answer=&quot;1&quot;&gt;
+
+Пригласить Романа.
+Спросить, что он собирается делать,
+если его жена победит.
+
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+(display: &quot;III — Дополнительное решение&quot;)
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="156" name="Артемий — Личная преданность" tags="" position="2000,1475" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Личная преданность
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $t3Guest is &quot;roman&quot;)[
+
+&lt;p&gt;
+— Ром, если она победит,
+ты меня арестуешь?
+&lt;/p&gt;
+
+&lt;p&gt;
+Роман некоторое время молчит.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А если победишь ты,
+мне придётся арестовать её?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы понимаете,
+что оба задали один и тот же вопрос.
+&lt;/p&gt;
+
+](else-if: $t3Guest is &quot;asya&quot;)[
+
+&lt;p&gt;
+— Если я проиграю,
+ты ведь останешься?
+&lt;/p&gt;
+
+&lt;p&gt;
+Ася откладывает документы.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я вообще-то за тебя замуж выходила.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Хотя дворец мне тоже нравился.
+&lt;/p&gt;
+
+](else-if: $t3Guest is &quot;artem&quot;)[
+
+&lt;p&gt;
+Артём закрывает дверь.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Давай без должностей.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Хорошо.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ты правда считаешь,
+что после всего этого
+мы останемся друзьями?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за сегодняшний вечер
+Вы отвечаете без подготовки.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Мария и Валерий внимательно
+изучают предложенные полномочия.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Даже если обнаружим что-нибудь
+против Вас?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Особенно в этом случае.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Личная преданность»
+&lt;/p&gt;
+
+&lt;p&gt;
+В решающий момент Вы сможете
+обратиться за безоговорочной поддержкой
+к одному из членов правительства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Необходимый уровень взаимоотношений — 10.
+&lt;/p&gt;
+
+(set: _loyal to 0)
+
+(if: $relationAsya is 10)[
+&lt;p&gt;◆ Ася&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationArtem is 10)[
+&lt;p&gt;◆ Артём&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationAlla is 10)[
+&lt;p&gt;◆ Алла&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationValera is 10)[
+&lt;p&gt;◆ Валерий&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationMaria is 10)[
+&lt;p&gt;◆ Мария&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationRoman is 10)[
+&lt;p&gt;◆ Роман&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: _loyal is 0)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Пока никто из членов правительства
+не готов поддержать Вас безоговорочно.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Безоговорочно преданных лиц —
+(print: _loyal).
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Воспользоваться поддержкой можно
+во время окончательного голосования.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Сохранить императорский престол
+и политическую стабильность.
+&lt;/p&gt;
+
+(set: _support to 0)
+
+(if: $relationAsya &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationArtem &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationAlla &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationValera &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationMaria &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationRoman &gt;= 7)[
+(set: _support to it + 1)
+]
+
+&lt;p&gt;
+Поддержка правительства —
+(print: _support) из 6.
+&lt;/p&gt;
+
+(if: _support &gt;= 4)[
+
+(unless: $personalGoals contains 1)[
+(set: $personalGoals to it + (a: 1))
+]
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✓ Вы заручились поддержкой
+большинства членов правительства.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Для выполнения задачи необходимо
+заручиться поддержкой четырёх
+членов правительства.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь открывает дверь.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество,
+Виктория подтвердила участие
+в публичных дебатах.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А я?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Вы тоже.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Прекрасно.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ГОСУДАРСТВЕННЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Подготовка к публичным дебатам началась.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(set: $t3Completed to true)
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
