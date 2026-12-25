@@ -21136,9 +21136,16 @@ FM.changeChapter = function (
 
     const previousDemo = FM.rehearsal;
 
-    const changed =
-        previous !== next ||
-        previousDemo !== demo;
+    const editionChanged =
+    demo &&
+    next === 3 &&
+    [1,2,3,4].includes(Number(edition)) &&
+    rehearsalEdition !== Number(edition);
+
+const changed =
+    previous !== next ||
+    previousDemo !== demo ||
+    editionChanged;
 
     if (!demo) {
         programMonitoring = true;
@@ -43111,7 +43118,7 @@ function start(prefix, chapter = 1) {
 
                 const db = await Empire.connect();
 
-                cconst { data, error } = await db.rpc(
+                const { data, error } = await db.rpc(
 
     chapter === 2
         ? "empire_gate_iii"
@@ -58403,6 +58410,9 @@ window.EmpireThirdIntro = (() => {
 (set: $thirdHeirName to &quot;&quot;)
 
 (set: $thirdConsequencesRead to false)
+(set: $thirdConfidantAccepted to false)
+(set: $thirdConfidantSpy to false)
+(set: $thirdConfidantAmbitious to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -71882,7 +71892,7 @@ setTimeout(() =&gt; {
 (display: &quot;Артемий — Законотворчество&quot;)
 (display: &quot;II — Завершение&quot;)
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1775,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="100" name="III — Непредвиденные обстоятельства" tags="" position="1725,600" size="100,100">{
 (set: $agentInterface to true)
 (set: $storyChapter to 3)
 (set: $thirdAirDone to false)
@@ -72188,7 +72198,7 @@ if (after !== before) {
 &lt;/p&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1900,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="101" name="III — Кадровая проверка" tags="" position="1850,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -72433,7 +72443,7 @@ window.EmpireThirdIntro.start(
 );
 
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="102" name="III — Кадровые решения" tags="" position="2025,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="102" name="III — Кадровые решения" tags="" position="1975,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -72629,7 +72639,7 @@ window.EmpireThirdIntro.start(
 ]
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="103" name="III — Доверенное лицо" tags="" position="2150,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="103" name="III — Доверенное лицо" tags="" position="2100,600" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -72845,6 +72855,20 @@ $thirdSupportOutcome = r.outcome;
 
 ]
 
+(set: $thirdConfidantAccepted to
+    $thirdSupportOutcome is &quot;loyal&quot;
+    or $thirdSupportOutcome is &quot;spy&quot;
+    or $thirdSupportOutcome is &quot;ambitious&quot;
+)
+
+(set: $thirdConfidantSpy to
+    $thirdSupportOutcome is &quot;spy&quot;
+)
+
+(set: $thirdConfidantAmbitious to
+    $thirdSupportOutcome is &quot;ambitious&quot;
+)
+
 (go-to: $thirdPersonalRoute)
 
 ]
@@ -72886,6 +72910,7 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+(display: &quot;III — Ответ Императору&quot;)
 
 (if: $thirdSpeech is &quot;absolute&quot;)[
 
@@ -73172,6 +73197,7 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+(display: &quot;III — Ответ Императору&quot;)
 
 (if: $thirdSpeech is &quot;abdication&quot;)[
 
@@ -73726,6 +73752,7 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+(display: &quot;III — Ответ Императору&quot;)
 
 (if: $thirdSpeech is &quot;abdication&quot;)[
 
@@ -73978,6 +74005,7 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+(display: &quot;III — Ответ Императору&quot;)
 
 (if: $thirdBlackout is true)[
 
@@ -74192,6 +74220,7 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+(display: &quot;III — Ответ Императору&quot;)
 
 (if: $thirdSpeech is &quot;abdication&quot;)[
 
@@ -74481,6 +74510,7 @@ window.EmpireStory.start(
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+(display: &quot;III — Ответ Императору&quot;)
 
 (if: $thirdSpeech is &quot;abdication&quot;)[
 
@@ -74807,7 +74837,37 @@ window.EmpireStory.start(
 }</tw-passagedata><tw-passagedata pid="111" name="II — Завершение" tags="" position="800,2125" size="100,100">{
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
-(if: $rehearsal is true or $player is &quot;Тест&quot;)[
+(if: $rehearsal is true and $player is &quot;Артём&quot; and $artemSpeechAnswer &gt; 0)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Монтажный лист утверждён.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Редакция приступила к подготовке эфира.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Изменить решение уже невозможно.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Перейти к третьей главе&quot;)[
+(go-to: &quot;III — Непредвиденные обстоятельства&quot;)
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else-if: $rehearsal is true or $player is &quot;Тест&quot;)[
 
 &lt;div class=&quot;chapter-task&quot;&gt;
 
@@ -74887,6 +74947,274 @@ window.EmpireChapterGate.start(
     2
 );
 &lt;/script&gt;
+
+]
+}</tw-passagedata><tw-passagedata pid="112" name="III — Ответ Императору" tags="" position="2225,600" size="100,100">{
+(if: $thirdConfidant is true and $thirdSupportAnswer &gt; 0)[
+
+(if: $thirdSupportAnswer is 1)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ОСОБЫЕ ПОЛНОМОЧИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Настоящим Вам предоставляется статус личного доверенного лица Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Уровень допуска к государственным материалам повышен.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ДОВЕРИЕ ОКАЗАНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $player is &quot;Артём&quot;)[
+
+(if: $thirdBlackout is true)[
+
+&lt;p&gt;
+Несмотря на недавнее радиообращение, Император по-прежнему Вам доверяет.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, он ещё не выяснил, кто занимался монтажом.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь у Вас есть официальное разрешение знать, что Император хотел сказать на самом деле.
+&lt;/p&gt;
+
+]
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Наконец-то Ваш семейный статус подтверждён документально.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь у Вас два человека, которым Вы обещали абсолютную преданность.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы всегда знали, что доносы однажды принесут плоды.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые государственные секреты будут приносить Вам самостоятельно.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Осталось выяснить, распространяется ли новый уровень допуска на административные права.
+&lt;/p&gt;
+
+]
+
+](else-if: $thirdSupportAnswer is 2)[
+
+&lt;p&gt;
+Канцелярия подтверждает получение Вашего отказа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Дополнительные полномочия предоставлены не будут.
+&lt;/p&gt;
+
+(if: $player is &quot;Артём&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+После сегодняшнего эфира Вам и без того есть чем заняться.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Муж прочитал Ваш ответ. Муж печатает новый указ.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Редкий случай, когда государство освободило Вас от дополнительных обязанностей.
+&lt;/p&gt;
+
+]
+
+](else-if: $thirdSupportAnswer is 3)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+ОСОБЫЕ ПОЛНОМОЧИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Вам предоставлен доступ к материалам особой государственной важности.
+&lt;/p&gt;
+
+&lt;p&gt;
+Передача полученных сведений третьим лицам категорически запрещена.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+ДОВЕРИЕ ОКАЗАНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Последний пункт Вы перечитываете особенно внимательно.
+&lt;/p&gt;
+
+(if: $player is &quot;Артём&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Интересно, а радиослушатели считаются третьими лицами?
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Профессиональная деформация требует немедленно сделать копию.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Авторизация прошла успешно. Намерения пользователя не проверялись.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь Вы сможете сообщать сведения непосредственно тому, о ком собирали сведения.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Виктории будет интересно.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Обычно для получения этих сведений приходилось ждать, пока муж уснёт.
+&lt;/p&gt;
+
+]
+
+](else-if: $thirdSupportAnswer is 4)[
+
+&lt;p&gt;
+Вы благодарите Императора за оказанное доверие и сообщаете о намерении сохранить политический нейтралитет.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ОТВЕТ ИМПЕРАТОРА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Разумеется.
+
+&lt;br&gt;&lt;br&gt;
+
+Я обязательно учту Ваш нейтралитет.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артемий I
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Почему-то Вам кажется, что это угроза.
+&lt;/p&gt;
+
+](else-if: $thirdSupportAnswer is 5)[
+
+&lt;div class=&quot;third-document&quot;&gt;
+
+&lt;div class=&quot;third-document-title&quot;&gt;
+РАСШИРЕНИЕ ПОЛНОМОЧИЙ
+&lt;/div&gt;
+
+&lt;p&gt;
+Предложенные Вами условия приняты.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вам предоставлен статус доверенного лица с правом самостоятельного принятия отдельных государственных решений.
+&lt;/p&gt;
+
+&lt;div class=&quot;third-document-seal&quot;&gt;
+УТВЕРЖДЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+Теперь Вы можете самостоятельно определять содержание отдельных государственных публикаций.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Раньше Вы тоже могли. Просто без разрешения.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Брачный договор можно пока отложить.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Оказывается, иногда достаточно просто попросить.
+&lt;/p&gt;
+
+]
+
+](else-if: $thirdSupportAnswer is 6)[
+
+&lt;p&gt;
+Вы направляете Императору официальный отказ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Канцелярия сообщает, что Ваше принципиальное отношение к государственной службе будет отмечено в личном деле.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Красным карандашом.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 ]
 }</tw-passagedata></tw-storydata>
