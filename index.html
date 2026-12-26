@@ -23914,7 +23914,463 @@ dialog.db-last-face .db-face-sub {
 .iv17 .iv-prison-button:focus-visible{outline:2px solid ivory}
 .iv17-open,.iv17-photo{max-width:100%;max-height:230px;display:block;margin:10px auto;object-fit:contain}
 .iv17-save[hidden],.iv17-back[hidden],.sy17-lock[hidden]{display:none!important}
-.sy17-lock{color:#a5363a;background:#ffe8de;border:1px solid #a5363a;font:bold 12px Georgia;letter-spacing:.06em;padding:10px;margin:10px 0}</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
+.sy17-lock{color:#a5363a;background:#ffe8de;border:1px solid #a5363a;font:bold 12px Georgia;letter-spacing:.06em;padding:10px;margin:10px 0}
+/* ======================================
+   СОЙКА — РЯДОМ С РАДИО
+====================================== */
+
+html body #barcelona-fm.fm-docked .sy-launch {
+
+    position: absolute !important;
+
+    top: 17px !important;
+
+    left: calc(100% + 13px) !important;
+
+    right: auto !important;
+
+    bottom: auto !important;
+
+    width: 49px !important;
+
+    height: 49px !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 8px !important;
+
+    box-sizing: border-box;
+
+    border-radius: 50% !important;
+
+    z-index: 20 !important;
+
+    background:
+        radial-gradient(
+            circle at 35% 20%,
+            #986fa4,
+            #583360 55%,
+            #2d1834
+        );
+
+    border: 3px double #dbb987;
+
+    box-shadow:
+        0 4px 12px #0009,
+        inset 0 0 10px #ffffff18;
+
+    transition:
+        transform .2s ease,
+        filter .2s ease;
+
+}
+
+html body #barcelona-fm .sy-launch:hover {
+
+    transform: translateY(-3px);
+
+    filter: brightness(1.2);
+
+}
+
+html body #barcelona-fm .sy-launch:active {
+
+    transform: scale(.93);
+
+}
+
+html body #barcelona-fm .sy-launch svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    fill: #f2dfbd;
+
+}
+
+html body #barcelona-fm .sy-count {
+
+    position: absolute;
+
+    right: -5px;
+
+    top: -5px;
+
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 500px) {
+
+    html body #barcelona-fm.fm-docked:has(.sy-launch) {
+
+        width: min(280px, 72%) !important;
+
+        margin-left: 6% !important;
+
+        margin-right: auto !important;
+
+    }
+
+    html body #barcelona-fm.fm-docked .sy-launch {
+
+        width: 42px !important;
+
+        height: 42px !important;
+
+        top: 9px !important;
+
+        left: calc(100% + 9px) !important;
+
+    }
+
+}
+/* ======================================
+   ГЛАВА IV — СЛЕДСТВЕННОЕ ДЕЛО
+====================================== */
+
+.iv-scene {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    margin: 18px auto;
+
+    border: 1px solid #9a7a4e;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 8px 20px #0008;
+
+    filter: saturate(.78);
+
+}
+
+.iv-time {
+
+    text-align: center;
+
+    color: #bda276;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    margin: 16px 0;
+
+}
+
+.iv-document {
+
+    background:
+        linear-gradient(
+            115deg,
+            #e3d1a7,
+            #f1e4c4 55%,
+            #d4bd90
+        );
+
+    color: #342516;
+
+    border: 1px solid #a68a58;
+
+    padding: 22px 18px;
+
+    margin: 22px auto;
+
+    line-height: 1.6;
+
+    text-align: left;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 6px 15px #0005,
+        inset 0 0 28px #6b43182a;
+
+}
+
+.iv-document strong {
+
+    color: #4a2d15;
+
+}
+
+.iv-document-title {
+
+    text-align: center;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid #795d35;
+
+    padding-bottom: 12px;
+
+    margin-bottom: 14px;
+
+}
+
+.iv-stamp {
+
+    display: table;
+
+    color: #852d27;
+
+    border: 3px double #852d27;
+
+    padding: 5px 12px;
+
+    margin: 20px auto 5px;
+
+    transform: rotate(-5deg);
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+.iv-quote {
+
+    text-align: center;
+
+    color: #ead4a6;
+
+    padding: 13px;
+
+    font-style: italic;
+
+    border-top: 1px solid #9d7e4c66;
+
+    border-bottom: 1px solid #9d7e4c66;
+
+    margin: 20px 0;
+
+}
+
+.iv-red {
+
+    color: #e6a49a;
+
+    text-align: center;
+
+    letter-spacing: 1px;
+
+}
+
+.iv-note {
+
+    color: #bbaa90;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    text-align: center;
+
+}
+
+.iv-action {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            #55402a,
+            #2e2117
+        );
+
+    border: 1px solid #b99459;
+
+    color: #f0dfc0;
+
+    font: 16px Georgia, serif;
+
+    padding: 14px 10px;
+
+    margin: 11px auto;
+
+    cursor: pointer;
+
+    line-height: 1.4;
+
+    transition: filter .2s ease;
+
+}
+
+.iv-action:hover {
+
+    filter: brightness(1.27);
+
+}
+
+.iv-action:disabled {
+
+    opacity: .48;
+
+    cursor: default;
+
+}
+
+.iv-action.special {
+
+    background:
+        linear-gradient(
+            #58375d,
+            #291a32
+        );
+
+    border-color: #b994bf;
+
+}
+.sy-restriction {
+
+    margin: 14px 0 8px;
+
+    padding: 12px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    color: #963b36;
+
+    background: #f4e3df;
+
+    border: 1px solid #bb827b;
+
+    animation: syRestriction .35s ease;
+
+}
+
+.sy-restriction[hidden] {
+
+    display: none !important;
+
+}
+
+@keyframes syRestriction {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-7px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+.iv17-cabinet {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    margin: 20px auto;
+
+    overflow: hidden;
+
+    border: 1px solid #a38755;
+
+    background: #231912;
+
+    box-shadow: 0 7px 17px #0008;
+
+}
+
+.iv17-cabinet img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.iv17-cabinet .iv-action {
+
+    position: absolute;
+
+    width: 44%;
+
+    height: 22%;
+
+    margin: 0;
+
+    padding: 3px;
+
+    background:
+        linear-gradient(
+            #352515e6,
+            #160f09ed
+        );
+
+    color: #f3d9a7;
+
+    border: 3px double #b58f53;
+
+    font-size: clamp(12px,3.5vw,16px);
+
+    box-shadow: 0 3px 7px #0008;
+
+}
+
+.iv17-cabinet .iv-action:hover {
+
+    background: #6a4b29e8;
+
+    box-shadow: 0 0 12px #e1ba6a88;
+
+}
+
+.iv17-save[hidden],
+
+.iv17-back[hidden] {
+
+    display: none !important;
+
+}
+
+.iv17-root .iv-note {
+
+    margin: 15px 0;
+
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
     const dossiers = [
@@ -79201,6 +79657,146 @@ window.EmpireSoyka = (() => {
 
 
     /* ОТДЕЛЬНЫЙ ПОСТ */
+const prisonTimers = new Map();
+
+function prisonRestricted() {
+
+    const post = data?.posts?.find(
+
+        p => p.event === "cell17_reply"
+
+    );
+
+    if (!post) return false;
+
+    const key = String(data.session) + "-" + post.id;
+
+    if (!prisonTimers.has(key)) {
+
+        prisonTimers.set(
+
+            key,
+
+            Date.now() + 6000
+
+        );
+
+        setTimeout(() => {
+
+            if (!prisonRestricted()) return;
+
+            dialog?.querySelectorAll(
+
+                ".sy-restriction"
+
+            ).forEach(item => {
+
+                item.hidden = false;
+
+            });
+
+            if (
+
+                dialog?.open &&
+
+                tab === "mine" &&
+
+                data.me === "Артём"
+
+            ) {
+
+                render();
+
+            }
+
+        },6100);
+
+    }
+
+    return Date.now() >= prisonTimers.get(key);
+
+}
+
+
+/* СОБЫТИЯ РЕПЕТИЦИИ */
+
+function prisonDemo(event) {
+
+    if (!demo) return;
+
+    if (!demoData) {
+
+        demoData = makeDemo();
+
+    }
+
+    if (demoData.posts.some(p => p.event === event)) {
+
+        return;
+
+    }
+
+    if (event === "cell17") {
+
+        demoPublish(
+
+            "Министерство правды",
+
+            "Тайная канцелярия сообщает.\n\n" +
+
+            "Министр государственной пропаганды " +
+
+            "Артём Двапутин временно отстранён " +
+
+            "от исполнения обязанностей в связи " +
+
+            "с добровольным содействием следствию.\n\n" +
+
+            "Состояние здоровья удовлетворительное.\n" +
+
+            "Жалоб не поступало."
+
+        );
+
+        Object.assign(demoData.posts[0],{
+
+            event:"cell17",
+
+            time:"01:08"
+
+        });
+
+    }
+
+    if (event === "cell17_reply") {
+
+        demoPublish(
+
+            "Артём",
+
+            "Я жаловался."
+
+        );
+
+        Object.assign(demoData.posts[0],{
+
+            event:"cell17_reply",
+
+            time:"01:23"
+
+        });
+
+    }
+
+    if (dialog?.open) {
+
+        newest.hidden = false;
+
+    }
+
+    refresh();
+
+}
 
     function postCard(post) {
 
@@ -79299,6 +79895,44 @@ window.EmpireSoyka = (() => {
    const tag=el("div","sy17-lock","ДОСТУП К ПУБЛИКАЦИЯМ ОГРАНИЧЕН");
    tag.hidden=!locked17();card.append(tag);
  }
+/* ЗАДЕРЖАНИЕ АРТЁМА */
+
+if (post.event === "cell17") {
+
+    const photo = new Image();
+
+    photo.className = "sy-media";
+
+    photo.alt = "Задержание Артёма Двапутина";
+
+    photo.src = base + "news-artem-prison.png";
+
+    photo.onerror = () => photo.remove();
+
+    card.append(photo);
+
+}
+
+
+/* БЛОКИРОВКА АККАУНТА */
+
+if (post.event === "cell17_reply") {
+
+    const restriction = el(
+
+        "div",
+
+        "sy-restriction",
+
+        "ДОСТУП К ПУБЛИКАЦИЯМ ОГРАНИЧЕН"
+
+    );
+
+    restriction.hidden = !prisonRestricted();
+
+    card.append(restriction);
+
+}
  if (post.event === "martial") {
 
             const cover = new Image();
@@ -79417,7 +80051,20 @@ window.EmpireSoyka = (() => {
 
     /* ЛИЧНОЕ ЗАЯВЛЕНИЕ */
 
-    function statement() { if(data.me==="Артём"&&locked17())return;
+    function statement() { 
+if (
+
+    data.me === "Артём" &&
+
+    prisonRestricted()
+
+) {
+
+    return;
+
+}
+
+if(data.me==="Артём"&&locked17())return;
 
         if (
 
@@ -79978,6 +80625,18 @@ window.EmpireSoyka = (() => {
 
 
     function makeLaunch() {
+if (launch?.isConnected) {
+
+    const radio = document.getElementById("barcelona-fm");
+
+    if (radio && launch.parentElement !== radio) {
+
+        radio.appendChild(launch);
+
+    }
+
+    return;
+}
 
         if (launch?.isConnected) return;
 
@@ -80033,7 +80692,17 @@ window.EmpireSoyka = (() => {
         launch.append(badge);
 
 
-        document.body.append(launch);
+        const radio = document.getElementById("barcelona-fm");
+
+if (radio) {
+
+    radio.appendChild(launch);
+
+} else {
+
+    document.body.appendChild(launch);
+
+}
 
     }
 
@@ -80161,6 +80830,11 @@ window.EmpireSoyka = (() => {
             const oldTop = data?.posts?.[0]?.id;
 
             data = next;
+data = next;
+
+prisonRestricted();
+
+makeLaunch();
 
 
             makeLaunch(); locked17();
@@ -82017,6 +82691,1749 @@ window.IV17 = (() => {
   refresh();
  }
  return {mount,read:()=>result};
+})();
+/* ======================================
+   ГЛАВА IV — ЗВУКИ ТЮРЬМЫ
+====================================== */
+
+window.PrisonSound = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    let ctx = null;
+
+    let last = 0;
+
+    const files = {
+
+        paper: [
+            "mixkit-paper-slide-1530.wav",
+            .23
+        ],
+
+        pages: [
+            "mixkit-paper-scroll-in-an-office-2383.wav",
+            .19
+        ],
+
+        type: [
+            "mixkit-typewriter-return-bell-1368.wav",
+            .18
+        ]
+
+    };
+
+    function unlock() {
+
+        try {
+
+            if (!ctx) {
+
+                const AC =
+                    window.AudioContext ||
+                    window.webkitAudioContext;
+
+                if (!AC) return;
+
+                ctx = new AC();
+
+            }
+
+            if (ctx.state === "suspended") {
+
+                ctx.resume().catch(() => {});
+
+            }
+
+        } catch (e) {}
+
+    }
+
+    document.addEventListener(
+        "pointerdown",
+        unlock,
+        {passive:true}
+    );
+
+    function tone(
+        frequency,
+        duration,
+        volume,
+        delay = 0,
+        type = "sine",
+        endFrequency = null
+    ) {
+
+        if (!ctx || ctx.state !== "running") return;
+
+        const t = ctx.currentTime + delay;
+
+        const osc = ctx.createOscillator();
+
+        const gain = ctx.createGain();
+
+        osc.type = type;
+
+        osc.frequency.setValueAtTime(
+            frequency,
+            t
+        );
+
+        if (endFrequency) {
+
+            osc.frequency.exponentialRampToValueAtTime(
+                endFrequency,
+                t + duration
+            );
+
+        }
+
+        gain.gain.setValueAtTime(.0001,t);
+
+        gain.gain.exponentialRampToValueAtTime(
+            volume,
+            t + .008
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .0001,
+            t + duration
+        );
+
+        osc.connect(gain);
+
+        gain.connect(ctx.destination);
+
+        osc.start(t);
+
+        osc.stop(t + duration + .02);
+
+    }
+
+    function noise(duration,volume,delay,frequency) {
+
+        if (!ctx || ctx.state !== "running") return;
+
+        const n = Math.floor(
+            ctx.sampleRate * duration
+        );
+
+        const buffer = ctx.createBuffer(
+            1,
+            n,
+            ctx.sampleRate
+        );
+
+        const samples = buffer.getChannelData(0);
+
+        for (let i = 0; i < n; i++) {
+
+            samples[i] = Math.random() * 2 - 1;
+
+        }
+
+        const source = ctx.createBufferSource();
+
+        const filter = ctx.createBiquadFilter();
+
+        const gain = ctx.createGain();
+
+        const t = ctx.currentTime + delay;
+
+        source.buffer = buffer;
+
+        filter.type = "lowpass";
+
+        filter.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(volume,t);
+
+        gain.gain.exponentialRampToValueAtTime(
+            .0001,
+            t + duration
+        );
+
+        source.connect(filter);
+
+        filter.connect(gain);
+
+        gain.connect(ctx.destination);
+
+        source.start(t);
+
+    }
+
+    function play(name) {
+
+        const now = performance.now();
+
+        if (now - last < 100) return;
+
+        last = now;
+
+        if (files[name]) {
+
+            const audio = new Audio(
+                base + files[name][0]
+            );
+
+            audio.volume = files[name][1];
+
+            audio.play().catch(() => {});
+
+            return;
+
+        }
+
+        unlock();
+
+        switch (name) {
+
+            case "door":
+
+                noise(.65,.35,0,450);
+
+                tone(105,.65,.15,0,"triangle",31);
+
+                tone(53,.8,.1,.04);
+
+                noise(.18,.18,.24,1700);
+
+                tone(360,.3,.04,.24);
+
+                break;
+
+            case "lock":
+
+                noise(.12,.18,0,2300);
+
+                tone(680,.13,.06);
+
+                noise(.2,.2,.16,1000);
+
+                tone(240,.25,.08,.16,"triangle");
+
+                break;
+
+            case "knock":
+
+                [0,.31,.62].forEach(t => {
+
+                    noise(.09,.17,t,650);
+
+                    tone(148,.18,.09,t,"triangle",83);
+
+                });
+
+                break;
+
+            case "parcel":
+
+                tone(440,.3,.045);
+
+                tone(660,.45,.04,.16);
+
+                break;
+
+            case "soyka":
+
+                tone(740,.19,.035);
+
+                tone(990,.32,.035,.11);
+
+                break;
+
+            case "stamp":
+
+                noise(.18,.22,0,800);
+
+                tone(165,.19,.09,0,"triangle",61);
+
+                break;
+
+        }
+
+    }
+
+    return {play};
+
+})();
+/* ======================================
+   ГЛАВА IV — ДЕЛО № 17
+====================================== */
+
+window.IV17 = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const effects = {
+
+        copy:    [0,0,1,1,0,0,1],
+
+        hide:    [0,0,0,1,-1,1,2],
+
+        file:    [1,0,0,0,1,0,-2],
+
+        post:    [-1,2,0,0,1,0,-1],
+
+        private: [0,0,1,1,0,0,2],
+
+        quiet:   [0,0,0,0,1,1,0],
+
+        appeal:  [1,0,0,0,2,0,1],
+
+        approve: [0,1,0,0,0,2,-1],
+
+        delay:   [0,0,1,1,0,0,0],
+
+        vote:    [2,0,0,0,-1,0,0],
+
+        refuse:  [0,-1,0,0,2,0,0],
+
+        sign:    [0,1,0,0,-1,2,-2],
+
+        source:  [0,0,2,1,0,0,0],
+
+        audit:   [0,1,0,0,2,0,1]
+
+    };
+
+    let result = null;
+
+    let generation = 0;
+
+    let timer = null;
+
+
+    function mount(prefix,me,demo,spent,trust) {
+
+        const token = ++generation;
+
+        clearTimeout(timer);
+
+        const root = Array.from(
+
+            document.querySelectorAll(".iv17-root")
+
+        ).pop();
+
+        if (!root) return;
+
+        const alla = me === "Алла";
+
+        const session = Number(
+
+            String(prefix).match(
+                /^Empire-(\d+)-$/
+            )?.[1]
+
+        );
+
+        const key = "iv17-" + prefix + "-" + me;
+
+        const partnerKey =
+            "iv17-" + prefix + "-" +
+            (alla ? "Артём" : "Алла");
+
+        const seen = new Set();
+
+        let drawer = -1;
+
+        let state = null;
+
+        let busy = false;
+
+        let fingerprint = "";
+
+        const active = () =>
+
+            token === generation && root.isConnected;
+
+
+        function add(tag,cls,text,parent = root) {
+
+            const item = document.createElement(tag);
+
+            item.className = cls;
+
+            item.textContent = text;
+
+            parent.append(item);
+
+            return item;
+
+        }
+
+
+        function say(text) {
+
+            return add("p","",text);
+
+        }
+
+
+        function note(text) {
+
+            return add("div","iv-note",text);
+
+        }
+
+
+        function paper(text) {
+
+            const el = add(
+
+                "div",
+
+                "iv-document",
+
+                text
+
+            );
+
+            el.style.whiteSpace = "pre-line";
+
+            return el;
+
+        }
+
+
+        function image(file) {
+
+            const img = add("img","iv-scene","");
+
+            img.src = base + file;
+
+            img.alt = "Материалы дела";
+
+            img.onerror = () => img.remove();
+
+            return img;
+
+        }
+
+
+        function button(text,handler,parent = root) {
+
+            const b = add(
+
+                "button",
+
+                "iv-action",
+
+                text,
+
+                parent
+
+            );
+
+            b.type = "button";
+
+            b.onclick = handler;
+
+            return b;
+
+        }
+
+
+        function getDemo(name) {
+
+            try {
+
+                return JSON.parse(
+
+                    sessionStorage.getItem(name) || "{}"
+
+                );
+
+            } catch (e) {
+
+                return {};
+
+            }
+
+        }
+
+
+        async function request(step = 0,pick = null) {
+
+            if (demo) {
+
+                const own = getDemo(key);
+
+                const partner = getDemo(partnerKey);
+
+                const prison =
+                    window.EmpirePrison?.getState?.();
+
+                if (!prison) {
+
+                    throw Error(
+
+                        "Не удалось получить состояние тюрьмы."
+
+                    );
+
+                }
+
+                if (step) {
+
+                    const field = step === 1
+                        ? "first"
+                        : "second";
+
+                    if (!own[field]) {
+
+                        own[field] = pick;
+
+                        sessionStorage.setItem(
+
+                            key,
+
+                            JSON.stringify(own)
+
+                        );
+
+                    }
+
+                }
+
+                if (own.first === "post") {
+
+                    window.EmpireSoyka?.prisonDemo?.(
+
+                        "cell17_reply"
+
+                    );
+
+                }
+
+                let relation = Number(trust);
+
+                for (const p of [
+
+                    own.first,
+
+                    own.second
+
+                ]) {
+
+                    if (!p) continue;
+
+                    relation = Math.max(
+
+                        0,
+
+                        Math.min(
+
+                            10,
+
+                            relation + effects[p][6]
+
+                        )
+
+                    );
+
+                }
+
+                return {
+
+                    ...prison,
+
+                    ...own,
+
+                    character:me,
+
+                    trust:relation,
+
+                    used:spent ||
+                        ["vote","source"].includes(
+                            own.second
+                        ),
+
+                    help:partner.first === (
+
+                        alla ? "private" : "copy"
+
+                    ),
+
+                    items:prison.received
+                        ? prison.items || []
+                        : [],
+
+                    discoveries:prison.discoveries || [],
+
+                    searched:prison.searched || []
+
+                };
+
+            }
+
+            if (!Number.isInteger(session)) {
+
+                throw Error("Не определена партия.");
+
+            }
+
+            const db = await Empire.connect();
+
+            const response = await db.rpc(
+
+                "empire_iv17",
+
+                {
+
+                    p_session:session,
+
+                    p_step:step,
+
+                    p_pick:pick
+
+                }
+
+            );
+
+            if (response.error) {
+
+                throw response.error;
+
+            }
+
+            if (response.data?.character !== me) {
+
+                throw Error("Проверьте выбранную роль.");
+
+            }
+
+            return response.data;
+
+        }
+
+
+        function option(code,text,special = false) {
+
+            const item = button(text,async () => {
+
+                if (busy) return;
+
+                busy = true;
+
+                try {
+
+                    const step = state.first ? 2 : 1;
+
+                    const ok = await EmpireConfirm({
+
+                        department:alla
+                            ? "ОСОБЫЙ АРХИВ"
+                            : "КАМЕРА № 17",
+
+                        icon:"◆",
+
+                        title:"Подтвердить решение?",
+
+                        text,
+
+                        warning:special
+
+                            ? "Способность будет израсходована до конца игры."
+
+                            : "Изменить решение впоследствии невозможно.",
+
+                        yes:"Подтвердить",
+
+                        no:"Подумать"
+
+                    });
+
+                    if (!ok || !active()) return;
+
+                    const next = await request(
+
+                        step,
+
+                        code
+
+                    );
+
+                    if (!active()) return;
+
+                    state = next;
+
+                    fingerprint = JSON.stringify(next);
+
+                    window.PrisonSound?.play(
+
+                        code === "post"
+
+                            ? "type"
+
+                            : "stamp"
+
+                    );
+
+                    draw();
+
+                    window.EmpireSoyka?.refresh();
+
+                    if (!demo) {
+
+                        window.Empire?.relationsLive
+                            ?.refresh?.();
+
+                    }
+
+                } catch (e) {
+
+                    if (active()) note(e.message);
+
+                } finally {
+
+                    busy = false;
+
+                }
+
+            });
+
+            if (special) {
+
+                item.classList.add("special");
+
+            }
+
+        }
+
+
+        /* КАРТОТЕКА АЛЛЫ */
+
+        function archive() {
+
+            say(
+
+                "Дежурный отворачивается к телефону. " +
+
+                "Перед Вами шесть отделений картотеки."
+
+            );
+
+            note(
+
+                "Найдите ордер Артёма и распоряжение " +
+
+                "об ограничении связи."
+
+            );
+
+            const box = add(
+
+                "div",
+
+                "iv17-cabinet",
+
+                ""
+
+            );
+
+            const photo = add(
+
+                "img",
+
+                "",
+
+                "",
+
+                box
+
+            );
+
+            photo.src = base + (
+
+                drawer < 0
+
+                    ? "alla-archive.png"
+
+                    : "alla-archive-open.png"
+
+            );
+
+            const labels = [
+
+                "01–15",
+
+                "16–30",
+
+                "31–45",
+
+                "Личные дела",
+
+                "Связь",
+
+                "Резерв"
+
+            ];
+
+            labels.forEach((name,i) => {
+
+                const b = button(
+
+                    (seen.has(i) ? "✓ " : "") + name,
+
+                    () => {
+
+                        window.PrisonSound?.play("pages");
+
+                        seen.add(i);
+
+                        drawer = i;
+
+                        draw();
+
+                    },
+
+                    box
+
+                );
+
+                b.style.left = (
+
+                    (i % 2) * 50 + 3
+
+                ) + "%";
+
+                b.style.top = (
+
+                    Math.floor(i / 2) * 33 + 7
+
+                ) + "%";
+
+            });
+
+
+            const documents = [
+
+                "ОРДЕР № 12\n\n" +
+
+                "Сотрудник государственной типографии.\n\n" +
+
+                "Причина задержания — изготовление " +
+
+                "неучтённого экземпляра документа.\n\n" +
+
+                "На полях карандашом выведено.\n" +
+
+                "«Их было восемь».",
+
+                "ОРДЕР № 17\n\n" +
+
+                "Двапутин Артём.\n\n" +
+
+                "Время оформления — 23:17.\n" +
+
+                "Время задержания — 01:04.\n\n" +
+
+                "Основание задержания внести " +
+
+                "после завершения прямого эфира.",
+
+                "РАСПОРЯЖЕНИЕ № 42\n\n" +
+
+                "Перевести редакцию на резервную " +
+
+                "линию связи.\n\n" +
+
+                "Ответственный — технический департамент.",
+
+                "ЛИЧНОЕ ДЕЛО\n\n" +
+
+                "Алла Благонадёжная.\n\n" +
+
+                "Место содержания — камера № 18.\n\n" +
+
+                "Время поступления __________.\n\n" +
+
+                "Основание __________.",
+
+                "ОГРАНИЧЕНИЕ СВЯЗИ\n\n" +
+
+                "Время регистрации — 23:22.\n\n" +
+
+                "После первой самостоятельной " +
+
+                "публикации Двапутина А. из-под стражи " +
+
+                "немедленно ограничить доступ " +
+
+                "к средствам распространения информации.",
+
+                "ПРИЛОЖЕНИЕ № 2\n\n" +
+
+                "В случае невозможности исполнения " +
+
+                "Императором государственных обязанностей " +
+
+                "временное управление передаётся " +
+
+                "Верховному канцлеру."
+
+            ];
+
+            if (drawer >= 0) {
+
+                if (drawer === 3) {
+
+                    image("alla-prison-card.png");
+
+                }
+
+                paper(documents[drawer]);
+
+            }
+
+            const found =
+
+                Number(seen.has(1)) +
+
+                Number(seen.has(4));
+
+            note(
+
+                "Найдено основных документов — " +
+
+                found + " из 2"
+
+            );
+
+            if (found < 2) {
+
+                button(
+
+                    "Прекратить поиск и сдать сведения",
+
+                    async () => {
+
+                        const ok = await EmpireConfirm({
+
+                            department:"АРХИВ",
+
+                            icon:"◆",
+
+                            title:"Прекратить поиск?",
+
+                            text:"Вы не получите архивные улики.",
+
+                            warning:"Продолжить расследование позже здесь не получится.",
+
+                            yes:"Прекратить",
+
+                            no:"Продолжить поиск"
+
+                        });
+
+                        if (!ok || !active() || busy) return;
+
+                        busy = true;
+
+                        try {
+
+                            state = await request(1,"file");
+
+                            if (active()) draw();
+
+                        } catch (e) {
+
+                            note(e.message);
+
+                        } finally {
+
+                            busy = false;
+
+                        }
+
+                    }
+
+                );
+
+                return;
+
+            }
+
+            if (!seen.has(3)) {
+
+                say(
+
+                    "К ордеру приколота фотография. " +
+
+                    "На обороте — Ваша фамилия."
+
+                );
+
+                note("Проверьте отделение «Личные дела».");
+
+                return;
+
+            }
+
+            say(
+
+                "За дверью слышатся шаги. " +
+
+                "У Вас осталось несколько секунд."
+
+            );
+
+            option(
+
+                "copy",
+
+                "Снять копию ордера и передать Артёму"
+
+            );
+
+            option(
+
+                "hide",
+
+                "Спрятать оригинал в подкладку пальто"
+
+            );
+
+            option(
+
+                "file",
+
+                "Вернуть документы и доложить начальству"
+
+            );
+
+        }
+
+
+        /* МАШИНИСТ */
+
+        function prisoner() {
+
+            if (state.searched.length < 3) {
+
+                note(
+
+                    "Сначала осмотрите хотя бы три места в камере."
+
+                );
+
+                return;
+
+            }
+
+            image("artem-cell-note.png");
+
+            say(
+
+                "— В ночной смене «Сойки» работает " +
+
+                "мой бывший ученик. Могу передать " +
+
+                "ему одну строчку."
+
+            );
+
+            say(
+
+                "— Только одну?"
+
+            );
+
+            say(
+
+                "— За вторую нас обоих могут расстрелять."
+
+            );
+
+            paper(
+
+                "МИНИСТЕРСТВО ПРАВДЫ\n\n" +
+
+                "Состояние здоровья удовлетворительное.\n" +
+
+                "Жалоб не поступало."
+
+            );
+
+            if (state.items.includes("pencil")) {
+
+                option(
+
+                    "post",
+
+                    "Написать два слова — «Я жаловался»"
+
+                );
+
+            } else {
+
+                note(
+
+                    state.received
+
+                        ? "В передаче не оказалось карандаша."
+
+                        : "Для публикации нужен карандаш. " +
+
+                          "Вы можете дождаться передачи."
+
+                );
+
+            }
+
+            option(
+
+                "private",
+
+                "Попросить машиниста предупредить Аллу " +
+
+                "о готовящемся задержании"
+
+            );
+
+            option(
+
+                "quiet",
+
+                "Отказаться. Не подвергать машиниста опасности"
+
+            );
+
+        }
+
+
+        /* КОМИССИЯ */
+
+        function commission() {
+
+            if (state.first === "copy") {
+
+                say(
+
+                    "Машинист прячет копию ордера " +
+
+                    "под форменную куртку."
+
+                );
+
+                say("— Семнадцатая? Я отнесу сам.");
+
+            }
+
+            if (state.first === "hide") {
+
+                say(
+
+                    "Документ исчезает в подкладке пальто. " +
+
+                    "В журнале выдачи остаётся Ваша подпись."
+
+                );
+
+            }
+
+            if (state.first === "file") {
+
+                say(
+
+                    "Дежурный принимает Ваш доклад " +
+
+                    "и запирает архив."
+
+                );
+
+            }
+
+            say(
+
+                "Вместо выхода Вас проводят " +
+
+                "в небольшую комнату заседаний."
+
+            );
+
+            say(
+
+                "За столом находятся пять членов " +
+
+                "чрезвычайной комиссии."
+
+            );
+
+            paper(
+
+                "ЗАКРЫТОЕ ГОЛОСОВАНИЕ\n\n" +
+
+                "Вопрос о временном отстранении " +
+
+                "Императора Артемия I.\n\n" +
+
+                "За — 3.\n" +
+
+                "Против — 2.\n\n" +
+
+                "Решение принято."
+
+            );
+
+            say(
+
+                "— От Вас требуется только " +
+
+                "подтверждение результатов."
+
+            );
+
+            say(
+
+                "Вы смотрите на пустую строку " +
+
+                "для собственной подписи."
+
+            );
+
+            option(
+
+                "delay",
+
+                "Зарегистрировать особое мнение " +
+
+                "и потребовать нового заседания"
+
+            );
+
+            if (
+
+                state.first === "copy" ||
+
+                state.help ||
+
+                state.trust >= 8
+
+            ) {
+
+                option(
+
+                    "appeal",
+
+                    "Потребовать проверки документов " +
+
+                    "и оспорить отстранение Императора"
+
+                );
+
+            } else {
+
+                note(
+
+                    "Для оспаривания нужны копия ордера, " +
+
+                    "предупреждение Артёма или дружба с ним 8/10."
+
+                );
+
+            }
+
+            option(
+
+                "approve",
+
+                "Подтвердить решение комиссии"
+
+            );
+
+            if (!spent && !state.used) {
+
+                option(
+
+                    "vote",
+
+                    "◆ По многочисленным просьбам трудящихся. " +
+
+                    "Изменить результаты голосования",
+
+                    true
+
+                );
+
+            }
+
+        }
+
+
+        /* ПОДДЕЛЬНОЕ ОБРАЩЕНИЕ */
+
+        function printing() {
+
+            if (state.first === "post") {
+
+                say(
+
+                    "За стеной слышатся два коротких удара."
+
+                );
+
+                say("— Напечатали.");
+
+                note(
+
+                    "Проверьте свою публикацию в «Сойке»."
+
+                );
+
+            }
+
+            if (state.first === "private") {
+
+                say(
+
+                    "— Я передам ей лично. " +
+
+                    "Только больше не стучите."
+
+                );
+
+            }
+
+            if (state.first === "quiet") {
+
+                say(
+
+                    "Вы возвращаете бумагу. " +
+
+                    "За стеной тихо произносят «Спасибо»."
+
+                );
+
+            }
+
+            say(
+
+                "Через несколько минут открывается " +
+
+                "смотровое окно."
+
+            );
+
+            say(
+
+                "Сотрудник передаёт Вам два экземпляра " +
+
+                "государственного обращения."
+
+            );
+
+            paper(
+
+                "ОБРАЩЕНИЕ К ГРАЖДАНАМ ИМПЕРИИ\n\n" +
+
+                "Я, министр государственной пропаганды, " +
+
+                "подтверждаю добровольное прекращение " +
+
+                "полномочий Императора Артемия I.\n\n" +
+
+                "А. Двапутин."
+
+            );
+
+            say(
+
+                "Вы переворачиваете второй экземпляр."
+
+            );
+
+            say(
+
+                "На нём уже стоит Ваша подпись."
+
+            );
+
+            say(
+
+                "— Тогда зачем Вам первая?"
+
+            );
+
+            say(
+
+                "— Для соблюдения порядка."
+
+            );
+
+            option(
+
+                "refuse",
+
+                "Отказаться от подписи и потребовать адвоката"
+
+            );
+
+            if (
+
+                state.help ||
+
+                state.discoveries.includes("bed") ||
+
+                state.trust >= 8
+
+            ) {
+
+                option(
+
+                    "audit",
+
+                    "Добиться официальной сверки подписей " +
+
+                    "и остановить тираж"
+
+                );
+
+            } else {
+
+                note(
+
+                    "Нужны проявленный ордер, " +
+
+                    "документ от Аллы или дружба с ней 8/10."
+
+                );
+
+            }
+
+            option(
+
+                "sign",
+
+                "Подписать обращение в обмен " +
+
+                "на пересмотр меры пресечения"
+
+            );
+
+            if (!spent && !state.used) {
+
+                option(
+
+                    "source",
+
+                    "◆ Из надёжных источников. " +
+
+                    "Выяснить заказчика и остановить печать",
+
+                    true
+
+                );
+
+            }
+
+        }
+
+
+        function finish() {
+
+            const endings = {
+
+                appeal:
+
+                    "Секретарь сверяет регистрационные номера. " +
+
+                    "У двух разных решений один и тот же номер. " +
+
+                    "Отстранение Императора приостановлено.",
+
+                approve:
+
+                    "Вы ставите подпись. Решение комиссии " +
+
+                    "направлено Верховному канцлеру.",
+
+                delay:
+
+                    "Ваше возражение внесено в протокол. " +
+
+                    "Документы уходят на повторное рассмотрение.",
+
+                vote:
+
+                    "Секретарь пересчитывает бюллетени. " +
+
+                    "Два голоса за отстранение. Три против. " +
+
+                    "Император сохраняет престол. " +
+
+                    "Первоначальный результат остался на копирке.",
+
+                refuse:
+
+                    "Первый экземпляр уносят. " +
+
+                    "Второй, с уже готовой подписью, " +
+
+                    "отправляют в типографию.",
+
+                sign:
+
+                    "Приказ о пересмотре Вашего дела " +
+
+                    "подписывают прямо при Вас. " +
+
+                    "Обращение уходит в печать.",
+
+                audit:
+
+                    "Экспертиза подтверждает подделку. " +
+
+                    "Тираж остановлен. Контрольный экземпляр " +
+
+                    "остаётся у Вас.",
+
+                source:
+
+                    "Ваш источник успевает остановить " +
+
+                    "печатные машины. В графе заказчика " +
+
+                    "указан кабинет № 4."
+
+            };
+
+            paper(endings[state.second]);
+
+            if (alla) {
+
+                say(
+
+                    "В коридоре надзиратель " +
+
+                    "произносит Вашу фамилию."
+
+                );
+
+            } else {
+
+                say("В замке поворачивается ключ.");
+
+                say("— Двапутин, с вещами.");
+
+                say("— Домой?");
+
+                say("— На заседание правительства.");
+
+            }
+
+            button(
+
+                "Продолжить",
+
+                () => {
+
+                    result = {
+
+                        ...state,
+
+                        me,
+
+                        changes:[
+
+                            effects[state.first],
+
+                            effects[state.second]
+
+                        ]
+
+                    };
+
+                    const link = root.closest(
+
+                        ".intro-card"
+
+                    )?.querySelector(
+
+                        ".iv17-save tw-link"
+
+                    );
+
+                    if (link) link.click();
+
+                }
+
+            );
+
+        }
+
+
+        function draw() {
+
+            root.replaceChildren();
+
+            const back = root.closest(
+
+                ".intro-card"
+
+            )?.querySelector(".iv17-back");
+
+            if (back) {
+
+                back.hidden = Boolean(state.first);
+
+            }
+
+            if (state.help) {
+
+                paper(
+
+                    alla
+
+                        ? "Записка от Артёма.\n\n" +
+
+                          "«Восьмой ордер на тебя. " +
+
+                          "Через главный выход не ходи»."
+
+                        : "Под дверь просовывают копию " +
+
+                          "ордера № 17.\n\n" +
+
+                          "В углу маленькая буква «А»."
+
+                );
+
+            }
+
+            if (state.second) {
+
+                finish();
+
+                return;
+
+            }
+
+            if (!state.first) {
+
+                if (alla) {
+
+                    if (!state.sent) {
+
+                        note("Сначала оформите передачу.");
+
+                        return;
+
+                    }
+
+                    archive();
+
+                } else {
+
+                    prisoner();
+
+                }
+
+                return;
+
+            }
+
+            if (alla) {
+
+                commission();
+
+            } else {
+
+                printing();
+
+            }
+
+            if (spent || state.used) {
+
+                note(
+
+                    "Особая способность уже использована " +
+
+                    "в предыдущих главах."
+
+                );
+
+            }
+
+        }
+
+
+        async function refresh() {
+
+            if (!active()) return;
+
+            if (!busy && !document.hidden) {
+
+                try {
+
+                    const previous = fingerprint;
+
+                    const next = await request();
+
+                    if (!active()) return;
+
+                    if (!busy && previous === fingerprint) {
+
+                        const current = JSON.stringify(next);
+
+                        if (current !== fingerprint) {
+
+                            if (state && next.help && !state.help) {
+
+                                window.PrisonSound?.play("parcel");
+
+                            }
+
+                            state = next;
+
+                            fingerprint = current;
+
+                            draw();
+
+                        }
+
+                    }
+
+                } catch (e) {
+
+                    if (active() && !state) {
+
+                        root.textContent = e.message;
+
+                    }
+
+                }
+
+            }
+
+            if (active()) {
+
+                timer = setTimeout(refresh,3200);
+
+            }
+
+        }
+
+        refresh();
+
+    }
+
+
+    return {
+
+        mount,
+
+        read:() => result
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -110857,7 +113274,7 @@ window.EmpireDebate.player(
 );
 
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="166" name="IV — Чрезвычайные обстоятельства" tags="" position="2975,350" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="166" name="IV — Чрезвычайные обстоятельства" tags="" position="3050,150" size="100,100">{
 (set: $storyChapter to 4)
 
 (set: $martialLaw to true)
@@ -111065,7 +113482,7 @@ VI. Обеспечить выявление лиц,
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
-[[Отправиться в тюрьму-&gt;Алла — Передача]]](else-if: $player is &quot;Артём&quot;)[
+](else-if: $player is &quot;Артём&quot;)[
 
 &lt;p&gt;
 Дверь редакции открывается.
@@ -111083,7 +113500,7 @@ VI. Обеспечить выявление лиц,
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
-[[Осмотреть камеру-&gt;Артём — Камера 17]]](else-if: $player is &quot;Мария&quot;)[
+](else-if: $player is &quot;Мария&quot;)[
 
 &lt;p&gt;
 Ваш источник должен был выйти
@@ -111169,7 +113586,7 @@ VI. Обеспечить выявление лиц,
 
 &lt;p class=&quot;chapter-note&quot;&gt;
 Лента доступна по фиолетовому значку
-в правой части экрана.
+рядом с радиоприёмником.
 &lt;/p&gt;
 
 &lt;/div&gt;
@@ -111189,8 +113606,38 @@ window.EmpireSoyka?.refresh()
 
 &lt;/div&gt;
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Артём&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Последовать за сотрудниками&quot;)[
+
+(go-to: &quot;Артём — Задержание&quot;)
+
+]
+
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="167" name="Алла — Передача" tags="" position="2975,475" size="100,100">{
+
+]
+
+(else-if: $player is &quot;Алла&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Изучить список задержанных&quot;)[
+
+(go-to: &quot;Алла — Список&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="167" name="Алла — Передача" tags="" position="2800,400" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -111295,154 +113742,112 @@ window.EmpireSoyka?.refresh()
 как они устроены.
 &lt;/p&gt;
 
-[[Осмотреть картотеку-&gt;IV — Дело 17]]
+&lt;div class=&quot;chapter-choice&quot;&gt;
 
-&lt;/div&gt;
+(link: &quot;Проверить журнал задержанных&quot;)[
 
-&lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="168" name="Алла — Тюремный архив" tags="" position="2975,600" size="100,100">{
-&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+&lt;script&gt;
+window.PrisonSound.play(&quot;pages&quot;);
+&lt;/script&gt;
 
-&lt;div class=&quot;chapter-number&quot;&gt;
-01:19 · ЦЕНТРАЛЬНАЯ ТЮРЬМА
-&lt;/div&gt;
-
-&lt;div class=&quot;chapter-title&quot;&gt;
-Тюремный архив
-&lt;/div&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
-&lt;p&gt;
-Надзиратель возвращается
-без свёртка.
-&lt;/p&gt;
-
-&lt;p&gt;
-— Ещё что-нибудь?
-&lt;/p&gt;
-
-&lt;p&gt;
-Вы достаёте служебное удостоверение.
-&lt;/p&gt;
-
-&lt;p&gt;
-— Да. Мне необходимо сверить
-списки сотрудников государственных
-учреждений, задержанных этой ночью.
-&lt;/p&gt;
-
-&lt;p&gt;
-— Распоряжение?
-&lt;/p&gt;
-
-&lt;p&gt;
-— Вы действительно хотите,
-чтобы я вернулась за ним
-вместе с начальником управления?
-&lt;/p&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
-&lt;p&gt;
-Через минуту Вы остаётесь
-в архиве одна.
-&lt;/p&gt;
-
-&lt;img
-src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/alla-archive.png&quot;
-style=&quot;width:100%;display:block;border:1px solid #a58a55;box-sizing:border-box;&quot;&gt;
-
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-ЛИЧНОЕ ДЕЛО № 17
-&lt;/div&gt;
-
-&lt;p&gt;
-Найдите регистрационную карточку
-Артёма и установите основание
-его задержания.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-Доступ к архиву может быть
-прерван в любой момент.
-&lt;/p&gt;
-
-&lt;/div&gt;
-
-(link: &quot;Открыть картотеку&quot;)[
-
-&lt;img
-src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/alla-archive-open.png&quot;
-style=&quot;width:100%;display:block;border:1px solid #a58a55;box-sizing:border-box;&quot;&gt;
-
-&lt;p&gt;
-Документы расположены
-в хронологическом порядке.
-&lt;/p&gt;
-
-&lt;p&gt;
-Вы находите карточку Артёма
-среди вчерашних поступлений.
-&lt;/p&gt;
-
-&lt;div class=&quot;iv-prison-paper&quot;&gt;
-
-&lt;strong&gt;АРТЁМ ДВАПУТИН&lt;/strong&gt;
-
-&lt;p&gt;
-Министерство государственной пропаганды.
-&lt;/p&gt;
-
-&lt;p&gt;
-Камера № 17.
-&lt;/p&gt;
-
-&lt;p&gt;
-Время регистрации распоряжения — 23:17.
-&lt;/p&gt;
-
-&lt;p&gt;
-Время поступления задержанного — 01:04.
-&lt;/p&gt;
-
-&lt;p&gt;
-Основание задержания —
-подлежит уточнению.
-&lt;/p&gt;
-
-&lt;/div&gt;
-
-&lt;p&gt;
-Вы ещё раз смотрите на часы.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-В 23:17 Артём даже не успел
-выпустить своё последнее обращение.
-&lt;/p&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
-&lt;p&gt;
-За карточкой Артёма лежит
-следующая.
-&lt;/p&gt;
-
-&lt;p&gt;
-Вы машинально переворачиваете её.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Алла Благонадёжная.
-&lt;/p&gt;
+(go-to: &quot;Алла — Тюремный архив&quot;)
 
 ]
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="169" name="Артём — Камера 17" tags="" position="3100,475" size="100,100">{
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="168" name="Алла — Тюремный архив" tags="" position="2800,525" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;iv-time&quot;&gt;
+01:16 · СЛЕДСТВЕННЫЙ КОРПУС
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Восьмой ордер
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Передачу принимают без лишних вопросов.
+&lt;/p&gt;
+
+&lt;p&gt;
+В журнале напротив фамилии Артёма
+сотрудник ставит короткую отметку.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь Вам следовало бы уйти.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вместо этого Вы замечаете
+приоткрытую дверь архива.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из-за неё доносится разговор.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Семерых уже доставили.
+Восьмую ждём.
+&lt;/div&gt;
+
+&lt;p&gt;
+— А распоряжение пришло?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ещё вчера.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Сотрудники выходят в коридор.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы успеваете сделать шаг в сторону,
+изображая заинтересованность
+правилами пожарной безопасности.
+&lt;/p&gt;
+
+&lt;p&gt;
+Дверь остаётся открытой.
+&lt;/p&gt;
+
+(if: $ar3Source is &quot;alla&quot;)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, сегодня Вы наконец узнаете,
+почему Артём так настаивал
+на сохранении документов.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Войти в архив&quot;)[
+
+&lt;script&gt;
+window.PrisonSound.play(&quot;lock&quot;);
+&lt;/script&gt;
+
+(go-to: &quot;IV — Дело 17&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="169" name="Артём — Камера 17" tags="" position="2925,400" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -111549,195 +113954,725 @@ style=&quot;width:100%;display:block;border:1px solid #a58a55;box-sizing:border-
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="170" name="Артём — Соседняя камера" tags="" position="3175,600" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="170" name="Артём — Соседняя камера" tags="" position="2925,525" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
-&lt;div class=&quot;chapter-number&quot;&gt;
-01:19 · ЦЕНТРАЛЬНАЯ ТЮРЬМА
+&lt;div class=&quot;iv-time&quot;&gt;
+01:19 · КАМЕРА № 17
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-title&quot;&gt;
-Соседняя камера
+Человек за стеной
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-— Откуда Вы знаете мою фамилию?
+Вы слышите три коротких удара.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Постучать в ответ&quot;)[
+
+&lt;script&gt;
+window.PrisonSound.play(&quot;knock&quot;);
+&lt;/script&gt;
+
+(replace: ?neighbor)[
+
+&lt;p&gt;
+Несколько секунд ничего не происходит.
 &lt;/p&gt;
 
 &lt;p&gt;
-— Я её сегодня уже трижды печатал.
+Затем из-за стены доносится
+приглушённый голос.
 &lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Господин министр?
+&lt;/div&gt;
+
+&lt;p&gt;
+— Смотря кто интересуется.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Машинист государственной типографии.
+Третий этаж. У окна.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы вспоминаете пожилого мужчину,
+который каждое утро приносил
+в редакцию свежие оттиски.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А Вы здесь за что?
+&lt;/p&gt;
+
+&lt;p&gt;
+— За лишний экземпляр.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Газеты?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Списка задержанных.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
 Вы придвигаетесь ближе к стене.
 &lt;/p&gt;
 
 &lt;p&gt;
-— Где?
-&lt;/p&gt;
-
-&lt;p&gt;
-— В распоряжениях об аресте.
-Я машинист Особой канцелярии.
-&lt;/p&gt;
-
-&lt;p&gt;
-— Тогда Вы должны знать,
-в чём меня обвиняют.
-&lt;/p&gt;
-
-&lt;p&gt;
-За стеной некоторое время молчат.
-&lt;/p&gt;
-
-&lt;p&gt;
-— Когда я печатал Ваше распоряжение,
-этого ещё не знали.
-&lt;/p&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-— Графу с обвинением
-приказали оставить пустой.
-&lt;/p&gt;
-
-&lt;p&gt;
-— Когда это было?
+— Когда Вы его печатали?
 &lt;/p&gt;
 
 &lt;p&gt;
 — Вчера вечером.
-Часов в одиннадцать.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Не может быть.
+Военное положение ввели сегодня.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Я умею пользоваться календарём,
+господин министр.
+&lt;/p&gt;
+
+&lt;p&gt;
+За стеной кто-то кашляет.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Там восемь фамилий.
+Последняя женская.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Благонадёжная. Вам знакома?
+&lt;/div&gt;
+
+(if: $relationAlla &gt;= 8)[
+
+&lt;p&gt;
+Вы машинально кладёте ладонь на стену.
+&lt;/p&gt;
+
+&lt;p&gt;
+Алла собиралась приехать сюда.
+Если она уже внутри, то сама пришла
+именно туда, где её ждут.
+&lt;/p&gt;
+
+]
+
+(else:)[
+
+&lt;p&gt;
+Вы несколько раз просите
+повторить фамилию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Машинист каждый раз произносит
+её одинаково.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+— У Вас осталось что-нибудь,
+чем можно писать?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Спросить, что он предлагает&quot;)[
+
+(go-to: &quot;IV — Дело 17&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+[[Вернуться к осмотру камеры-&gt;Артём — Камера 17]]
+
+&lt;/div&gt;
+
+]
+
+]
+
+&lt;/div&gt;
+
+|neighbor&gt;[]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="171" name="IV — Дело 17" tags="" position="2875,150" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;iv-time&quot;&gt;
+01:23 · СЛЕДСТВЕННЫЙ КОРПУС
+&lt;/div&gt;
+
+(if: $player is &quot;Алла&quot;)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Особое хранение
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Право голоса
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;iv17-root&quot;&gt;
+Открываем материалы дела…
+&lt;/div&gt;
+
+&lt;span class=&quot;iv17-back&quot;&gt;
+
+(if: $player is &quot;Артём&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+[[Вернуться к осмотру камеры-&gt;Артём — Камера 17]]
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+[[Вернуться к передаче-&gt;Алла — Передача]]
+
+&lt;/div&gt;
+
+]
+
+&lt;/span&gt;
+
+&lt;span class=&quot;iv17-save&quot; hidden&gt;
+
+(link: &quot;Внести в досье&quot;)[
+
+(set: $ivFirst to &quot;&quot;)
+(set: $ivSecond to &quot;&quot;)
+(set: $ivHelp to false)
+(set: $ivTrust to 0)
+(set: $ivProof to (a:))
+
+&lt;script&gt;
+
+const r = window.IV17.read();
+
+$ivFirst = r.first;
+
+$ivSecond = r.second;
+
+$ivHelp = Boolean(r.help);
+
+$ivTrust = Number(r.trust);
+
+$ivProof = Array.from(
+    r.discoveries || []
+);
+
+$statChange = r.changes[0]
+
+    .slice(0,6)
+
+    .map((v,i) =&gt;
+
+        v + r.changes[1][i]
+
+    );
+
+&lt;/script&gt;
+
+(go-to: &quot;IV — После отбоя&quot;)
+
+]
+
+&lt;/span&gt;
+
+&lt;script&gt;
+
+const args = [
+
+    $sessionPrefix,
+
+    $player,
+
+    $rehearsal,
+
+    Boolean(
+
+        $abilityUsed ||
+
+        (
+
+            $player === &quot;Алла&quot;
+
+            ? (
+
+                $thirdBallot === &quot;interference&quot; ||
+
+                $al3VoteOutcome === &quot;interference&quot;
+
+            )
+
+            : (
+
+                $ar3Source === &quot;used&quot; ||
+
+                $artemSourceOutcome === &quot;used&quot;
+
+            )
+
+        )
+
+    ),
+
+    $player === &quot;Алла&quot;
+
+        ? $relationArtem
+
+        : $relationAlla
+
+];
+
+setTimeout(() =&gt; {
+
+    window.IV17.mount(...args);
+
+},80);
+
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="172" name="IV — После отбоя" tags="" position="2875,25" size="100,100">{
+(unless: $storyApplied contains &quot;iv17-finish&quot;)[
+
+(set: $storyApplied to it + (a: &quot;iv17-finish&quot;))
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $player is &quot;Алла&quot;)[
+
+(set: $relationArtem to $ivTrust)
+
+](else:)[
+
+(set: $relationAlla to $ivTrust)
+
+]
+
+(if: $ivSecond is &quot;vote&quot; or $ivSecond is &quot;source&quot;)[
+
+(set: $abilityUsed to true)
+
+]
+
+(if: $ivSecond is &quot;appeal&quot; or $ivSecond is &quot;vote&quot;)[
+
+(unless: $personalGoals contains 2)[
+
+(set: $personalGoals to it + (a: 2))
+
+]
+
+]
+
+(if: $ivSecond is &quot;audit&quot; or $ivSecond is &quot;source&quot;)[
+
+(unless: $personalGoals contains 1)[
+
+(set: $personalGoals to it + (a: 1))
+
+]
+
+]
+
+&lt;script&gt;
+
+const found = [];
+
+if ($player === &quot;Алла&quot;) {
+
+    if ($ivFirst !== &quot;file&quot;) {
+
+        found.push(
+
+            &quot;№ 401 · Карточка камеры № 18&quot;
+
+        );
+
+        found.push(
+
+            &quot;№ 402 · Приказ об ограничении связи от 23:22&quot;
+
+        );
+
+    }
+
+    if ($ivFirst === &quot;copy&quot;) {
+
+        found.push(
+
+            &quot;№ 403 · Копия ордера № 17&quot;
+
+        );
+
+    }
+
+    if ($ivFirst === &quot;hide&quot;) {
+
+        found.push(
+
+            &quot;№ 404 · Оригинал ордера № 17&quot;
+
+        );
+
+    }
+
+    if ($ivHelp) {
+
+        found.push(
+
+            &quot;№ 405 · Предупреждение Артёма&quot;
+
+        );
+
+    }
+
+} else {
+
+    if ($ivHelp) {
+
+        found.push(
+
+            &quot;№ 406 · Копия ордера от Аллы&quot;
+
+        );
+
+    }
+
+    if ($ivSecond === &quot;audit&quot;) {
+
+        found.push(
+
+            &quot;№ 407 · Контрольный оттиск с поддельной подписью&quot;
+
+        );
+
+    }
+
+    if ($ivSecond === &quot;source&quot;) {
+
+        found.push(
+
+            &quot;№ 408 · Заказ на печать из кабинета № 4&quot;
+
+        );
+
+    }
+
+}
+
+$evidence = Array.from(
+
+    new Set([
+
+        ...$evidence,
+
+        ...found
+
+    ])
+
+);
+
+&lt;/script&gt;
+
+]
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;iv-time&quot;&gt;
+01:32 · ПОСЛЕ ОТБОЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Алла&quot;)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Личные вещи
+&lt;/div&gt;
+
+&lt;p&gt;
+На выходе Вас останавливает дежурный.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Распишитесь в получении
+личных вещей.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы хотите объяснить,
+что ничего не сдавали.
+&lt;/p&gt;
+
+&lt;p&gt;
+Но дежурный уже ставит перед Вами
+металлический поднос.
+&lt;/p&gt;
+
+&lt;p&gt;
+На нём лежат часы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сумочка.
+&lt;/p&gt;
+
+&lt;p&gt;
+Связка ключей.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+Ваших ключей.
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы опускаете руку в карман.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ключи на месте.
 &lt;/p&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-Дебаты начались в 00:45.
+— Откуда у Вас второй комплект?
 &lt;/p&gt;
 
 &lt;p&gt;
-Последний вопрос из зала
-прозвучал в 00:56.
+Дежурный недоумённо смотрит на Вас,
+затем открывает журнал.
 &lt;/p&gt;
 
 &lt;p&gt;
-Военное положение было объявлено
-ровно в час ночи.
+Вы успеваете прочесть дату.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-К этому времени распоряжение
-о Вашем аресте существовало
-почти два часа.
+Вчера.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+(if: $ivHelp is true)[
 
 &lt;p&gt;
-— Сколько ещё распоряжений
-Вы напечатали?
+Вы вспоминаете предупреждение Артёма.
 &lt;/p&gt;
 
 &lt;p&gt;
-— Семь.
+Через главный выход идти нельзя.
 &lt;/p&gt;
 
 &lt;p&gt;
-— Семь, включая моё?
+Вы оставляете поднос на стойке
+и направляетесь в служебный коридор.
 &lt;/p&gt;
 
-&lt;p&gt;
-— Нет.
+&lt;p class=&quot;chapter-gold&quot;&gt;
+За Вашей спиной раздаётся крик.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+]
 
-[[Вернуться к осмотру камеры-&gt;Артём — Камера 17]]
-[[Ответить машинисту-&gt;IV — Дело 17]]
-
-&lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="171" name="IV — Дело 17" tags="" position="3125,350" size="100,100">{
-&lt;div class=&quot;intro-card chapter-card&quot;&gt;
-&lt;div class=&quot;iv17-title&quot;&gt;IV ◆ ДЕЛО № 17&lt;/div&gt;
-&lt;div class=&quot;iv17&quot;&gt;Открываем дело…&lt;/div&gt;
-&lt;span class=&quot;iv17-back&quot;&gt;
-(if: $player is &quot;Артём&quot;)[[[Вернуться в камеру-&gt;Артём — Камера 17]]]
-(else:)[[[Вернуться к передаче-&gt;Алла — Передача]]]
-&lt;/span&gt;
-&lt;span class=&quot;iv17-save&quot; hidden&gt;
-(link: &quot;Внести в досье&quot;)[
-(set: $ivFirst to &quot;&quot;, $ivSecond to &quot;&quot;, $ivHelp to false, $ivProof to (a:), $ivTrust to 0)
-&lt;script&gt;
-const r=window.IV17.read();
-$ivFirst=r.first;
-$ivSecond=r.second;
-$ivHelp=!!r.help;
-$ivTrust=Number(r.trust);
-$ivProof=Array.from(r.discoveries||[]);
-$statChange=r.changes[0].slice(0,6).map((v,i)=&gt;v+r.changes[1][i]);
-&lt;/script&gt;
-(go-to: &quot;IV — После отбоя&quot;)
-]
-&lt;/span&gt;
-&lt;script&gt;
-const args=[$sessionPrefix,$player,$rehearsal,Boolean($abilityUsed||($player===&quot;Алла&quot;?$thirdBallot===&quot;interference&quot;||$al3VoteOutcome===&quot;interference&quot;:$ar3Source===&quot;used&quot;||$artemSourceOutcome===&quot;used&quot;)),$player===&quot;Алла&quot;?$relationArtem:$relationAlla,&quot;&quot;,false];
-setTimeout(()=&gt;window.IV17.mount(...args),80);
-&lt;/script&gt;
-&lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="172" name="IV — После отбоя" tags="" position="3050,225" size="100,100">{
-(unless: $storyApplied contains &quot;iv17-finish&quot;)[
-(set: $storyApplied to it + (a: &quot;iv17-finish&quot;))
-(display: &quot;Изменение характеристик&quot;)
-(if: $player is &quot;Алла&quot;)[(set: $relationArtem to $ivTrust)]
-(else:)[(set: $relationAlla to $ivTrust)]
-(if: $ivSecond is &quot;vote&quot; or $ivSecond is &quot;source&quot;)[(set: $abilityUsed to true)]
-(if: $ivSecond is &quot;vote&quot; or $ivSecond is &quot;appeal&quot;)[
-(unless: $personalGoals contains 2)[(set: $personalGoals to it + (a: 2))]
-]
-(if: $ivSecond is &quot;audit&quot; or $ivSecond is &quot;source&quot;)[
-(unless: $personalGoals contains 1)[(set: $personalGoals to it + (a: 1))]
-]
-&lt;script&gt;
-const found=[];
-if($player===&quot;Алла&quot;){
- found.push(&quot;Камера № 18 · Карточка с моей фотографией&quot;,&quot;23:22 · Приказ закрыть доступ Двапутину после первой публикации&quot;);
- if($ivFirst===&quot;copy&quot;)found.push(&quot;Копия ордера № 17 · 23:17&quot;);
- if($ivFirst===&quot;hide&quot;)found.push(&quot;Оригинал ордера № 17 · 23:17&quot;);
- if($ivHelp)found.push(&quot;Предупреждение Артёма о восьмом ордере&quot;);
-}else{
- if($ivHelp)found.push(&quot;Копия ордера № 17 от Аллы&quot;);
- const notes={bed:&quot;Оттиск ордера · 23:17&quot;,vent:&quot;Приложение № 2&quot;,drawer:&quot;Жетон № 04 · Р. В.&quot;,bread:&quot;Записка из передачи Аллы&quot;};
- for(const k of $ivProof)if(notes[k])found.push(notes[k]);
- if($ivSecond===&quot;audit&quot;)found.push(&quot;Контрольный оттиск с поддельной подписью&quot;);
- if($ivSecond===&quot;source&quot;)found.push(&quot;Заказ на печать из кабинета № 4&quot;);
-}
-$evidence=Array.from(new Set([...$evidence,...found]));
-&lt;/script&gt;
-]
-&lt;div class=&quot;intro-card chapter-card&quot;&gt;
-&lt;div class=&quot;iv17-title&quot;&gt;01:32 ◆ ПОСЛЕ ОТБОЯ&lt;/div&gt;
-(if: $player is &quot;Алла&quot;)[
-&lt;p&gt;На выходе Вас просят расписаться в получении личных вещей. На подносе лежат часы, сумочка и связка ключей. Ваших.&lt;/p&gt;
-&lt;p&gt;Вы опускаете руку в карман. Ключи на месте.&lt;/p&gt;
-&lt;p&gt;— Откуда у Вас второй комплект?&lt;/p&gt;
-&lt;p&gt;Дежурный тянется за журналом. Вы успеваете прочесть дату. Вчера.&lt;/p&gt;
-(if: $ivHelp)[&lt;p&gt;Артём предупреждал про главный выход. Вы отступаете на шаг и сворачиваете в коридор для персонала.&lt;/p&gt;]
-(else:)[&lt;p&gt;За спиной щёлкает турникет. Теперь он пропускает только внутрь.&lt;/p&gt;]
-]
 (else:)[
-&lt;p&gt;Вас ведут мимо восемнадцатой. На двери мелом выведена знакомая фамилия.&lt;/p&gt;
-&lt;p&gt;— Она здесь?&lt;/p&gt;
-&lt;p&gt;— Пока нет.&lt;/p&gt;
-(if: $ivFirst is &quot;post&quot;)[&lt;p&gt;У конвоира в кармане звякает телефон. Он читает, прячет улыбку и впервые за ночь обращается к Вам по имени.&lt;/p&gt;]
-&lt;p&gt;В зале заседаний семь стульев. Перед каждым стоит стакан воды. Восьмой человек держит Ваш стакан в руке.&lt;/p&gt;
-&lt;p&gt;— Господин министр, объясните, как вышло, что в эфире сейчас выступаете Вы?&lt;/p&gt;
+
+&lt;p&gt;
+Вы делаете шаг к турникету.
+&lt;/p&gt;
+
+&lt;p&gt;
+Раздаётся металлический щелчок.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Теперь турникет пропускает
+только внутрь.
+&lt;/p&gt;
+
 ]
-&lt;div class=&quot;iv17-title&quot;&gt;ПОДДЕРЖКА ИМПЕРИИ · 100%&lt;/div&gt;
-(link-repeat: &quot;Открыть «Сойку»&quot;)[&lt;script&gt;window.EmpireSoyka.open();&lt;/script&gt;]
+
+]
+
+(else-if: $player is &quot;Артём&quot;)[
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Восьмой участник
+&lt;/div&gt;
+
+&lt;p&gt;
+Вас ведут по длинному коридору.
+&lt;/p&gt;
+
+&lt;p&gt;
+У камеры № 18 конвоир
+ненадолго останавливается.
+&lt;/p&gt;
+
+&lt;p&gt;
+На двери мелом выведена
+знакомая фамилия.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Она здесь?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Пока нет.
+&lt;/p&gt;
+
+(if: $ivFirst is &quot;post&quot;)[
+
+&lt;p&gt;
+В кармане конвоира звякает телефон.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он читает сообщение.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем смотрит на Вас
+и пытается скрыть улыбку.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Жалуетесь, значит?
+&lt;/div&gt;
+
+&lt;p&gt;
+— Теперь уже официально.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вас приводят в пустой зал заседаний.
+&lt;/p&gt;
+
+&lt;p&gt;
+На длинном столе расставлены
+семь стаканов воды.
+&lt;/p&gt;
+
+&lt;p&gt;
+Перед каждым стоит табличка
+с фамилией члена правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Восьмой человек держит
+Ваш стакан в руке.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он поворачивает к Вам экран
+небольшого телевизора.
+&lt;/p&gt;
+
+&lt;p&gt;
+На экране Вы.
+&lt;/p&gt;
+
+&lt;p&gt;
+В парадном костюме.
+За столом государственной редакции.
+&lt;/p&gt;
+
+&lt;p&gt;
+В нижнем углу горит надпись.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-red&quot;&gt;
+ПРЯМОЙ ЭФИР
+&lt;/div&gt;
+
+&lt;p&gt;
+Незнакомец прибавляет громкость
+и задаёт один вопрос.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Господин министр, объясните,
+пожалуйста, как вышло,
+что Вы сейчас выступаете
+по государственному телевидению?
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Официальная поддержка Империи — 100%.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link-repeat: &quot;Открыть «Сойку»&quot;)[
+
+&lt;script&gt;
+
+window.EmpireSoyka?.open();
+
+&lt;/script&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПРОДОЛЖЕНИЕ СЛЕДУЕТ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Индивидуальный этап завершён.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="173" name="V — Репетиция финала" tags="" position="3875,225" size="100,100">{
 (if: $rehearsal is true)[
@@ -111917,6 +114852,482 @@ $evidence=Array.from(new Set([...$evidence,...found]));
 
 ]
 
+}</tw-passagedata><tw-passagedata pid="174" name="Артём — Задержание" tags="" position="2800,275" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;iv-time&quot;&gt;
+01:04 · МИНИСТЕРСТВО ПРОПАГАНДЫ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Добровольное содействие
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Один из сотрудников закрывает дверь.
+Второй снимает со стены Ваш портрет.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Простите, а портрет-то зачем?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Для описи имущества.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Он государственный.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Теперь и Вы.
+&lt;/p&gt;
+
+&lt;img class=&quot;iv-scene&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/news-artem-prison.png&quot;&gt;
+
+&lt;p&gt;
+Вам предлагают добровольно проследовать
+для дачи показаний.
+&lt;/p&gt;
+
+&lt;p&gt;
+На запястьях защёлкиваются наручники.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возражать против добровольного решения
+Вам не позволяют.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Один из сотрудников начинает складывать
+документы в кожаную папку.
+&lt;/p&gt;
+
+&lt;p&gt;
+Среди них Вы замечаете распоряжение
+о прекращении полномочий министра
+государственной пропаганды.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-document&quot;&gt;
+
+&lt;div class=&quot;iv-document-title&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+Распоряжение № 17
+
+&lt;br&gt;&lt;br&gt;
+
+Двапутин Артём.
+
+&lt;br&gt;&lt;br&gt;
+
+Обеспечить доставку для проведения
+следственных мероприятий.
+
+&lt;br&gt;&lt;br&gt;
+
+Ограничить доступ к средствам
+массовой информации.
+
+&lt;br&gt;&lt;br&gt;
+
+Время регистрации — 23:17.
+
+&lt;div class=&quot;iv-stamp&quot;&gt;
+ИСПОЛНИТЬ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы ещё раз смотрите на время.
+&lt;/p&gt;
+
+&lt;p&gt;
+В 23:17 Вы были в редакции.
+&lt;/p&gt;
+
+&lt;p&gt;
+Дебаты ещё даже не начались.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Запомнить номер распоряжения&quot;)[
+
+&lt;script&gt;
+window.PrisonSound.play(&quot;lock&quot;);
+&lt;/script&gt;
+
+(go-to: &quot;Артём — Доставка&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="175" name="Артём — Доставка" tags="" position="3225,400" size="100,100">{
+&lt;script&gt;
+
+const prefix = $sessionPrefix;
+
+const demo = $rehearsal;
+
+const session = Number(
+    String(prefix).match(/^Empire-(\d+)-$/)?.[1]
+);
+
+(async () =&gt; {
+
+    try {
+
+        if (demo) {
+
+            window.EmpireSoyka?.prisonDemo?.(
+                &quot;cell17&quot;
+            );
+
+            return;
+
+        }
+
+        if (!Number.isInteger(session)) return;
+
+        const db = await Empire.connect();
+
+        const response = await db.rpc(
+
+            &quot;empire_iv17&quot;,
+
+            {
+
+                p_session:session,
+
+                p_step:3,
+
+                p_pick:&quot;arrest&quot;
+
+            }
+
+        );
+
+        if (response.error) {
+
+            throw response.error;
+
+        }
+
+        await window.EmpireSoyka?.refresh();
+
+    } catch (error) {
+
+        console.warn(
+            &quot;Публикация о задержании:&quot;,
+            error
+        );
+
+    }
+
+})();
+
+&lt;/script&gt;
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;iv-time&quot;&gt;
+01:09 · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Без права переписки
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В машине пахнет холодной кожей
+и табачным дымом.
+&lt;/p&gt;
+
+&lt;p&gt;
+За окном медленно проплывают
+знакомые улицы.
+&lt;/p&gt;
+
+&lt;p&gt;
+На площади ещё висят праздничные
+гирлянды. Под ними устанавливают
+металлические ограждения.
+&lt;/p&gt;
+
+&lt;p&gt;
+У входа в телецентр стоят вооружённые
+люди.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы пытаетесь определить маршрут.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Через несколько минут Вы понимаете,
+куда Вас везут.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+— Мне положен телефонный звонок?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Положен.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А когда?
+&lt;/p&gt;
+
+&lt;p&gt;
+— После освобождения.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Перед входом у Вас забирают ремень,
+часы, документы и удостоверение министра.
+&lt;/p&gt;
+
+&lt;p&gt;
+Последнее сотрудник рассматривает
+особенно долго.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— У меня мать Ваши передачи очень любила.
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы хотите поблагодарить его.
+&lt;/p&gt;
+
+&lt;p&gt;
+Но он уже открывает следующую дверь.
+&lt;/p&gt;
+
+&lt;img class=&quot;iv-scene&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/artem-prisoner.png&quot;&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Следственный корпус.
+Камера № 17.
+&lt;/p&gt;
+
+&lt;p&gt;
+Тяжёлая дверь закрывается.
+&lt;/p&gt;
+
+&lt;p&gt;
+Впервые за сегодняшний вечер
+Вы остаётесь один.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Осмотреть камеру&quot;)[
+
+&lt;script&gt;
+window.PrisonSound.play(&quot;door&quot;);
+&lt;/script&gt;
+
+(go-to: &quot;Артём — Камера 17&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="176" name="Алла — Список" tags="" position="2925,275" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;iv-time&quot;&gt;
+01:04 · ДЕПАРТАМЕНТ ВНУТРЕННЕГО КОНТРОЛЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Первая фамилия
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вам поручено проверить исполнение
+чрезвычайных распоряжений.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сотрудник оставляет на столе
+несколько листов и уходит.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы переворачиваете первую страницу.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-document&quot;&gt;
+
+&lt;div class=&quot;iv-document-title&quot;&gt;
+СПИСОК ЗАДЕРЖАННЫХ
+&lt;/div&gt;
+
+&lt;strong&gt;
+01. Двапутин Артём
+&lt;/strong&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Должность — министр государственной
+пропаганды.
+
+&lt;br&gt;&lt;br&gt;
+
+Место содержания — следственный
+корпус.
+
+&lt;br&gt;&lt;br&gt;
+
+Камера № 17.
+
+&lt;br&gt;&lt;br&gt;
+
+Основание — особое распоряжение.
+
+&lt;div class=&quot;iv-stamp&quot;&gt;
+ЗАДЕРЖАН
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы читаете фамилию ещё раз.
+&lt;/p&gt;
+
+&lt;p&gt;
+Потом ещё.
+&lt;/p&gt;
+
+&lt;p&gt;
+Список продолжается на следующей
+странице, но Вы уже не смотрите.
+&lt;/p&gt;
+
+(if: $relationArtem &gt;= 8)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня утром он обещал,
+что после праздника вы наконец
+проведёте вечер вдвоём.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы машинально проверяете телефон.
+&lt;/p&gt;
+
+&lt;p&gt;
+Последнее сообщение от него
+осталось непрочитанным.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+«Ты домой во сколько?»
+&lt;/div&gt;
+
+]
+
+(else-if: $relationArtem &gt;= 5)[
+
+&lt;p&gt;
+В последнее время вы редко
+понимали друг друга.
+&lt;/p&gt;
+
+&lt;p&gt;
+Но представить его имя
+в таком документе Вы не могли.
+&lt;/p&gt;
+
+]
+
+(else:)[
+
+&lt;p&gt;
+Последний разговор между вами
+закончился не лучшим образом.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь Вы даже не знаете,
+была ли у Вас возможность
+закончить его иначе.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы звоните начальнику следственного
+корпуса.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Мне необходимо проверить условия
+содержания задержанных.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Сегодня проверки запрещены.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Запишите это в журнал.
+С указанием Вашей фамилии.
+&lt;/p&gt;
+
+&lt;p&gt;
+На другом конце провода наступает
+пауза.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Через служебный вход.
+И не задерживайтесь.
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Отправиться в следственный корпус&quot;)[
+
+&lt;script&gt;
+window.PrisonSound.play(&quot;paper&quot;);
+&lt;/script&gt;
+
+(go-to: &quot;Алла — Передача&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
