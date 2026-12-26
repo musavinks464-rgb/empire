@@ -22537,6 +22537,628 @@ dialog.db-blackout::backdrop {
 
     }
 
+}
+/* ======================================
+   СОЙКА — НЕЗАВИСИМАЯ СОЦИАЛЬНАЯ СЕТЬ
+   ====================================== */
+
+.sy-launch {
+
+    position: fixed;
+
+    right: 16px;
+
+    bottom: 94px;
+
+    z-index: 9800;
+
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 25%,
+            #9468a2,
+            #49234f 75%
+        );
+
+    border: 3px double #ddc19a;
+
+    box-shadow:
+
+        0 5px 18px #0008,
+
+        inset 0 0 12px #fff2;
+
+    cursor: pointer;
+
+    display: grid;
+
+    place-items: center;
+
+    color: #fff0d3;
+
+    font-size: 30px;
+
+    touch-action: manipulation;
+
+}
+
+.sy-launch svg {
+
+    width: 34px;
+
+    height: 34px;
+
+    fill: currentColor;
+
+}
+
+.sy-count {
+
+    position: absolute;
+
+    right: -5px;
+
+    top: -5px;
+
+    min-width: 22px;
+
+    height: 22px;
+
+    box-sizing: border-box;
+
+    padding: 3px;
+
+    border-radius: 20px;
+
+    background: #992e30;
+
+    color: #fff4d8;
+
+    border: 1px solid #e8ca94;
+
+    font: bold 12px Georgia, serif;
+
+}
+
+.sy-count[hidden] {
+
+    display: none;
+
+}
+
+dialog.sy-window {
+
+    box-sizing: border-box;
+
+    width: min(94vw,560px);
+
+    height: min(90dvh,850px);
+
+    max-height: 92dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    border: 4px double #866744;
+
+    background: #f0dfbc;
+
+    color: #3d2c2d;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 70px #000b;
+
+    font-family: Georgia, serif;
+
+}
+
+.sy-window::backdrop {
+
+    background: #100b0bda;
+
+}
+
+.sy-layout {
+
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.sy-header {
+
+    position: relative;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #57325f,
+            #342039
+        );
+
+    padding: 16px 40px 13px;
+
+    color: #f4e3ba;
+
+    text-align: center;
+
+    border-bottom: 3px double #c49c64;
+
+}
+
+.sy-logo {
+
+    font-size: 28px;
+
+    letter-spacing: 6px;
+
+    font-weight: bold;
+
+}
+
+.sy-motto {
+
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    font-style: italic;
+
+    color: #d7c0d8;
+
+}
+
+.sy-close {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 10px;
+
+    width: 32px;
+
+    height: 32px;
+
+    background: transparent;
+
+    color: #ebdab6;
+
+    border: 1px solid #b99a72;
+
+    cursor: pointer;
+
+    font-size: 21px;
+
+}
+
+.sy-nav {
+
+    display: flex;
+
+    border-bottom: 1px solid #bba178;
+
+    background: #e3cda5;
+
+}
+
+.sy-nav button {
+
+    flex: 1;
+
+    padding: 13px 3px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #664969;
+
+    cursor: pointer;
+
+    font: bold 14px Georgia, serif;
+
+}
+
+.sy-nav button.sy-active {
+
+    background: #f3e5c7;
+
+    box-shadow: inset 0 -3px #714078;
+
+}
+
+.sy-scroll {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    min-height: 0;
+
+    overscroll-behavior: contain;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #dbc79f,
+            #f5e8ca 5%,
+            #f5e8ca 95%,
+            #dbc79f
+        );
+
+}
+
+.sy-post {
+
+    margin: 0;
+
+    padding: 17px;
+
+    border-bottom: 1px solid #baa27b;
+
+    text-align: left;
+
+}
+
+.sy-person {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.sy-avatar {
+
+    flex: 0 0 49px;
+
+    width: 49px;
+
+    height: 49px;
+
+    display: grid;
+
+    place-items: center;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    border: 2px solid #967349;
+
+    background: #65416d;
+
+    color: #f6e5bb;
+
+    font-size: 20px;
+
+}
+
+.sy-avatar img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center 22%;
+
+}
+
+.sy-author {
+
+    font: bold 16px Georgia, serif;
+
+    color: #422b35;
+
+}
+
+.sy-handle {
+
+    font: 12px Georgia, serif;
+
+    color: #805c75;
+
+    margin-top: 4px;
+
+}
+
+.sy-body {
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    margin: 13px 0;
+
+    color: #352c26;
+
+    font: 16px/1.5 Georgia, serif;
+
+}
+
+.sy-foreign {
+
+    margin: 12px 0 8px;
+
+    padding: 9px;
+
+    background: #e4d2b2;
+
+    border-left: 3px solid #9a5146;
+
+    color: #604945;
+
+    font: 10px/1.45 Arial, sans-serif;
+
+    text-transform: uppercase;
+
+    text-align: left;
+
+}
+
+.sy-like {
+
+    background: transparent;
+
+    border: 1px solid #b49771;
+
+    color: #724e6a;
+
+    padding: 7px 13px;
+
+    font: 15px Georgia, serif;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+}
+
+.sy-like.sy-liked {
+
+    color: #902c45;
+
+    background: #ead1bd;
+
+    border-color: #b27874;
+
+}
+
+.sy-compose {
+
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    min-height: 145px;
+
+    padding: 13px;
+
+    border: 1px solid #a68b62;
+
+    background: #fff1d2;
+
+    color: #3b2b24;
+
+    resize: vertical;
+
+    font: 16px/1.5 Georgia, serif;
+
+}
+
+.sy-action {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px;
+
+    margin: 9px 0;
+
+    background:
+
+        linear-gradient(
+            #744780,
+            #4b2d53
+        );
+
+    border: 1px solid #93688e;
+
+    color: #f5e5c4;
+
+    font: 15px/1.4 Georgia, serif;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+}
+
+.sy-action:disabled {
+
+    opacity: .5;
+
+}
+
+.sy-note {
+
+    padding: 12px;
+
+    text-align: center;
+
+    font: italic 13px/1.5 Georgia, serif;
+
+    color: #765a44;
+
+}
+
+.sy-media {
+
+    width: 100%;
+
+    display: block;
+
+    margin: 12px auto;
+
+    box-sizing: border-box;
+
+    border: 3px double #81613e;
+
+    filter: sepia(.13);
+
+}
+
+.sy-poster .a3sheet {
+
+    position: relative;
+
+    width: min(85%,290px);
+
+    aspect-ratio: 3/4;
+
+    margin: 12px auto;
+
+    overflow: hidden;
+
+    background: #f3e1b4;
+
+    border: 3px double #907244;
+
+}
+
+.sy-poster .a3sheet img {
+
+    position: absolute;
+
+    height: auto;
+
+}
+
+.sy-new {
+
+    background: #64406d;
+
+    border: none;
+
+    color: #fff0d0;
+
+    font: 13px Georgia, serif;
+
+    padding: 10px;
+
+    cursor: pointer;
+
+}
+
+.sy-new[hidden] {
+
+    display: none;
+
+}
+
+.sy-bird-alert {
+
+    position: fixed;
+
+    z-index: 99980;
+
+    top: 20px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    box-sizing: border-box;
+
+    width: min(360px,92vw);
+
+    background: #f1e0bb;
+
+    border: 4px double #805189;
+
+    padding: 15px;
+
+    box-shadow: 0 8px 24px #0008;
+
+    color: #57355a;
+
+    text-align: center;
+
+    font: 15px/1.5 Georgia, serif;
+
+    cursor: pointer;
+
+}
+
+@media (max-width:480px) {
+
+    .sy-launch {
+
+        width: 50px;
+
+        height: 50px;
+
+        bottom: 86px;
+
+        right: 12px;
+
+    }
+
+    .sy-post {
+
+        padding: 14px;
+
+    }
+
+    .sy-body {
+
+        font-size: 15px;
+
+    }
+
+    .sy-avatar {
+
+        width: 43px;
+
+        height: 43px;
+
+        flex-basis: 43px;
+
+    }
+
+    .sy-author {
+
+        font-size: 15px;
+
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -76315,6 +76937,1816 @@ setInterval(sceneFX.tick,80);
 
     };
 
+})();
+/* =========================================
+   СОЙКА
+   ГЛАВА IV
+   ========================================= */
+
+window.EmpireSoyka = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+
+    const people = {
+
+        "Виктория":[
+            "Виктория Саженева",
+            "@svv",
+            "debate-victoria-smile.png"
+        ],
+
+        "Артемий":[
+            "Артемий I Великий",
+            "@imperator",
+            "debate-imperator-smile.png"
+        ],
+
+        "Ася":[
+            "Ася Неприкосновенная",
+            "@neprikosnovennaya",
+            "file_00000000d6e08210ac008974e3ea16f1.png"
+        ],
+
+        "Артём":[
+            "Артём Двапутин",
+            "@dvaputin",
+            "file_00000000992481f4a03e6d70b4c78191.png"
+        ],
+
+        "Алла":[
+            "Алла Благонадёжная",
+            "@blagonadezhnaya",
+            "file_0000000058848210bb651f8f7cee7451.png"
+        ],
+
+        "Валерий":[
+            "Валерий — Барон Индезит",
+            "@indesit",
+            "file_00000000c7a881f4b9912b2116564afa.png"
+        ],
+
+        "Мария":[
+            "Мария Нескромная",
+            "@neskromnaya",
+            "file_00000000fb2c8246a861733fcefb9ad6.png"
+        ],
+
+        "Роман":[
+            "Роман Верноподданный",
+            "@secret_office",
+            "file_00000000b588821093b82a7499e80fcd.png"
+        ],
+
+        "Министерство правды":[
+            "Министерство правды",
+            "@pravda",
+            null
+        ]
+
+    };
+
+
+    const foreign =
+
+        "18+ НАСТОЯЩИЙ МАТЕРИАЛ (ИНФОРМАЦИЯ) " +
+
+        "ПРОИЗВЕДЕН, РАСПРОСТРАНЕН И (ИЛИ) " +
+
+        "НАПРАВЛЕН ИНОСТРАННЫМ АГЕНТОМ " +
+
+        "САЖЕНЕВОЙ ВИКТОРИЕЙ ВИТАЛЬЕВНОЙ " +
+
+        "ЛИБО КАСАЕТСЯ ДЕЯТЕЛЬНОСТИ " +
+
+        "ИНОСТРАННОГО АГЕНТА " +
+
+        "САЖЕНЕВОЙ ВИКТОРИИ ВИТАЛЬЕВНЫ";
+
+
+    const statements = {
+
+        "Роман":[
+
+            "Тайная канцелярия приступила к исполнению чрезвычайных распоряжений. Прошу граждан сохранять спокойствие.",
+
+            "До выяснения обстоятельств я распорядился проверить законность поступивших приказов."
+
+        ],
+
+        "Ася":[
+
+            "Правительство должно действовать согласованно. Личные разногласия сейчас могут подождать.",
+
+            "Официально заявляю, что ряд положений опубликованного указа со мной не согласовывался."
+
+        ],
+
+        "Артём":[
+
+            "Министерство пропаганды временно приостанавливает независимую редакционную деятельность.",
+
+            "Если в ближайшее время вы не увидите от меня новых публикаций, пожалуйста, не верьте сообщениям о моём отпуске."
+
+        ],
+
+        "Мария":[
+
+            "Редакция воздержится от публикации неподтверждённых материалов до окончания проверки.",
+
+            "У меня есть основания полагать, что некоторые сегодняшние события были подготовлены заранее."
+
+        ],
+
+        "Валерий":[
+
+            "Возможны временные перебои в работе независимых каналов связи. Ведутся плановые работы.",
+
+            "Если вы это читаете, значит, кое-что у нас ещё работает."
+
+        ],
+
+        "Алла":[
+
+            "Прошу граждан сообщать о любых подозрительных обстоятельствах. Ваше обращение обязательно рассмотрят.",
+
+            "Если кого-то из ваших близких сегодня задержали, напишите мне. Попробую выяснить, где они находятся."
+
+        ],
+
+        "Артемий":[
+
+            "Все принятые меры необходимы для сохранения безопасности и стабильности нашего государства.",
+
+            "Я лично проверю обстоятельства прекращения прямого эфира и законность произведённых задержаний."
+
+        ]
+
+    };
+
+
+    let launch = null;
+
+    let badge = null;
+
+    let dialog = null;
+
+    let scroll = null;
+
+    let info = null;
+
+    let newest = null;
+
+    let data = null;
+
+    let demo = false;
+
+    let demoRole = "";
+
+    let chapter = 0;
+
+    let busy = false;
+
+    let tab = "feed";
+
+    let version = 0;
+
+    let lastId = 0;
+
+    let demoData = null;
+
+    let draft = "";
+
+    let draftToken = "";
+
+    let demoFilm = "";
+
+    let demoPoster = "";
+
+    let pending = false;
+
+
+    function el(tag,cls,text) {
+
+        const item = document.createElement(tag);
+
+        if (cls) item.className = cls;
+
+        if (text !== undefined) {
+
+            item.textContent = text;
+
+        }
+
+        return item;
+
+    }
+
+
+    function button(text,fn,cls="sy-action") {
+
+        const b = el("button",cls,text);
+
+        b.type = "button";
+
+        b.onclick = fn;
+
+        return b;
+
+    }
+
+
+    function time() {
+
+        return new Date().toLocaleTimeString(
+
+            "ru-RU",
+
+            {
+
+                timeZone:"Europe/Madrid",
+
+                hour:"2-digit",
+
+                minute:"2-digit"
+
+            }
+
+        );
+
+    }
+
+
+    function storageKey() {
+
+        return "empire-soyka-read-" +
+
+            data.session +
+
+            "-" +
+
+            data.me;
+
+    }
+
+
+    function seen() {
+
+        if (demo) return lastId;
+
+        try {
+
+            return Number(
+
+                localStorage.getItem(storageKey())
+
+            ) || 0;
+
+        } catch (e) {
+
+            return lastId;
+
+        }
+
+    }
+
+
+    function markRead() {
+
+        if (!data) return;
+
+        lastId = Number(data.posts[0]?.id || 0);
+
+        if (!demo) {
+
+            try {
+
+                localStorage.setItem(
+
+                    storageKey(),
+
+                    String(lastId)
+
+                );
+
+            } catch (e) {}
+
+        }
+
+        updateBadge();
+
+    }
+
+
+    function updateBadge() {
+
+        if (!data || !badge) return;
+
+        const n = data.posts.filter(
+
+            p => Number(p.id) > seen()
+
+        ).length;
+
+        badge.hidden = n === 0;
+
+        badge.textContent = n > 99 ? "99+" : String(n);
+
+    }
+
+
+    function notify(text) {
+
+        if (info) {
+
+            info.textContent = text;
+
+        }
+
+    }
+
+
+    /* РЕПЕТИЦИЯ */
+
+    function makeDemo() {
+
+        const posts = [
+
+            {
+
+                author:"Виктория",
+
+                body:
+                    "С кем именно воюет Барселонская Империя?\n\n" +
+                    "В ближайшее время мы опубликуем расследование «Откуда деньги на икру?»",
+
+                time:"01:07",
+
+                event:"martial"
+
+            },
+
+            {
+
+                author:"Министерство правды",
+
+                body:
+                    "Социальная сеть «Сойка» успешно заблокирована.",
+
+                time:"01:01"
+
+            },
+
+            {
+
+                author:"Мария",
+
+                body:"У всех пропал сигнал?",
+
+                time:"00:57"
+
+            },
+
+            {
+
+                author:"Виктория",
+
+                body:"Через несколько минут начинаются дебаты.",
+
+                time:"00:41"
+
+            },
+
+            {
+
+                author:"Ася",
+
+                body:"Закончила работу над плакатом.",
+
+                time:"00:21",
+
+                media:"poster"
+
+            },
+
+            {
+
+                author:"Артём",
+
+                body:"Моя первая режиссёрская работа. Возможно, также последняя.",
+
+                time:"00:18",
+
+                media:"film"
+
+            },
+
+            {
+
+                author:"Валерий",
+
+                body:
+                    "Я сделал всё возможное, чтобы никогда больше не носить холодильники.",
+
+                time:"22:26"
+
+            }
+
+        ];
+
+
+        return {
+
+            active:true,
+
+            session:"demo",
+
+            chapter:4,
+
+            me:demoRole,
+
+            admin:demoRole === "Виктория",
+
+            statement:null,
+
+            posts:posts.map((p,i) => ({
+
+                ...p,
+
+                id:posts.length-i,
+
+                likes:0,
+
+                liked:false
+
+            }))
+
+        };
+
+    }
+
+
+    function demoPublish(author,body) {
+
+        demoData.posts.unshift({
+
+            id:Number(demoData.posts[0]?.id || 0)+1,
+
+            author,
+
+            body,
+
+            time:time(),
+
+            likes:0,
+
+            liked:false
+
+        });
+
+    }
+
+
+    /* СВЯЗЬ С SUPABASE */
+
+    async function request(action="read",extra={}) {
+
+        if (demo) {
+
+            if (!demoData) demoData = makeDemo();
+
+
+            if (action === "publish") {
+
+                demoPublish(
+                    "Виктория",
+                    extra.p_text
+                );
+
+            }
+
+
+            if (action === "statement") {
+
+                if (!demoData.statement) {
+
+                    demoData.statement = extra.p_choice;
+
+                    if (extra.p_choice !== 3) {
+
+                        demoPublish(
+
+                            demoRole,
+
+                            statements[demoRole][extra.p_choice-1]
+
+                        );
+
+                    }
+
+                }
+
+            }
+
+
+            if (action === "like" || action === "unlike") {
+
+                const p = demoData.posts.find(
+
+                    item => item.id === extra.p_post
+
+                );
+
+                if (p) {
+
+                    const wanted = action === "like";
+
+                    if (p.liked !== wanted) {
+
+                        p.liked = wanted;
+
+                        p.likes += wanted ? 1 : -1;
+
+                    }
+
+                }
+
+            }
+
+            return demoData;
+
+        }
+
+
+        const mailbox = window.Empire?.currentMailbox?.();
+
+        if (!mailbox?.db) {
+
+            throw new Error("Соединение устанавливается.");
+
+        }
+
+
+        const response = await mailbox.db.rpc(
+
+            "empire_soyka",
+
+            {
+
+                p_action:action,
+
+                p_session:
+
+                    action === "read"
+
+                    ? null
+
+                    : data?.session,
+
+                ...extra
+
+            }
+
+        );
+
+
+        if (response.error) throw response.error;
+
+        return response.data;
+
+    }
+
+
+    /* МЕДИА */
+
+    async function media(post,container) {
+
+        try {
+
+            if (post.media === "film") {
+
+                let frames;
+
+                if (demo) {
+
+                    frames = demoFilm
+
+                        ? JSON.parse(demoFilm).frames
+
+                        : [9,10,8];
+
+                } else {
+
+                    const db =
+                        Empire.currentMailbox()?.db;
+
+                    if (!db) return;
+
+
+                    const r = await db.rpc(
+
+                        "empire_film_iii",
+
+                        {
+
+                            p_session:data.session,
+
+                            p_frames:null
+
+                        }
+
+                    );
+
+                    frames = r.data?.frames;
+
+                }
+
+
+                if (
+
+                    !container.isConnected ||
+
+                    !Array.isArray(frames) ||
+
+                    frames.length !== 3
+
+                ) return;
+
+
+                const img = new Image();
+
+                img.className = "sy-media";
+
+                img.src = base +
+
+                    "film-" +
+
+                    String(frames[0]).padStart(2,"0") +
+
+                    ".png";
+
+
+                container.append(
+
+                    img,
+
+                    button(
+
+                        "▶ Смотреть фильм",
+
+                        () => window.Ar3Film?.play(frames)
+
+                    )
+
+                );
+
+            }
+
+
+            if (post.media === "poster") {
+
+                let raw = demoPoster;
+
+
+                if (!demo) {
+
+                    const db =
+                        Empire.currentMailbox()?.db;
+
+                    if (!db) return;
+
+
+                    const r = await db.rpc(
+
+                        "empire_asya_print",
+
+                        {}
+
+                    );
+
+                    if (r.data?.design) {
+
+                        raw = JSON.stringify({
+
+                            design:r.data.design
+
+                        });
+
+                    }
+
+                }
+
+
+                if (!raw || !container.isConnected) {
+
+                    return;
+
+                }
+
+
+                container.className = "sy-poster";
+
+                const sheet = el("div","a3sheet");
+
+                container.append(sheet);
+
+                window.A3?.view(sheet,raw);
+
+            }
+
+        } catch (e) {
+
+            console.warn("Сойка — материалы:",e);
+
+        }
+
+    }
+
+
+    /* ОТДЕЛЬНЫЙ ПОСТ */
+
+    function postCard(post) {
+
+        const card = el("article","sy-post");
+
+        const person = people[post.author] || [
+
+            post.author,
+
+            "@guest",
+
+            null
+
+        ];
+
+
+        const head = el("div","sy-person");
+
+        const avatar = el("div","sy-avatar");
+
+
+        avatar.textContent =
+
+            post.author === "Министерство правды"
+
+            ? "♛"
+
+            : post.author[0];
+
+
+        if (person[2]) {
+
+            const img = new Image();
+
+            img.src = base + person[2];
+
+            img.alt = person[0];
+
+            img.onload = () => {
+
+                avatar.replaceChildren(img);
+
+            };
+
+        }
+
+
+        const name = el("div");
+
+        name.append(
+
+            el("div","sy-author",person[0]),
+
+            el(
+
+                "div",
+
+                "sy-handle",
+
+                person[1]+" · "+post.time
+
+            )
+
+        );
+
+
+        head.append(avatar,name);
+
+        card.append(head);
+
+
+        card.append(
+
+            el("div","sy-body",post.body)
+
+        );
+
+
+        if (post.media) {
+
+            const container = el("div");
+
+            card.append(container);
+
+            setTimeout(() => media(post,container),0);
+
+        }
+
+
+        if (post.event === "martial") {
+
+            const cover = new Image();
+
+            cover.className = "sy-media";
+
+            cover.alt = "Откуда деньги на икру?";
+
+            cover.src = base+"soyka-caviar.png";
+
+            cover.onerror = () => cover.remove();
+
+            card.append(cover);
+
+        }
+
+
+        if (post.author === "Виктория") {
+
+            card.append(
+
+                el("div","sy-foreign",foreign)
+
+            );
+
+        }
+
+
+        const like = button(
+
+            (post.liked ? "♥ " : "♡ ") +
+
+            post.likes,
+
+            async () => {
+
+                if (pending) return;
+
+                pending = true;
+
+                like.disabled = true;
+
+
+                try {
+
+                    const next = await request(
+
+                        post.liked ? "unlike" : "like",
+
+                        {p_post:post.id}
+
+                    );
+
+
+                    const updated = next.posts.find(
+
+                        item => item.id === post.id
+
+                    );
+
+                    if (updated) {
+
+                        post.liked = updated.liked;
+
+                        post.likes = updated.likes;
+
+
+                        like.textContent =
+
+                            (post.liked ? "♥ " : "♡ ") +
+
+                            post.likes;
+
+
+                        like.classList.toggle(
+
+                            "sy-liked",
+
+                            post.liked
+
+                        );
+
+                    }
+
+                } catch (e) {
+
+                    notify(e.message);
+
+                } finally {
+
+                    pending = false;
+
+                    like.disabled = false;
+
+                }
+
+            },
+
+            "sy-like"
+
+        );
+
+
+        like.dataset.post = post.id;
+
+        like.classList.toggle("sy-liked",post.liked);
+
+        like.disabled = data.chapter !== 4;
+
+        card.append(like);
+
+        return card;
+
+    }
+
+
+    /* ЛИЧНОЕ ЗАЯВЛЕНИЕ */
+
+    function statement() {
+
+        if (
+
+            data.admin ||
+
+            data.statement ||
+
+            data.chapter !== 4 ||
+
+            !statements[data.me]
+
+        ) return;
+
+
+        const box = el("div","sy-post");
+
+
+        box.append(
+
+            el(
+
+                "div",
+
+                "sy-author",
+
+                "Ваше первое заявление"
+
+            ),
+
+            el(
+
+                "div",
+
+                "sy-note",
+
+                "Как Вы прокомментируете введение военного положения?"
+
+            )
+
+        );
+
+
+        const variants = [
+
+            ...statements[data.me],
+
+            "Воздержаться от публикации."
+
+        ];
+
+
+        const sequence = [
+
+            "Ася",
+
+            "Мария",
+
+            "Роман"
+
+        ].includes(data.me)
+
+            ? [2,3,1]
+
+            : [1,3,2];
+
+
+        for (const n of sequence) {
+
+            box.append(
+
+                button(
+
+                    variants[n-1],
+
+                    async () => {
+
+                        if (pending) return;
+
+
+                        const ok = await EmpireConfirm({
+
+                            department:"СОЙКА",
+
+                            icon:"◆",
+
+                            title:
+
+                                n === 3
+
+                                ? "Сохранить молчание?"
+
+                                : "Опубликовать заявление?",
+
+                            text:variants[n-1],
+
+                            warning:
+
+                                "Изменить решение впоследствии невозможно.",
+
+                            yes:
+
+                                n === 3
+
+                                ? "Воздержаться"
+
+                                : "Опубликовать",
+
+                            no:"Вернуться"
+
+                        });
+
+
+                        if (!ok) return;
+
+                        pending = true;
+
+                        try {
+
+                            data = await request(
+
+                                "statement",
+
+                                {p_choice:n}
+
+                            );
+
+                            render();
+
+                        } catch (e) {
+
+                            notify(e.message);
+
+                        } finally {
+
+                            pending = false;
+
+                        }
+
+                    }
+
+                )
+
+            );
+
+        }
+
+
+        scroll.append(box);
+
+    }
+
+
+    /* РЕДАКТОР ВИКТОРИИ */
+
+    function compose() {
+
+        const box = el("div","sy-post");
+
+
+        const input = el("textarea","sy-compose");
+
+        input.placeholder = "Что происходит в Империи?";
+
+        input.maxLength = 2500;
+
+        input.value = draft;
+
+
+        const count = el(
+
+            "div",
+
+            "sy-note",
+
+            draft.length+" / 2500"
+
+        );
+
+
+        input.oninput = () => {
+
+            draft = input.value;
+
+            draftToken = "";
+
+            count.textContent = draft.length+" / 2500";
+
+        };
+
+
+        const submit = button(
+
+            "Опубликовать",
+
+            async () => {
+
+                if (pending || !draft.trim()) return;
+
+
+                const ok = await EmpireConfirm({
+
+                    department:"СОЙКА",
+
+                    icon:"◆",
+
+                    title:"Опубликовать сообщение?",
+
+                    text:"Публикацию увидят все участники партии.",
+
+                    warning:"К тексту будет добавлена обязательная маркировка.",
+
+                    yes:"Опубликовать",
+
+                    no:"Редактировать"
+
+                });
+
+
+                if (!ok) return;
+
+
+                pending = true;
+
+                submit.disabled = true;
+
+                input.disabled = true;
+
+
+                if (!draftToken) {
+
+                    draftToken =
+
+                        Date.now().toString(36) +
+
+                        "-" +
+
+                        Math.random().toString(36).slice(2);
+
+                }
+
+
+                try {
+
+                    data = await request(
+
+                        "publish",
+
+                        {
+
+                            p_text:draft,
+
+                            p_token:draftToken
+
+                        }
+
+                    );
+
+
+                    draft = "";
+
+                    draftToken = "";
+
+                    tab = "feed";
+
+                    render();
+
+                } catch (e) {
+
+                    notify(e.message);
+
+                } finally {
+
+                    pending = false;
+
+                    submit.disabled = false;
+
+                    input.disabled = false;
+
+                }
+
+            }
+
+        );
+
+
+        box.append(
+
+            el("div","sy-author","Новая публикация"),
+
+            input,
+
+            count,
+
+            el("div","sy-foreign",foreign),
+
+            submit
+
+        );
+
+
+        scroll.append(box);
+
+    }
+
+
+    function render() {
+
+        if (!dialog?.open || !data) return;
+
+
+        scroll.replaceChildren();
+
+        scroll.scrollTop = 0;
+
+        newest.hidden = true;
+
+
+        dialog.querySelectorAll(".sy-nav button")
+            .forEach(b => {
+
+                b.classList.toggle(
+
+                    "sy-active",
+
+                    b.dataset.tab === tab
+
+                );
+
+            });
+
+
+        if (
+
+            tab === "write" &&
+
+            data.admin &&
+
+            data.chapter === 4
+
+        ) {
+
+            compose();
+
+            return;
+
+        }
+
+
+        if (tab === "mine") {
+
+            statement();
+
+        }
+
+
+        const posts = data.posts.filter(
+
+            p => tab === "feed" ||
+
+                p.author === data.me
+
+        );
+
+
+        if (!posts.length) {
+
+            scroll.append(
+
+                el(
+
+                    "div",
+
+                    "sy-note",
+
+                    "Здесь пока нет публикаций."
+
+                )
+
+            );
+
+        }
+
+
+        for (const post of posts) {
+
+            scroll.append(postCard(post));
+
+        }
+
+
+        if (tab === "feed") markRead();
+
+    }
+
+
+    function open() {
+
+        if (!data || dialog?.open) return;
+
+
+        dialog = el("dialog","sy-window");
+
+        const layout = el("div","sy-layout");
+
+        const header = el("div","sy-header");
+
+
+        header.append(
+
+            el("div","sy-logo","СОЙКА"),
+
+            el(
+
+                "div",
+
+                "sy-motto",
+
+                "Новости распространяются быстрее запретов."
+
+            ),
+
+            button(
+
+                "×",
+
+                () => dialog.close(),
+
+                "sy-close"
+
+            )
+
+        );
+
+
+        const nav = el("div","sy-nav");
+
+
+        const tabs = [
+
+            ["feed","Главная"],
+
+            ["mine","Мой профиль"]
+
+        ];
+
+
+        if (data.admin && data.chapter === 4) {
+
+            tabs.push(["write","Написать"]);
+
+        }
+
+
+        for (const [key,label] of tabs) {
+
+            const b = button(
+
+                label,
+
+                () => {
+
+                    tab = key;
+
+                    render();
+
+                },
+
+                ""
+
+            );
+
+
+            b.dataset.tab = key;
+
+            nav.append(b);
+
+        }
+
+
+        newest = button(
+
+            "↑ Новые публикации",
+
+            () => {
+
+                tab = "feed";
+
+                render();
+
+            },
+
+            "sy-new"
+
+        );
+
+        newest.hidden = true;
+
+
+        scroll = el("div","sy-scroll");
+
+        info = el("div","sy-note");
+
+
+        layout.append(
+
+            header,
+
+            nav,
+
+            newest,
+
+            scroll,
+
+            info
+
+        );
+
+
+        dialog.append(layout);
+
+        document.body.append(dialog);
+
+
+        const instance = dialog;
+
+
+        dialog.addEventListener("close",() => {
+
+            instance.remove();
+
+            if (dialog === instance) {
+
+                dialog = null;
+
+            }
+
+        });
+
+
+        dialog.showModal();
+
+        tab = "feed";
+
+        render();
+
+
+        if (!data.admin && !data.statement) {
+
+            notify(
+
+                "В разделе «Мой профиль» доступно публичное заявление."
+
+            );
+
+        }
+
+    }
+
+
+    function makeLaunch() {
+
+        if (launch?.isConnected) return;
+
+
+        launch = button(
+
+            "",
+
+            open,
+
+            "sy-launch"
+
+        );
+
+
+        launch.setAttribute(
+
+            "aria-label",
+
+            "Открыть социальную сеть Сойка"
+
+        );
+
+
+        launch.innerHTML = `
+
+            <svg viewBox="0 0 64 64">
+
+                <path d="
+                M5 48
+                L23 42
+                Q10 37 8 22
+                L22 29
+                Q17 17 20 7
+                L37 24
+                Q42 13 51 18
+                L61 17
+                L54 24
+                Q54 45 34 50
+                L16 58
+                L23 49
+                Z"/>
+
+            </svg>
+
+        `;
+
+
+        badge = el("span","sy-count");
+
+        badge.hidden = true;
+
+        launch.append(badge);
+
+
+        document.body.append(launch);
+
+    }
+
+
+    function destroy() {
+
+        version++;
+
+        launch?.remove();
+
+        launch = null;
+
+        dialog?.close();
+
+        data = null;
+
+        lastId = 0;
+
+        draft = "";
+
+        draftToken = "";
+
+        demoData = null;
+
+    }
+
+
+    async function refresh() {
+
+        if (busy || pending || document.hidden) {
+
+            return;
+
+        }
+
+
+        if (!demo) {
+
+            const mailbox =
+                window.Empire?.currentMailbox?.();
+
+
+            if (!mailbox?.db) {
+
+                if (launch) destroy();
+
+                return;
+
+            }
+
+
+            const marker =
+
+                mailbox.owner === "admin"
+
+                ? document.querySelector(
+                    "#shadow-office .control-chapter"
+                  )
+
+                : document.getElementById(
+                    "empire-chapter-signal"
+                  );
+
+
+            const actual = Number(
+                marker?.textContent
+            );
+
+
+            if (actual < 4) {
+
+                if (launch) destroy();
+
+                return;
+
+            }
+
+        } else if (chapter < 4) {
+
+            if (launch) destroy();
+
+            return;
+
+        }
+
+
+        busy = true;
+
+        const token = version;
+
+
+        try {
+
+            const next = await request();
+
+
+            if (
+
+                token !== version ||
+
+                !next?.active
+
+            ) return;
+
+
+            if (
+
+                data && (
+
+                    data.session !== next.session ||
+
+                    data.me !== next.me
+
+                )
+
+            ) {
+
+                destroy();
+
+                return;
+
+            }
+
+
+            const oldTop = data?.posts?.[0]?.id;
+
+            data = next;
+
+
+            makeLaunch();
+
+            updateBadge();
+
+
+            if (
+
+                dialog?.open &&
+
+                oldTop &&
+
+                oldTop !== data.posts[0]?.id
+
+            ) {
+
+                newest.hidden = false;
+
+            }
+
+
+            if (dialog?.open) {
+
+                dialog.querySelectorAll(
+                    ".sy-like"
+                ).forEach(b => {
+
+                    const post = data.posts.find(
+
+                        p => String(p.id) === b.dataset.post
+
+                    );
+
+                    if (!post) return;
+
+
+                    b.textContent =
+
+                        (post.liked ? "♥ " : "♡ ") +
+
+                        post.likes;
+
+
+                    b.classList.toggle(
+
+                        "sy-liked",
+
+                        post.liked
+
+                    );
+
+                });
+
+            }
+
+        } catch (e) {
+
+            console.warn("Сойка:",e);
+
+            notify("Связь временно недоступна.");
+
+        } finally {
+
+            busy = false;
+
+        }
+
+    }
+
+
+    function sync(
+
+        rehearsal,
+
+        player,
+
+        storyChapter,
+
+        film,
+
+        poster
+
+    ) {
+
+        const nextDemo = rehearsal === true;
+
+
+        if (
+
+            demo !== nextDemo ||
+
+            (nextDemo && demoRole !== player)
+
+        ) {
+
+            destroy();
+
+        }
+
+
+        demo = nextDemo;
+
+        demoRole = player;
+
+        chapter = Number(storyChapter);
+
+        demoFilm = typeof film === "string" ? film : "";
+
+        demoPoster = typeof poster === "string" ? poster : "";
+
+
+        refresh();
+
+    }
+
+
+    setInterval(refresh,4500);
+
+
+    return {
+
+        open,
+
+        sync,
+
+        refresh
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -77262,6 +79694,25 @@ window.BarcelonaFM?.debateRelease();
 &lt;/script&gt;
 
 ]
+}
+{
+&lt;script&gt;
+
+window.EmpireSoyka?.sync(
+
+    $rehearsal,
+
+    $player,
+
+    $storyChapter,
+
+    $ar3Film,
+
+    $a3Poster
+
+);
+
+&lt;/script&gt;
 }</tw-passagedata><tw-passagedata pid="19" name="Панель — личность" tags="" position="675,250" size="100,100">{&lt;div class=&quot;agent-overlay&quot;&gt;
 &lt;div class=&quot;agent-dialog&quot;&gt;
 
@@ -105331,6 +107782,64 @@ VI. Обеспечить выявление лиц,
 &lt;/p&gt;
 
 ]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Государственные радиостанции
+по-прежнему молчат.
+&lt;/p&gt;
+
+&lt;p&gt;
+Большинство каналов связи недоступно.
+&lt;/p&gt;
+
+&lt;p&gt;
+Однако одно сообщение
+всё-таки находит своего адресата.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СОЙКА
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Новости распространяются быстрее запретов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Независимая информационная сеть
+продолжает работу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория Саженева опубликовала
+новое обращение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Лента доступна по фиолетовому значку
+в правой части экрана.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link-repeat: &quot;Открыть «Сойку»&quot;)[
+
+&lt;script&gt;
+
+window.EmpireSoyka?.refresh()
+    .then(() =&gt; window.EmpireSoyka.open());
+
+&lt;/script&gt;
+
+]
+
+&lt;/div&gt;
 
 &lt;/div&gt;
 }</tw-passagedata></tw-storydata>
