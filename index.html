@@ -25077,7 +25077,7 @@ html body #barcelona-fm .sy-count {
     box-sizing: border-box;
 
     font-family:
-        "Caveat"
+        "Caveat",
         "Segoe Print",
         "Comic Sans MS",
         cursive;
@@ -25798,6 +25798,14 @@ html body #barcelona-fm .sy-count {
     letter-spacing: 1px;
 
     text-align: center;
+}
+/* IV — Переносы в документах и блокноте */
+
+.chapter-card .m4-handwriting br,
+.chapter-card .imperial-telegram br,
+.chapter-card .m4-paper br {
+
+    display: inline !important;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -118466,8 +118474,19 @@ alt=&quot;Записная книжка Марии&quot;&gt;
 
 &lt;/div&gt;
 
+&lt;/div&gt;
+
+&lt;/div&gt;
+
 &lt;p&gt;
-Вы перечитываете последнее сообщение.
+Под записной книжкой лежит телеграмма,
+которую дежурный принёс Вам
+за несколько минут до отключения связи.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы разворачиваете пожелтевший бланк
+и ещё раз перечитываете его содержимое.
 &lt;/p&gt;
 
 &lt;div class=&quot;imperial-telegram&quot;&gt;
@@ -118517,27 +118536,27 @@ alt=&quot;Записная книжка Марии&quot;&gt;
 
 &lt;/div&gt;
 
-&lt;/div&gt;
-
-&lt;/div&gt;
-
 &lt;p&gt;
-Вы проверяете номер отправителя.
+В графе «Отправитель» стоит прочерк,
+однако Вы прекрасно знаете,
+кто составил эту телеграмму.
 &lt;/p&gt;
 
 &lt;p&gt;
 Последние полгода этот человек
-передавал Вам сведения
-о государственных закупках.
+передавал Вам сведения о государственных
+закупках, тщательно скрывая свою личность
+даже от сотрудников редакции.
 &lt;/p&gt;
 
 &lt;p&gt;
-Обычно он очень осторожен.
+За всё это время он ни разу
+не позволил себе обратиться к Вам
+по имени.
 &lt;/p&gt;
 
-&lt;p&gt;
-Обычно он не обращается
-к Вам по имени.
+&lt;p class=&quot;chapter-gold&quot;&gt;
+До сегодняшней ночи.
 &lt;/p&gt;
 
 (if: $mSourceOutcome is &quot;uncut&quot;)[
@@ -119670,7 +119689,10 @@ $thirdFridgeResult is &quot;palace_suspicion&quot;)[
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-На экране появляется сообщение.
+Изображение с камеры наблюдения
+внезапно исчезает. Через несколько секунд
+на мониторе редакционного компьютера
+появляется системное предупреждение.
 &lt;/p&gt;
 
 &lt;div class=&quot;m4-paper&quot;&gt;
@@ -121137,8 +121159,6 @@ $m4VictoriaProof is true)[
 какие именно документы находятся
 в Вашем распоряжении?
 &lt;/p&gt;
-
-&lt;/div&gt;
 
 (if: $m4VictoriaProof is true)[
 
