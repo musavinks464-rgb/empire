@@ -25631,6 +25631,173 @@ html body #barcelona-fm .sy-count {
         height: 44px;
     }
 
+}
+/* ======================================
+   IV — КАМЕРЫ НАБЛЮДЕНИЯ МАРИИ
+====================================== */
+
+.m4-surveillance {
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 24px auto;
+
+    padding: 10px;
+
+    background: #100f0d;
+
+    border: 2px solid #80613d;
+
+    box-shadow:
+        0 0 0 3px #241c15,
+        0 12px 30px #0008;
+
+    font-family: "Courier New", monospace;
+}
+
+.m4-surveillance-head {
+
+    padding: 9px 4px 15px;
+
+    color: #b7ad92;
+
+    font-size: 11px;
+
+    letter-spacing: 1.4px;
+
+    text-align: center;
+}
+
+.m4-surveillance-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+}
+
+.m4-surveillance-camera {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #090909;
+
+    border: 1px solid #514b3d;
+}
+
+.m4-surveillance-camera:last-child {
+
+    grid-column: 1 / -1;
+}
+
+.m4-surveillance-camera img {
+
+    display: block;
+
+    width: 100% !important;
+
+    max-width: none !important;
+
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    margin: 0 !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    filter:
+        grayscale(100%)
+        brightness(.79)
+        contrast(1.16)
+        blur(.45px);
+}
+
+.m4-surveillance-camera:last-child img {
+
+    aspect-ratio: 2.3 / 1;
+}
+
+.m4-surveillance-camera::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0,0,0,.19) 3px
+    );
+
+    box-shadow: inset 0 0 28px #0009;
+}
+
+.m4-camera-number,
+.m4-camera-time {
+
+    position: absolute;
+
+    z-index: 2;
+
+    top: 7px;
+
+    color: #e3e3da;
+
+    font-size: clamp(8px, 2vw, 11px);
+
+    text-shadow: 1px 1px 3px black;
+}
+
+.m4-camera-number {
+
+    left: 7px;
+}
+
+.m4-camera-time {
+
+    right: 7px;
+}
+
+.m4-camera-caption {
+
+    position: relative;
+
+    z-index: 2;
+
+    padding: 7px 3px;
+
+    color: #c3b79c;
+
+    font-size: clamp(10px, 2.4vw, 13px);
+
+    background: #131310;
+
+    text-align: center;
+}
+
+.m4-surveillance-footer {
+
+    margin-top: 12px;
+
+    color: #bd7160;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    text-align: center;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -86862,6 +87029,146 @@ window.EmpireMariaIV = (() => {
 
     };
 
+})();
+/* ==========================================
+   IV — МАРИЯ. РЕГИСТРАЦИЯ РАССЛЕДОВАНИЯ
+========================================== */
+
+;(() => {
+
+    let saved = null;
+
+    let serial = 0;
+
+    async function register(prefix, choices, element) {
+
+        const current = ++serial;
+
+        saved = null;
+
+        const status =
+            element.querySelector(".m4-save-status");
+
+        const retry =
+            element.querySelector(".m4-save-retry");
+
+        const next =
+            element.querySelector(".m4-save-next");
+
+        retry.hidden = true;
+
+        status.textContent =
+            "Редакция регистрирует материалы расследования…";
+
+        try {
+
+            const match = String(prefix).match(
+                /^Empire-(\d+)-$/
+            );
+
+            if (!match) {
+
+                throw new Error(
+                    "Не удалось определить номер партии."
+                );
+            }
+
+            const session = Number(match[1]);
+
+            const db = await window.Empire.connect();
+
+            const { data, error } = await db.rpc(
+
+                "empire_maria_iv",
+
+                {
+
+                    p_session: session,
+
+                    p_choices: choices
+
+                }
+
+            );
+
+            if (error) throw error;
+
+            if (!data?.success) {
+
+                throw new Error(
+                    "Редакция не подтвердила получение материалов."
+                );
+            }
+
+            if (
+
+                current !== serial ||
+
+                !element.isConnected
+
+            ) return;
+
+            saved = data;
+
+            status.textContent =
+                "Материалы зарегистрированы.";
+
+            window.EmpireSoyka?.refresh?.();
+
+            window.Empire?.relationsLive?.refresh?.();
+
+            const link = next.querySelector("tw-link");
+
+            if (link) {
+
+                link.click();
+
+            } else {
+
+                next.hidden = false;
+            }
+
+        } catch (error) {
+
+            if (
+
+                current !== serial ||
+
+                !element.isConnected
+
+            ) return;
+
+            console.error(
+                "Мария IV — регистрация",
+                error
+            );
+
+            status.textContent =
+
+                "Не удалось зарегистрировать материалы. " +
+
+                (error.message || "Проверьте соединение.");
+
+            retry.hidden = false;
+
+            retry.onclick = () => {
+
+                register(prefix, choices, element);
+            };
+        }
+    }
+
+    window.EmpireMariaServer = {
+
+        register,
+
+        read() {
+
+            return saved;
+        }
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -119024,9 +119331,63 @@ $thirdFridgeResult is &quot;palace_suspicion&quot;)[
 
 ]
 
-&lt;img class=&quot;m4-photo&quot;
-src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/maria-cameras.png&quot;
-alt=&quot;Архив камер наблюдения&quot;&gt;
+&lt;div class=&quot;m4-surveillance&quot;&gt;
+
+&lt;div class=&quot;m4-surveillance-head&quot;&gt;
+АРХИВ ВНУТРЕННЕГО НАБЛЮДЕНИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-surveillance-grid&quot;&gt;
+
+&lt;div class=&quot;m4-surveillance-camera&quot;&gt;
+
+&lt;img src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/maria-palace-delivery.png&quot; alt=&quot;Хозяйственный двор&quot;&gt;
+
+&lt;div class=&quot;m4-camera-number&quot;&gt;КАМ. 01&lt;/div&gt;
+
+&lt;div class=&quot;m4-camera-time&quot;&gt;22:48:16&lt;/div&gt;
+
+&lt;div class=&quot;m4-camera-caption&quot;&gt;
+Хозяйственный двор
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-surveillance-camera&quot;&gt;
+
+&lt;img src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/roman-palace-camera.png&quot; alt=&quot;Дворцовый коридор&quot;&gt;
+
+&lt;div class=&quot;m4-camera-number&quot;&gt;КАМ. 02&lt;/div&gt;
+
+&lt;div class=&quot;m4-camera-time&quot;&gt;23:16:42&lt;/div&gt;
+
+&lt;div class=&quot;m4-camera-caption&quot;&gt;
+Служебный коридор
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-surveillance-camera&quot;&gt;
+
+&lt;img src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/valery-server-room.png&quot; alt=&quot;Технический департамент&quot;&gt;
+
+&lt;div class=&quot;m4-camera-number&quot;&gt;КАМ. 03&lt;/div&gt;
+
+&lt;div class=&quot;m4-camera-time&quot;&gt;00:47:03&lt;/div&gt;
+
+&lt;div class=&quot;m4-camera-caption&quot;&gt;
+Технический департамент
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-surveillance-footer&quot;&gt;
+● АВТОМАТИЧЕСКАЯ ОЧИСТКА АРХИВА
+&lt;/div&gt;
+
+&lt;/div&gt;
 
 &lt;div class=&quot;m4-paper&quot;&gt;
 
@@ -120823,7 +121184,7 @@ $m4Original is true)[
 
 (set: $m4Article to &quot;caviar&quot;)
 
-(go-to: &quot;Мария — Последний экземпляр&quot;)
+(go-to: &quot;Мария — Регистрация выпуска&quot;)
 
 ]
 
@@ -120854,7 +121215,7 @@ $m4Original is true)[
 
 (set: $m4Article to &quot;emperor&quot;)
 
-(go-to: &quot;Мария — Последний экземпляр&quot;)
+(go-to: &quot;Мария — Регистрация выпуска&quot;)
 
 ]
 
@@ -120870,7 +121231,7 @@ $m4Original is true)[
 
 (set: $m4Article to &quot;victoria&quot;)
 
-(go-to: &quot;Мария — Последний экземпляр&quot;)
+(go-to: &quot;Мария — Регистрация выпуска&quot;)
 
 ]
 
@@ -120887,7 +121248,7 @@ $m4VictoriaProof is true)[
 
 (set: $m4Article to &quot;both&quot;)
 
-(go-to: &quot;Мария — Последний экземпляр&quot;)
+(go-to: &quot;Мария — Регистрация выпуска&quot;)
 
 ]
 
@@ -120906,7 +121267,7 @@ $m4Original is true))[
 
 (set: $m4Article to &quot;cabinet&quot;)
 
-(go-to: &quot;Мария — Последний экземпляр&quot;)
+(go-to: &quot;Мария — Регистрация выпуска&quot;)
 
 ]
 
@@ -120954,7 +121315,7 @@ $m4Original is false)[
 
 (set: $m4Article to &quot;silent&quot;)
 
-(go-to: &quot;Мария — Последний экземпляр&quot;)
+(go-to: &quot;Мария — Регистрация выпуска&quot;)
 
 ]
 
@@ -121573,6 +121934,58 @@ margin:15px 0;&quot;&gt;
 
 &lt;/div&gt;
 
+{
+(if: $rehearsal is false)[
+
+&lt;script&gt;
+
+(() =&gt; {
+
+    const result =
+        window.EmpireMariaServer?.read();
+
+    if (!result?.success) return;
+
+    const r = result.relations || {};
+
+    if (Number.isFinite(r[&quot;Валерий&quot;])) {
+
+        $relationValera = r[&quot;Валерий&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Ася&quot;])) {
+
+        $relationAsya = r[&quot;Ася&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Роман&quot;])) {
+
+        $relationRoman = r[&quot;Роман&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Артемий&quot;])) {
+
+        $relationImperator = r[&quot;Артемий&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Виктория&quot;])) {
+
+        $relationVictoria = r[&quot;Виктория&quot;];
+    }
+
+    $m4Solved = result.solved;
+
+    $m4EmperorProof = result.emperorProof;
+
+    $m4VictoriaProof = result.victoriaProof;
+
+})();
+
+&lt;/script&gt;
+
+]
+}
+
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
 (link: &quot;Забрать первый экземпляр газеты&quot;)[
@@ -121917,6 +122330,98 @@ window.EmpireSoyka?.open();
 &lt;/div&gt;
 
 &lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="188" name="Мария — Регистрация выпуска" tags="" position="3175,1525" size="100,100">{
+(if: $rehearsal is true)[
+
+    (go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+(else:)[
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;m4-registration&quot;&gt;
+
+&lt;h2&gt;Ночной выпуск&lt;/h2&gt;
+
+&lt;div class=&quot;m4-save-status&quot;&gt;
+
+Редакция регистрирует материалы расследования…
+
+&lt;/div&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;chapter-choice m4-save-retry&quot; hidden&gt;
+Повторить отправку
+&lt;/button&gt;
+
+&lt;div class=&quot;m4-save-next&quot; hidden&gt;
+
+(link: &quot;Продолжить&quot;)[
+
+    (go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+
+    const choices = {
+
+        safe: $m4Safe,
+
+        budget: $m4Budget,
+
+        camera: $m4Camera,
+
+        marriage: $m4Marriage,
+
+        meeting: $m4Meeting,
+
+        recipient: $m4Recipient,
+
+        article: $m4Article,
+
+        links: Array.from($m4Links)
+
+    };
+
+    setTimeout(() =&gt; {
+
+        const elements = document.querySelectorAll(
+            &quot;tw-passage .m4-registration&quot;
+        );
+
+        const element = elements[elements.length - 1];
+
+        if (element) {
+
+            window.EmpireMariaServer.register(
+
+                prefix,
+
+                choices,
+
+                element
+
+            );
+        }
+
+    }, 100);
+
+})();
+
+&lt;/script&gt;
+
+]
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
