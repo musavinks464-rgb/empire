@@ -26218,6 +26218,99 @@ html body #barcelona-fm .sy-count {
 
         animation: none;
     }
+}
+/* ВАЛЕРИЙ — КАЛИБРОВКА КОММУТАТОРА */
+
+.v4-board .v4-label {
+
+    width: 11% !important;
+
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    color: #382817 !important;
+
+    font-family: "Courier New", monospace;
+
+    font-weight: bold;
+
+    font-size: clamp(9px, 2.7vw, 13px);
+
+    line-height: 1;
+
+    text-align: center;
+
+    transform: translateY(-50%);
+
+    text-shadow: 0 1px 0 #ffffff35;
+}
+
+.v4-board .v4-socket {
+
+    width: 8.5% !important;
+
+    aspect-ratio: 1;
+
+    min-width: 0 !important;
+
+    min-height: 0 !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    border: none !important;
+
+    outline: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    transform: translate(-50%,-50%);
+
+    cursor: pointer;
+}
+
+.v4-board .v4-socket:hover,
+.v4-board .v4-socket.selected,
+.v4-board .v4-socket:focus-visible {
+
+    background: #eab75220;
+
+    box-shadow:
+
+        0 0 8px #f4bb5380,
+
+        inset 0 0 9px #f6c97390;
+}
+
+.v4-board .v4-socket.connected::after {
+
+    inset: 20%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 30%,
+            #ead5a2,
+            #9c7744 45%,
+            #493219 75%,
+            #191009
+        );
+
+    border: 1px solid #392410;
+
+    box-shadow:
+
+        0 3px 4px #000b,
+
+        inset 0 1px 2px #f4e2aa;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -87924,49 +88017,46 @@ window.EmpireMariaIV = (() => {
 
         const positions = [
 
-            11.5,
-            24,
-            36.5,
-            49,
-            61.5,
-            74,
-            86.5
+    24.5,
+    36.9,
+    49.3,
+    61.7,
+    74.1,
+    86.5
 
-        ];
+];
 
-        const left = [
+const left = [
 
-            "А",
-            "Б",
-            "В",
-            "Г",
-            "Д",
-            "Е",
-            "Ж"
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е"
 
-        ];
+];
 
-        const right = [
+const right = [
 
-            "01",
-            "02",
-            "03",
-            "04",
-            "05",
-            "06",
-            "07"
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
 
-        ];
+];
 
-        const correct = {
+const correct = {
 
-            0: 3,
+    0: 3,
 
-            2: 5,
+    2: 5,
 
-            5: 1
+    5: 1
 
-        };
+};
 
         const colors = [
 
@@ -88022,13 +88112,13 @@ window.EmpireMariaIV = (() => {
 
                 const d =
 
-                    `M 245 ${y1} ` +
+    `M 192 ${y1} ` +
 
-                    `C 330 ${y1+115}, ` +
+    `C 320 ${Math.min(y1+125,730)}, ` +
 
-                    `665 ${y2+115}, ` +
+    `680 ${Math.min(y2+125,730)}, ` +
 
-                    `755 ${y2}`;
+    `808 ${y2}`;
 
                 [
 
@@ -88158,8 +88248,8 @@ window.EmpireMariaIV = (() => {
                 label.style.top = y + "%";
 
                 label.style[
-                    side === "L" ? "left" : "right"
-                ] = "4%";
+    side === "L" ? "left" : "right"
+] = "3.6%";
 
                 label.textContent =
                     side === "L" ? left[i] : right[i];
@@ -88178,7 +88268,7 @@ window.EmpireMariaIV = (() => {
 
                 button.style.left =
 
-                    side === "L" ? "24.5%" : "75.5%";
+    side === "L" ? "19.2%" : "80.8%";
 
                 button.setAttribute(
 
