@@ -9,7 +9,9 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play BarcelonaEmpire.</tw-noscript></noscript></tw-story>
-<tw-storydata name="BarcelonaEmpire" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="8258948d-0789-44c6-96b7-98c459d97ab9" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* Общий мобильный интерфейс: фон не скроллится вместе с текстом. */
+<tw-storydata name="BarcelonaEmpire" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="8258948d-0789-44c6-96b7-98c459d97ab9" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
+/* Общий мобильный интерфейс: фон не скроллится вместе с текстом. */
 :root {
   color-scheme: dark;
   --ink: #f0e5d4;
@@ -24369,6 +24371,1265 @@ html body #barcelona-fm .sy-count {
 .iv17-root .iv-note {
 
     margin: 15px 0;
+
+}
+/* =================================
+   МАРИЯ — ГЛАВА IV
+   ================================= */
+
+.m4-photo {
+    display: block;
+    width: 100%;
+    max-width: 470px;
+    height: auto;
+    margin: 20px auto;
+    border: 1px solid #a68a58;
+    box-sizing: border-box;
+    box-shadow: 0 7px 22px #0009;
+    filter: sepia(.12) contrast(1.03);
+}
+
+.m4-paper {
+    position: relative;
+    margin: 22px auto;
+    padding: 23px 19px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #0000 0px,
+            #0000 26px,
+            #79552a12 27px
+        ),
+        linear-gradient(
+            135deg,
+            #d3b88a,
+            #ead8af 48%,
+            #cdb080
+        );
+    color: #382719;
+    border: 1px solid #9a7946;
+    box-shadow:
+        inset 0 0 28px #6b411c33,
+        0 7px 18px #0008;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.m4-paper p {
+    color: #382719 !important;
+    text-align: left;
+    margin: 12px 0;
+}
+
+.m4-paper-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #684625;
+}
+
+.m4-red {
+    color: #872a21 !important;
+    font-weight: bold;
+}
+
+.m4-stamp {
+    display: inline-block;
+    color: #842b24;
+    border: 3px double #842b24;
+    padding: 3px 9px;
+    margin: 12px 0 3px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transform: rotate(-3deg);
+}
+
+.m4-hint {
+    margin: 18px 0;
+    padding: 14px;
+    background: #100e0b66;
+    border-left: 2px solid #bca06e;
+    color: #d7bc88;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.m4-evidence {
+    background: #28322699;
+    border: 1px solid #78865a;
+    padding: 15px;
+    margin: 18px 0;
+    color: #d4dfb6;
+    font-size: 15px;
+}
+
+.m4-danger {
+    background: #451d1c66;
+    border: 1px solid #884e41;
+    padding: 15px;
+    margin: 18px 0;
+    color: #e4b7a3;
+    font-size: 15px;
+}
+
+.m4-locked {
+    border: 1px solid #77674a66;
+    color: #a89d85;
+    background: #100e0c55;
+    padding: 15px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* МАРИЯ — ОСОБАЯ СПОСОБНОСТЬ */
+
+.chapter-choice.m4-special {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.chapter-choice.m4-special tw-link,
+.chapter-choice.m4-special button {
+    background:
+        linear-gradient(
+            180deg,
+            #593564,
+            #34203e 85%
+        ) !important;
+
+    border: 1px solid #ba94ca !important;
+
+    outline: 1px solid #c5a1d055 !important;
+    outline-offset: -4px;
+
+    color: #f2dfed !important;
+
+    box-shadow:
+        inset 0 0 15px #27102b66,
+        0 3px 9px #0005;
+
+    font-weight: normal;
+    font-style: normal;
+}
+
+.chapter-choice.m4-special tw-link:hover,
+.chapter-choice.m4-special button:hover {
+    background:
+        linear-gradient(
+            #744681,
+            #482852
+        ) !important;
+
+    box-shadow:
+        0 0 15px #b279c44d,
+        inset 0 0 10px #ffffff0a;
+}
+
+.chapter-choice.m4-special button:active {
+    background: #47254d !important;
+}
+
+.m4-ability-final[hidden] {
+    display: none !important;
+}
+
+.m4-article {
+    padding: 20px 17px;
+    background: #dfc99e;
+    color: #261b12;
+    text-align: left;
+    font-family: Georgia, serif;
+    border: 1px solid #907343;
+    margin: 20px 0;
+    box-shadow: 0 6px 20px #0008;
+}
+
+.m4-article p {
+    color: #261b12 !important;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.m4-newspaper {
+    font-size: 23px;
+    font-weight: bold;
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 4px double #44301c;
+}
+
+.m4-headline {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.15;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.m4-board {
+    border: 1px solid #a18451;
+    background: #171411;
+    margin: 18px 0;
+    padding: 12px;
+    box-shadow: inset 0 0 25px #0008;
+}
+
+.m4-board button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 13px 10px;
+    margin: 8px 0;
+    background: #372b20;
+    border: 1px solid #90744b;
+    color: #e4d1a5;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.m4-board button.m4-selected {
+    background: #69502c;
+    border-color: #e6c980;
+    box-shadow: 0 0 12px #d8aa4d44;
+}
+
+.m4-board button.m4-found {
+    color: #cfdfbd;
+    border-color: #84996e;
+    background: #283526;
+    cursor: default;
+}
+
+.m4-board button:disabled {
+    opacity: .8;
+}
+
+.m4-board-status {
+    color: #d6bd8b;
+    font-size: 15px;
+    min-height: 45px;
+    padding: 12px 0;
+    line-height: 1.5;
+}
+
+.m4-progress {
+    width: 100%;
+    height: 7px;
+    background: #0e0b08;
+    border: 1px solid #806848;
+    margin: 12px 0;
+}
+
+.m4-progress div {
+    height: 100%;
+    width: 0%;
+    background: #c4a36a;
+    transition: width .4s ease;
+}
+
+.m4-skip {
+    text-align: center;
+    margin: 24px auto;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.m4-skip tw-link {
+    color: #b7a98c !important;
+    text-decoration: underline;
+}
+
+.m4-next[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+
+    .m4-paper {
+        padding: 16px 13px;
+        font-size: 13px;
+    }
+
+    .m4-paper-title {
+        font-size: 15px;
+    }
+
+    .m4-board button {
+        font-size: 14px;
+    }
+
+    .m4-headline {
+        font-size: 20px;
+    }
+
+}
+/* ==================================
+   АЛЛА — СБОР ПЕРЕДАЧИ
+   ================================== */
+
+.pack17,
+.bag17 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 10px;
+    box-sizing: border-box;
+    margin: 15px auto;
+}
+
+.pack17 {
+    background:
+        linear-gradient(
+            135deg,
+            #302218,
+            #17110e
+        );
+    border: 1px solid #977546;
+    box-shadow:
+        inset 0 0 22px #0009,
+        0 5px 16px #0007;
+}
+
+.bag17 {
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #0000 0px,
+            #0000 9px,
+            #5332160a 10px
+        ),
+        linear-gradient(
+            135deg,
+            #b5915e,
+            #d3b88a,
+            #a27b4b
+        );
+    border: 3px double #846039;
+    padding: 13px;
+    box-shadow:
+        inset 0 0 23px #53301677,
+        0 5px 14px #0006;
+}
+
+.iv-prison .tile17 {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 6px 6px 10px;
+    background: #291d15;
+    border: 1px solid #997a4c;
+    color: #ead4a6;
+    font: 15px Georgia, serif;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    touch-action: manipulation;
+    transition:
+        transform .18s ease,
+        filter .18s ease;
+}
+
+.crop17 {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-size: 210% 210%;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 14px #0005;
+    border: 1px solid #7d613d;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.iv-prison .tile17:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.13);
+}
+
+.iv-prison .tile17:active {
+    transform: scale(.96);
+}
+
+.iv-prison .tile17:disabled {
+    opacity: .43;
+    cursor: default;
+    transform: none;
+}
+
+.pack17 .empty17,
+.bag17 .empty17 {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 110px;
+    padding: 12px;
+    font: italic 14px Georgia, serif;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.pack17 .empty17 {
+    border: 1px dashed #836b47;
+    background: #100d0b77;
+    color: #a28b67;
+}
+
+.bag17 .empty17 {
+    border: 1px dashed #684321;
+    color: #634323;
+    background: #9c72302b;
+}
+
+.bag17 .tile17 {
+    background: #412d1d;
+    box-shadow: 0 4px 9px #24130877;
+    animation: packArrival17 .25s ease-out;
+}
+
+.bag17 .tile17:first-child {
+    transform: rotate(-1.5deg);
+}
+
+.bag17 .tile17:nth-child(2) {
+    transform: rotate(1.5deg);
+}
+
+@keyframes packArrival17 {
+
+    from {
+        opacity: .3;
+        transform: translateY(-15px) scale(.91);
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .iv-prison .tile17 {
+        font-size: 13px;
+    }
+
+    .pack17,
+    .bag17 {
+        gap: 6px;
+        padding: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bag17 .tile17 {
+        animation: none;
+    }
+
+}
+/* ==================================
+   КАРТОТЕКА — ОТДЕЛЕНИЯ
+   ================================== */
+
+.iv17-cabinet {
+    container-type: inline-size;
+    box-sizing: border-box;
+}
+
+.iv17-cabinet .iv-action.tab17 {
+    position: absolute !important;
+
+    width: 41% !important;
+    height: 25% !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: grid !important;
+    place-items: center;
+
+    transform: translate(-50%, -50%);
+
+    background: transparent !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+
+    min-height: 0 !important;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+.iv17-cabinet .tab17 span {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 32%;
+    height: 27%;
+
+    box-sizing: border-box;
+
+    color: #382510;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-weight: bold;
+
+    font-size: clamp(8px, 2.3cqw, 13px);
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    text-shadow: 0 1px #fff3;
+
+    pointer-events: none;
+}
+
+.iv17-cabinet .iv-action.tab17:hover {
+    background: #ffce6b0d !important;
+    box-shadow:
+        inset 0 0 20px #ffc26424 !important;
+}
+
+.iv17-cabinet .iv-action.tab17:focus-visible {
+    outline: 1px solid #ebc786;
+    outline-offset: -3px;
+}
+
+.iv17-cabinet .seen17::after {
+    content: "✓";
+
+    position: absolute;
+
+    right: 7%;
+    bottom: 8%;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(12px, 4cqw, 19px);
+
+    color: #d3b573;
+
+    text-shadow:
+        0 1px 3px #000,
+        0 0 4px #000;
+}
+
+.iv17-cabinet .open17 {
+    position: absolute;
+
+    left: 50%;
+    top: 67%;
+
+    transform: translate(-50%, -50%);
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-weight: bold;
+
+    font-size: clamp(9px, 2.5cqw, 14px);
+
+    color: #39240f;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+/* =====================================
+   АРТЁМ — ОСМОТР КАМЕРЫ
+   ===================================== */
+
+.iv-prison[data-prison="artem"]
+.iv-prison-hotspot {
+    border-radius: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: zoom-in;
+}
+
+.iv-prison[data-prison="artem"]
+.iv-prison-hotspot:hover,
+
+.iv-prison[data-prison="artem"]
+.iv-prison-hotspot:focus-visible {
+    background:
+        radial-gradient(
+            ellipse,
+            #ffe7a82b,
+            transparent 75%
+        ) !important;
+}
+
+.iv-prison[data-prison="artem"]
+.iv-prison-hotspot.checked {
+    background: transparent !important;
+    border: none !important;
+}
+
+.iv-prison[data-prison="artem"]
+.iv-prison-hotspot.checked::after {
+    content: "◆";
+
+    position: absolute;
+
+    right: 4px;
+    bottom: 4px;
+
+    color: #dcc088;
+
+    font-size: 12px;
+
+    opacity: .73;
+
+    text-shadow: 0 1px 4px #000;
+
+    pointer-events: none;
+}
+
+.iv-prison[data-prison="artem"]
+.iv-prison-hotspot:active {
+    background:
+        radial-gradient(
+            ellipse,
+            #ffe7a84d,
+            transparent 78%
+        ) !important;
+}
+
+.iv-prison[data-prison="artem"]
+.iv-prison-paper {
+    animation: prisonRead17 .35s ease-out;
+}
+
+@keyframes prisonRead17 {
+
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+/* МАРИЯ — ЗАПИСНАЯ КНИЖКА */
+
+.m4-notebook {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: 20px auto;
+    container-type: inline-size;
+    box-shadow: 0 7px 22px #0009;
+}
+
+.m4-notebook > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 1px solid #a68a58;
+    box-sizing: border-box;
+}
+
+.m4-handwriting {
+    position: absolute;
+    top: 21%;
+    left: 22%;
+    width: 62%;
+    height: 68%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+
+    box-sizing: border-box;
+
+    font-family:
+        "Caveat"
+        "Segoe Print",
+        "Comic Sans MS",
+        cursive;
+
+    font-size: 4cqw;
+    line-height: 1.2;
+
+    color: #29364a;
+    text-align: left;
+
+    transform: rotate(-1.3deg);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.m4-handdate {
+    text-align: right;
+    font-size: 3.6cqw;
+    color: #504638;
+}
+
+.m4-handtitle {
+    font-size: 5cqw;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.m4-handline {
+    color: #27374a;
+    transform: rotate(-.5deg);
+}
+
+.m4-handred {
+    color: #922f25;
+    transform: rotate(-2deg);
+    font-weight: bold;
+}
+
+.m4-handpersonal {
+    color: #74352f;
+    font-size: 4.3cqw;
+    transform: rotate(-3deg);
+    margin-top: 1cqw;
+}
+/* ====================================
+   МАРИЯ IV — ДОСКА РАССЛЕДОВАНИЯ
+   ==================================== */
+
+.m4-case {
+    width: 100%;
+    max-width: 500px;
+    margin: 18px auto;
+}
+
+.m4-cork {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    container-type: inline-size;
+
+    background:
+        url("https://raw.githubusercontent.com/musavinks464-rgb/-/main/maria-investigation-board.png")
+        center / 100% 100% no-repeat;
+
+    background-color: #89552e;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    box-shadow:
+        0 8px 26px #000a,
+        0 0 20px #0005;
+
+    box-sizing: border-box;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* КРАСНЫЕ НИТИ */
+
+.m4-threads {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+    filter: drop-shadow(1px 2px 1px #27000099);
+}
+
+.m4-fixed-thread {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: m4ThreadDraw .65s ease forwards;
+}
+
+@keyframes m4ThreadDraw {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+/* БУМАЖНЫЕ ЗАПИСКИ */
+
+.m4-cork .m4-clue-note {
+    position: absolute;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 1cqw;
+
+    width: 26%;
+    height: 20%;
+
+    min-height: 0;
+
+    padding: 3cqw 1cqw 1.5cqw;
+
+    margin: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 4.5cqw,
+            #79552a16 4.7cqw
+        ),
+        linear-gradient(
+            135deg,
+            #d3b181,
+            #f3e1b8 45%,
+            #e0c495
+        );
+
+    border: 1px solid #ad8b59;
+
+    border-radius: 0;
+
+    color: #38291d;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 3cqw;
+
+    line-height: 1.15;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--angle));
+
+    box-shadow:
+        2px 4px 5px #27120688,
+        inset 0 0 9px #8e592c33;
+
+    z-index: 3;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        filter .2s ease;
+}
+
+.m4-clue-note strong {
+    display: block;
+
+    color: #87291f !important;
+
+    font-family:
+        "Caveat",
+        "Segoe Print",
+        cursive;
+
+    font-size: 4.2cqw;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    pointer-events: none;
+}
+
+.m4-clue-note span {
+    display: block;
+
+    color: #38291d !important;
+
+    font-size: 2.75cqw;
+
+    line-height: 1.15;
+
+    overflow-wrap: anywhere;
+
+    pointer-events: none;
+}
+
+/* КАНЦЕЛЯРСКИЕ КНОПКИ */
+
+.m4-clue-note::before,
+.m4-suspect::before {
+    content: "";
+
+    position: absolute;
+
+    top: 5%;
+    left: 50%;
+
+    width: 2.6cqw;
+    height: 2.6cqw;
+
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(
+            circle at 32% 24%,
+            #fff0bc,
+            #b48b45 30%,
+            #60411d 75%,
+            #32200c
+        );
+
+    box-shadow:
+        1px 2px 3px #0008;
+
+    z-index: 5;
+}
+
+/* ВЫБРАННАЯ УЛИКА */
+
+.m4-cork .m4-clue-note.m4-picked {
+    transform:
+        translate(-50%, -54%)
+        rotate(0deg)
+        scale(1.09);
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        4px 9px 13px #200f0699,
+        0 0 12px #fff0a788;
+
+    z-index: 8;
+
+    cursor: grabbing;
+}
+
+/* СОЕДИНЁННЫЕ УЛИКИ */
+
+.m4-cork .m4-clue-note.m4-linked {
+    opacity: 1;
+
+    cursor: default;
+
+    filter: sepia(.1);
+}
+
+.m4-clue-note.m4-linked::before {
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ffad93,
+            #bc3022 32%,
+            #641010 78%,
+            #370706
+        );
+}
+
+.m4-clue-note.m4-linked::after {
+    content: "✓";
+
+    position: absolute;
+
+    right: 4%;
+    bottom: 1%;
+
+    color: #8c241b;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 4.5cqw;
+
+    font-weight: bold;
+
+    transform: rotate(-12deg);
+}
+
+/* НЕПРАВИЛЬНОЕ СОЕДИНЕНИЕ */
+
+.m4-cork .m4-clue-note.m4-wrong {
+    animation: m4Wrong .36s ease;
+}
+
+@keyframes m4Wrong {
+
+    0%, 100% {
+        margin-left: 0;
+    }
+
+    25% {
+        margin-left: -1.2%;
+    }
+
+    75% {
+        margin-left: 1.2%;
+    }
+
+}
+
+/* ЦЕНТРАЛЬНАЯ ФОТОГРАФИЯ */
+
+.m4-suspect {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 25%;
+
+    padding: 1.2cqw;
+
+    background: #e7d6b3;
+
+    border: 1px solid #917346;
+
+    box-sizing: border-box;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-3deg);
+
+    box-shadow: 3px 6px 9px #0009;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    transition:
+        transform .6s ease,
+        box-shadow .6s ease;
+}
+
+.m4-suspect img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    filter: sepia(.23);
+}
+
+.m4-suspect::before {
+    top: 2%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ffab8b,
+            #a32116 35%,
+            #520b08 85%
+        );
+}
+
+.m4-suspect-label {
+    font-family:
+        "Caveat",
+        "Segoe Print",
+        cursive;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    font-size: 4.5cqw;
+
+    color: #83231b;
+
+    line-height: 1.1;
+
+    padding-top: 1cqw;
+}
+
+.m4-question {
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    background: #241e19;
+
+    color: #e8dcc5;
+
+    font: bold 16cqw Georgia, serif;
+}
+
+.m4-suspect.m4-revealed {
+    transform:
+        translate(-50%, -50%)
+        rotate(0deg)
+        scale(1.08);
+
+    box-shadow:
+        0 0 20px #a22318,
+        0 0 8px #f4bc6c,
+        4px 7px 12px #0009;
+}
+
+/* ИНФОРМАЦИЯ ПОД ДОСКОЙ */
+
+.m4-case-count {
+    color: #d3bb89;
+
+    font-size: 15px;
+
+    text-align: center;
+
+    padding: 16px 0 8px;
+}
+
+.m4-case-status {
+    padding: 15px;
+
+    margin: 8px 0 14px;
+
+    min-height: 45px;
+
+    background: #170f0b77;
+
+    border: 1px solid #95794a;
+
+    color: #e0c998;
+
+    text-align: center;
+
+    font-size: 15px;
+
+    font-style: italic;
+
+    line-height: 1.5;
+}
+
+.m4-conclusion {
+    margin: 9px 0;
+
+    padding: 12px 14px;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    border-left: 2px solid #758b57;
+
+    background: #29322277;
+
+    color: #d0dcb9;
+}
+
+.m4-case-next[hidden],
+.m4-case-skip[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .m4-fixed-thread {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+
+    .m4-clue-note {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+/* СОЙКА — ЛИЧНЫЕ ПОРТРЕТЫ */
+
+.sy-avatar {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+
+    border: 2px solid #aa895b;
+
+    box-shadow:
+        0 2px 6px #0005;
+
+    overflow: hidden;
+}
+
+.sy-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 27%;
+
+    transform: scale(1.13);
+}
+
+@media (max-width: 480px) {
+
+    .sy-avatar {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+    }
 
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
@@ -78918,16 +80179,16 @@ window.EmpireSoyka = (() => {
     const people = {
 
         "Виктория":[
-            "Виктория Саженева",
-            "@svv",
-            "debate-victoria-smile.png"
-        ],
+    "Виктория Саженева",
+    "@svv",
+    "file_00000000253881f4aef16c711c55091b.png"
+],
 
-        "Артемий":[
-            "Артемий I Великий",
-            "@imperator",
-            "debate-imperator-smile.png"
-        ],
+"Артемий":[
+    "Артемий I Великий",
+    "@imperator",
+    "file_0000000084b482109c17f3e3b6b5b543.png"
+],
 
         "Ася":[
             "Ася Неприкосновенная",
@@ -79352,7 +80613,120 @@ window.EmpireSoyka = (() => {
 
     }
 
+/* МАРИЯ IV — ПУБЛИКАЦИИ РЕДАКЦИИ */
 
+function mariaDemo(article) {
+
+    if (!demo) return;
+
+    if (!demoData) {
+
+        demoData = makeDemo();
+
+    }
+
+    const messages = {
+
+        loyal:
+
+            "Редакция «Барселонских ведомостей» " +
+            "продолжает работу в штатном режиме. " +
+            "Просим читателей руководствоваться " +
+            "официальными сообщениями государственных служб.",
+
+        caviar:
+
+            "Сегодня я узнала, сколько стоит доставка " +
+            "двадцати четырёх банок икры во дворец.\n\n" +
+            "Сама икра оказалась самой дешёвой " +
+            "частью заказа.",
+
+        emperor:
+
+            "Независимые наблюдатели должны были " +
+            "узнать о своём отстранении уже после " +
+            "завершения подсчёта голосов.\n\n" +
+            "Редакция располагает документом " +
+            "с личной подписью Императора.",
+
+        victoria:
+
+            "Представительство Виктории заказало " +
+            "пять тысяч экземпляров газеты " +
+            "с сообщением о собственной победе.\n\n" +
+            "Заказ оформлен до проведения голосования.",
+
+        both:
+
+            "Один кандидат заранее решил, " +
+            "кто не увидит результаты голосования. " +
+            "Второй заранее решил, какими они будут.\n\n" +
+            "У редакции появились вопросы к обоим.",
+
+        cabinet:
+
+            "23:17 — оформление ордеров на задержание.\n" +
+            "23:22 — распоряжение об ограничении связи.\n" +
+            "01:00 — введение военного положения.\n\n" +
+            "Мне бы очень хотелось узнать, " +
+            "кто именно в этой стране умеет " +
+            "предсказывать будущее."
+
+    };
+
+    const event = "maria_iv_article";
+
+    const existing = demoData.posts.findIndex(
+
+        post => post.event === event
+
+    );
+
+    if (existing >= 0) {
+
+        demoData.posts.splice(existing, 1);
+
+    }
+
+    if (!messages[article]) {
+
+        refresh();
+
+        return;
+
+    }
+
+    demoPublish(
+
+        "Мария",
+
+        messages[article]
+
+    );
+
+    Object.assign(
+
+        demoData.posts[0],
+
+        {
+
+            event,
+
+            time: "01:38"
+
+        }
+
+    );
+
+    if (dialog?.open && newest) {
+
+        newest.hidden = false;
+
+    }
+
+    refresh();
+
+}
  function demoPublish(author,body) {
 
         demoData.posts.unshift({
@@ -80954,7 +82328,9 @@ updateBadge();
 
     refresh,
 
-    prisonDemo
+    prisonDemo,
+
+    mariaDemo
 
 };
 })();
@@ -81842,94 +83218,124 @@ window.EmpirePrison = (() => {
         }
 
 
-        const scene = createScene(
+       const tray = makeBlock("pack17", "");
 
-            "prison-parcel.png",
+const bag = makeBlock("bag17", "");
 
-            "Предметы для передачи"
+const crops = {
 
-        );
+    pencil: "8% 15%",
 
+    mirror: "92% 17%",
 
-        for (const [key, coords] of
-            Object.entries(parcelSpots)) {
+    bread: "8% 85%",
 
-            const spot = hotspot(
+    thread: "92% 85%"
 
-                scene,
+};
 
-                coords,
+function tile(key, packed) {
 
-                names[key],
+    const b = button("", () => {
 
-                () => toggleItem(key)
+        if (busy || state.sent) return;
 
-            );
+        window.PrisonSound?.play("pages");
 
-            spot.classList.toggle(
+        toggleItem(key);
 
-                "selected",
+    });
 
-                selected.has(key)
+    b.className = "tile17";
 
-            );
+    const image = makeBlock("crop17", "");
 
-        }
+    image.style.backgroundImage =
+        'url("' + base + 'prison-parcel.png")';
 
-        el.appendChild(scene);
+    image.style.backgroundPosition =
+        crops[key];
 
+    b.append(
 
-        el.appendChild(
+        image,
+
+        packed
+            ? "Вернуть · " + names[key]
+            : names[key]
+
+    );
+
+    b.disabled =
+        !packed && selected.size === 2;
+
+    return b;
+
+}
+
+for (const key of Object.keys(crops)) {
+
+    if (selected.has(key)) {
+
+        tray.append(
 
             makeBlock(
 
-                "iv-prison-status",
+                "empty17",
 
-                "Выбрано предметов — " +
-                selected.size + " из 2"
+                names[key] + " · в свёртке"
 
             )
 
         );
 
+    } else {
 
-        const grid = document.createElement("div");
+        tray.append(tile(key, false));
 
-        grid.className = "iv-prison-items";
+    }
 
+}
 
-        for (const [key, label] of
-            Object.entries(names)) {
+for (const key of selected) {
 
-            const b = button(
+    bag.append(tile(key, true));
 
-                (selected.has(key) ? "✓ " : "") +
-                label,
+}
 
-                () => toggleItem(key)
+for (let i = selected.size; i < 2; i++) {
 
-            );
+    bag.append(
 
-            b.classList.toggle(
+        makeBlock(
 
-                "selected",
+            "empty17",
 
-                selected.has(key)
+            "Место " + (i + 1)
 
-            );
+        )
 
-            b.disabled =
+    );
 
-                selected.size === 2 &&
+}
 
-                !selected.has(key);
+el.append(
 
-            grid.appendChild(b);
+    tray,
 
-        }
+    makeBlock(
 
+        "iv-prison-status",
 
-        el.appendChild(grid);
+        "Свёрток для камеры № 17 · " +
+        selected.size +
+        " из 2"
+
+    ),
+
+    bag
+
+);
 
         const send = button(
 
@@ -81951,6 +83357,19 @@ window.EmpirePrison = (() => {
     async function inspect(spot) {
 
         if (busy) return;
+if (spot === "wall") {
+
+    window.PrisonSound?.play("knock");
+
+} else if (spot === "drawer") {
+
+    window.PrisonSound?.play("lock");
+
+} else {
+
+    window.PrisonSound?.play("paper");
+
+}
 
         activeSpot = spot;
 
@@ -83299,43 +84718,102 @@ window.IV17 = (() => {
 
             ];
 
-            labels.forEach((name,i) => {
+           photo.alt = drawer < 0
 
-                const b = button(
+    ? "Картотека"
 
-                    (seen.has(i) ? "✓ " : "") + name,
-
-                    () => {
-
-                        window.PrisonSound?.play("pages");
-
-                        seen.add(i);
-
-                        drawer = i;
-
-                        draw();
-
-                    },
-
-                    box
-
-                );
-
-                b.style.left = (
-
-                    (i % 2) * 50 + 3
-
-                ) + "%";
-
-                b.style.top = (
-
-                    Math.floor(i / 2) * 33 + 7
-
-                ) + "%";
-
-            });
+    : "Открытый ящик";
 
 
+if (drawer < 0) {
+
+    labels.forEach((name, i) => {
+
+        const b = button("", () => {
+
+            if (busy) return;
+
+            window.PrisonSound?.play("pages");
+
+            seen.add(i);
+
+            drawer = i;
+
+            draw();
+
+        }, box);
+
+        b.classList.add("tab17");
+
+        b.style.left =
+
+            (i % 2 ? 72.6 : 28.3) + "%";
+
+        b.style.top =
+
+            [14.4, 44, 73.2][Math.floor(i / 2)] + "%";
+
+        b.setAttribute(
+
+            "aria-label",
+
+            name + (
+                seen.has(i)
+                    ? ", просмотрено"
+                    : ""
+            )
+
+        );
+
+        add(
+
+            "span",
+
+            "",
+
+            i === 3 ? "Дела" : name,
+
+            b
+
+        );
+
+        if (seen.has(i)) {
+
+            b.classList.add("seen17");
+
+        }
+
+    });
+
+} else {
+
+    add(
+
+        "span",
+
+        "open17",
+
+        labels[drawer],
+
+        box
+
+    );
+
+    button(
+
+        "← Назад к картотеке",
+
+        () => {
+
+            drawer = -1;
+
+            draw();
+
+        }
+
+    );
+
+}
             const documents = [
 
                 "ОРДЕР № 12\n\n" +
@@ -83370,15 +84848,38 @@ window.IV17 = (() => {
 
                 "Ответственный — технический департамент.",
 
-                "ЛИЧНОЕ ДЕЛО\n\n" +
+               "ОРДЕР НА ЗАДЕРЖАНИЕ № 18\n\n" +
 
-                "Алла Благонадёжная.\n\n" +
+"Благонадёжная Алла.\n\n" +
 
-                "Место содержания — камера № 18.\n\n" +
+"Должность — младший референт " +
+"Бюро народных инициатив.\n\n" +
 
-                "Время поступления __________.\n\n" +
+"Место содержания — камера № 18.\n\n" +
 
-                "Основание __________.",
+"Основание — подозрение " +
+"в незаконном вмешательстве " +
+"в процедуру голосования.\n\n" +
+
+"Дополнительные сведения.\n\n" +
+
+"Имеет доступ к регистрационным " +
+"журналам и оригиналам бюллетеней.\n\n" +
+
+"Способна воспрепятствовать " +
+"утверждению решения чрезвычайной комиссии.\n\n" +
+
+"ОСОБОЕ РАСПОРЯЖЕНИЕ\n\n" +
+
+"До завершения регистрации результатов " +
+"голосования задержание не производить.\n\n" +
+
+"После заверения протокола " +
+"обеспечить изоляцию.\n\n" +
+
+"Время оформления — 23:19.\n\n" +
+
+"Заказчик — кабинет № 4.",
 
                 "ОГРАНИЧЕНИЕ СВЯЗИ\n\n" +
 
@@ -83404,17 +84905,13 @@ window.IV17 = (() => {
 
             ];
 
-            if (drawer >= 0) {
+           if (drawer >= 0) {
 
-                if (drawer === 3) {
+    paper(documents[drawer]);
 
-                    image("alla-prison-card.png");
+    return;
 
-                }
-
-                paper(documents[drawer]);
-
-            }
+}
 
             const found =
 
@@ -83494,7 +84991,7 @@ window.IV17 = (() => {
 
                 );
 
-                note("Проверьте отделение «Личные дела».");
+                note("Проверьте отделение «Дела».");
 
                 return;
 
@@ -83634,162 +85131,327 @@ window.IV17 = (() => {
 
         /* КОМИССИЯ */
 
-        function commission() {
+       function commission() {
 
-            if (state.first === "copy") {
+    if (state.first === "copy") {
 
-                say(
+        say(
+            "Вы снимаете копию ордера № 17 " +
+            "и вкладываете её в журнал " +
+            "внутренней корреспонденции."
+        );
 
-                    "Машинист прячет копию ордера " +
+        say(
+            "На конверте Вы указываете " +
+            "только номер камеры."
+        );
 
-                    "под форменную куртку."
+        say(
+            "Сотрудник типографии, " +
+            "работающий при следственном корпусе, " +
+            "забирает конверт."
+        );
 
-                );
+        say(
+            "— Семнадцатая? Я прослежу."
+        );
 
-                say("— Семнадцатая? Я отнесу сам.");
+    }
 
-            }
+    if (state.first === "hide") {
 
-            if (state.first === "hide") {
+        say(
+            "Оригинал ордера исчезает " +
+            "в подкладке Вашего пальто."
+        );
 
-                say(
+        say(
+            "Вы возвращаете папку " +
+            "на прежнее место."
+        );
 
-                    "Документ исчезает в подкладке пальто. " +
+    }
 
-                    "В журнале выдачи остаётся Ваша подпись."
+    if (state.first === "file") {
 
-                );
+        say(
+            "Вы возвращаете документы " +
+            "и закрываете картотеку."
+        );
 
-            }
+        say(
+            "Дежурный благодарит Вас " +
+            "за содействие."
+        );
 
-            if (state.first === "file") {
+    }
 
-                say(
+    say(
+        "В коридоре Вас встречает " +
+        "секретарь чрезвычайной комиссии."
+    );
 
-                    "Дежурный принимает Ваш доклад " +
+    say(
+        "— Алла Благонадёжная? " +
+        "Прошу за мной."
+    );
 
-                    "и запирает архив."
+    say(
+        "Вас проводят в небольшую комнату " +
+        "с длинным столом."
+    );
 
-                );
+    say(
+        "За столом сидят пять человек."
+    );
 
-            }
+    say(
+        "Перед каждым из них лежит " +
+        "закрытая папка."
+    );
 
-            say(
+    say(
+        "На единственном свободном месте " +
+        "уже приготовлено Ваше удостоверение."
+    );
 
-                "Вместо выхода Вас проводят " +
+    say(
+        "Точнее, его копия."
+    );
 
-                "в небольшую комнату заседаний."
+    paper(
 
-            );
+        "ЧРЕЗВЫЧАЙНАЯ ГОСУДАРСТВЕННАЯ КОМИССИЯ\n\n" +
 
-            say(
+        "ЗАКРЫТОЕ ЗАСЕДАНИЕ\n\n" +
 
-                "За столом находятся пять членов " +
+        "Основание созыва — введение " +
+        "военного положения.\n\n" +
 
-                "чрезвычайной комиссии."
+        "Повестка заседания.\n\n" +
 
-            );
+        "Рассмотрение вопроса о способности " +
+        "действующего Императора осуществлять " +
+        "государственные полномочия " +
+        "в чрезвычайных обстоятельствах."
 
-            paper(
+    );
 
-                "ЗАКРЫТОЕ ГОЛОСОВАНИЕ\n\n" +
+    say(
+        "— Простите, я приехала проверить " +
+        "условия содержания задержанных."
+    );
 
-                "Вопрос о временном отстранении " +
+    say(
+        "Председатель комиссии " +
+        "поднимает на Вас глаза."
+    );
 
-                "Императора Артемия I.\n\n" +
+    say(
+        "— Мы знаем."
+    );
 
-                "За — 3.\n" +
+    say(
+        "Он придвигает к Вам журнал " +
+        "регистрации голосований."
+    );
 
-                "Против — 2.\n\n" +
+    say(
+        "— Ваше Бюро уполномочено " +
+        "заверять результаты закрытых " +
+        "государственных процедур."
+    );
 
-                "Решение принято."
+    say(
+        "— В обычных обстоятельствах."
+    );
 
-            );
+    say(
+        "— Как удачно, что сегодня " +
+        "у нас есть и необычные."
+    );
 
-            say(
+    say(
+        "Вы открываете протокол."
+    );
 
-                "— От Вас требуется только " +
+    paper(
 
-                "подтверждение результатов."
+        "ПРОТОКОЛ ЗАСЕДАНИЯ № 04\n\n" +
 
-            );
+        "Предложение.\n\n" +
 
-            say(
+        "Временно отстранить Артемия I " +
+        "от исполнения государственных " +
+        "полномочий до окончания " +
+        "военного положения.\n\n" +
 
-                "Вы смотрите на пустую строку " +
+        "Временное управление государством " +
+        "передать Верховному канцлеру.\n\n" +
 
-                "для собственной подписи."
+        "Роман Верноподданный.\n\n" +
 
-            );
+        "РЕЗУЛЬТАТЫ ГОЛОСОВАНИЯ\n\n" +
 
-            option(
+        "За — 3.\n" +
 
-                "delay",
+        "Против — 2.\n\n" +
 
-                "Зарегистрировать особое мнение " +
+        "Статус — ожидает регистрации.\n\n" +
 
-                "и потребовать нового заседания"
+        "Подпись представителя Бюро " +
+        "народных инициатив __________"
 
-            );
+    );
 
-            if (
+    say(
+        "Вы перечитываете фамилию Романа."
+    );
 
-                state.first === "copy" ||
+    say(
+        "— Верховный канцлер " +
+        "присутствовал на заседании?"
+    );
 
-                state.help ||
+    say(
+        "— Нет."
+    );
 
-                state.trust >= 8
+    say(
+        "— Он согласился принять полномочия?"
+    );
 
-            ) {
+    say(
+        "— С ним свяжутся после регистрации."
+    );
 
-                option(
+    say(
+        "— А Император знает " +
+        "о собственном отстранении?"
+    );
 
-                    "appeal",
+    say(
+        "Председатель закрывает свою папку."
+    );
 
-                    "Потребовать проверки документов " +
+    say(
+        "— Госпожа Благонадёжная, " +
+        "мы пригласили Вас для оформления " +
+        "документов."
+    );
 
-                    "и оспорить отстранение Императора"
+    say(
+        "Он кладёт перед Вами ручку."
+    );
 
-                );
+    if (state.first !== "file") {
 
-            } else {
+        say(
+            "Вы вспоминаете распоряжение " +
+            "из собственного дела."
+        );
 
-                note(
+        paper(
 
-                    "Для оспаривания нужны копия ордера, " +
+            "После заверения протокола " +
+            "обеспечить изоляцию."
 
-                    "предупреждение Артёма или дружба с ним 8/10."
+        );
 
-                );
+        say(
+            "Теперь Вам совершенно ясно, " +
+            "зачем Вас ждали."
+        );
 
-            }
+    }
 
-            option(
+    if (state.help) {
 
-                "approve",
+        note(
+            "Артём успел предупредить Вас " +
+            "о готовящемся задержании."
+        );
 
-                "Подтвердить решение комиссии"
+    }
 
-            );
+    say(
+        "За дверью слышатся шаги."
+    );
 
-            if (!spent && !state.used) {
+    note(
+        "Вы не являетесь членом комиссии. " +
+        "От Вашей подписи зависит " +
+        "вступление решения в силу."
+    );
 
-                option(
+    option(
 
-                    "vote",
+        "delay",
 
-                    "◆ По многочисленным просьбам трудящихся. " +
+        "Отказаться от регистрации " +
+        "и потребовать повторного заседания"
 
-                    "Изменить результаты голосования",
+    );
 
-                    true
+    if (
 
-                );
+        state.first === "copy" ||
 
-            }
+        state.help ||
 
-        }
+        state.trust >= 8
 
+    ) {
+
+        option(
+
+            "appeal",
+
+            "Потребовать проверки законности " +
+            "заседания и заблокировать " +
+            "отстранение Артемия"
+
+        );
+
+    } else {
+
+        note(
+
+            "Для официального оспаривания " +
+            "необходима копия ордера, " +
+            "предупреждение Артёма " +
+            "или отношения с ним не ниже 8."
+
+        );
+
+    }
+
+    option(
+
+        "approve",
+
+        "Зарегистрировать решение комиссии " +
+        "о временной передаче полномочий Роману"
+
+    );
+
+    if (!spent && !state.used) {
+
+        option(
+
+            "vote",
+
+            "◆ По многочисленным просьбам " +
+            "трудящихся. Изменить результат " +
+            "голосования в пользу Артемия",
+
+            true
+
+        );
+
+    }
+
+}
 
         /* ПОДДЕЛЬНОЕ ОБРАЩЕНИЕ */
 
@@ -83857,16 +85519,39 @@ window.IV17 = (() => {
 
                 "ОБРАЩЕНИЕ К ГРАЖДАНАМ ИМПЕРИИ\n\n" +
 
-                "Я, министр государственной пропаганды, " +
+"В связи с чрезвычайными обстоятельствами " +
+"Его Императорское Величество Артемий I " +
+"добровольно передаёт исполнение " +
+"государственных полномочий " +
+"Верховному канцлеру Роману " +
+"Верноподданному.\n\n" +
 
-                "подтверждаю добровольное прекращение " +
+"Передача полномочий осуществляется " +
+"до завершения военного положения.\n\n" +
 
-                "полномочий Императора Артемия I.\n\n" +
+"Прошу граждан сохранять спокойствие " +
+"и оказывать содействие " +
+"временному правительству.\n\n" +
 
-                "А. Двапутин."
+"Министр государственной пропаганды.\n" +
 
+"Артём Двапутин."
             );
+say(
+    "— Рома?"
+);
 
+say(
+    "Вы ещё раз читаете документ."
+);
+
+say(
+    "— А он сам знает?"
+);
+
+say(
+    "Сотрудник не отвечает."
+);
             say(
 
                 "Вы переворачиваете второй экземпляр."
@@ -83966,34 +85651,69 @@ window.IV17 = (() => {
 
                 appeal:
 
-                    "Секретарь сверяет регистрационные номера. " +
+    "Вы требуете приобщить к протоколу " +
+    "материалы о заранее подготовленных " +
+    "задержаниях.\n\n" +
 
-                    "У двух разных решений один и тот же номер. " +
+    "Секретарь начинает сверять документы.\n\n" +
 
-                    "Отстранение Императора приостановлено.",
+    "Проверка обнаруживает нарушения " +
+    "в порядке созыва комиссии.\n\n" +
 
-                approve:
+    "Регистрация решения приостановлена.\n\n" +
 
-                    "Вы ставите подпись. Решение комиссии " +
+    "Полномочия Артемия сохранены.",
 
-                    "направлено Верховному канцлеру.",
 
-                delay:
+approve:
 
-                    "Ваше возражение внесено в протокол. " +
+    "Вы ставите свою подпись.\n\n" +
 
-                    "Документы уходят на повторное рассмотрение.",
+    "Секретарь немедленно забирает документ.\n\n" +
 
-                vote:
+    "Решение зарегистрировано " +
+    "и направлено Верховному канцлеру.\n\n" +
 
-                    "Секретарь пересчитывает бюллетени. " +
+    "Для завершения передачи полномочий " +
+    "необходимо его согласие.",
 
-                    "Два голоса за отстранение. Три против. " +
 
-                    "Император сохраняет престол. " +
+delay:
 
-                    "Первоначальный результат остался на копирке.",
+    "Вы вносите в журнал запись " +
+    "о нарушении процедуры регистрации.\n\n" +
 
+    "Председатель молча перечитывает " +
+    "Ваше возражение.\n\n" +
+
+    "Назначено повторное заседание.\n\n" +
+
+    "До его проведения Артемий " +
+    "сохраняет полномочия.",
+
+
+vote:
+
+    "Вы просите предоставить Вам " +
+    "оригиналы бюллетеней.\n\n" +
+
+    "Секретарь отворачивается " +
+    "к запертому шкафу.\n\n" +
+
+    "Нескольких секунд достаточно.\n\n" +
+
+    "РЕЗУЛЬТАТ ПОВТОРНОГО ПОДСЧЁТА\n\n" +
+
+    "За отстранение — 2.\n" +
+
+    "Против — 3.\n\n" +
+
+    "Предложение отклонено.\n\n" +
+
+    "Артемий сохраняет полномочия.\n\n" +
+
+    "На нижнем листе копировальной бумаги " +
+    "остался первоначальный результат.",
                 refuse:
 
                     "Первый экземпляр уносят. " +
@@ -84254,6 +85974,891 @@ window.IV17 = (() => {
         mount,
 
         read:() => result
+
+    };
+
+})();
+/* ==========================================
+   МАРИЯ IV — ДОСКА РАССЛЕДОВАНИЯ
+   ========================================== */
+/* ==========================================
+   МАРИЯ IV — НИТИ РАССЛЕДОВАНИЯ
+   ========================================== */
+
+window.EmpireMariaIV = (() => {
+
+    let current = null;
+
+    let audioContext = null;
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const cards = [
+
+        {
+            id: "invoice",
+            group: "money",
+            title: "№ 481",
+            text: "Поставка икры во дворец",
+            detail: "Накладная № 481. Стоимость продукции — 2 040 €. Общая сумма контракта — 50 040 €."
+        },
+
+        {
+            id: "warrant",
+            group: "arrest",
+            title: "23:17",
+            text: "Ордер на арест Двапутина",
+            detail: "Ордер № 17 оформлен до начала публичных дебатов."
+        },
+
+        {
+            id: "layout",
+            group: "press",
+            title: "21:17",
+            text: "Макет завтрашней газеты",
+            detail: "Подготовлен специальный выпуск газеты с результатами ещё не состоявшихся выборов."
+        },
+
+        {
+            id: "containers",
+            group: "office",
+            title: "К-4",
+            text: "Ящики со средствами связи",
+            detail: "Оборудование доставлено вместе с продовольствием через хозяйственный двор."
+        },
+
+        {
+            id: "protocol",
+            group: "press",
+            title: "№ 0000",
+            text: "Протокол выборов",
+            detail: "Номер официального протокола голосования обнаружен на подготовленном макете."
+        },
+
+        {
+            id: "payment",
+            group: "money",
+            title: "48 000 €",
+            text: "Особые мероприятия",
+            detail: "Платёж за специальное сопровождение продовольственной поставки."
+        },
+
+        {
+            id: "cabinet",
+            group: "office",
+            title: "Кабинет № 4",
+            text: "Координация операции",
+            detail: "Согласно внутренней описи, отсюда осуществлялась координация чрезвычайных мероприятий."
+        },
+
+        {
+            id: "restriction",
+            group: "arrest",
+            title: "23:22",
+            text: "Запрет публикаций Артёма",
+            detail: "Распоряжение об ограничении связи министра зарегистрировано через пять минут после оформления ордера."
+        }
+
+    ];
+
+    const positions = [
+
+        [20, 17, -5],
+
+        [50, 16, 3],
+
+        [80, 18, -4],
+
+        [19, 49, 5],
+
+        [81, 50, -5],
+
+        [20, 81, -3],
+
+        [50, 82, 4],
+
+        [80, 80, -5]
+
+    ];
+
+    const explanations = {
+
+        money:
+            "48 000 € были проведены через " +
+            "накладную на поставку икры.",
+
+        arrest:
+            "Ордер и запрет публикаций " +
+            "подготовлены до задержания Артёма.",
+
+        press:
+            "Результаты голосования начали " +
+            "оформлять ещё до самих выборов.",
+
+        office:
+            "Оборудование специальной связи " +
+            "связано с кабинетом № 4."
+
+    };
+
+    function sound(type) {
+
+        try {
+
+            const AC =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (!AC) return;
+
+            audioContext ||= new AC();
+
+            const ctx = audioContext;
+
+            if (ctx.state === "suspended") {
+                ctx.resume().catch(() => {});
+            }
+
+            const osc = ctx.createOscillator();
+
+            const gain = ctx.createGain();
+
+            const t = ctx.currentTime;
+
+            osc.type = "triangle";
+
+            const frequency =
+
+                type === "correct" ? 640 :
+
+                type === "wrong" ? 155 :
+
+                370;
+
+            osc.frequency.setValueAtTime(
+                frequency,
+                t
+            );
+
+            osc.frequency.exponentialRampToValueAtTime(
+
+                type === "correct" ? 980 : 95,
+
+                t + .13
+
+            );
+
+            gain.gain.setValueAtTime(.0001, t);
+
+            gain.gain.exponentialRampToValueAtTime(
+                .04,
+                t + .008
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                .0001,
+                t + .18
+            );
+
+            osc.connect(gain);
+
+            gain.connect(ctx.destination);
+
+            osc.start(t);
+
+            osc.stop(t + .2);
+
+        } catch (e) {
+
+            console.warn("Maria board sound", e);
+
+        }
+
+    }
+
+    function mount() {
+
+        const root = Array.from(
+
+            document.querySelectorAll(".m4-case")
+
+        ).pop();
+
+        if (!root || root.dataset.ready) return;
+
+        root.dataset.ready = "1";
+
+        const board =
+            root.querySelector(".m4-cork");
+
+        const status =
+            root.querySelector(".m4-case-status");
+
+        const count =
+            root.querySelector(".m4-case-count");
+
+        const log =
+            root.querySelector(".m4-case-log");
+
+        const next =
+            root.querySelector(".m4-case-next");
+
+        const skip =
+            root.querySelector(".m4-case-skip");
+
+        const found = new Set();
+
+        const nodes = new Map();
+
+        const NS = "http://www.w3.org/2000/svg";
+
+        let selected = null;
+
+        let dragging = null;
+
+        let preview = null;
+
+        current = {
+
+            root,
+
+            found
+
+        };
+
+        const svg = document.createElementNS(
+            NS,
+            "svg"
+        );
+
+        svg.setAttribute(
+            "viewBox",
+            "0 0 100 100"
+        );
+
+        svg.setAttribute(
+            "preserveAspectRatio",
+            "none"
+        );
+
+        svg.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        svg.classList.add("m4-threads");
+
+        board.appendChild(svg);
+
+        const portrait =
+            document.createElement("div");
+
+        portrait.className = "m4-suspect";
+
+        const photo =
+            document.createElement("img");
+
+        photo.src = base + "maria-unknown.png";
+
+        photo.alt = "Неизвестный организатор";
+
+        photo.draggable = false;
+
+        photo.onerror = () => {
+
+            photo.remove();
+
+            const fallback =
+                document.createElement("div");
+
+            fallback.className = "m4-question";
+
+            fallback.textContent = "?";
+
+            portrait.prepend(fallback);
+
+        };
+
+        const caption =
+            document.createElement("div");
+
+        caption.textContent = "КТО?";
+
+        caption.className = "m4-suspect-label";
+
+        portrait.append(photo, caption);
+
+        board.appendChild(portrait);
+
+        function line(x1, y1, x2, y2, temporary) {
+
+            const path =
+                document.createElementNS(NS, "path");
+
+            const middleX = (x1 + x2) / 2;
+
+            const middleY = (y1 + y2) / 2 + 1.2;
+
+            path.setAttribute(
+
+                "d",
+
+                `M ${x1} ${y1} ` +
+                `Q ${middleX} ${middleY} ${x2} ${y2}`
+
+            );
+
+            path.setAttribute("fill", "none");
+
+            path.setAttribute(
+
+                "stroke",
+
+                temporary ? "#ee5947" : "#98180f"
+
+            );
+
+            path.setAttribute(
+
+                "stroke-width",
+
+                temporary ? ".48" : ".63"
+
+            );
+
+            path.setAttribute(
+                "stroke-linecap",
+                "round"
+            );
+
+            if (temporary) {
+
+                path.setAttribute(
+                    "stroke-dasharray",
+                    "1.5 1"
+                );
+
+            } else {
+
+                path.classList.add("m4-fixed-thread");
+
+            }
+
+            svg.appendChild(path);
+
+            return path;
+
+        }
+
+        function point(event) {
+
+            const rect =
+                board.getBoundingClientRect();
+
+            return {
+
+                x:
+                    (event.clientX - rect.left) /
+                    rect.width * 100,
+
+                y:
+                    (event.clientY - rect.top) /
+                    rect.height * 100
+
+            };
+
+        }
+
+        function clearPreview() {
+
+            if (preview) {
+
+                preview.remove();
+
+                preview = null;
+
+            }
+
+        }
+
+        function clearSelection() {
+
+            if (selected) {
+
+                selected.element.classList.remove(
+                    "m4-picked"
+                );
+
+                selected.element.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+            }
+
+            selected = null;
+
+            clearPreview();
+
+        }
+
+        function update() {
+
+            count.textContent =
+
+                "Установлено связей — " +
+                found.size +
+                " из 4";
+
+            if (found.size === 4) {
+
+                portrait.classList.add("m4-revealed");
+
+                caption.textContent = "К-4";
+
+                status.textContent =
+
+                    "Все нити ведут к одному человеку. " +
+                    "Но кто скрывается за дверью " +
+                    "четвёртого кабинета?";
+
+                next.hidden = false;
+
+                if (skip) skip.hidden = true;
+
+                window.PrisonSound?.play("stamp");
+
+            }
+
+        }
+
+        function connect(first, second) {
+
+            if (
+
+                found.has(first.card.group) ||
+
+                found.has(second.card.group)
+
+            ) return;
+
+            clearSelection();
+
+            if (first === second) {
+
+                status.textContent =
+                    "Выберите первый документ.";
+
+                return;
+
+            }
+
+            if (
+
+                first.card.group !==
+                second.card.group
+
+            ) {
+
+                sound("wrong");
+
+                status.textContent =
+
+                    "Нет. Эти документы относятся " +
+                    "к разным событиям.";
+
+                [first, second].forEach(n => {
+
+                    n.element.classList.add("m4-wrong");
+
+                    setTimeout(() => {
+
+                        n.element.classList.remove(
+                            "m4-wrong"
+                        );
+
+                    }, 420);
+
+                });
+
+                return;
+
+            }
+
+            const group = first.card.group;
+
+            found.add(group);
+
+            [first, second].forEach(n => {
+
+                n.element.classList.add("m4-linked");
+
+                n.element.disabled = true;
+
+                line(
+
+                    n.x,
+
+                    n.y - 7,
+
+                    50,
+
+                    46,
+
+                    false
+
+                );
+
+            });
+
+            sound("correct");
+
+            status.textContent =
+                explanations[group];
+
+            const conclusion =
+                document.createElement("div");
+
+            conclusion.className = "m4-conclusion";
+
+            conclusion.textContent =
+                "✓ " + explanations[group];
+
+            log.appendChild(conclusion);
+
+            update();
+
+        }
+
+        function choose(node) {
+
+            if (found.has(node.card.group)) return;
+
+            if (selected) {
+
+                connect(selected, node);
+
+                return;
+
+            }
+
+            selected = node;
+
+            node.element.classList.add("m4-picked");
+
+            node.element.setAttribute(
+                "aria-pressed",
+                "true"
+            );
+
+            status.textContent = node.card.detail;
+
+            sound("pick");
+
+        }
+
+        const shuffled = cards.slice();
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+
+            const j =
+                Math.floor(Math.random() * (i + 1));
+
+            [shuffled[i], shuffled[j]] =
+                [shuffled[j], shuffled[i]];
+
+        }
+
+        shuffled.forEach((card, index) => {
+
+            const [x, y, angle] = positions[index];
+
+            const element =
+                document.createElement("button");
+
+            element.type = "button";
+
+            element.className = "m4-clue-note";
+
+            element.dataset.clue = card.id;
+
+            element.style.left = x + "%";
+
+            element.style.top = y + "%";
+
+            element.style.setProperty(
+                "--angle",
+                angle + "deg"
+            );
+
+            element.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
+            element.setAttribute(
+
+                "aria-label",
+
+                card.title + ". " + card.text
+
+            );
+
+            const title =
+                document.createElement("strong");
+
+            title.textContent = card.title;
+
+            const text =
+                document.createElement("span");
+
+            text.textContent = card.text;
+
+            element.append(title, text);
+
+            board.appendChild(element);
+
+            const node = {
+
+                card,
+
+                element,
+
+                x,
+
+                y
+
+            };
+
+            nodes.set(card.id, node);
+
+            element.addEventListener(
+                "pointerdown",
+                event => {
+
+                    if (
+
+                        dragging ||
+
+                        element.disabled ||
+
+                        !event.isPrimary ||
+
+                        event.button !== 0
+
+                    ) return;
+
+                    dragging = {
+
+                        node,
+
+                        id: event.pointerId,
+
+                        x: event.clientX,
+
+                        y: event.clientY,
+
+                        moved: false
+
+                    };
+
+                    element.setPointerCapture(
+                        event.pointerId
+                    );
+
+                }
+            );
+
+            element.addEventListener(
+                "pointermove",
+                event => {
+
+                    if (
+
+                        !dragging ||
+
+                        dragging.id !== event.pointerId
+
+                    ) return;
+
+                    const distance = Math.hypot(
+
+                        event.clientX - dragging.x,
+
+                        event.clientY - dragging.y
+
+                    );
+
+                    if (distance < 7 && !dragging.moved) {
+
+                        return;
+
+                    }
+
+                    if (!dragging.moved) {
+
+                        clearSelection();
+
+                        dragging.moved = true;
+
+                        element.classList.add(
+                            "m4-picked"
+                        );
+
+                        status.textContent =
+
+                            "Протяните нить " +
+                            "к связанному документу.";
+
+                    }
+
+                    const p = point(event);
+
+                    clearPreview();
+
+                    preview = line(
+
+                        x,
+
+                        y - 7,
+
+                        p.x,
+
+                        p.y,
+
+                        true
+
+                    );
+
+                }
+            );
+
+            element.addEventListener(
+                "pointerup",
+                event => {
+
+                    if (
+
+                        !dragging ||
+
+                        dragging.id !== event.pointerId
+
+                    ) return;
+
+                    const drag = dragging;
+
+                    dragging = null;
+
+                    clearPreview();
+
+                    if (!drag.moved) {
+
+                        choose(node);
+
+                        return;
+
+                    }
+
+                    element.classList.remove(
+                        "m4-picked"
+                    );
+
+                    const target =
+                        document.elementFromPoint(
+
+                            event.clientX,
+
+                            event.clientY
+
+                        )?.closest(".m4-clue-note");
+
+                    const other =
+
+                        target && board.contains(target)
+
+                            ? nodes.get(target.dataset.clue)
+
+                            : null;
+
+                    if (
+
+                        other &&
+
+                        other !== node &&
+
+                        !other.element.disabled
+
+                    ) {
+
+                        connect(node, other);
+
+                    } else {
+
+                        status.textContent =
+                            "Нить не закреплена.";
+
+                    }
+
+                }
+            );
+
+            element.addEventListener(
+                "pointercancel",
+                () => {
+
+                    dragging = null;
+
+                    clearPreview();
+
+                    if (selected !== node) {
+
+                        element.classList.remove(
+                            "m4-picked"
+                        );
+
+                    }
+
+                }
+            );
+
+            element.addEventListener(
+                "click",
+                event => {
+
+                    if (event.detail === 0) {
+
+                        choose(node);
+
+                    }
+
+                }
+            );
+
+        });
+
+        update();
+
+    }
+
+    function result() {
+
+        if (!current || !current.root.isConnected) {
+
+            return [];
+
+        }
+
+        return Array.from(current.found);
+
+    }
+
+    return {
+
+        mount,
+
+        result
 
     };
 
@@ -84754,6 +87359,35 @@ window.IV17 = (() => {
 (set: $m3Independent to false)
 
 (set: $m3AsyaAgreement to false)
+(set: $m4Started to false)
+(set: $m4Completed to false)
+
+(set: $m4Safe to &quot;&quot;)
+(set: $m4Budget to &quot;&quot;)
+(set: $m4Camera to &quot;&quot;)
+(set: $m4Marriage to &quot;&quot;)
+(set: $m4Meeting to &quot;&quot;)
+(set: $m4Article to &quot;&quot;)
+(set: $m4Recipient to &quot;&quot;)
+
+(set: $m4Clues to (a:))
+(set: $m4Links to (a:))
+
+(set: $m4SourceSafe to false)
+(set: $m4ValeraSafe to false)
+(set: $m4Original to false)
+(set: $m4Solved to false)
+(set: $m4Skipped to false)
+(set: $m4Ability to false)
+
+(set: $m4EmperorProof to false)
+(set: $m4VictoriaProof to false)
+(set: $m4CabinetProof to false)
+
+(set: $m4BoardScore to 0)
+(set: $m4EvidenceCount to 0)
+
+(set: $m4Base to &quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/&quot;)
 (set: $a3OrderAnswer to 0)
 (set: $a3OrderOutcome to &quot;&quot;)
 
@@ -113465,6 +116099,20 @@ window.EmpireSoyka?.refresh()
 
 ]
 
+(else-if: $player is &quot;Мария&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Вернуться к рабочему столу&quot;)[
+
+(go-to: &quot;Мария — Ночной выпуск&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="167" name="Алла — Передача" tags="" position="2800,400" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -113538,8 +116186,9 @@ window.EmpireSoyka?.refresh()
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-note&quot;&gt;
-Нажмите на предмет,
-чтобы положить его в свёрток.
+Положите в свёрток два предмета.
+Нажмите на упакованную вещь,
+чтобы вернуть её обратно.
 &lt;/p&gt;
 
 &lt;/div&gt;
@@ -113553,30 +116202,47 @@ window.EmpireSoyka?.refresh()
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-Надзиратель забирает свёрток.
-&lt;/p&gt;
-
-&lt;p&gt;
-Пока он относит вещи,
-Вы замечаете за его спиной
-знакомый картотечный шкаф.
-&lt;/p&gt;
-
-&lt;p&gt;
-Такие же стоят в Вашем Департаменте.
+Надзиратель проверяет содержимое свёртка,
+перевязывает его бечёвкой
+и ставит на бумаге номер камеры.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-И Вы прекрасно знаете,
-как они устроены.
+— Семнадцатая. Отнесите сразу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Второй сотрудник забирает передачу
+и исчезает за металлической дверью.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы предъявляете служебное удостоверение.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Теперь мне необходимо ознакомиться
+с основаниями задержания.
+&lt;/p&gt;
+
+&lt;p&gt;
+Надзиратель смотрит на удостоверение.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем куда-то за Вашу спину.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вас уже ждут.
 &lt;/p&gt;
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
-(link: &quot;Проверить журнал задержанных&quot;)[
+(link: &quot;Пройти в следственный корпус&quot;)[
 
 &lt;script&gt;
-window.PrisonSound.play(&quot;pages&quot;);
+window.PrisonSound?.play(&quot;door&quot;);
 &lt;/script&gt;
 
 (go-to: &quot;Алла — Тюремный архив&quot;)
@@ -113584,6 +116250,7 @@ window.PrisonSound.play(&quot;pages&quot;);
 ]
 
 &lt;/div&gt;
+
 &lt;/div&gt;
 
 &lt;/div&gt;
@@ -113601,63 +116268,165 @@ window.PrisonSound.play(&quot;pages&quot;);
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-Передачу принимают без лишних вопросов.
+Сотрудник проводит Вас
+по длинному коридору.
 &lt;/p&gt;
 
 &lt;p&gt;
-В журнале напротив фамилии Артёма
-сотрудник ставит короткую отметку.
+За каждой следующей дверью
+становится немного тише.
 &lt;/p&gt;
 
 &lt;p&gt;
-Теперь Вам следовало бы уйти.
+У последней он останавливается.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Подождите здесь.
+Секретарь комиссии скоро освободится.
+&lt;/div&gt;
+
+&lt;p&gt;
+— Какой комиссии?
 &lt;/p&gt;
 
 &lt;p&gt;
-Вместо этого Вы замечаете
-приоткрытую дверь архива.
+Сотрудник уже уходит.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы замечаете лежащий
+на столе журнал посещений.
 &lt;/p&gt;
 
 &lt;p&gt;
-Из-за неё доносится разговор.
+Последняя заполненная строка
+привлекает Ваше внимание.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-document&quot;&gt;
+
+&lt;div class=&quot;iv-document-title&quot;&gt;
+ЖУРНАЛ ПОСЕЩЕНИЙ
+&lt;/div&gt;
+
+Благонадёжная Алла.
+
+&lt;br&gt;&lt;br&gt;
+
+Бюро народных инициатив.
+
+&lt;br&gt;&lt;br&gt;
+
+Цель посещения —
+регистрация результатов
+закрытого голосования.
+
+&lt;br&gt;&lt;br&gt;
+
+Время прибытия — 01:15.
+
+&lt;br&gt;&lt;br&gt;
+
+Время убытия — __________
+
+&lt;div class=&quot;iv-stamp&quot;&gt;
+ДОПУЩЕНА
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы смотрите на часы.
+&lt;/p&gt;
+
+&lt;p&gt;
+01:16.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы приехали сюда по собственной инициативе.
+&lt;/p&gt;
+
+&lt;p&gt;
+По крайней мере,
+до настоящего момента Вы были в этом уверены.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В журнале уже стоит Ваша подпись.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Из-за приоткрытой двери архива
+доносится разговор.
 &lt;/p&gt;
 
 &lt;div class=&quot;iv-quote&quot;&gt;
 — Семерых уже доставили.
-Восьмую ждём.
+Восьмая только что пришла.
 &lt;/div&gt;
 
 &lt;p&gt;
-— А распоряжение пришло?
+— Её тоже оформлять?
 &lt;/p&gt;
 
 &lt;p&gt;
-— Ещё вчера.
+— После заседания.
+Сначала пусть подпишет.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+&lt;p&gt;
+— А если откажется?
+&lt;/p&gt;
+
+&lt;p&gt;
+Несколько секунд слышен
+только шелест бумаги.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Тогда оформляйте сразу.
+&lt;/div&gt;
 
 &lt;p&gt;
 Сотрудники выходят в коридор.
 &lt;/p&gt;
 
 &lt;p&gt;
-Вы успеваете сделать шаг в сторону,
-изображая заинтересованность
-правилами пожарной безопасности.
+Вы успеваете отойти к окну.
 &lt;/p&gt;
 
 &lt;p&gt;
-Дверь остаётся открытой.
+Один из них проходит совсем рядом,
+прижимая к груди папку
+с красной полосой.
+&lt;/p&gt;
+
+&lt;p&gt;
+Дверь архива остаётся открытой.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Внутри стоит знакомый
+картотечный шкаф.
+&lt;/p&gt;
+
+&lt;p&gt;
+Такие же установлены
+в Вашем Бюро.
 &lt;/p&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
-В журнале посещений напротив
-Вашей фамилии уже стоит подпись.
-&lt;/p&gt;
-
-&lt;p&gt;
-Вы ещё даже не успели расписаться.
+Если распоряжение о задержании
+Артёма существует,
+его копия должна находиться здесь.
 &lt;/p&gt;
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
@@ -113665,7 +116434,7 @@ window.PrisonSound.play(&quot;pages&quot;);
 (link: &quot;Войти в архив&quot;)[
 
 &lt;script&gt;
-window.PrisonSound.play(&quot;lock&quot;);
+window.PrisonSound?.play(&quot;lock&quot;);
 &lt;/script&gt;
 
 (go-to: &quot;IV — Дело 17&quot;)
@@ -113675,7 +116444,7 @@ window.PrisonSound.play(&quot;lock&quot;);
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="169" name="Артём — Камера 17" tags="" position="2925,400" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="169" name="Артём — Камера 17" tags="" position="2925,525" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -113777,12 +116546,20 @@ window.PrisonSound.play(&quot;lock&quot;);
 — Двапутин?
 &lt;/p&gt;
 
-[[Подойти к стене-&gt;Артём — Соседняя камера]]
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Подойти к стене&quot;)[
+
+(go-to: &quot;Артём — Соседняя камера&quot;)
+
+]
 
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="170" name="Артём — Соседняя камера" tags="" position="2925,525" size="100,100">{
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="170" name="Артём — Соседняя камера" tags="" position="2925,650" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;iv-time&quot;&gt;
@@ -113796,7 +116573,16 @@ window.PrisonSound.play(&quot;lock&quot;);
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;p&gt;
-Вы слышите три коротких удара.
+Вы прикладываете ухо
+к холодной каменной стене.
+&lt;/p&gt;
+
+&lt;p&gt;
+За ней слышно тяжёлое дыхание.
+&lt;/p&gt;
+
+&lt;p&gt;
+Человек явно ждёт ответа.
 &lt;/p&gt;
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
@@ -113983,22 +116769,17 @@ window.PrisonSound.play(&quot;knock&quot;);
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
-[[Вернуться к осмотру камеры-&gt;Артём — Камера 17]]
+(link: &quot;Вернуться к осмотру камеры&quot;)[
 
-&lt;/div&gt;
+(go-to: &quot;Артём — Камера 17&quot;)
 
-](else:)[
-
-&lt;div class=&quot;chapter-choice&quot;&gt;
-
-[[Вернуться к передаче-&gt;Алла — Передача]]
+]
 
 &lt;/div&gt;
 
 ]
 
 &lt;/span&gt;
-
 &lt;span class=&quot;iv17-save&quot; hidden&gt;
 
 (link: &quot;Внести в досье&quot;)[
@@ -114424,11 +117205,21 @@ $evidence = Array.from(
 (if: $ivFirst is &quot;post&quot;)[
 
 &lt;p&gt;
-В кармане конвоира звякает телефон.
+На стене возле дежурного поста
+раздаётся звонок телефона.
+Конвоир снимает трубку
+и некоторое время молча слушает.
 &lt;/p&gt;
 
 &lt;p&gt;
-Он читает сообщение.
+— Да, семнадцатая.
+Нет, доступа к печати у него нет.
+&lt;/p&gt;
+
+&lt;p&gt;
+Конвоир замолкает,
+прикрывает ладонью трубку
+и оборачивается в Вашу сторону.
 &lt;/p&gt;
 
 &lt;p&gt;
@@ -114837,7 +117628,7 @@ window.PrisonSound.play(&quot;lock&quot;);
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="175" name="Артём — Доставка" tags="" position="3225,400" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="175" name="Артём — Доставка" tags="" position="2925,400" size="100,100">{
 &lt;script&gt;
 
 const prefix = $sessionPrefix;
@@ -114994,18 +117785,9 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/artem-prison
 Камера № 17.
 &lt;/p&gt;
 
-&lt;p&gt;
-Тяжёлая дверь закрывается.
-&lt;/p&gt;
-
-&lt;p&gt;
-Впервые за сегодняшний вечер
-Вы остаётесь один.
-&lt;/p&gt;
-
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
-(link: &quot;Осмотреть камеру&quot;)[
+(link: &quot;Войти в камеру&quot;)[
 
 &lt;script&gt;
 window.PrisonSound.play(&quot;door&quot;);
@@ -115101,17 +117883,40 @@ window.PrisonSound.play(&quot;door&quot;);
 &lt;/p&gt;
 
 &lt;p&gt;
-Вы машинально проверяете телефон.
+Вы открываете верхний ящик стола.
+Среди служебных бумаг лежит
+небольшая телеграмма, которую
+Вам принесли ещё вечером.
 &lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 03-081&lt;/span&gt;
+&lt;span&gt;22:54&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Ты домой во сколько?
+Мне тебя подождать?
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Артём
+&lt;/div&gt;
+
+&lt;/div&gt;
 
 &lt;p&gt;
-Последнее сообщение от него
-осталось непрочитанным.
+Вы собирались ответить,
+как только закончите работу.
 &lt;/p&gt;
-
-&lt;div class=&quot;iv-quote&quot;&gt;
-«Ты домой во сколько?»
-&lt;/div&gt;
 
 ]
 
@@ -115186,6 +117991,3928 @@ window.PrisonSound.play(&quot;paper&quot;);
 (go-to: &quot;Алла — Передача&quot;)
 
 ]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="177" name="Мария — Ночной выпуск" tags="" position="3175,275" size="100,100">{
+(set: $storyChapter to 4)
+(set: $m4Started to true)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:02 · РЕДАКЦИЯ БАРСЕЛОНСКИХ ВЕДОМОСТЕЙ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Ночной выпуск
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В редакции непривычно тихо.
+&lt;/p&gt;
+
+&lt;p&gt;
+Час назад Вы были уверены,
+что сегодняшний номер войдёт в историю.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь Вы не уверены,
+что он вообще выйдет.
+&lt;/p&gt;
+
+(if: $m3Reply is &quot;pair&quot;)[
+
+&lt;p&gt;
+На противоположной стороне стола
+по-прежнему стоит вторая чашка чая.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы приготовили её для Валеры
+ещё до начала дебатов.
+&lt;/p&gt;
+
+&lt;p&gt;
+На поверхности давно образовалась
+тонкая радужная плёнка.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Он так и не пришёл.
+&lt;/p&gt;
+
+](else-if: $m3Reply is &quot;source&quot;)[
+
+&lt;p&gt;
+Последняя телеграмма Валерия
+по-прежнему лежит под записной книжкой.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы решили не смешивать
+семейные отношения с работой.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сейчас Вам очень хотелось бы
+знать, где он находится.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы снова пытаетесь связаться с Валерием.
+&lt;/p&gt;
+
+&lt;p&gt;
+Телефонная линия занята.
+&lt;/p&gt;
+
+&lt;p&gt;
+Седьмой раз подряд.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;m4-notebook&quot;&gt;
+
+&lt;img src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/maria-notebook.png&quot;
+alt=&quot;Записная книжка Марии&quot;&gt;
+
+&lt;div class=&quot;m4-handwriting&quot;&gt;
+
+&lt;div class=&quot;m4-handdate&quot;&gt;
+31 декабря
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-handtitle&quot;&gt;
+Проверить:
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-handline&quot;&gt;
+1. Протокол № 0000.&lt;br&gt;
+Кто утвердил результаты&lt;br&gt;
+до голосования?
+&lt;/div&gt;
+
+(if: $m3EmperorProof is true)[
+
+&lt;div class=&quot;m4-handline&quot;&gt;
+2. Указ № 17-К.&lt;br&gt;
+Зачем убрали наблюдателей?
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;m4-handline&quot;&gt;
+2. Запросить документы&lt;br&gt;
+избирательной комиссии.
+&lt;/div&gt;
+
+]
+
+(if: $m3VictoriaProof is true)[
+
+&lt;div class=&quot;m4-handline&quot;&gt;
+3. Виктория. 5000 газет.&lt;br&gt;
+Откуда такая уверенность?
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;m4-handline&quot;&gt;
+3. Проверить заказы&lt;br&gt;
+государственной типографии.
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;m4-handline m4-handred&quot;&gt;
+4. Икра. Накладная № 481.&lt;br&gt;
+Слишком дорого!!!
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-handpersonal&quot;&gt;
+
+(if: $m3Reply is &quot;pair&quot;)[
+
+Позвонить Валере.&lt;br&gt;
+Он обещал приехать...
+
+](else-if: $thirdArchive is &quot;reported&quot;)[
+
+Поговорить с Валерой.&lt;br&gt;
+Почему он меня сдал?
+
+](else:)[
+
+Где Валера?
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете последнее сообщение.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЧАСТНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 04-117&lt;/span&gt;
+&lt;span&gt;00:57&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+
+КОМУ — МАРИЯ НЕСКРОМНАЯ
+
+&lt;br&gt;
+
+ОТ КОГО — НЕ УСТАНОВЛЕНО
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Маш, уничтожь всё, что я тебе передавал.
+Особенно накладные.
+
+&lt;br&gt;&lt;br&gt;
+
+Они знают, кому я звонил.
+Боюсь, что в ближайшее время
+связаться с тобой уже не получится.
+
+&lt;br&gt;&lt;br&gt;
+
+Если тебе скажут, что я уехал,
+не верь.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+СРОЧНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы проверяете номер отправителя.
+&lt;/p&gt;
+
+&lt;p&gt;
+Последние полгода этот человек
+передавал Вам сведения
+о государственных закупках.
+&lt;/p&gt;
+
+&lt;p&gt;
+Обычно он очень осторожен.
+&lt;/p&gt;
+
+&lt;p&gt;
+Обычно он не обращается
+к Вам по имени.
+&lt;/p&gt;
+
+(if: $mSourceOutcome is &quot;uncut&quot;)[
+
+&lt;p&gt;
+Именно благодаря ему Вы получили
+сведения об оплате народных собраний
+обоими политическими штабами.
+&lt;/p&gt;
+
+&lt;p&gt;
+После той публикации он почти месяц
+не выходил на связь.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В коридоре раздаются шаги.
+&lt;/p&gt;
+
+&lt;p&gt;
+Главный редактор появляется
+в дверном проёме.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Маш, у нас проверка.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он закрывает за собой дверь.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— У тебя минуты две.
+Может быть, меньше.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы смотрите на свой рабочий стол.
+&lt;/p&gt;
+
+(if: $m3Deadline is &quot;print&quot;)[
+
+&lt;p&gt;
+Среди бумаг лежит подписанная Вами
+статья о протоколе № 0000.
+&lt;/p&gt;
+
+&lt;p&gt;
+Редактор предупреждал,
+что однажды Вам придётся
+отвечать за каждую строчку.
+&lt;/p&gt;
+
+](else-if: $m3Deadline is &quot;both&quot;)[
+
+&lt;p&gt;
+На краю стола лежат два экземпляра
+приглашения на публичные дебаты.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ни один из кандидатов не успел
+ответить на все Ваши вопросы.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+В нижнем ящике стола лежит
+неопубликованный макет газеты
+с номером протокола № 0000.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+В соседнем кабинете
+с грохотом открывают металлический шкаф.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Открыть редакционный сейф&quot;)[
+
+(go-to: &quot;Мария — Профессиональная тайна&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="178" name="Мария — Профессиональная тайна" tags="" position="3175,400" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:05 · РЕДАКЦИОННЫЙ АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Профессиональная тайна
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В сейфе три папки.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+ЛИЧНЫЙ АРХИВ РЕДАКТОРА
+&lt;/div&gt;
+
+&lt;p&gt;
+01. Государственные закупки.
+&lt;/p&gt;
+
+&lt;p&gt;
+Оригиналы финансовых документов.
+Подписи. Печати. Платёжные поручения.
+&lt;/p&gt;
+
+&lt;p&gt;
+02. Источники.
+&lt;/p&gt;
+
+&lt;p&gt;
+Адреса. Телефоны.
+Настоящие имена информаторов.
+&lt;/p&gt;
+
+&lt;p&gt;
+03. Личная переписка.
+&lt;/p&gt;
+
+&lt;p&gt;
+Корреспонденция сотрудников
+технического департамента.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-stamp&quot;&gt;
+НЕ ДЛЯ ПЕЧАТИ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы слышите голос сотрудника Канцелярии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Кабинет Нескромной следующий.
+&lt;/p&gt;
+
+&lt;p&gt;
+За шкафом есть узкая щель,
+в которую можно спрятать одну папку.
+&lt;/p&gt;
+
+&lt;p&gt;
+На столе — редакционный уничтожитель бумаг.
+&lt;/p&gt;
+
+&lt;p&gt;
+Времени на то, чтобы разобраться
+со всем архивом, уже нет.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Что Вы сделаете в первую очередь?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Уничтожить список источников. Сохранить только копии накладных.&quot;)[
+
+(set: $m4Safe to &quot;source&quot;)
+(set: $m4SourceSafe to true)
+(set: $m4Original to false)
+
+(go-to: &quot;Мария — Откуда деньги на икру&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Спрятать оригиналы финансовых документов.&quot;)[
+
+(set: $m4Safe to &quot;original&quot;)
+(set: $m4Original to true)
+
+(go-to: &quot;Мария — Откуда деньги на икру&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Спрятать личную переписку Валерия.&quot;)[
+
+(set: $m4Safe to &quot;husband&quot;)
+(set: $m4ValeraSafe to true)
+
+(go-to: &quot;Мария — Откуда деньги на икру&quot;)
+
+]
+
+&lt;/div&gt;
+
+(if: $cunning &gt;= 7 and $resources &gt;= 3)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Подменить содержимое сейфа архивом отклонённых читательских писем.&quot;)[
+
+(set: $m4Safe to &quot;swap&quot;)
+(set: $m4SourceSafe to true)
+(set: $m4Original to true)
+(set: $m4ValeraSafe to true)
+
+(go-to: &quot;Мария — Откуда деньги на икру&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Хитрость ≥ 7 · Ресурсы ≥ 3
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;m4-locked&quot;&gt;
+
+♙ Подменить содержимое сейфа.
+
+&lt;br&gt;&lt;br&gt;
+
+Хитрость — (print: $cunning)/7
+&lt;br&gt;
+Ресурсы — (print: $resources)/3
+
+&lt;/div&gt;
+
+]
+
+(if: $m3Independent is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Воспользоваться редакционной печатью и опечатать архив.&quot;)[
+
+(set: $m4Safe to &quot;editor&quot;)
+(set: $m4SourceSafe to true)
+(set: $m4Original to true)
+(set: $m4ValeraSafe to true)
+
+(go-to: &quot;Мария — Откуда деньги на икру&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Доступно благодаря полученным
+в третьей главе полномочиям.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="179" name="Мария — Откуда деньги на икру" tags="" position="3175,525" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:08 · ХОЗЯЙСТВЕННЫЙ ОТДЕЛ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Откуда деньги на икру?
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m4Safe is &quot;source&quot;)[
+
+&lt;p&gt;
+Когда сотрудники Канцелярии
+открывают сейф, от списка источников
+остаётся горсть тонких бумажных полосок.
+&lt;/p&gt;
+
+&lt;p&gt;
+Оригиналы накладных изымают.
+&lt;/p&gt;
+
+&lt;p&gt;
+У Вас остаются фотографии документов.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Личности информаторов защищены.
+&lt;/div&gt;
+
+](else-if: $m4Safe is &quot;original&quot;)[
+
+&lt;p&gt;
+Папка с финансовыми документами
+благополучно помещается за шкафом.
+&lt;/p&gt;
+
+&lt;p&gt;
+Один из сотрудников забирает
+записную книжку с контактами.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-danger&quot;&gt;
+Сведения о Ваших источниках
+оказались в распоряжении Канцелярии.
+&lt;/div&gt;
+
+](else-if: $m4Safe is &quot;husband&quot;)[
+
+&lt;p&gt;
+Вы успеваете спрятать
+переписку технического департамента.
+&lt;/p&gt;
+
+&lt;p&gt;
+Остальные документы
+сотрудники складывают в опечатанный пакет.
+&lt;/p&gt;
+
+&lt;p&gt;
+К счастью, фотографии накладных
+Вы сделали ещё накануне.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Личная переписка Валерия сохранена.
+&lt;/div&gt;
+
+](else-if: $m4Safe is &quot;swap&quot;)[
+
+&lt;p&gt;
+Сотрудник Канцелярии
+некоторое время изучает письмо
+о необходимости установки
+дополнительных скамеек у собора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем забирает всю папку.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Все материалы расследования сохранены.
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы ставите редакционную печать
+на дверцу сейфа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сотрудник изучает оттиск.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Для вскрытия потребуется
+присутствие ответственного редактора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы молча предъявляете удостоверение.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он некоторое время смотрит на Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем на собственную инструкцию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Проверку решают продолжить утром.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Редакционный архив сохранён.
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+После ухода сотрудников
+Вы закрываете дверь на ключ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Осталось выяснить,
+из-за чего Ваш источник
+так настойчиво просил уничтожить документы.
+&lt;/p&gt;
+
+&lt;img class=&quot;m4-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/maria-palace-delivery.png&quot;
+alt=&quot;Ночная поставка во дворец&quot;&gt;
+
+&lt;p&gt;
+Фотография сделана вчера вечером
+у служебного входа во дворец.
+&lt;/p&gt;
+
+&lt;p&gt;
+На ящиках видна маркировка
+поставщика продовольствия.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+ИМПЕРАТОРСКОЕ СНАБЖЕНИЕ
+&lt;/div&gt;
+
+НАКЛАДНАЯ № 481
+
+&lt;br&gt;&lt;br&gt;
+
+Получатель — Императорский двор.
+&lt;br&gt;
+Наименование — икра осетровая.
+&lt;br&gt;
+Количество — 24 банки.
+&lt;br&gt;
+Цена за единицу — 85 €.
+
+&lt;p&gt;
+Стоимость продукции — 2 040 €.
+&lt;/p&gt;
+
+&lt;p&gt;
+Услуги специального сопровождения —
+48 000 €.
+&lt;/p&gt;
+
+&lt;p class=&quot;m4-red&quot;&gt;
+ИТОГО К ОПЛАТЕ — 50 040 €.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-stamp&quot;&gt;
+ОПЛАЧЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы ещё раз смотрите на фотографию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Один небольшой автомобиль.
+&lt;/p&gt;
+
+&lt;p&gt;
+Двое грузчиков.
+&lt;/p&gt;
+
+&lt;p&gt;
+Никакого сопровождения.
+&lt;/p&gt;
+
+(if: $thirdFridgeResult is &quot;financial_crime&quot; or
+$thirdFridgeResult is &quot;hidden_theft&quot;)[
+
+&lt;p&gt;
+В приложении к накладной
+Вы замечаете знакомый код
+хозяйственного подразделения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Через него проходили и документы
+на приобретение холодильника.
+&lt;/p&gt;
+
+&lt;p&gt;
+Те самые, с которыми работал Валерий.
+&lt;/p&gt;
+
+](else-if: $thirdFridgeResult is &quot;witness&quot; or
+$thirdFridgeResult is &quot;palace_suspicion&quot;)[
+
+&lt;p&gt;
+Вы узнаёте название поставщика.
+&lt;/p&gt;
+
+&lt;p&gt;
+Именно его деятельностью
+недавно интересовался Валерий.
+&lt;/p&gt;
+
+&lt;p&gt;
+Возможно, он обнаружил это раньше Вас.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+К накладной приложены три
+платёжных поручения.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+РАСПРЕДЕЛЕНИЕ ПЛАТЕЖА
+&lt;/div&gt;
+
+&lt;p&gt;
+12 000 € — специальный транспорт.
+&lt;/p&gt;
+
+&lt;p&gt;
+16 000 € — временное размещение.
+&lt;/p&gt;
+
+&lt;p&gt;
+20 000 € — обеспечение связи.
+&lt;/p&gt;
+
+&lt;p&gt;
+Получатель средств —
+Управление особых мероприятий.
+&lt;/p&gt;
+
+&lt;p class=&quot;m4-red&quot;&gt;
+Основание — распоряжение К-4.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы открываете государственный
+справочник учреждений.
+&lt;/p&gt;
+
+&lt;p&gt;
+Управления особых мероприятий
+в нём нет.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Какую сумму необходимо проверить?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;2 040 € — стоимость поставленной икры.&quot;)[
+
+(set: $m4Budget to &quot;food&quot;)
+
+(go-to: &quot;Мария — Слепая зона&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;48 000 € — расходы на специальное сопровождение.&quot;)[
+
+(set: $m4Budget to &quot;correct&quot;)
+
+(go-to: &quot;Мария — Слепая зона&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;50 040 € — всю сумму государственного контракта.&quot;)[
+
+(set: $m4Budget to &quot;all&quot;)
+
+(go-to: &quot;Мария — Слепая зона&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="180" name="Мария — Слепая зона" tags="" position="3175,650" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:12 · СИСТЕМА ВИДЕОНАБЛЮДЕНИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Слепая зона
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m4Budget is &quot;correct&quot;)[
+
+(unless: $m4Clues contains &quot;money&quot;)[
+(set: $m4Clues to it + (a: &quot;money&quot;))
+]
+
+&lt;p&gt;
+Стоимость самой икры
+соответствует документам поставщика.
+&lt;/p&gt;
+
+&lt;p&gt;
+Исчезли именно деньги,
+выделенные на сопровождение.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Установлена сумма нецелевого расходования —
+48 000 €.
+&lt;/div&gt;
+
+](else-if: $m4Budget is &quot;food&quot;)[
+
+&lt;p&gt;
+Проверка поставщика ничего не даёт.
+&lt;/p&gt;
+
+&lt;p&gt;
+Икра действительно существует.
+Её действительно доставили.
+&lt;/p&gt;
+
+&lt;p&gt;
+Пока Вы проверяли стоимость закупки,
+доступ к финансовому реестру закрыли.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-danger&quot;&gt;
+Не удалось установить движение
+неучтённых бюджетных средств.
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы запрашиваете проверку
+всего государственного контракта.
+&lt;/p&gt;
+
+&lt;p&gt;
+Система требует согласования
+с получателем продукции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Получатель продукции — Императорский двор.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-danger&quot;&gt;
+Запрос направлен в ведомство,
+деятельность которого Вы расследуете.
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Сотрудница редакционного телеграфа
+приносит Вам служебное уведомление.
+Обычно подобные распоряжения
+рассылают за несколько дней
+до проведения технических работ.
+&lt;/p&gt;
+
+&lt;p&gt;
+На этот раз предупреждение
+пришло за три минуты.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТЕХНИЧЕСКИЙ ДЕПАРТАМЕНТ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 04-118&lt;/span&gt;
+&lt;span&gt;01:12&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+
+КОМУ — РЕДАКЦИЯ БАРСЕЛОНСКИХ ВЕДОМОСТЕЙ
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Уведомляем о проведении
+внепланового технического обслуживания
+государственной системы видеонаблюдения.
+
+&lt;br&gt;&lt;br&gt;
+
+Время начала работ — 01:15.
+
+&lt;br&gt;&lt;br&gt;
+
+В процессе обслуживания
+архивные материалы за последние сутки
+подлежат безвозвратному удалению.
+
+&lt;br&gt;&lt;br&gt;
+
+Ответственный сотрудник
+
+&lt;div class=&quot;telegram-paper-danger&quot;&gt;
+
+ВАЛЕРИЙ — БАРОН ИНДЕЗИТ
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+К ИСПОЛНЕНИЮ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $thirdArchive is &quot;reported&quot;)[
+
+&lt;p&gt;
+Вы уже видели её под рапортом
+о собственном посещении архива.
+&lt;/p&gt;
+
+](else-if: $thirdArchive is &quot;deleted&quot;)[
+
+&lt;p&gt;
+Совсем недавно Валерий удалил
+одну запись, чтобы защитить Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+Кого он защищает сейчас?
+&lt;/p&gt;
+
+](else-if: $thirdArchive is &quot;saved&quot;)[
+
+&lt;p&gt;
+Ранее Валерий предпочёл сохранить
+запись о Вашем посещении архива.
+&lt;/p&gt;
+
+&lt;p&gt;
+Возможно, у него есть причины
+не доверять системе хранения.
+&lt;/p&gt;
+
+]
+
+&lt;img class=&quot;m4-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/maria-cameras.png&quot;
+alt=&quot;Архив камер наблюдения&quot;&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+ДОСТУПНЫЕ ФРАГМЕНТЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+КАМЕРА 01&lt;br&gt;
+Хозяйственный двор.&lt;br&gt;
+22:46 — 22:53.
+&lt;/p&gt;
+
+&lt;p&gt;
+КАМЕРА 02&lt;br&gt;
+Служебный коридор.&lt;br&gt;
+23:10 — 23:20.
+&lt;/p&gt;
+
+&lt;p&gt;
+КАМЕРА 03&lt;br&gt;
+Технический департамент.&lt;br&gt;
+00:42 — 00:51.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+До начала автоматической очистки
+осталось слишком мало времени.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы успеете восстановить
+только одну запись.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Камера 01. Проверить доставку во дворец.&quot;)[
+
+(set: $m4Camera to &quot;delivery&quot;)
+
+(go-to: &quot;Мария — Семейные обстоятельства&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Камера 02. Выяснить, кто посещал служебный коридор.&quot;)[
+
+(set: $m4Camera to &quot;corridor&quot;)
+
+(go-to: &quot;Мария — Семейные обстоятельства&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Камера 03. Узнать, где находился Валерий.&quot;)[
+
+(set: $m4Camera to &quot;valera&quot;)
+
+(go-to: &quot;Мария — Семейные обстоятельства&quot;)
+
+]
+
+&lt;/div&gt;
+
+(if: $awareness &gt;= 8 and $cunning &gt;= 6)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Восстановить резервный индекс и выгрузить все три фрагмента.&quot;)[
+
+(set: $m4Camera to &quot;all&quot;)
+
+(go-to: &quot;Мария — Семейные обстоятельства&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Осведомлённость ≥ 8 · Хитрость ≥ 6
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;m4-locked&quot;&gt;
+
+♙ Восстановить резервный индекс.
+
+&lt;br&gt;&lt;br&gt;
+
+Осведомлённость —
+(print: $awareness)/8
+
+&lt;br&gt;
+
+Хитрость —
+(print: $cunning)/6
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="181" name="Мария — Семейные обстоятельства" tags="" position="3175,775" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:16 · РЕДАКЦИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Семейные обстоятельства
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m4Camera is &quot;delivery&quot; or $m4Camera is &quot;all&quot;)[
+
+(unless: $m4Clues contains &quot;delivery&quot;)[
+(set: $m4Clues to it + (a: &quot;delivery&quot;))
+]
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+КАМЕРА 01 · 22:48
+&lt;/div&gt;
+
+&lt;p&gt;
+Автомобиль поставщика продовольствия.
+&lt;/p&gt;
+
+&lt;p&gt;
+В помещение переносят
+два ящика с продуктами.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из того же автомобиля выгружают
+четыре металлических контейнера.
+&lt;/p&gt;
+
+&lt;p&gt;
+Маркировка контейнеров —
+средства специальной связи.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Один из грузчиков
+поворачивает контейнер к камере.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На боковой стенке —
+знакомая надпись К-4.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Обнаружена поставка оборудования
+под видом продовольствия.
+&lt;/div&gt;
+
+]
+
+(if: $m4Camera is &quot;corridor&quot; or $m4Camera is &quot;all&quot;)[
+
+(unless: $m4Clues contains &quot;corridor&quot;)[
+(set: $m4Clues to it + (a: &quot;corridor&quot;))
+]
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+КАМЕРА 02 · 23:16
+&lt;/div&gt;
+
+&lt;p&gt;
+Сотрудник в форме Тайной канцелярии
+выходит из кабинета № 4.
+&lt;/p&gt;
+
+&lt;p&gt;
+В руках — пачка документов.
+&lt;/p&gt;
+
+&lt;p&gt;
+При открытии двери
+один из листов падает на пол.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы увеличиваете изображение.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+ОРДЕР НА ЗАДЕРЖАНИЕ.
+&lt;/p&gt;
+
+&lt;p&gt;
+В верхнем углу виден номер 17.
+&lt;/p&gt;
+
+&lt;p&gt;
+До объявления военного положения
+остаётся больше полутора часов.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Обнаружены признаки предварительной
+подготовки задержаний.
+&lt;/div&gt;
+
+]
+
+(if: $m4Camera is &quot;valera&quot; or $m4Camera is &quot;all&quot;)[
+
+(unless: $m4Clues contains &quot;valera&quot;)[
+(set: $m4Clues to it + (a: &quot;valera&quot;))
+]
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+КАМЕРА 03 · 00:47
+&lt;/div&gt;
+
+&lt;p&gt;
+Рабочее место Валерия пустует.
+&lt;/p&gt;
+
+&lt;p&gt;
+К терминалу подходит
+незнакомый Вам человек.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он достаёт из кармана
+служебную карточку доступа.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Несколько секунд Вы наблюдаете,
+как посторонний человек работает
+под учётной записью Вашего мужа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем он поворачивается к камере.
+&lt;/p&gt;
+
+&lt;p&gt;
+Лицо закрыто.
+&lt;/p&gt;
+
+&lt;p&gt;
+На лацкане пиджака
+виден маленький металлический значок.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Обнаружено использование
+чужого служебного удостоверения.
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На экране появляется сообщение.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+АРХИВ НЕДОСТУПЕН
+&lt;/div&gt;
+
+Удаление завершено.
+
+&lt;br&gt;&lt;br&gt;
+
+Пользователь — ВАЛЕРИЙ.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Резкий звонок заставляет Вас вздрогнуть.
+На краю редакторского стола
+дребезжит старый телефонный аппарат,
+который ещё полчаса назад
+не подавал никаких признаков жизни.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы торопливо снимаете трубку.
+Сквозь треск и помехи удаётся
+различить знакомый голос.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Маш, ты меня слышишь?
+&lt;/div&gt;
+
+&lt;p&gt;
+— Валер, где ты? Я уже час
+пытаюсь до тебя дозвониться.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Сейчас это неважно.
+Послушай меня внимательно.
+Если тебе передадут какие-нибудь
+распоряжения с моей подписью,
+ничего не выполняй.
+&lt;/p&gt;
+
+&lt;p&gt;
+На другом конце провода
+слышится чей-то голос.
+Валерий на несколько секунд замолкает,
+а затем продолжает значительно тише.
+&lt;/p&gt;
+
+&lt;div class=&quot;iv-quote&quot;&gt;
+— Маш, я сегодня ничего не подписывал.
+Вообще ничего. Ты меня поняла?
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы не успеваете ответить.
+В трубке раздаётся короткий щелчок,
+после которого остаются только
+равномерные гудки.
+&lt;/p&gt;
+
+(if: $m4Clues contains &quot;valera&quot;)[
+
+&lt;p&gt;
+Вы снова смотрите
+на сохранённый фрагмент записи.
+&lt;/p&gt;
+
+&lt;p&gt;
+По крайней мере, в одном
+он действительно сказал правду.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+У Вас нет возможности проверить его слова.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как поступить со сведениями о Валерии?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Убрать его имя из материалов расследования.&quot;)[
+
+(set: $m4Marriage to &quot;protect&quot;)
+
+(go-to: &quot;Мария — Человек за соседним столиком&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Сохранить документы без изменений. Разобраться после публикации.&quot;)[
+
+(set: $m4Marriage to &quot;neutral&quot;)
+
+(go-to: &quot;Мария — Человек за соседним столиком&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Передать сведения о Валерии Роману для официальной проверки.&quot;)[
+
+(set: $m4Marriage to &quot;report&quot;)
+
+(go-to: &quot;Мария — Человек за соседним столиком&quot;)
+
+]
+
+&lt;/div&gt;
+
+(if: $m4Clues contains &quot;valera&quot; or $relationValera &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Подготовить отдельный материал о подделке служебных удостоверений.&quot;)[
+
+(set: $m4Marriage to &quot;defend&quot;)
+(set: $m4ValeraSafe to true)
+
+(go-to: &quot;Мария — Человек за соседним столиком&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Доступно благодаря улике
+или доверию к Валерию.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;m4-locked&quot;&gt;
+
+♙ Провести независимую проверку
+служебного удостоверения Валерия.
+
+&lt;br&gt;&lt;br&gt;
+
+Необходима запись технического департамента
+или отношения с Валерием не ниже 7.
+
+&lt;br&gt;
+
+Сейчас — (print: $relationValera)/10.
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="182" name="Мария — Человек за соседним столиком" tags="" position="3175,900" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:20 · УЛИЦА БИСБЕ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Человек за соседним столиком
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На внутренней стороне обложки
+записной книжки Вы находите
+короткую карандашную пометку.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;p&gt;
+Если связь пропадёт.
+&lt;/p&gt;
+
+&lt;p&gt;
+Бисбе. Старое кафе.
+&lt;/p&gt;
+
+&lt;p&gt;
+Столик у окна.
+&lt;/p&gt;
+
+&lt;p&gt;
+Не заходи через главный вход.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы оставляете редакцию
+через служебную лестницу.
+&lt;/p&gt;
+
+&lt;p&gt;
+По дороге приходится дважды
+сворачивать в переулки,
+чтобы избежать патрулей.
+&lt;/p&gt;
+
+&lt;img class=&quot;m4-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/maria-secret-meeting.png&quot;
+alt=&quot;Тайная встреча в ночном кафе&quot;&gt;
+
+(if: $m4SourceSafe is true)[
+
+&lt;p&gt;
+Ваш источник уже ждёт Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+Перед ним стоит чашка кофе,
+к которой он так и не притронулся.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Ты уничтожила список?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы киваете.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он впервые за всё время встречи
+позволяет себе выдохнуть.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Хорошо. Тогда слушай.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он достаёт из внутреннего кармана
+сложенный лист бумаги.
+&lt;/p&gt;
+
+(unless: $m4Clues contains &quot;witness&quot;)[
+(set: $m4Clues to it + (a: &quot;witness&quot;))
+]
+
+](else:)[
+
+&lt;p&gt;
+Столик у окна пуст.
+&lt;/p&gt;
+
+&lt;p&gt;
+На столе стоит чашка кофе.
+&lt;/p&gt;
+
+&lt;p&gt;
+Официантка подходит к Вам
+раньше, чем Вы успеваете сесть.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вы Мария?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы киваете.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Он просил передать Вам это,
+если за ним придут.
+&lt;/p&gt;
+
+&lt;p&gt;
+Она кладёт на стол конверт.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы смотрите на неё.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А за ним пришли?
+&lt;/p&gt;
+
+&lt;p&gt;
+Официантка молча забирает
+со стола вторую чашку.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+&lt;p&gt;
+Среди документов Вы обнаруживаете
+небольшую чёрно-белую фотографию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Снимок сделан издалека.
+Вероятно, через окно автомобиля.
+&lt;/p&gt;
+
+&lt;p&gt;
+Двое мужчин у служебного автомобиля.
+&lt;/p&gt;
+
+&lt;p&gt;
+Один передаёт другому конверт.
+&lt;/p&gt;
+
+&lt;p&gt;
+Лица рассмотреть невозможно.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы переворачиваете фотографию.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+31 ДЕКАБРЯ · 22:41
+&lt;/div&gt;
+
+&lt;p&gt;
+Служебный въезд.
+Императорский дворец.
+&lt;/p&gt;
+
+&lt;p class=&quot;m4-red&quot;&gt;
+За семь минут до доставки.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $m4Clues contains &quot;delivery&quot;)[
+
+&lt;p&gt;
+Вы достаёте сохранённый
+кадр видеонаблюдения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Тот же фонарь.
+Та же лестница.
+Тот же служебный въезд.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Через семь минут здесь появятся
+контейнеры с оборудованием.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+Вместе с фотографией
+в конверте находится
+копия служебного документа.
+&lt;/p&gt;
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+ВНУТРЕННЯЯ ОПИСЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+21:17 — подготовка печатных материалов.
+&lt;/p&gt;
+
+&lt;p&gt;
+22:48 — доставка оборудования.
+&lt;/p&gt;
+
+&lt;p&gt;
+23:17 — оформление ордеров.
+&lt;/p&gt;
+
+&lt;p&gt;
+23:22 — ограничение информационных каналов.
+&lt;/p&gt;
+
+&lt;p&gt;
+00:47 — подготовка резервного управления.
+&lt;/p&gt;
+
+&lt;p&gt;
+01:00 — официальное объявление.
+&lt;/p&gt;
+
+&lt;p class=&quot;m4-red&quot;&gt;
+Координация — кабинет № 4.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-stamp&quot;&gt;
+ОСОБОЕ ХРАНЕНИЕ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(unless: $m4Clues contains &quot;schedule&quot;)[
+(set: $m4Clues to it + (a: &quot;schedule&quot;))
+]
+
+&lt;p&gt;
+Вы перечитываете документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+Время некоторых событий
+Вы уже можете подтвердить самостоятельно.
+&lt;/p&gt;
+
+(if: $m4Clues contains &quot;money&quot;)[
+
+&lt;p&gt;
+В правом верхнем углу
+стоит знакомый финансовый код К-4.
+&lt;/p&gt;
+
+]
+
+(if: $m3VictoriaProof is true)[
+
+&lt;p&gt;
+Вы вспоминаете заказ № 42.
+&lt;/p&gt;
+
+&lt;p&gt;
+Пять тысяч экземпляров газеты
+с объявлением победы Виктории.
+&lt;/p&gt;
+
+&lt;p&gt;
+Заказ был оформлен ещё вчера.
+&lt;/p&gt;
+
+]
+
+(if: $m3EmperorProof is true)[
+
+&lt;p&gt;
+Вы вспоминаете и распоряжение № 17-К.
+&lt;/p&gt;
+
+&lt;p&gt;
+Независимых наблюдателей
+собирались отстранить заранее.
+&lt;/p&gt;
+
+]
+
+&lt;p&gt;
+В самом низу документа
+есть ещё одна строчка.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;p class=&quot;m4-red&quot;&gt;
+01:40 — обеспечение редакционного молчания.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответственное лицо —
+М. Нескромная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы никогда не видели этот документ.
+&lt;/p&gt;
+
+&lt;p&gt;
+И уж тем более не соглашались
+исполнять подобное распоряжение.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m4SourceSafe is true)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Кто находится в четвёртом кабинете?
+&lt;/p&gt;
+
+&lt;p&gt;
+Ваш собеседник смотрит на часы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— За последние сутки?
+&lt;/p&gt;
+
+&lt;p&gt;
+Он наклоняется ближе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Судя по журналу посещений, половина правительства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А судя по камерам?
+&lt;/p&gt;
+
+&lt;p&gt;
+Он некоторое время молчит.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Никто.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Спрятать документы и вернуться в редакцию.&quot;)[
+
+(set: $m4Meeting to &quot;leave&quot;)
+
+(go-to: &quot;Мария — Редакционное расследование&quot;)
+
+]
+
+&lt;/div&gt;
+
+(if: $m4SourceSafe is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Помочь информатору покинуть город.&quot;)[
+
+(set: $m4Meeting to &quot;escape&quot;)
+
+(go-to: &quot;Мария — Редакционное расследование&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $m3EditorOutcome is &quot;asya&quot; or $relationAsya &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Передать Асе копию внутренней описи для проверки.&quot;)[
+
+(set: $m4Meeting to &quot;asya&quot;)
+
+(go-to: &quot;Мария — Редакционное расследование&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Доступно благодаря договорённости
+с Асей или высоким отношениям.
+&lt;/p&gt;
+
+]
+
+(if: $m3EditorOutcome is &quot;roman&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Воспользоваться предоставленным Романом каналом связи.&quot;)[
+
+(set: $m4Meeting to &quot;roman&quot;)
+
+(go-to: &quot;Мария — Редакционное расследование&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="183" name="Мария — Редакционное расследование" tags="" position="3175,1025" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:25 · РЕДАКЦИЯ БАРСЕЛОНСКИХ ВЕДОМОСТЕЙ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Редакционное расследование
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m4Meeting is &quot;escape&quot;)[
+
+&lt;p&gt;
+Вы отдаёте информатору
+последние наличные из редакционной кассы.
+&lt;/p&gt;
+
+&lt;p&gt;
+До рассвета он должен покинуть город.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Маш, если у тебя получится,
+напиши, что я всё-таки пытался.
+&lt;/p&gt;
+
+](else-if: $m4Meeting is &quot;asya&quot;)[
+
+&lt;p&gt;
+В редакции Вас уже ожидает ответ
+из Департамента Аси.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 04-119&lt;/span&gt;
+&lt;span&gt;01:24&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+КОМУ — МАРИЯ НЕСКРОМНАЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Маш, я проверила утверждённые бюджеты
+за последние три года.
+Такого управления в них никогда не было.
+
+&lt;br&gt;&lt;br&gt;
+
+Попробую поднять старые постановления.
+Пока никому не передавай оригиналы.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Ася
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else-if: $m4Meeting is &quot;roman&quot;)[
+
+&lt;p&gt;
+Среди поступившей корреспонденции
+Вы обнаруживаете телеграмму
+с печатью Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 04-120&lt;/span&gt;
+&lt;span&gt;01:24&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+КОМУ — МАРИЯ НЕСКРОМНАЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Полученные сведения требуют
+дополнительной проверки.
+
+&lt;br&gt;&lt;br&gt;
+
+Прошу Вас обеспечить сохранность
+всех имеющихся документов,
+особенно относящихся
+к деятельности кабинета № 4.
+
+&lt;br&gt;&lt;br&gt;
+
+До дальнейших распоряжений
+воздержитесь от публикации.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Роман Верноподданный
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ЛИЧНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;p&gt;
+Вернувшись в редакцию,
+Вы снимаете со стены
+праздничное расписание выпусков.
+&lt;/p&gt;
+
+&lt;p&gt;
+На освободившееся место
+прикрепляете фотографии,
+копии накладных и служебные документы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Последней Вы достаёте фотографию,
+которую обнаружили в конверте
+среди прочих материалов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Лицо на ней старательно закрашено
+чёрными чернилами.
+&lt;/p&gt;
+
+&lt;p&gt;
+На обороте короткая подпись.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Начни с него».
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ДОСКА РАССЛЕДОВАНИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Установите четыре связи
+между материалами дела.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Протяните красную нить
+от одного документа к другому
+или последовательно нажмите
+на две связанные записки.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Нажатие на записку позволяет
+прочитать её полное содержание.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-case&quot;&gt;
+
+&lt;div class=&quot;m4-cork&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;m4-case-count&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;m4-case-status&quot;
+aria-live=&quot;polite&quot;&gt;
+Выберите первый документ.
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-case-next&quot; hidden&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы отступаете на несколько шагов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Восемь документов.
+Четыре события.
+&lt;/p&gt;
+
+&lt;p&gt;
+И один человек,
+имени которого Вы пока не знаете.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кто Вы такой?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Зафиксировать результаты расследования&quot;)[
+
+&lt;script&gt;
+
+$m4Links = Array.from(
+    window.EmpireMariaIV.result()
+);
+
+&lt;/script&gt;
+
+(set: $m4BoardScore to $m4Links&#39;s length)
+
+(set: $m4Solved to $m4BoardScore is 4)
+
+(set: $m4Skipped to false)
+
+(go-to: &quot;Мария — Цена правды&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-case-log&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;m4-case-skip&quot;&gt;
+
+&lt;div class=&quot;m4-skip&quot;&gt;
+
+(link: &quot;Закончить расследование досрочно&quot;)[
+
+&lt;div class=&quot;m4-danger&quot;&gt;
+
+Без установления всех связей
+Вы не сможете доказать,
+что обнаруженные события
+являются частью единой операции.
+
+&lt;br&gt;&lt;br&gt;
+
+Собранные ранее документы
+останутся в Вашем распоряжении.
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Продолжить без заключения&quot;)[
+
+&lt;script&gt;
+
+$m4Links = Array.from(
+    window.EmpireMariaIV.result()
+);
+
+&lt;/script&gt;
+
+(set: $m4BoardScore to $m4Links&#39;s length)
+
+(set: $m4Skipped to true)
+
+(set: $m4Solved to false)
+
+(go-to: &quot;Мария — Цена правды&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Чтобы продолжить поиск,
+вернитесь к запискам на доске.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+setTimeout(() =&gt; {
+
+    window.EmpireMariaIV.mount();
+
+}, 80);
+
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="184" name="Мария — Цена правды" tags="" position="3175,1150" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:31 · ЛИЧНЫЙ АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Цена правды
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(set: $m4EmperorProof to
+    $m3EmperorProof or ($personalGoals contains 1))
+
+(set: $m4VictoriaProof to
+    $m3VictoriaProof or ($personalGoals contains 2))
+
+(if: $m4Solved is true)[
+
+(set: $m4CabinetProof to true)
+
+&lt;p&gt;
+Вы отступаете на несколько шагов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Разрозненные события наконец
+складываются в единую последовательность.
+&lt;/p&gt;
+
+&lt;p&gt;
+Специальное оборудование доставили
+до начала дебатов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ордера подготовили до объявления
+военного положения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Техническую возможность
+ограничить связь предусмотрели заранее.
+&lt;/p&gt;
+
+&lt;p&gt;
+Даже специальный выпуск газеты
+подготовили раньше,
+чем граждане получили бюллетени.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+
+ДОКАЗАТЕЛЬСТВО № 413
+
+&lt;br&gt;&lt;br&gt;
+
+Материалы о предварительной подготовке
+чрезвычайных мероприятий.
+
+&lt;br&gt;&lt;br&gt;
+
+Координация — кабинет № 4.
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вам удаётся установить
+лишь часть связей.
+&lt;/p&gt;
+
+&lt;p&gt;
+Отдельные документы вызывают
+серьёзные подозрения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Однако доказать существование
+единого плана Вы пока не можете.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-hint&quot;&gt;
+Установлено связей —
+(print: $m4BoardScore) из 4.
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Среди материалов,
+переданных Вашим информатором,
+Вы обнаруживаете два номера
+архивных дел.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+ПРИЛОЖЕНИЯ К ВНУТРЕННЕЙ ОПИСИ
+&lt;/div&gt;
+
+&lt;p&gt;
+ДЕЛО № 17-К
+&lt;/p&gt;
+
+&lt;p&gt;
+Исключение независимых наблюдателей
+из процедуры подсчёта голосов.
+&lt;/p&gt;
+
+&lt;p&gt;
+ДЕЛО № 42
+&lt;/p&gt;
+
+&lt;p&gt;
+Предварительное изготовление
+агитационных материалов штаба Виктории.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $m4EmperorProof is true)[
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+✓ Распоряжение Артемия № 17-К
+уже имеется в Вашем досье.
+&lt;/div&gt;
+
+]
+
+(if: $m4VictoriaProof is true)[
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+✓ Заказ представительства Виктории № 42
+уже имеется в Вашем досье.
+&lt;/div&gt;
+
+]
+
+(if: $m4EmperorProof is false or
+$m4VictoriaProof is false)[
+
+&lt;p&gt;
+В редакции остаётся один сотрудник,
+имеющий доступ к резервному архиву.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он соглашается восстановить
+один из документов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Выбирайте быстрее.
+Я хотел бы сегодня вернуться домой.
+&lt;/p&gt;
+
+(if: $m4EmperorProof is false)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Запросить заверенную копию распоряжения Артемия.&quot;)[
+
+(set: $m4EmperorProof to true)
+(set: $m4Recipient to &quot;emperor&quot;)
+
+(go-to: &quot;Мария — Без права на ответ&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $m4VictoriaProof is false)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Запросить платёжное поручение штаба Виктории.&quot;)[
+
+(set: $m4VictoriaProof to true)
+(set: $m4Recipient to &quot;victoria&quot;)
+
+(go-to: &quot;Мария — Без права на ответ&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $hasAbility is true and
+$abilityUsed is false and
+$m3AbilityUsed is false and
+$mSourceOutcome is not &quot;uncut&quot; and
+$m4EmperorProof is false and
+$m4VictoriaProof is false)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Из надёжных источников»
+&lt;/p&gt;
+
+&lt;p&gt;
+Ваши связи позволяют получить
+оба документа из резервного архива.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Способность доступна один раз за игру.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice m4-special&quot;&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;m4-use-ability&quot;&gt;
+◆ Воспользоваться связями
+и получить оба документа
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-ability-final&quot; hidden&gt;
+
+(link: &quot;Получить документы&quot;)[
+
+(set: $m4Ability to true)
+(set: $abilityUsed to true)
+
+(set: $m4EmperorProof to true)
+(set: $m4VictoriaProof to true)
+
+(set: $m4Recipient to &quot;both&quot;)
+
+(go-to: &quot;Мария — Без права на ответ&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+setTimeout(() =&gt; {
+
+    const button = Array.from(
+
+        document.querySelectorAll(
+            &quot;.m4-use-ability&quot;
+        )
+
+    ).pop();
+
+    if (!button || button.dataset.ready) return;
+
+    button.dataset.ready = &quot;1&quot;;
+
+    button.addEventListener(&quot;click&quot;, async () =&gt; {
+
+        if (button.disabled) return;
+
+        button.disabled = true;
+
+        try {
+
+            const confirmed = await window.EmpireConfirm({
+
+                department:
+                    &quot;БАРСЕЛОНСКИЕ ВЕДОМОСТИ&quot;,
+
+                icon: &quot;◆&quot;,
+
+                title:
+                    &quot;Из надёжных источников&quot;,
+
+                text:
+                    &quot;Воспользоваться личными связями &quot; +
+                    &quot;и получить оба документа &quot; +
+                    &quot;из резервного архива?&quot;,
+
+                warning:
+                    &quot;Особая способность будет &quot; +
+                    &quot;израсходована до конца игры.&quot;,
+
+                yes:
+                    &quot;Получить документы&quot;,
+
+                no:
+                    &quot;Сохранить способность&quot;
+
+            });
+
+            if (!confirmed || !button.isConnected) {
+
+                return;
+
+            }
+
+            window.PrisonSound?.play(&quot;pages&quot;);
+
+            const next = button
+                .closest(&quot;.chapter-card&quot;)
+                ?.querySelector(
+                    &quot;.m4-ability-final tw-link&quot;
+                );
+
+            if (next) {
+
+                next.click();
+
+            }
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
+}, 80);
+
+&lt;/script&gt;
+
+]
+
+]
+
+(if: $m4EmperorProof is true and
+$m4VictoriaProof is true)[
+
+&lt;p&gt;
+У Вас уже есть оба документа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь вопрос заключается в том,
+кому позволить их увидеть.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Перейти к подготовке публикации&quot;)[
+
+(go-to: &quot;Мария — Без права на ответ&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="185" name="Мария — Без права на ответ" tags="" position="3175,1275" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:35 · РЕДАКЦИОННАЯ ПОЛОСА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Без права на ответ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m4Ability is true)[
+
+&lt;div class=&quot;m4-evidence&quot;&gt;
+Особая способность использована.
+Получены оба архивных документа.
+&lt;/div&gt;
+
+]
+
+(if: $m4EmperorProof is true)[
+
+(unless: $personalGoals contains 1)[
+(set: $personalGoals to it + (a: 1))
+]
+
+]
+
+(if: $m4VictoriaProof is true)[
+
+(unless: $personalGoals contains 2)[
+(set: $personalGoals to it + (a: 2))
+]
+
+]
+
+&lt;p&gt;
+Вы садитесь за пишущую машинку.
+&lt;/p&gt;
+
+&lt;p&gt;
+Перед Вами чистый лист бумаги.
+&lt;/p&gt;
+
+&lt;p&gt;
+Верхнюю часть полосы
+редактор оставил свободной.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-article&quot;&gt;
+
+&lt;div class=&quot;m4-newspaper&quot;&gt;
+Барселонские ведомости
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-headline&quot;&gt;
+Экстренный выпуск
+&lt;/div&gt;
+
+&lt;p&gt;
+В соответствии с распоряжением
+Императорской канцелярии
+все материалы настоящего издания
+подлежат предварительному согласованию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответственный редактор —
+Мария Нескромная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+В соседнем кабинете
+начинает работать факс.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+ПРЕДПИСАНИЕ РЕДАКЦИИ
+&lt;/div&gt;
+
+&lt;p&gt;
+К публикации допускаются сведения
+о полном восстановлении порядка
+и единодушной поддержке
+действующего правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Информация о задержаниях,
+государственных расходах
+и перемещении должностных лиц
+разглашению не подлежит.
+&lt;/p&gt;
+
+&lt;p class=&quot;m4-red&quot;&gt;
+Ответственность персональная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы переворачиваете предписание.
+&lt;/p&gt;
+
+&lt;p&gt;
+На обратной стороне рукой редактора
+написано всего несколько слов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Маш, у меня двое детей».
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Пока Вы перечитываете предписание,
+в приёмной снова начинает
+стучать телеграфный аппарат.
+&lt;/p&gt;
+
+&lt;p&gt;
+На этот раз телеграмма
+адресована лично Вам.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+
+&lt;span&gt;№ 04-121&lt;/span&gt;
+&lt;span&gt;01:35&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+
+КОМУ — МАРИЯ НЕСКРОМНАЯ
+
+&lt;br&gt;
+
+ОТ КОГО — ВИКТОРИЯ САЖЕНЕВА
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Маш, мне сообщили, что в твоём распоряжении
+оказались документы о государственных
+закупках для Императорского двора.
+
+&lt;br&gt;&lt;br&gt;
+
+Мы заканчиваем подготовку расследования
+«Откуда деньги на икру?».
+Если ты согласишься передать материалы,
+я гарантирую сохранность твоего источника.
+
+&lt;br&gt;&lt;br&gt;
+
+Уверена, что сейчас мы обе заинтересованы
+в установлении истины.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Виктория
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы собираетесь отложить телеграмму,
+но в последний момент перечитываете
+её первую строчку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Откуда Виктория знает,
+какие именно документы находятся
+в Вашем распоряжении?
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $m4VictoriaProof is true)[
+
+&lt;p&gt;
+Вы смотрите на платёжное поручение
+штаба Виктории.
+&lt;/p&gt;
+
+&lt;p&gt;
+В нём тоже есть несколько вопросов,
+которые Вам хотелось бы ей задать.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Какой материал Вы готовы выпустить?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Выполнить предписание и напечатать официальное сообщение правительства.&quot;)[
+
+(set: $m4Article to &quot;loyal&quot;)
+
+(go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+(if: $m4Clues contains &quot;money&quot; or
+$m4Clues contains &quot;delivery&quot; or
+$m4Original is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Передать Виктории документы о государственных закупках для её расследования.&quot;)[
+
+(set: $m4Article to &quot;caviar&quot;)
+
+(go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;m4-locked&quot;&gt;
+
+♙ Передать Виктории документы
+о финансовых нарушениях.
+
+&lt;br&gt;&lt;br&gt;
+
+Необходимо установить движение средств,
+получить запись поставки
+или сохранить оригиналы документов.
+
+&lt;/div&gt;
+
+]
+
+(if: $m4EmperorProof is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Опубликовать расследование о подготовке ограничений со стороны Императора.&quot;)[
+
+(set: $m4Article to &quot;emperor&quot;)
+
+(go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $m4VictoriaProof is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Опубликовать сведения о заранее подготовленной победе Виктории.&quot;)[
+
+(set: $m4Article to &quot;victoria&quot;)
+
+(go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $m4EmperorProof is true and
+$m4VictoriaProof is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Предать огласке действия обоих претендентов.&quot;)[
+
+(set: $m4Article to &quot;both&quot;)
+
+(go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $m4CabinetProof is true and
+($m3Independent is true or
+$authority &gt;= 5 or
+$m4Original is true))[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Выпустить независимое расследование «Кабинет № 4».&quot;)[
+
+(set: $m4Article to &quot;cabinet&quot;)
+
+(go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Особый вариант расследования.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;div class=&quot;m4-locked&quot;&gt;
+
+♙ Выпустить расследование
+«Кабинет № 4».
+
+&lt;br&gt;&lt;br&gt;
+
+(if: $m4CabinetProof is false)[
+Необходимо установить все четыре связи.
+&lt;br&gt;
+]
+
+(if: $authority &lt; 5 and
+$m3Independent is false and
+$m4Original is false)[
+
+Необходим авторитет 5,
+редакционные полномочия
+или оригиналы финансовых документов.
+
+&lt;br&gt;
+
+Ваш авторитет — (print: $authority).
+
+]
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Отказаться от публикации и сохранить материалы до отмены военного положения.&quot;)[
+
+(set: $m4Article to &quot;silent&quot;)
+
+(go-to: &quot;Мария — Последний экземпляр&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="186" name="Мария — Последний экземпляр" tags="" position="3175,150" size="100,100">{
+(unless: $storyApplied contains &quot;m4-finish&quot;)[
+
+(set: $storyApplied to it + (a: &quot;m4-finish&quot;))
+
+(set: _m4Influence to 0)
+(set: _m4Awareness to 0)
+(set: _m4Cunning to 0)
+(set: _m4Authority to 0)
+(set: _m4Resources to 0)
+
+(if: $m4SourceSafe is true)[
+(set: _m4Authority to it + 1)
+]
+
+(if: $m4Original is true)[
+(set: _m4Awareness to it + 1)
+]
+
+(if: $m4Safe is &quot;swap&quot;)[
+(set: _m4Cunning to it + 1)
+]
+
+(if: $m4Budget is &quot;correct&quot;)[
+(set: _m4Awareness to it + 1)
+]
+
+(if: $m4Solved is true)[
+(set: _m4Awareness to it + 1)
+]
+
+(if: $m4Marriage is &quot;protect&quot;)[
+
+(set: $relationValera to
+(min: 10, $relationValera + 2))
+
+]
+
+(if: $m4Marriage is &quot;report&quot;)[
+
+(set: $relationValera to
+(max: 0, $relationValera - 3))
+
+(set: $relationRoman to
+(min: 10, $relationRoman + 1))
+
+]
+
+(if: $m4Marriage is &quot;defend&quot;)[
+
+(set: $relationValera to
+(min: 10, $relationValera + 3))
+
+]
+
+(if: $m4Meeting is &quot;escape&quot;)[
+
+(set: _m4Resources to it - 1)
+(set: _m4Authority to it + 1)
+
+]
+
+(if: $m4Meeting is &quot;asya&quot;)[
+
+(set: $relationAsya to
+(min: 10, $relationAsya + 1))
+
+]
+
+(if: $m4Meeting is &quot;roman&quot;)[
+
+(set: $relationRoman to
+(min: 10, $relationRoman + 1))
+
+]
+
+(if: $m4Article is &quot;loyal&quot;)[
+
+(set: _m4Resources to it + 2)
+(set: _m4Authority to it - 1)
+
+(set: $relationImperator to
+(min: 10, $relationImperator + 2))
+
+]
+
+(if: $m4Article is &quot;caviar&quot;)[
+
+(set: _m4Influence to it + 1)
+
+(set: $relationVictoria to
+(min: 10, $relationVictoria + 2))
+
+]
+
+(if: $m4Article is &quot;emperor&quot;)[
+
+(set: _m4Influence to it + 1)
+
+(set: $relationImperator to
+(max: 0, $relationImperator - 2))
+
+]
+
+(if: $m4Article is &quot;victoria&quot;)[
+
+(set: _m4Influence to it + 1)
+
+(set: $relationVictoria to
+(max: 0, $relationVictoria - 2))
+
+]
+
+(if: $m4Article is &quot;both&quot;)[
+
+(set: _m4Authority to it + 2)
+
+(set: $relationImperator to
+(max: 0, $relationImperator - 1))
+
+(set: $relationVictoria to
+(max: 0, $relationVictoria - 1))
+
+]
+
+(if: $m4Article is &quot;cabinet&quot;)[
+
+(set: _m4Authority to it + 2)
+(set: _m4Influence to it + 2)
+
+]
+
+(set: $statChange to (a:
+0,
+_m4Influence,
+_m4Awareness,
+_m4Cunning,
+_m4Authority,
+_m4Resources
+))
+
+(display: &quot;Изменение характеристик&quot;)
+
+&lt;script&gt;
+
+const found = [];
+
+if ($m4Original || $m4Budget === &quot;correct&quot;) {
+
+    found.push(
+        &quot;№ 409 · Накладная на поставку икры&quot;
+    );
+
+}
+
+if ($m4Clues.includes(&quot;delivery&quot;)) {
+
+    found.push(
+        &quot;№ 410 · Контейнеры специальной связи&quot;
+    );
+
+}
+
+if ($m4Clues.includes(&quot;corridor&quot;)) {
+
+    found.push(
+        &quot;№ 411 · Запись служебного коридора&quot;
+    );
+
+}
+
+if ($m4Clues.includes(&quot;valera&quot;)) {
+
+    found.push(
+        &quot;№ 412 · Использование удостоверения Валерия&quot;
+    );
+
+}
+
+if ($m4CabinetProof) {
+
+    found.push(
+        &quot;№ 413 · Материалы расследования кабинета № 4&quot;
+    );
+
+}
+
+if ($m4Clues.includes(&quot;schedule&quot;)) {
+
+    found.push(
+        &quot;№ 414 · Внутренняя опись чрезвычайных мероприятий&quot;
+    );
+
+}
+
+if (
+    $m4Recipient === &quot;emperor&quot; ||
+    $m4Recipient === &quot;both&quot;
+) {
+
+    found.push(
+        &quot;№ 415 · Архивная копия распоряжения № 17-К&quot;
+    );
+
+}
+
+if (
+    $m4Recipient === &quot;victoria&quot; ||
+    $m4Recipient === &quot;both&quot;
+) {
+
+    found.push(
+        &quot;№ 416 · Платёжное поручение штаба Виктории&quot;
+    );
+
+}
+
+$evidence = Array.from(
+    new Set([
+        ...$evidence,
+        ...found
+    ])
+);
+
+$m4EvidenceCount = found.length;
+
+&lt;/script&gt;
+
+(if: $rehearsal is true)[
+
+&lt;script&gt;
+
+window.EmpireSoyka?.mariaDemo?.(
+    $m4Article
+);
+
+&lt;/script&gt;
+
+]
+
+(set: $m4Completed to true)
+
+]
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:38 · БАРСЕЛОНСКИЕ ВЕДОМОСТИ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Последний экземпляр
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $m4Article is &quot;loyal&quot;)[
+
+&lt;div class=&quot;m4-article&quot;&gt;
+
+&lt;div class=&quot;m4-newspaper&quot;&gt;
+Барселонские ведомости
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-headline&quot;&gt;
+Государство восстановило порядок
+&lt;/div&gt;
+
+&lt;p&gt;
+Принятые Императором меры позволили
+предотвратить дестабилизацию обстановки.
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно официальным сведениям,
+население единодушно поддерживает
+действия правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Мария Нескромная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Главный редактор читает материал дважды.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем благодарит Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы замечаете, как сильно
+у него дрожат руки.
+&lt;/p&gt;
+
+](else-if: $m4Article is &quot;caviar&quot;)[
+
+&lt;p&gt;
+Вы передаёте копии финансовых документов
+через доверенного сотрудника редакции.
+Оригиналы, если они сохранились,
+остаются в Вашем личном архиве.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответ приходит настолько быстро,
+что курьер едва ли успел покинуть
+пределы редакционного квартала.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЛИЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 04-122&lt;/span&gt;
+&lt;span&gt;01:37&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+КОМУ — МАРИЯ НЕСКРОМНАЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Спасибо, Маш.
+
+&lt;br&gt;&lt;br&gt;
+
+Я знала, что ты сможешь
+во всём разобраться.
+
+&lt;br&gt;&lt;br&gt;
+
+За судьбу своего информатора
+можешь больше не беспокоиться.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Виктория
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Последняя фраза почему-то
+не приносит Вам ожидаемого облегчения.
+&lt;/p&gt;
+](else-if: $m4Article is &quot;emperor&quot;)[
+
+&lt;div class=&quot;m4-article&quot;&gt;
+
+&lt;div class=&quot;m4-newspaper&quot;&gt;
+Барселонские ведомости
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-headline&quot;&gt;
+Выборы без свидетелей
+&lt;/div&gt;
+
+&lt;p&gt;
+Редакция располагает документами,
+подтверждающими намерение
+Императорского двора заранее ограничить
+независимое наблюдение за выборами.
+&lt;/p&gt;
+
+&lt;p&gt;
+Соответствующее распоряжение
+согласовано Артемием I лично.
+&lt;/p&gt;
+
+&lt;p&gt;
+Мария Нескромная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else-if: $m4Article is &quot;victoria&quot;)[
+
+&lt;div class=&quot;m4-article&quot;&gt;
+
+&lt;div class=&quot;m4-newspaper&quot;&gt;
+Барселонские ведомости
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-headline&quot;&gt;
+Победа тиражом в пять тысяч экземпляров
+&lt;/div&gt;
+
+&lt;p&gt;
+Представительство Виктории оплатило
+изготовление газет с сообщением
+о собственной победе
+до проведения голосования.
+&lt;/p&gt;
+
+&lt;p&gt;
+Редакция направила соответствующий
+запрос представителям оппозиции.
+&lt;/p&gt;
+
+&lt;p&gt;
+Мария Нескромная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else-if: $m4Article is &quot;both&quot;)[
+
+&lt;div class=&quot;m4-article&quot;&gt;
+
+&lt;div class=&quot;m4-newspaper&quot;&gt;
+Барселонские ведомости
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-headline&quot;&gt;
+Два кандидата. Ни одной гарантии.
+&lt;/div&gt;
+
+&lt;p&gt;
+Императорский двор подготовил
+ограничения для независимых наблюдателей.
+&lt;/p&gt;
+
+&lt;p&gt;
+Представительство Виктории
+заранее оплатило публикацию
+о своей победе.
+&lt;/p&gt;
+
+&lt;p&gt;
+Оба штаба получили возможность
+прокомментировать обнаруженные документы.
+&lt;/p&gt;
+
+&lt;p&gt;
+К моменту выхода номера
+ответов не поступило.
+&lt;/p&gt;
+
+&lt;p&gt;
+Мария Нескромная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else-if: $m4Article is &quot;cabinet&quot;)[
+
+&lt;div class=&quot;m4-article&quot;&gt;
+
+&lt;div class=&quot;m4-newspaper&quot;&gt;
+Барселонские ведомости
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-headline&quot;&gt;
+Кабинет № 4
+&lt;/div&gt;
+
+&lt;p&gt;
+В ночь введения военного положения
+редакция обнаружила документы
+о предварительной подготовке
+чрезвычайных мероприятий.
+&lt;/p&gt;
+
+&lt;p&gt;
+В 23:17 были оформлены
+первые ордера на задержание.
+&lt;/p&gt;
+
+&lt;p&gt;
+В 23:22 подготовлены ограничения связи.
+&lt;/p&gt;
+
+&lt;p&gt;
+Официальное решение о введении
+военного положения опубликовано в 01:00.
+&lt;/p&gt;
+
+&lt;p&gt;
+Кто именно распорядился начать операцию
+до появления законных оснований?
+&lt;/p&gt;
+
+&lt;p&gt;
+И почему расходы на её проведение
+проходят через государственный контракт
+на поставку продовольствия?
+&lt;/p&gt;
+
+&lt;p&gt;
+Мария Нескромная.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы вынимаете чистый лист
+из пишущей машинки.
+&lt;/p&gt;
+
+&lt;p&gt;
+Складываете документы в папку.
+&lt;/p&gt;
+
+&lt;p&gt;
+На обложке пишете сегодняшнюю дату.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Иногда самое сложное в работе журналиста —
+дожить до публикации.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы открываете сводку
+Министерства правды.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОБЩЕСТВЕННОЕ МНЕНИЕ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+ПОДДЕРЖКА ИМПЕРИИ
+&lt;/p&gt;
+
+&lt;div style=&quot;
+font-size:42px;
+color:#d8b46b;
+font-weight:bold;
+margin:15px 0;&quot;&gt;
+100%
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Последнее обновление — 01:38.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы обновляете страницу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сто процентов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ещё раз.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сто процентов.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+МАТЕРИАЛЫ РАССЛЕДОВАНИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Получено документов —
+(print: $m4EvidenceCount).
+&lt;/p&gt;
+
+&lt;p&gt;
+Установлено связей —
+(print: $m4BoardScore) из 4.
+&lt;/p&gt;
+
+(if: $m4EmperorProof is true)[
+&lt;p&gt;✓ Получены доказательства против Артемия.&lt;/p&gt;
+]
+
+(if: $m4VictoriaProof is true)[
+&lt;p&gt;✓ Получены доказательства против Виктории.&lt;/p&gt;
+]
+
+(if: $m4CabinetProof is true)[
+&lt;p&gt;✓ Установлена роль кабинета № 4.&lt;/p&gt;
+]
+
+(if: $m4SourceSafe is true)[
+&lt;p&gt;✓ Сохранена тайна источников.&lt;/p&gt;
+]
+
+(if: $m4ValeraSafe is true)[
+&lt;p&gt;✓ Подготовлены материалы для защиты Валерия.&lt;/p&gt;
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Забрать первый экземпляр газеты&quot;)[
+
+(go-to: &quot;Мария — Завтрашний номер&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="187" name="Мария — Завтрашний номер" tags="" position="3175,1400" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:39 · ТИПОГРАФИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Завтрашний номер
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Когда Вы спускаетесь в типографию,
+печатная машина уже работает.
+&lt;/p&gt;
+
+&lt;p&gt;
+В помещении никого нет.
+&lt;/p&gt;
+
+(if: $m4Article is &quot;silent&quot; or
+$m4Article is &quot;caviar&quot;)[
+
+&lt;p&gt;
+Вы останавливаетесь.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы не отправляли в печать
+ни одного материала.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы подходите к приёмному лотку
+и забираете первый экземпляр.
+&lt;/p&gt;
+
+&lt;p&gt;
+Заголовок Вам незнаком.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;m4-article&quot;&gt;
+
+&lt;div class=&quot;m4-newspaper&quot;&gt;
+Барселонские ведомости
+&lt;/div&gt;
+
+&lt;div class=&quot;m4-headline&quot;&gt;
+Редакция приносит извинения
+&lt;/div&gt;
+
+&lt;p&gt;
+Редакция «Барселонских ведомостей»
+сообщает, что ранее распространённые
+материалы о деятельности государственных
+учреждений содержали сведения,
+не соответствующие действительности.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответственный за публикацию сотрудник
+отстранён от исполнения обязанностей.
+&lt;/p&gt;
+
+&lt;p&gt;
+Мария Нескромная признала
+допущенные нарушения
+и добровольно согласилась
+содействовать следствию.
+&lt;/p&gt;
+
+&lt;p&gt;
+В связи с произошедшим редакция
+приносит искренние извинения читателям.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы переворачиваете страницу.
+&lt;/p&gt;
+
+&lt;p&gt;
+Внизу стоит Ваша подпись.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы узнаёте характерную петлю
+на последней букве.
+&lt;/p&gt;
+
+&lt;p&gt;
+Даже маленькое пятно,
+которое всегда оставляет
+Ваша неисправная ручка.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы находите техническую строку
+на последней странице.
+&lt;/p&gt;
+
+&lt;div class=&quot;m4-paper&quot;&gt;
+
+&lt;div class=&quot;m4-paper-title&quot;&gt;
+СЛУЖЕБНЫЕ СВЕДЕНИЯ
+&lt;/div&gt;
+
+Дата подготовки — 30 декабря.
+
+&lt;br&gt;&lt;br&gt;
+
+Время подготовки — 18:42.
+
+&lt;br&gt;&lt;br&gt;
+
+Запланировано к печати — 01:40.
+
+&lt;br&gt;&lt;br&gt;
+
+Заказчик — кабинет № 4.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы смотрите на настенные часы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+01:39.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из редакции наверху
+доносится телефонный звонок.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем второй.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем третий.
+&lt;/p&gt;
+
+(if: $m4Marriage is &quot;defend&quot; or
+$m4Marriage is &quot;protect&quot;)[
+
+&lt;p&gt;
+В дверях появляется сотрудница
+редакционного телеграфа.
+Она тяжело дышит, словно бежала
+через всё здание.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Мария, это Вам. Сказали лично в руки.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+СРОЧНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 04-123&lt;/span&gt;
+&lt;span&gt;01:39&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+КОМУ — МАРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Маш, если ты ещё в редакции,
+уходи через типографию.
+В конце коридора есть служебная лестница.
+
+&lt;br&gt;&lt;br&gt;
+
+Не возвращайся за вещами
+и ни в коем случае
+не выходи через главный вход.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Валера
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+СРОЧНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+](else-if: $m4Marriage is &quot;report&quot;)[
+
+&lt;p&gt;
+Вместе со свежим экземпляром газеты
+Вам передают ответ Тайной канцелярии
+на ранее направленное обращение.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 04-124&lt;/span&gt;
+&lt;span&gt;01:39&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+КОМУ — МАРИЯ НЕСКРОМНАЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Ваше обращение рассмотрено.
+
+&lt;br&gt;&lt;br&gt;
+
+До выяснения обстоятельств
+доступ сотрудника технического
+департамента Валерия
+к государственным системам ограничен.
+
+&lt;br&gt;&lt;br&gt;
+
+Благодарим за проявленную бдительность.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-stamp&quot;&gt;
+ИСПОЛНЕНО
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Печатная машина выпускает
+следующий экземпляр.
+&lt;/p&gt;
+
+&lt;p&gt;
+Потом ещё один.
+&lt;/p&gt;
+
+&lt;p&gt;
+И ещё.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы замечаете, что дверь типографии
+медленно открывается.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Мария Нескромная?
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы складываете газету пополам.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— А Вы, я так понимаю,
+уже знаете, что я Вам отвечу?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Материалы расследования
+внесены в личное досье.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Официальная поддержка Империи — 100%.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link-repeat: &quot;Открыть «Сойку»&quot;)[
+
+&lt;script&gt;
+window.EmpireSoyka?.open();
+&lt;/script&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПРОДОЛЖЕНИЕ СЛЕДУЕТ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Индивидуальный этап завершён.
+&lt;/p&gt;
 
 &lt;/div&gt;
 
