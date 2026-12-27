@@ -25806,6 +25806,418 @@ html body #barcelona-fm .sy-count {
 .chapter-card .m4-paper br {
 
     display: inline !important;
+}
+/* ==========================================
+   IV — ВАЛЕРИЙ. ТЕХНИЧЕСКИЙ ДЕПАРТАМЕНТ
+========================================== */
+
+.v4-photo {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 470px;
+
+    margin: 22px auto;
+
+    box-sizing: border-box;
+
+    border: 1px solid #aa8959;
+
+    box-shadow: 0 8px 26px #0009;
+}
+
+.v4-terminal {
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    margin: 22px auto;
+
+    padding: 21px 17px;
+
+    border: 5px solid #3d392b;
+
+    outline: 1px solid #9a8458;
+
+    border-radius: 6px;
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            #152c21,
+            #08140d 85%
+        );
+
+    color: #a4d5a5;
+
+    font-family: "Courier New", monospace;
+
+    font-size: clamp(12px, 3.3vw, 15px);
+
+    line-height: 1.65;
+
+    text-align: left;
+
+    text-shadow: 0 0 5px #6acb7b65;
+
+    box-shadow:
+
+        inset 0 0 38px #000b,
+
+        0 9px 22px #0008;
+}
+
+.v4-terminal::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 2px,
+            #0002 3px
+        );
+}
+
+.v4-terminal br,
+.v4-document br {
+
+    display: inline !important;
+}
+
+.v4-terminal-head {
+
+    padding-bottom: 10px;
+
+    margin-bottom: 12px;
+
+    border-bottom: 1px dashed #7da881;
+
+    color: #cae5b3;
+
+    text-align: center;
+
+    letter-spacing: 1px;
+}
+
+.v4-terminal-row {
+
+    margin: 7px 0;
+}
+
+.v4-terminal-red {
+
+    color: #e5987c;
+}
+
+.v4-terminal-yellow {
+
+    color: #dfc987;
+}
+
+.v4-cursor {
+
+    display: inline-block;
+
+    width: 8px;
+
+    height: 14px;
+
+    background: #98cd9a;
+
+    vertical-align: middle;
+
+    animation: v4Cursor 1s steps(1) infinite;
+}
+
+@keyframes v4Cursor {
+
+    50% { opacity: 0; }
+
+}
+
+.v4-document {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    margin: 22px auto;
+
+    padding: 22px 18px;
+
+    background:
+
+        linear-gradient(
+            105deg,
+            #d7bf92,
+            #f3e5c4 48%,
+            #e1c99f
+        );
+
+    border: 1px solid #ab8e60;
+
+    color: #38291d;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    text-align: left;
+
+    box-shadow: 0 7px 19px #0006;
+}
+
+.v4-document-title {
+
+    font-weight: bold;
+
+    text-align: center;
+
+    letter-spacing: 1px;
+
+    padding-bottom: 12px;
+
+    margin-bottom: 14px;
+
+    border-bottom: 1px solid #846642;
+}
+
+.v4-board {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 480px;
+
+    margin: 20px auto;
+
+    isolation: isolate;
+}
+
+.v4-board > img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    margin: 0 !important;
+
+    border: 1px solid #987245;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 7px 24px #0009;
+}
+
+.v4-board svg {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 3;
+}
+
+.v4-socket {
+
+    position: absolute;
+
+    width: 12%;
+
+    aspect-ratio: 1;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    transform: translate(-50%,-50%);
+
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    touch-action: manipulation;
+}
+
+.v4-socket:hover,
+.v4-socket:focus-visible,
+.v4-socket.selected {
+
+    background: #e6b95b30;
+
+    box-shadow:
+
+        0 0 12px #f4bb53,
+
+        inset 0 0 9px #f6c973;
+}
+
+.v4-socket.connected::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 25%;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 30%,
+            #d5bd85,
+            #68502c 60%,
+            #21180d
+        );
+
+    box-shadow: 0 3px 4px #000;
+}
+
+.v4-label {
+
+    position: absolute;
+
+    width: 13%;
+
+    padding: 2px 0;
+
+    transform: translateY(-50%);
+
+    color: #352416;
+
+    background: #d7bd88;
+
+    font-family: "Courier New", monospace;
+
+    font-size: clamp(8px,2.4vw,12px);
+
+    font-weight: bold;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    z-index: 4;
+}
+
+.v4-status {
+
+    min-height: 44px;
+
+    margin: 13px auto;
+
+    color: #dfc58e;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.v4-controls {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+}
+
+.v4-controls button {
+
+    min-height: 44px;
+
+    padding: 9px;
+
+    border: 1px solid #a68a59;
+
+    background: linear-gradient(
+        #544033,
+        #392a22
+    );
+
+    color: #f0dfbd;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.v4-hidden {
+
+    display: none !important;
+}
+
+.v4-demo {
+
+    margin: 18px auto;
+
+    padding: 13px;
+
+    border: 1px dashed #9678a0;
+
+    color: #d4bfdc;
+
+    font-size: 13px;
+}
+
+.v4-demo select {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 10px;
+
+    background: #302638;
+
+    border: 1px solid #9678a0;
+
+    color: #f4e3fa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .v4-cursor {
+
+        animation: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -80790,6 +81202,42 @@ window.EmpireSoyka = (() => {
 
 /* МАРИЯ IV — ПУБЛИКАЦИИ РЕДАКЦИИ */
 
+function valeryDemo() {
+
+    if (!demo) return;
+
+    if (!demoData) {
+
+        demoData = makeDemo();
+    }
+
+    if (demoData.posts.some(
+
+        p => p.event === "valery_iv_reserve"
+
+    )) return;
+
+    demoPublish(
+
+        "Валерий",
+
+        "В техническом департаменте восстановлена " +
+        "резервная линия связи. Пользуясь случаем, " +
+        "благодарю всех, кто четыре года подряд " +
+        "отказывался выносить старый коммутатор."
+
+    );
+
+    Object.assign(demoData.posts[0],{
+
+        event: "valery_iv_reserve",
+
+        time: "01:42"
+
+    });
+
+}
+
 function mariaDemo(article) {
 
     if (!demo) return;
@@ -81138,6 +81586,65 @@ function mariaDemo(article) {
             if (post.media === "poster") {
 
                 let raw = demoPoster;
+/* Демонстрационный плакат Аси */
+
+if (demo && !raw) {
+
+    raw = JSON.stringify({
+
+        design: {
+
+            s: 3,
+
+            items: [
+
+                {
+                    i: 4,
+                    x: 50,
+                    y: 58,
+                    w: 90,
+                    r: 0
+                },
+
+                {
+                    i: 1,
+                    x: 29,
+                    y: 46,
+                    w: 48,
+                    r: -5
+                },
+
+                {
+                    i: 6,
+                    x: 72,
+                    y: 46,
+                    w: 48,
+                    r: 5
+                },
+
+                {
+                    i: 9,
+                    x: 50,
+                    y: 81,
+                    w: 38,
+                    r: -3
+                },
+
+                {
+                    i: 10,
+                    x: 73,
+                    y: 23,
+                    w: 24,
+                    r: 8
+                }
+
+            ]
+
+        }
+
+    });
+
+}
 
 
                 if (!demo) {
@@ -82495,7 +83002,7 @@ updateBadge();
     setInterval(refresh,4500);
 
 
-    return {
+return {
 
     open,
 
@@ -82503,11 +83010,16 @@ updateBadge();
 
     refresh,
 
+    demoComplaint,
+
     prisonDemo,
 
-    mariaDemo
+    mariaDemo,
+
+    valeryDemo
 
 };
+
 })();
 /* =========================================
    ГЛАВА IV
@@ -87177,6 +87689,698 @@ window.EmpireMariaIV = (() => {
 
     };
 
+})();
+/* ==========================================
+   IV — ВАЛЕРИЙ. ТЕХНИЧЕСКИЙ ДЕПАРТАМЕНТ
+========================================== */
+
+;(() => {
+
+    let mariaResult = null;
+
+    let boardResult = false;
+
+    let finalResult = null;
+
+    let audio = null;
+
+    const session = prefix => {
+
+        const match = String(prefix).match(
+            /^Empire-(\d+)-$/
+        );
+
+        if (!match) {
+
+            throw new Error(
+                "Не удалось определить номер партии."
+            );
+        }
+
+        return Number(match[1]);
+    };
+
+
+    /* Звуки старого коммутатора */
+
+    function sound(type) {
+
+        try {
+
+            audio ||= new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+            audio.resume();
+
+            const t = audio.currentTime;
+
+            const osc = audio.createOscillator();
+
+            const gain = audio.createGain();
+
+            osc.type = "triangle";
+
+            osc.frequency.value = {
+
+                click: 240,
+                connect: 410,
+                error: 110,
+                success: 680
+
+            }[type] || 240;
+
+            const duration =
+                type === "success" ? .33 : .10;
+
+            gain.gain.setValueAtTime(.035,t);
+
+            gain.gain.exponentialRampToValueAtTime(
+                .0001,
+                t + duration
+            );
+
+            osc.connect(gain);
+
+            gain.connect(audio.destination);
+
+            osc.start(t);
+
+            osc.stop(t + duration);
+
+        } catch (e) {
+
+            console.warn("Коммутатор:",e);
+        }
+    }
+
+
+    /* Решение Марии */
+
+    async function checkMaria(prefix,demo) {
+
+        const root = document.getElementById(
+            "v4-maria-check"
+        );
+
+        if (!root) return;
+
+        const status = root.querySelector(
+            ".v4-status"
+        );
+
+        const next = root.querySelector(
+            ".v4-maria-next"
+        );
+
+        const retry = root.querySelector(
+            ".v4-maria-retry"
+        );
+
+        next.classList.add("v4-hidden");
+
+        retry.classList.add("v4-hidden");
+
+        mariaResult = null;
+
+        if (demo) {
+
+            const select = root.querySelector("select");
+
+            const update = () => {
+
+                const value = select.value;
+
+                mariaResult = {
+
+                    ready: value !== "pending",
+
+                    reported: value === "report",
+
+                    protected:
+                        value === "protect" ||
+                        value === "defend",
+
+                    innocence: value === "defend"
+
+                };
+
+                status.textContent =
+                    "Репетиция. Выберите решение Марии.";
+
+                next.classList.remove("v4-hidden");
+            };
+
+            select.onchange = update;
+
+            update();
+
+            return;
+        }
+
+        status.textContent =
+            "Запрашиваем сведения о служебном допуске…";
+
+        try {
+
+            const db = await Empire.connect();
+
+            const {data,error} = await db.rpc(
+
+                "empire_valery_maria_iv",
+
+                {
+                    p_session: session(prefix)
+                }
+
+            );
+
+            if (error) throw error;
+
+            if (!data?.success) {
+
+                throw new Error(
+                    "Не получены сведения о допуске."
+                );
+            }
+
+            if (!root.isConnected) return;
+
+            mariaResult = data;
+
+            status.textContent = data.ready
+
+                ? "Получен ответ службы внутреннего контроля."
+
+                : "Проверка продолжается. Доступен резервный порядок работы.";
+
+            next.classList.remove("v4-hidden");
+
+            if (!data.ready) {
+
+                retry.classList.remove("v4-hidden");
+            }
+
+        } catch (error) {
+
+            status.textContent = error.message;
+
+            retry.classList.remove("v4-hidden");
+        }
+
+        retry.onclick = () => {
+
+            checkMaria(prefix,demo);
+        };
+    }
+
+
+    /* Аналоговый коммутатор */
+
+    function board() {
+
+        const root = document.getElementById(
+            "v4-switch"
+        );
+
+        if (!root || root.dataset.ready) return;
+
+        root.dataset.ready = "1";
+
+        boardResult = false;
+
+        const panel = root.querySelector(
+            ".v4-board"
+        );
+
+        const svg = root.querySelector("svg");
+
+        const status = root.querySelector(
+            ".v4-status"
+        );
+
+        const next = root.querySelector(
+            ".v4-switch-next"
+        );
+
+        const positions = [
+
+            11.5,
+            24,
+            36.5,
+            49,
+            61.5,
+            74,
+            86.5
+
+        ];
+
+        const left = [
+
+            "А",
+            "Б",
+            "В",
+            "Г",
+            "Д",
+            "Е",
+            "Ж"
+
+        ];
+
+        const right = [
+
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07"
+
+        ];
+
+        const correct = {
+
+            0: 3,
+
+            2: 5,
+
+            5: 1
+
+        };
+
+        const colors = [
+
+            "#a33224",
+
+            "#b49548",
+
+            "#3c785d"
+
+        ];
+
+        const sockets = [];
+
+        let wires = [];
+
+        let selected = null;
+
+
+        function draw() {
+
+            svg.replaceChildren();
+
+            sockets.forEach(s => {
+
+                s.button.classList.toggle(
+
+                    "connected",
+
+                    wires.some(w =>
+
+                        s.side === "L"
+
+                            ? w.l === s.i
+
+                            : w.r === s.i
+                    )
+                );
+
+                s.button.classList.toggle(
+
+                    "selected",
+
+                    selected === s
+                );
+            });
+
+
+            wires.forEach((w,index) => {
+
+                const y1 = positions[w.l] * 7.5;
+
+                const y2 = positions[w.r] * 7.5;
+
+                const d =
+
+                    `M 245 ${y1} ` +
+
+                    `C 330 ${y1+115}, ` +
+
+                    `665 ${y2+115}, ` +
+
+                    `755 ${y2}`;
+
+                [
+
+                    ["#160d08",18],
+
+                    [colors[index],12],
+
+                    ["#ffffff25",3]
+
+                ].forEach(([color,width]) => {
+
+                    const path =
+                        document.createElementNS(
+
+                            "http://www.w3.org/2000/svg",
+
+                            "path"
+
+                        );
+
+                    path.setAttribute("d",d);
+
+                    path.setAttribute("fill","none");
+
+                    path.setAttribute("stroke",color);
+
+                    path.setAttribute(
+                        "stroke-width",
+                        width
+                    );
+
+                    path.setAttribute(
+                        "stroke-linecap",
+                        "round"
+                    );
+
+                    svg.append(path);
+                });
+            });
+        }
+
+
+        function choose(s) {
+
+            if (boardResult) return;
+
+            const old = wires.findIndex(w =>
+
+                s.side === "L"
+
+                    ? w.l === s.i
+
+                    : w.r === s.i
+            );
+
+            if (old >= 0) {
+
+                wires.splice(old,1);
+
+                selected = null;
+
+                sound("click");
+
+                status.textContent =
+                    "Шнур отсоединён.";
+
+                draw();
+
+                return;
+            }
+
+            if (!selected || selected.side === s.side) {
+
+                selected = selected === s ? null : s;
+
+                sound("click");
+
+                status.textContent = selected
+
+                    ? "Выберите гнездо с противоположной стороны."
+
+                    : "Выберите первую линию.";
+
+                draw();
+
+                return;
+            }
+
+            if (wires.length >= 3) {
+
+                status.textContent =
+                    "Свободных шнуров больше нет.";
+
+                return;
+            }
+
+            wires.push({
+
+                l: s.side === "L" ? s.i : selected.i,
+
+                r: s.side === "R" ? s.i : selected.i
+
+            });
+
+            selected = null;
+
+            sound("connect");
+
+            status.textContent =
+                "Подключено линий — " +
+                wires.length +
+                " из 3.";
+
+            draw();
+        }
+
+
+        ["L","R"].forEach(side => {
+
+            positions.forEach((y,i) => {
+
+                const label =
+                    document.createElement("span");
+
+                label.className = "v4-label";
+
+                label.style.top = y + "%";
+
+                label.style[
+                    side === "L" ? "left" : "right"
+                ] = "4%";
+
+                label.textContent =
+                    side === "L" ? left[i] : right[i];
+
+                panel.append(label);
+
+
+                const button =
+                    document.createElement("button");
+
+                button.type = "button";
+
+                button.className = "v4-socket";
+
+                button.style.top = y + "%";
+
+                button.style.left =
+
+                    side === "L" ? "24.5%" : "75.5%";
+
+                button.setAttribute(
+
+                    "aria-label",
+
+                    "Гнездо " + label.textContent
+
+                );
+
+                const socket = {
+
+                    side,
+
+                    i,
+
+                    button
+
+                };
+
+                button.onclick = () => choose(socket);
+
+                sockets.push(socket);
+
+                panel.append(button);
+            });
+        });
+
+
+        root.querySelector(".v4-reset").onclick = () => {
+
+            if (boardResult) return;
+
+            wires = [];
+
+            selected = null;
+
+            status.textContent =
+                "Все шнуры отсоединены.";
+
+            sound("click");
+
+            draw();
+        };
+
+
+        root.querySelector(".v4-check").onclick = () => {
+
+            if (boardResult) return;
+
+            if (wires.length !== 3) {
+
+                status.textContent =
+                    "Необходимо подключить три линии.";
+
+                return;
+            }
+
+            const good = wires.filter(
+
+                w => correct[w.l] === w.r
+
+            ).length;
+
+            if (good !== 3) {
+
+                sound("error");
+
+                status.textContent =
+
+                    "Сигнал проходит по " +
+
+                    good +
+
+                    " из 3 линий. Проверьте соединения.";
+
+                return;
+            }
+
+            boardResult = true;
+
+            selected = null;
+
+            draw();
+
+            sound("success");
+
+            status.textContent =
+                "Резервная линия восстановлена.";
+
+            next.classList.remove("v4-hidden");
+
+            root.querySelector(".v4-skip")
+                ?.classList.add("v4-hidden");
+
+            root.querySelectorAll("button")
+                .forEach(b => b.disabled = true);
+        };
+
+        draw();
+    }
+
+
+    /* Регистрация итогового решения */
+
+    async function finish(prefix,choices,demo) {
+
+        const root = document.getElementById(
+            "v4-finish"
+        );
+
+        if (!root) return;
+
+        const status = root.querySelector(".v4-status");
+
+        const retry = root.querySelector(".v4-retry");
+
+        retry.classList.add("v4-hidden");
+
+        finalResult = null;
+
+        try {
+
+            if (demo) {
+
+                finalResult = {
+
+                    success: true,
+
+                    relations: {}
+                };
+
+            } else {
+
+                const db = await Empire.connect();
+
+                const {data,error} = await db.rpc(
+
+                    "empire_valery_iv",
+
+                    {
+
+                        p_session: session(prefix),
+
+                        p_choices: choices
+                    }
+                );
+
+                if (error) throw error;
+
+                if (!data?.success) {
+
+                    throw new Error(
+                        "Решение не зарегистрировано."
+                    );
+                }
+
+                finalResult = data;
+            }
+
+            if (!root.isConnected) return;
+
+            status.textContent =
+                "Служебное решение зарегистрировано.";
+
+            root.querySelector(".v4-finish-next")
+                .classList.remove("v4-hidden");
+
+            if (!demo) {
+
+                window.Empire?.relationsLive?.refresh?.();
+            }
+
+        } catch (error) {
+
+            status.textContent = error.message;
+
+            retry.classList.remove("v4-hidden");
+
+            retry.onclick = () => {
+
+                finish(prefix,choices,demo);
+            };
+        }
+    }
+
+    window.EmpireValeryIV = {
+
+        board,
+
+        checkMaria,
+
+        finish,
+
+        maria: () => mariaResult,
+
+        solved: () => boardResult,
+
+        result: () => finalResult
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -87751,6 +88955,28 @@ window.EmpireMariaIV = (() => {
 (set: $debateDemoRole to &quot;&quot;)
 
 (set: $chapterFourStarted to false)
+(set: $v4Started to false)
+(set: $v4Completed to false)
+
+(set: $v4Order to &quot;&quot;)
+(set: $v4Maria to &quot;&quot;)
+(set: $v4Access to &quot;&quot;)
+(set: $v4Recipient to &quot;&quot;)
+
+(set: $v4SwitchSolved to false)
+(set: $v4SwitchSkipped to false)
+
+(set: $v4Ability to false)
+(set: $v4OwnerFound to false)
+
+(set: $v4MariaProtected to false)
+(set: $v4MariaReported to false)
+(set: $v4Innocent to false)
+
+(set: $v4Reserve to false)
+(set: $v4Career to false)
+
+(set: $v4Saved to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -90316,7 +91542,7 @@ window.EmpireDesk.start(
     $player
 );
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="42" name="I — Допуск" tags="" position="1350,875" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="42" name="I — Допуск" tags="" position="1275,875" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-seal&quot;&gt;
@@ -116428,6 +117654,20 @@ window.EmpireSoyka?.refresh()
 
 ]
 
+(else-if: $player is &quot;Валерий&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Спуститься в технический департамент&quot;)[
+
+(go-to: &quot;Валерий — Плановое обслуживание&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="167" name="Алла — Передача" tags="" position="2800,400" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -117051,7 +118291,7 @@ window.PrisonSound.play(&quot;knock&quot;);
 |neighbor&gt;[]
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="171" name="IV — Дело 17" tags="" position="2875,150" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="171" name="IV — Дело 17" tags="" position="2925,150" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;iv-time&quot;&gt;
@@ -117194,7 +118434,7 @@ setTimeout(() =&gt; {
 &lt;/script&gt;
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="172" name="IV — После отбоя" tags="" position="2875,25" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="172" name="IV — После отбоя" tags="" position="2800,150" size="100,100">{
 (unless: $storyApplied contains &quot;iv17-finish&quot;)[
 
 (set: $storyApplied to it + (a: &quot;iv17-finish&quot;))
@@ -122440,6 +123680,1672 @@ window.EmpireSoyka?.open();
 &lt;/script&gt;
 
 ]
+}</tw-passagedata><tw-passagedata pid="189" name="Валерий — Плановое обслуживание" tags="" position="3300,275" size="100,100">{
+(set: $storyChapter to 4)
+(set: $v4Started to true)
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:06 · ТЕХНИЧЕСКИЙ ДЕПАРТАМЕНТ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Плановое обслуживание
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+К тому моменту, когда Вы добираетесь
+до технического департамента,
+большая часть сотрудников уже покинула здание.
+На столе дежурного осталась недопитая чашка кофе
+и распоряжение за подписью Императора.
+&lt;/p&gt;
+
+&lt;img class=&quot;v4-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/valery-server-room.png&quot;
+alt=&quot;Технический департамент&quot;&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+РАСПОРЯЖЕНИЕ № 17-К
+&lt;/div&gt;
+
+В связи с введением военного положения
+предписывается приостановить работу
+негосударственных каналов связи.
+
+&lt;br&gt;&lt;br&gt;
+
+Обеспечить бесперебойную работу
+Тайной канцелярии, Императорского дворца
+и государственных учреждений.
+
+&lt;br&gt;&lt;br&gt;
+
+Ответственный за исполнение —
+Валерий, барон Индезит.
+
+&lt;br&gt;&lt;br&gt;
+
+Срок исполнения — немедленно.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы подходите к центральному терминалу,
+чтобы выяснить, сколько времени потребуется
+на выполнение распоряжения.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-terminal&quot;&gt;
+
+&lt;div class=&quot;v4-terminal-head&quot;&gt;
+ЦЕНТРАЛЬНАЯ СИСТЕМА СВЯЗИ
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-terminal-row&quot;&gt;
+Государственное радио — отключено
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-terminal-row&quot;&gt;
+Независимые редакции — отключены
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-terminal-row&quot;&gt;
+Междугородняя связь — отключена
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-terminal-row&quot;&gt;
+Дворцовая линия — активна
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-terminal-row v4-terminal-yellow&quot;&gt;
+Время исполнения — 00:47
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-terminal-row&quot;&gt;
+Исполнитель — INDESIT
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы ещё раз смотрите на часы.
+Распоряжение, которое Вам предстоит выполнить,
+уже исполнено девятнадцать минут назад.
+Судя по журналу, лично Вами.
+&lt;/p&gt;
+
+(if: $v3Clock is &quot;wife&quot;)[
+
+&lt;p&gt;
+В это время Вы как раз пытались выяснить,
+дошла ли до Марии Ваша телеграмма
+о предварительных результатах голосования.
+&lt;/p&gt;
+
+](else-if: $v3Clock is &quot;commission&quot;)[
+
+&lt;p&gt;
+В это время Вы находились в другом помещении
+и готовили для Романа копию журнала
+избирательной комиссии.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы прекрасно помните, где находились в это время.
+При необходимости это могла бы подтвердить
+Виктория, хотя сейчас такая рекомендация
+вряд ли улучшит Ваше положение.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На принтер поступает запрос из Тайной канцелярии.
+От Вас требуют подтвердить исполнение приказа.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Подтвердить исполнение распоряжения&quot;)[
+
+(set: $v4Order to &quot;confirm&quot;)
+
+(go-to: &quot;Валерий — Чужая подпись&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Сообщить о постороннем использовании своего допуска&quot;)[
+
+(set: $v4Order to &quot;investigate&quot;)
+
+(go-to: &quot;Валерий — Чужая подпись&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Сохранить копию журнала и отложить ответ&quot;)[
+
+(set: $v4Order to &quot;copy&quot;)
+
+(go-to: &quot;Валерий — Чужая подпись&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="190" name="Валерий — Чужая подпись" tags="" position="3300,400" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:14 · ВНУТРЕННИЙ КОНТРОЛЬ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Чужая подпись
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $v4Order is &quot;confirm&quot;)[
+
+&lt;p&gt;
+Вы подтверждаете исполнение распоряжения.
+Если государство готово засчитать Вам работу,
+которую Вы не выполняли, спорить с ним
+прямо сейчас было бы неразумно.
+&lt;/p&gt;
+
+](else-if: $v4Order is &quot;investigate&quot;)[
+
+&lt;p&gt;
+Вы составляете служебную записку
+о неправомерном использовании своего допуска.
+Через несколько минут Вам возвращают её
+с требованием получить подпись ответственного
+за информационную безопасность.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Ответственным за информационную безопасность
+являетесь Вы.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы снимаете копию журнала и убираете её
+во внутренний карман пиджака.
+За годы государственной службы Вы усвоили,
+что документы особенно полезны в тех случаях,
+когда официально их никогда не существовало.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+При следующей попытке войти в систему
+терминал запрашивает подтверждение
+Ваших служебных полномочий.
+&lt;/p&gt;
+
+(if: $thirdArchive is &quot;reported&quot;)[
+
+&lt;p&gt;
+В списке недавних обращений мелькает
+знакомая фамилия. Несколько часов назад
+Вы сами передали в Канцелярию сведения
+о посещении архива Марией.
+&lt;/p&gt;
+
+](else-if: $thirdArchive is &quot;deleted&quot;)[
+
+&lt;p&gt;
+Вы вспоминаете, как недавно удалили
+из государственного архива запись
+о посещении Марии. Теперь было бы неплохо,
+если бы кто-нибудь проявил подобную
+заботливость и по отношению к Вам.
+&lt;/p&gt;
+
+]
+
+&lt;div id=&quot;v4-maria-check&quot;&gt;
+
+(if: $rehearsal is true)[
+
+&lt;div class=&quot;v4-demo&quot;&gt;
+
+РЕПЕТИЦИЯ · РЕШЕНИЕ МАРИИ
+
+&lt;select&gt;
+
+&lt;option value=&quot;defend&quot;&gt;
+Доказала непричастность Валерия
+&lt;/option&gt;
+
+&lt;option value=&quot;protect&quot;&gt;
+Скрыла сведения о Валерии
+&lt;/option&gt;
+
+&lt;option value=&quot;neutral&quot;&gt;
+Сохранила нейтралитет
+&lt;/option&gt;
+
+&lt;option value=&quot;report&quot;&gt;
+Передала сведения Роману
+&lt;/option&gt;
+
+&lt;option value=&quot;pending&quot;&gt;
+Ещё не закончила расследование
+&lt;/option&gt;
+
+&lt;/select&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;v4-status&quot;&gt;
+Проверка служебного допуска…
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-controls&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;v4-maria-retry v4-hidden&quot;&gt;
+Повторить запрос
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice v4-maria-next v4-hidden&quot;&gt;
+
+(link: &quot;Открыть журнал допуска&quot;)[
+
+&lt;script&gt;
+
+const r = window.EmpireValeryIV.maria();
+
+$v4MariaReported = !!r.reported;
+
+$v4MariaProtected = !!r.protected;
+
+$v4Innocent = !!r.innocence;
+
+$v4Maria =
+
+    !r.ready ? &quot;pending&quot; :
+
+    r.reported ? &quot;report&quot; :
+
+    r.innocence ? &quot;defend&quot; :
+
+    r.protected ? &quot;protect&quot; :
+
+    &quot;neutral&quot;;
+
+&lt;/script&gt;
+
+(go-to: &quot;Валерий — Ручное управление&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+
+    const demo = $rehearsal;
+
+    setTimeout(() =&gt; {
+
+        window.EmpireValeryIV.checkMaria(
+            prefix,
+            demo
+        );
+
+    },100);
+
+})();
+
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="191" name="Валерий — Ручное управление" tags="" position="3300,525" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:19 · РЕЗЕРВНЫЙ УЗЕЛ СВЯЗИ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Ручное управление
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $v4MariaReported is true)[
+
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 04-128&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В связи с поступившими сведениями
+действие Вашего служебного допуска
+приостановлено до окончания проверки.
+
+&lt;br&gt;&lt;br&gt;
+
+Просим оставаться на рабочем месте
+и обеспечить бесперебойное функционирование
+всех подведомственных систем.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Служба внутреннего контроля
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+В приложении к распоряжению указан
+источник поступивших сведений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Мария Нескромная.
+&lt;/p&gt;
+
+(if: $thirdArchive is &quot;reported&quot;)[
+
+&lt;p&gt;
+Что ж, по крайней мере в Вашей семье
+по-прежнему принято отвечать взаимностью.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы несколько секунд смотрите на её фамилию,
+после чего аккуратно складываете документ
+и убираете его в карман.
+Разговор с женой придётся отложить.
+&lt;/p&gt;
+
+]
+
+](else-if: $v4Innocent is true)[
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+ЗАКЛЮЧЕНИЕ ПРОВЕРКИ
+&lt;/div&gt;
+
+Предоставленные редакцией материалы
+подтверждают присутствие постороннего лица
+за служебным терминалом в момент
+отключения государственной связи.
+
+&lt;br&gt;&lt;br&gt;
+
+Оснований для ограничения допуска
+Валерия не установлено.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы узнаёте номер редакционной заявки.
+Судя по всему, Маша успела разобраться
+в обстоятельствах Вашего преступления
+раньше, чем Вы узнали о его существовании.
+&lt;/p&gt;
+
+](else-if: $v4MariaProtected is true)[
+
+&lt;p&gt;
+Проверка заканчивается неожиданно быстро.
+В журнале отсутствует часть документов,
+которые могли бы вызвать у Канцелярии
+неприятные вопросы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Последний запрос на получение этих материалов
+поступил из редакции «Барселонских ведомостей».
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы прекрасно знаете, кого следует поблагодарить.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Система сообщает, что проверка допуска
+может занять до тридцати рабочих дней.
+Вы решаете воспользоваться оборудованием,
+которое появилось задолго до учреждения
+службы внутреннего контроля.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+За металлической дверью в конце коридора
+сохранился старый аналоговый коммутатор.
+Его собирались вывезти ещё четыре года назад,
+но для этого требовалось спустить тяжёлый шкаф
+по лестнице с четвёртого этажа.
+&lt;/p&gt;
+
+&lt;p&gt;
+В своё время Вы лично добились исключения
+этой обязанности из должностной инструкции.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как выяснилось, весьма предусмотрительно.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+СХЕМА РЕЗЕРВНОГО ПОДКЛЮЧЕНИЯ
+&lt;/div&gt;
+
+А — Центральный архив.
+
+&lt;br&gt;
+
+В — Государственная типография.
+
+&lt;br&gt;
+
+Е — Служебный телеграф.
+
+&lt;br&gt;&lt;br&gt;
+
+Архив подключается к линии,
+номер которой совпадает с номером
+кабинета заказчика.
+
+&lt;br&gt;&lt;br&gt;
+
+Типография подключается на две линии
+выше архива по номеру.
+
+&lt;br&gt;&lt;br&gt;
+
+Телеграф использует линию,
+номер которой вдвое меньше номера архивной.
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Соедините три пары гнёзд. Сначала выберите
+гнездо слева, затем соответствующее справа.
+Чтобы отсоединить провод, нажмите на него
+возле любого из его концов.
+&lt;/p&gt;
+
+&lt;div id=&quot;v4-switch&quot;&gt;
+
+&lt;div class=&quot;v4-board&quot;&gt;
+
+&lt;img
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/valery-switchboard.png&quot;
+alt=&quot;Аналоговый коммутатор&quot;&gt;
+
+&lt;svg viewBox=&quot;0 0 1000 750&quot;
+preserveAspectRatio=&quot;none&quot;&gt;&lt;/svg&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-status&quot;&gt;
+
+Свободных соединительных шнуров — 3.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-controls&quot;&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;v4-reset&quot;&gt;
+Отсоединить
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;v4-check&quot;&gt;
+Проверить
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice v4-switch-next v4-hidden&quot;&gt;
+
+(link: &quot;Войти в резервную систему&quot;)[
+
+(set: $v4SwitchSolved to true)
+(set: $v4Reserve to true)
+
+(go-to: &quot;Валерий — Первоначальный доступ&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice v4-skip&quot;&gt;
+
+(link: &quot;Оставить коммутатор и воспользоваться аварийным терминалом&quot;)[
+
+(set: $v4SwitchSkipped to true)
+
+(go-to: &quot;Валерий — Первоначальный доступ&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+setTimeout(() =&gt; {
+
+    window.EmpireValeryIV.board();
+
+},100);
+
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="192" name="Валерий — Первоначальный доступ" tags="" position="3300,650" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:27 · ЦЕНТРАЛЬНЫЙ РЕЕСТР
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Первоначальный доступ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $v4SwitchSolved is true)[
+
+&lt;p&gt;
+Внутри коммутатора срабатывает реле.
+На соседнем столе оживает терминал,
+который числится неисправным
+с момента последней инвентаризации.
+&lt;/p&gt;
+
+&lt;p&gt;
+Резервная линия позволяет работать
+с архивом независимо от центральной системы.
+При необходимости через неё можно будет
+передать распоряжение об отмене
+чрезвычайных ограничений.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Аварийный терминал позволяет просмотреть
+часть служебного журнала. Для восстановления
+государственной связи его возможностей
+недостаточно, однако установить происхождение
+распоряжения всё ещё можно.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;v4-terminal&quot;&gt;
+
+&lt;div class=&quot;v4-terminal-head&quot;&gt;
+ЖУРНАЛ АДМИНИСТРИРОВАНИЯ
+&lt;/div&gt;
+
+30.12 · 18:42
+&lt;br&gt;
+Регистрация пакета документов.
+&lt;br&gt;&lt;br&gt;
+
+31.12 · 21:17
+&lt;br&gt;
+Создание протокола № 0000.
+&lt;br&gt;&lt;br&gt;
+
+31.12 · 23:17
+&lt;br&gt;
+Регистрация ордеров.
+&lt;br&gt;&lt;br&gt;
+
+31.12 · 23:22
+&lt;br&gt;
+Ограничение связи.
+&lt;br&gt;&lt;br&gt;
+
+01.01 · 00:47
+&lt;br&gt;
+Исполнение распоряжения.
+&lt;br&gt;&lt;br&gt;
+
+&lt;div class=&quot;v4-terminal-yellow&quot;&gt;
+Заказчик — кабинет № 4.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы открываете сведения об учётной записи,
+с которой выполнялись эти операции.
+Система запрашивает подтверждение
+Вашего уровня допуска.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПРОВЕРКА ПОЛНОМОЧИЙ
+&lt;/div&gt;
+
+&lt;p&gt;
+Власть — (print: $power)/5
+&lt;/p&gt;
+
+&lt;p&gt;
+Осведомлённость — (print: $awareness)/8
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $v4Innocent is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Воспользоваться допуском, восстановленным благодаря Марии&quot;)[
+
+(set: $v4Access to &quot;maria&quot;)
+(set: $v4OwnerFound to true)
+
+(go-to: &quot;Валерий — Владелец системы&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $power &gt;= 5 and $v4MariaReported is false)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Запросить сведения на основании должностных полномочий&quot;)[
+
+(set: $v4Access to &quot;direct&quot;)
+(set: $v4OwnerFound to true)
+
+(go-to: &quot;Валерий — Владелец системы&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $awareness &gt;= 8 and $v4SwitchSolved is true)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Восстановить историю регистрации через резервный архив&quot;)[
+
+(set: $v4Access to &quot;archive&quot;)
+(set: $v4OwnerFound to true)
+
+(go-to: &quot;Валерий — Владелец системы&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+(if: $abilityUsed is false and $hasAbility is true and $resources &gt;= 6 and ($power &lt; 5 or $v4MariaReported is true))[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОСОБАЯ СПОСОБНОСТЬ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Без административных прав»
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы можете воспользоваться служебными ресурсами
+вместо должностных полномочий.
+После применения способности будет израсходовано
+две единицы ресурсов.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice special-ability&quot;&gt;
+
+(link: &quot;◆ Без административных прав&quot;)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;p&gt;
+Использовать особую способность?
+Повторно применить её в этой партии
+будет невозможно.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice special-ability&quot;&gt;
+
+(link: &quot;Подтвердить использование способности&quot;)[
+
+(set: $v4Access to &quot;override&quot;)
+(set: $v4OwnerFound to true)
+(set: $v4Ability to true)
+(set: $abilityUsed to true)
+
+(go-to: &quot;Валерий — Владелец системы&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Изучить доступную часть журнала&quot;)[
+
+(set: $v4Access to &quot;limited&quot;)
+
+(go-to: &quot;Валерий — Владелец системы&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="193" name="Валерий — Владелец системы" tags="" position="3300,775" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:31 · СЛУЖЕБНЫЙ АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Владелец системы
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В перечне пользователей Вы находите
+Императора, Верховного канцлера,
+руководителей государственных учреждений
+и собственную учётную запись.
+Вы собираетесь закрыть реестр,
+когда замечаете, что нумерация начинается
+с единицы, хотя внизу страницы указано
+на одного пользователя больше.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-terminal&quot;&gt;
+
+&lt;div class=&quot;v4-terminal-head&quot;&gt;
+ГОСУДАРСТВЕННЫЙ РЕЕСТР
+&lt;/div&gt;
+
+001 · АРТЕМИЙ I
+&lt;br&gt;
+Уровень полномочий — 10
+
+&lt;br&gt;&lt;br&gt;
+
+002 · РОМАН
+&lt;br&gt;
+Уровень полномочий — 9
+
+&lt;br&gt;&lt;br&gt;
+
+003 · АСЯ
+&lt;br&gt;
+Уровень полномочий — 8
+
+&lt;br&gt;&lt;br&gt;
+
+──────────────
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;div class=&quot;v4-terminal-yellow&quot;&gt;
+Скрытых пользователей — 1
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $v4OwnerFound is true)[
+
+&lt;p&gt;
+Вы меняете порядок сортировки.
+Спустя несколько секунд над именем
+Императора появляется ещё одна строка.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-terminal&quot;&gt;
+
+&lt;div class=&quot;v4-terminal-head&quot;&gt;
+УЧЁТНАЯ ЗАПИСЬ № 000
+&lt;/div&gt;
+
+Пользователь — СВВ
+
+&lt;br&gt;&lt;br&gt;
+
+Дата регистрации —
+до учреждения Империи.
+
+&lt;br&gt;&lt;br&gt;
+
+Уровень полномочий —
+первоначальный.
+
+&lt;br&gt;&lt;br&gt;
+
+Право изменения законодательства —
+предоставлено.
+
+&lt;br&gt;&lt;br&gt;
+
+Право назначения должностных лиц —
+предоставлено.
+
+&lt;br&gt;&lt;br&gt;
+
+Право изменения результатов —
+предоставлено.
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;div class=&quot;v4-terminal-red&quot;&gt;
+Отзыв полномочий невозможен.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы открываете справочник государственных
+сокращений. Под буквами «СВВ» значится
+Служба внутренней верификации,
+расформированная несколько лет назад.
+&lt;/p&gt;
+
+&lt;p&gt;
+Всё было бы вполне объяснимо,
+если бы в журнале этой службы
+не сохранилось распоряжение
+о её собственном создании.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Распоряжение подписано пользователем СВВ.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы запрашиваете перечень документов,
+которые пользователь подготовил
+за последние сутки.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+ОЧЕРЕДЬ ГОСУДАРСТВЕННОЙ ПЕЧАТИ
+&lt;/div&gt;
+
+Приветственное обращение
+Императора Артемия I
+по случаю победы на выборах.
+
+&lt;br&gt;&lt;br&gt;
+
+Приветственное обращение
+Виктории Саженевой
+по случаю победы на выборах.
+
+&lt;br&gt;&lt;br&gt;
+
+Распоряжение о помиловании
+политических заключённых.
+
+&lt;br&gt;&lt;br&gt;
+
+Распоряжение об отказе
+в помиловании политических заключённых.
+
+&lt;br&gt;&lt;br&gt;
+
+Опровержение публикации
+Марии Нескромной.
+
+&lt;br&gt;&lt;br&gt;
+
+Опровержение сведений
+об отсутствии публикации
+Марии Нескромной.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Последние два документа подготовлены
+ещё вчера вечером. Вы хорошо помните,
+что в это время Маша выбирала,
+какую рубашку Вам надеть на заседание,
+и даже не собиралась возвращаться
+в редакцию.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Получить сведения о дополнительном
+пользователе Вам не удаётся.
+Однако в журнале остаётся адрес учреждения,
+из которого поступали все распоряжения.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+СЛУЖЕБНАЯ ВЫПИСКА
+&lt;/div&gt;
+
+Отдел первоначальной регистрации.
+
+&lt;br&gt;&lt;br&gt;
+
+Императорский дворец.
+
+&lt;br&gt;&lt;br&gt;
+
+Кабинет № 4.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы работаете в техническом департаменте
+достаточно давно, чтобы помнить расположение
+всех государственных подразделений.
+Такого отдела Вы прежде не встречали.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В коридоре раздаются шаги.
+На этот раз Вы успеваете забрать
+из принтера все документы.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Распорядиться полученными сведениями&quot;)[
+
+(go-to: &quot;Валерий — Служебная необходимость&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="194" name="Валерий — Служебная необходимость" tags="" position="3300,900" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:35 · СЛУЖЕБНЫЙ ТЕЛЕГРАФ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Служебная необходимость
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+В резервном помещении сохранился
+старый телеграфный аппарат.
+Бумаги в нём хватит на одно отправление,
+после чего придётся подниматься
+за новым рулоном в канцелярию.
+&lt;/p&gt;
+
+&lt;p&gt;
+Учитывая последние события,
+Вы предпочли бы туда не подниматься.
+&lt;/p&gt;
+
+(if: $v3Clock is &quot;mirror&quot; or $v3InformationOutcome is &quot;bargain&quot;)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЧАСТНАЯ ТЕЛЕГРАММА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Валер, надеюсь, ты помнишь
+наш разговор о будущем технического
+департамента.
+
+&lt;br&gt;&lt;br&gt;
+
+Сейчас мне особенно важно знать,
+можно ли восстановить связь
+без разрешения Императора.
+
+&lt;br&gt;&lt;br&gt;
+
+И не переживай насчёт должности.
+Я помню, что обещала.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Виктория
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете последнюю строчку.
+С учётом обнаруженных документов
+слово «обещала» приобретает
+несколько иной смысл.
+&lt;/p&gt;
+
+]
+
+(if: $v4MariaReported is true)[
+
+&lt;p&gt;
+В списке адресатов по-прежнему
+сохраняется редакция Марии.
+Вы некоторое время смотрите
+на знакомый телеграфный адрес.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кому Вы доверите полученные сведения?
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Передать материалы Марии для независимого расследования&quot;)[
+
+(set: $v4Recipient to &quot;maria&quot;)
+
+(go-to: &quot;Валерий — Государственная должность&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Направить документы Роману в Тайную канцелярию&quot;)[
+
+(set: $v4Recipient to &quot;roman&quot;)
+
+(go-to: &quot;Валерий — Государственная должность&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Предупредить Артемия о существовании скрытого пользователя&quot;)[
+
+(set: $v4Recipient to &quot;emperor&quot;)
+
+(go-to: &quot;Валерий — Государственная должность&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Передать сведения Виктории и предложить свою помощь&quot;)[
+
+(set: $v4Recipient to &quot;victoria&quot;)
+
+(set: $v4Career to true)
+
+(go-to: &quot;Валерий — Государственная должность&quot;)
+
+]
+
+&lt;/div&gt;
+
+(if: $v4OwnerFound is true and $cunning &gt;= 7)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Оставить оригиналы себе, а Виктории предложить переговоры о должности&quot;)[
+
+(set: $v4Recipient to &quot;bargain&quot;)
+
+(set: $v4Career to true)
+
+(go-to: &quot;Валерий — Государственная должность&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Никому не сообщать о результатах проверки&quot;)[
+
+(set: $v4Recipient to &quot;private&quot;)
+
+(go-to: &quot;Валерий — Государственная должность&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="195" name="Валерий — Государственная должность" tags="" position="3300,1025" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:42 · ТЕХНИЧЕСКИЙ ДЕПАРТАМЕНТ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Государственная должность
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $v4Recipient is &quot;maria&quot;)[
+
+&lt;p&gt;
+Вы передаёте документы в редакцию.
+Если кто-нибудь и способен разобраться,
+почему государственная типография
+заранее знает содержание завтрашних газет,
+то это Маша.
+&lt;/p&gt;
+
+](else-if: $v4Recipient is &quot;roman&quot;)[
+
+&lt;p&gt;
+Вы адресовываете телеграмму лично
+Верховному канцлеру. У Романа достаточно
+полномочий, чтобы проверить любой кабинет
+во дворце, и достаточно причин
+не рассказывать Вам о результатах проверки.
+&lt;/p&gt;
+
+](else-if: $v4Recipient is &quot;emperor&quot;)[
+
+&lt;p&gt;
+Вы направляете сведения непосредственно
+Императору. Если кто-то действительно
+распоряжается государством от его имени,
+Артемий должен узнать об этом первым.
+&lt;/p&gt;
+
+](else-if: $v4Recipient is &quot;victoria&quot;)[
+
+&lt;p&gt;
+Вы сообщаете Виктории, что готовы
+помочь с восстановлением связи.
+При благоприятном исходе сегодняшних событий
+техническому департаменту понадобится
+новый руководитель.
+&lt;/p&gt;
+
+](else-if: $v4Recipient is &quot;bargain&quot;)[
+
+&lt;p&gt;
+Вы оставляете оригиналы документов у себя.
+Виктории достаточно знать, что они существуют
+и что Ваши представления о будущей должности
+с тех пор несколько изменились.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Вы вынимаете чистый телеграфный бланк
+из аппарата и возвращаете его на место.
+Некоторые сведения со временем
+только прибавляют в цене.
+&lt;/p&gt;
+
+]
+
+&lt;div id=&quot;v4-finish&quot;&gt;
+
+&lt;div class=&quot;v4-status&quot;&gt;
+Регистрация служебного решения…
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-controls&quot;&gt;
+
+&lt;button type=&quot;button&quot;
+class=&quot;v4-retry v4-hidden&quot;&gt;
+Повторить
+&lt;/button&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;v4-finish-next v4-hidden&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Завершить работу с терминалом&quot;)[
+
+(unless: $storyApplied contains &quot;v4-finish&quot;)[
+
+(set: $storyApplied to it + (a:&quot;v4-finish&quot;))
+
+(set: _influence to 0)
+(set: _awareness to 0)
+(set: _cunning to 0)
+(set: _authority to 0)
+(set: _resources to 0)
+
+(if: $v4Order is &quot;confirm&quot;)[
+
+(set: _authority to 1)
+
+]
+
+(if: $v4Order is &quot;investigate&quot;)[
+
+(set: _awareness to 1)
+
+]
+
+(if: $v4Order is &quot;copy&quot;)[
+
+(set: _cunning to 1)
+
+]
+
+(if: $v4SwitchSolved is true)[
+
+(set: _resources to _resources + 1)
+
+]
+
+(if: $v4OwnerFound is true)[
+
+(set: _awareness to _awareness + 1)
+
+]
+
+(if: $v4Ability is true)[
+
+(set: _resources to _resources - 2)
+
+(set: _cunning to _cunning + 1)
+
+]
+
+(if: $v4Recipient is &quot;bargain&quot;)[
+
+(set: _influence to 2)
+
+]
+
+(if: $v4Recipient is &quot;private&quot;)[
+
+(set: _cunning to _cunning + 1)
+
+]
+
+(set: $statChange to (a:
+
+0,
+_influence,
+_awareness,
+_cunning,
+_authority,
+_resources
+
+))
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(if: $v4Recipient is &quot;maria&quot;)[
+
+(set: $relationMaria to
+(min:10,$relationMaria + 2))
+
+]
+
+(if: $v4Recipient is &quot;roman&quot;)[
+
+(set: $relationRoman to
+(min:10,$relationRoman + 2))
+
+]
+
+(if: $v4Recipient is &quot;emperor&quot;)[
+
+(set: $relationImperator to
+(min:10,$relationImperator + 2))
+
+]
+
+(if: $v4Recipient is &quot;victoria&quot;)[
+
+(set: $relationVictoria to
+(min:10,$relationVictoria + 2))
+
+]
+
+(if: $v4Recipient is &quot;bargain&quot;)[
+
+(set: $relationVictoria to
+(min:10,$relationVictoria + 1))
+
+]
+
+](else:)[
+
+&lt;script&gt;
+
+(() =&gt; {
+
+    const result =
+        window.EmpireValeryIV.result();
+
+    const r = result?.relations || {};
+
+    if (Number.isFinite(r[&quot;Мария&quot;])) {
+
+        $relationMaria = r[&quot;Мария&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Роман&quot;])) {
+
+        $relationRoman = r[&quot;Роман&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Артемий&quot;])) {
+
+        $relationImperator = r[&quot;Артемий&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Виктория&quot;])) {
+
+        $relationVictoria = r[&quot;Виктория&quot;];
+    }
+
+})();
+
+&lt;/script&gt;
+
+]
+(if: $rehearsal is true and $v4SwitchSolved is true)[
+
+&lt;script&gt;
+
+window.EmpireSoyka?.valeryDemo?.();
+
+&lt;/script&gt;
+
+]
+(set: $v4Saved to true)
+(set: $v4Completed to true)
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы уже собираетесь уходить,
+когда принтер неожиданно начинает работать.
+Из приёмного лотка медленно выползает
+последний лист.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+ШТАТНОЕ РАСПИСАНИЕ
+&lt;/div&gt;
+
+Департамент государственной связи.
+
+&lt;br&gt;&lt;br&gt;
+
+(if: $v4Career is true or $v3Clock is &quot;mirror&quot; or $v3InformationOutcome is &quot;bargain&quot;)[
+
+Руководитель департамента —
+Валерий, барон Индезит.
+
+&lt;br&gt;&lt;br&gt;
+
+Основание — смена государственного управления.
+
+&lt;br&gt;&lt;br&gt;
+
+Дата вступления в должность —
+после официального объявления результатов.
+
+](else:)[
+
+Главный специалист —
+Валерий, барон Индезит.
+
+&lt;br&gt;&lt;br&gt;
+
+Вопрос о назначении руководителя
+будет рассмотрен после официального
+объявления результатов.
+
+]
+
+&lt;br&gt;&lt;br&gt;
+
+Дополнительные обязанности —
+организация перемещения крупногабаритного
+холодильного оборудования.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете последний пункт.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Нет. Вот с этим Вы совершенно точно
+не согласны.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+СЛУЖЕБНЫЕ ЗАДАНИЯ ВЫПОЛНЕНЫ
+&lt;/div&gt;
+
+(if: $v4SwitchSolved is true)[
+
+&lt;p&gt;
+Резервная линия государственной связи
+восстановлена.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Резервная линия осталась отключённой.
+&lt;/p&gt;
+
+]
+
+(if: $v4OwnerFound is true)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Обнаружена учётная запись
+первоначального владельца системы.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Официальная поддержка Империи — 100%.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link-repeat: &quot;Открыть «Сойку»&quot;)[
+
+&lt;script&gt;
+
+window.EmpireSoyka?.open();
+
+&lt;/script&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ПРОДОЛЖЕНИЕ СЛЕДУЕТ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Индивидуальный этап завершён.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+
+    const demo = $rehearsal;
+
+    const choices = {
+
+        order: $v4Order,
+
+        access: $v4Access,
+
+        recipient: $v4Recipient,
+
+        maria: $v4Maria,
+
+        reserve: $v4SwitchSolved
+
+    };
+
+    setTimeout(() =&gt; {
+
+        window.EmpireValeryIV.finish(
+
+            prefix,
+
+            choices,
+
+            demo
+
+        );
+
+    },100);
+
+})();
+
+&lt;/script&gt;
+
+&lt;/div&gt;
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
