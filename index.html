@@ -65022,7 +65022,40 @@ window.EmpirePersonalGoals = (() => {
         finished
     ) {
 
-        const info = goals[player];
+        const originalInfo = goals[player];
+
+const info = originalInfo
+
+    ? {
+
+        ...originalInfo,
+
+        tasks: [...originalInfo.tasks]
+
+    }
+
+    : null;
+
+const fourthGoal =
+
+    player === "Валерий" &&
+
+    root.dataset.fourthGoal === "true";
+
+if (fourthGoal && info) {
+
+    info.tasks.push(
+
+        "Обеспечить досрочное вступление в должность."
+
+    );
+
+    info.description =
+
+        "Ещё совсем недавно Вы считали, " +
+
+        "что достигли предела собственных амбиций.";
+}
 
         if (!info || !root.isConnected) return;
 
@@ -65031,6 +65064,19 @@ window.EmpirePersonalGoals = (() => {
         const done = new Set(
             completed.map(Number)
         );
+/* ВАЛЕРИЙ — ПРЕСТОЛОНАСЛЕДИЕ */
+
+if (fourthGoal) {
+
+    done.add(1);
+    done.add(2);
+    done.add(3);
+
+    if (root.dataset.fourthCompleted === "true") {
+
+        done.add(4);
+    }
+}
 
         const heading = node(
 
@@ -65123,7 +65169,15 @@ window.EmpirePersonalGoals = (() => {
 
             /* РАСКРЫТИЕ УСЛОВИЯ */
 
-            if (isDone || finished) {
+            if (
+
+    isDone ||
+
+    finished ||
+
+    (fourthGoal && number === 4)
+
+) {
 
                 const label = node(
 
@@ -65167,6 +65221,33 @@ window.EmpirePersonalGoals = (() => {
 
             }
 
+if (fourthGoal && number === 4) {
+
+    row.classList.add("empire-goal-fourth");
+
+    if (!isDone && !finished) {
+
+        const note = node(
+
+            "div",
+
+            "empire-goal-vacancy",
+
+            "Вакансия в настоящее время занята."
+
+        );
+
+        const label = row.querySelector(
+            ".empire-goal-text"
+        );
+
+        if (label) {
+
+            label.appendChild(note);
+        }
+    }
+}
+
             list.appendChild(row);
 
         });
@@ -65186,10 +65267,12 @@ window.EmpirePersonalGoals = (() => {
         if (finished) {
 
             const success =
-                [1, 2, 3].every(
-                    number => done.has(number)
-                );
 
+    info.tasks.every(
+
+        (_, index) => done.has(index + 1)
+
+    );
             const verdict = node(
 
                 "div",
@@ -65219,17 +65302,21 @@ window.EmpirePersonalGoals = (() => {
 
     async function start(
 
-        prefix,
+    prefix,
 
-        player,
+    player,
 
-        rehearsal,
+    rehearsal,
 
-        demoGoals,
+    demoGoals,
 
-        demoFinished
+    demoFinished,
 
-    ) {
+    fourthGoal = false,
+
+    fourthCompleted = false
+
+) {
 
         const roots = document.querySelectorAll(
             ".empire-personal-goals"
@@ -65238,6 +65325,17 @@ window.EmpirePersonalGoals = (() => {
         const root = roots[roots.length - 1];
 
         if (!root || !goals[player]) return;
+root.dataset.fourthGoal = String(
+
+    player === "Валерий" && fourthGoal === true
+
+);
+
+root.dataset.fourthCompleted = String(
+
+    player === "Валерий" && fourthCompleted === true
+
+);
 
         const request = {};
 
@@ -89094,6 +89192,20 @@ const correct = {
 (set: $v4Career to false)
 
 (set: $v4Saved to false)
+(set: $successionOpened to false)
+(set: $successionRevealed to false)
+(set: $successionAccepted to false)
+(set: $successionRefused to false)
+
+(set: $v4Heir to false)
+(set: $v4FourthGoal to false)
+(set: $v4FourthCompleted to false)
+
+(set: $achievementSubstitute to false)
+(set: $achievementAppetite to false)
+(set: $achievementCareer to false)
+(set: $achievementNothingPersonal to false)
+(set: $achievementWalk to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -124369,6 +124481,8 @@ $v4Maria =
 Как выяснилось, весьма предусмотрительно.
 &lt;/p&gt;
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
 &lt;p&gt;
 Вы открываете металлическую дверцу.
 Внутри пахнет пылью и нагретой изоляцией.
@@ -124385,6 +124499,8 @@ $v4Maria =
 &lt;/p&gt;
 
 &lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;div class=&quot;v4-document-title&quot;&gt;
 ИНВЕНТАРНАЯ КАРТОЧКА № 018
