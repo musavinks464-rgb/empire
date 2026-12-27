@@ -79237,7 +79237,7 @@ window.EmpireSoyka = (() => {
 
     function makeDemo() {
 
-        const posts = [{event:"cell17",time:"01:08",author:"Министерство правды",body:"Тайная канцелярия сообщает. Министр государственной пропаганды Артём Двапутин временно отстранён от обязанностей в связи с добровольным содействием следствию. Состояние здоровья удовлетворительное. Жалоб не поступало."},
+        const posts = [
 
             {
 
@@ -79353,32 +79353,6 @@ window.EmpireSoyka = (() => {
     }
 
 
-    
- const clock17=new Map();
- function demoComplaint(){
-   if(!demo)return;
-   if(!demoData)demoData=makeDemo();
-   if(!demoData.posts.some(p=>p.event==="cell17_reply")){
-    demoPublish("Артём","Я жаловался.");
-    Object.assign(demoData.posts[0],{event:"cell17_reply",time:"01:23"});
-    if(dialog?.open)newest.hidden=false;
-   }
-   refresh();
- }
- function locked17(){
-   const p=data?.posts?.find(p=>p.event==="cell17_reply");
-   if(!p)return false;
-   const k=data.session+"-"+p.id;
-   if(!clock17.has(k)){
-     clock17.set(k,Date.now()+6000);
-     setTimeout(()=>{
-       if(!locked17())return;
-       dialog?.querySelectorAll(".sy17-lock").forEach(x=>x.hidden=false);
-       if(dialog?.open&&tab==="mine"&&data.me==="Артём")render();
-     },6050);
-   }
-   return Date.now()>=clock17.get(k)
- }
  function demoPublish(author,body) {
 
         demoData.posts.unshift({
@@ -79419,7 +79393,23 @@ window.EmpireSoyka = (() => {
             }
 
 
-            if (action === "statement") { if(demoRole==="Артём"&&locked17()&&extra.p_choice!==3)throw Error("Публикации ограничены.");
+           if (action === "statement") {
+
+    if (
+
+        demoRole === "Артём" &&
+
+        prisonRestricted() &&
+
+        extra.p_choice !== 3
+
+    ) {
+
+        throw Error(
+            "Доступ к публикациям ограничен."
+        );
+
+    }
 
                 if (!demoData.statement) {
 
@@ -79885,16 +79875,6 @@ function prisonDemo(event) {
 
         }
 
-
-        
- if(post.event==="cell17"){
-   const im=new Image();im.src=base+"news-artem-prison.png";
-   im.alt="Задержание Артёма Двапутина";im.style.width="100%";card.append(im)
- }
- if(post.event==="cell17_reply"){
-   const tag=el("div","sy17-lock","ДОСТУП К ПУБЛИКАЦИЯМ ОГРАНИЧЕН");
-   tag.hidden=!locked17();card.append(tag);
- }
 /* ЗАДЕРЖАНИЕ АРТЁМА */
 
 if (post.event === "cell17") {
@@ -80063,8 +80043,6 @@ if (
     return;
 
 }
-
-if(data.me==="Артём"&&locked17())return;
 
         if (
 
@@ -80624,23 +80602,49 @@ if(data.me==="Артём"&&locked17())return;
     }
 
 
-    function makeLaunch() {
-if (launch?.isConnected) {
+    /* ПРИКРЕПЛЕНИЕ СОЙКИ К РАДИО */
 
-    const radio = document.getElementById("barcelona-fm");
+function dockSoyka() {
 
-    if (radio && launch.parentElement !== radio) {
+    if (!launch) return;
 
-        radio.appendChild(launch);
+    const host =
+
+        document.getElementById("barcelona-fm")
+
+        || document.body;
+
+    if (launch.parentElement !== host) {
+
+        host.appendChild(launch);
 
     }
 
-    return;
 }
 
-        if (launch?.isConnected) return;
+new MutationObserver(dockSoyka).observe(
 
+    document.body,
 
+    {
+
+        childList:true,
+
+        subtree:true
+
+    }
+
+);
+
+function makeLaunch() {
+
+    if (launch) {
+
+        dockSoyka();
+
+        return;
+
+    }
         launch = button(
 
             "",
@@ -80691,23 +80695,14 @@ if (launch?.isConnected) {
 
         launch.append(badge);
 
-
-        const radio = document.getElementById("barcelona-fm");
-
-if (radio) {
-
-    radio.appendChild(launch);
-
-} else {
-
-    document.body.appendChild(launch);
-
-}
+dockSoyka();
 
     }
 
 
-    function destroy() { clock17.clear();
+   function destroy() {
+
+    prisonTimers.clear();
 
         version++;
 
@@ -80830,16 +80825,12 @@ if (radio) {
             const oldTop = data?.posts?.[0]?.id;
 
             data = next;
-data = next;
 
 prisonRestricted();
 
 makeLaunch();
 
-
-            makeLaunch(); locked17();
-
-            updateBadge();
+updateBadge();
 
 
             if (
@@ -80955,8 +80946,17 @@ makeLaunch();
     setInterval(refresh,4500);
 
 
-    return {open,sync,refresh,demoComplaint};
+    return {
 
+    open,
+
+    sync,
+
+    refresh,
+
+    prisonDemo
+
+};
 })();
 /* =========================================
    ГЛАВА IV
@@ -82503,195 +82503,6 @@ window.EmpirePrison = (() => {
 
 })();
 ;
-window.IV17 = (() => {
- const base="https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
- const A="Алла", T="Артём";
- const effects={
- copy:[0,0,1,1,0,0,1], file:[1,0,0,0,1,0,-2], hide:[0,0,0,1,-1,1,2],
- post:[-1,2,0,0,1,0,-1], private:[0,0,1,1,0,0,2], quiet:[0,0,0,0,1,1,-1],
- appeal:[1,0,0,0,2,0,1], approve:[0,1,0,0,0,2,-1], delay:[0,0,1,1,0,0,0],
- vote:[2,0,0,0,-1,0,0], refuse:[0,-1,0,0,2,0,0], sign:[0,1,0,0,-1,2,-2],
- source:[0,0,2,1,0,0,0], audit:[0,1,0,0,2,0,1]
- };
- const ends={
- copy:"Машинист на секунду поднимает глаза. «Семнадцатая? Я отнесу сам».",
- file:"Дело принято. В графе «Кто передал материалы» стоит Ваша фамилия.",
- hide:"Вы прячете карточку в подкладку пальто. В журнале выдачи остаётся Ваша подпись.",
- post:"Машинист дважды стучит в стену. Напечатали.",
- private:"Из архива возвращается клочок бумаги. «Передам ей лично».",
- quiet:"Вы возвращаете бумагу. Из-за стены слышится тихое «Спасибо».",
- appeal:"Секретарь сверяет номера. Две разные редакции одного указа. Передача полномочий остановлена.",
- approve:"Временное управление передано Канцелярии. Внизу стоит Ваша виза.",
- delay:"В протокол вписывают Ваше особое мнение. Документ уходит канцлеру без Вашей подписи.",
- vote:"Секретарь меняет итог на три против двух. Престол остаётся за Артемием. Старый подсчёт сохранился на копирке.",
- refuse:"Вы не подписали обращение. Машинист показывает второй экземпляр. Там подпись уже стоит.",
- sign:"Вам обещают пересмотреть меру пресечения. Подписанный текст забирают в типографию.",
- source:"Источник сообщает пароль ночной смены. Типография снимает подложное обращение с печати. Заказчик указан как «Кабинет № 4».",
- audit:"Дежурный сверяет подписи и останавливает тираж. Один контрольный оттиск остаётся у Вас."
- };
- let result, run=0, timer;
- function mount(prefix,me,demo,spent,trust,past,protocol) {
-  const gen=++run, a=me===A, n=Number(String(prefix).match(/^Empire-(\d+)-$/)?.[1]);
-  clearTimeout(timer);
-  const el=Array.from(document.querySelectorAll(".iv17")).pop();
-  if(!el || ![A,T].includes(me))return;
-  if(!window.EmpirePrison?.getState){el.textContent="Сначала установите блок EmpirePrison с передачей и осмотром.";return}
-  const live=()=>gen===run && el.isConnected;
-  let d,busy=false,key="",drawer=-1;
-  const seen=new Set(), storage="iv17-"+prefix+"-"+me;
-  const demoGet=()=>JSON.parse(sessionStorage.getItem(storage)||"{}");
-  async function rpc(step=0,pick=null){
-   if(demo){
-    const s=demoGet();
-    if(step){
-     const prop=step===1?"first":"second";
-     if(!s[prop])s[prop]=pick;
-     sessionStorage.setItem(storage,JSON.stringify(s));
-     }
-    if(s.first==="post")window.EmpireSoyka?.demoComplaint?.();
-    const pack=window.EmpirePrison?.getState()||{};
-    const change=(s.first?effects[s.first][6]:0)+(s.second?effects[s.second][6]:0);
-    return {...pack,...s,trust:Math.min(10,Math.max(0,trust+change)),used:spent,help:JSON.parse(sessionStorage.getItem("iv17-"+prefix+"-"+(a?T:A))||"{}").first===(a?"private":"copy"),
-      items:pack.received?pack.items:[],discoveries:pack.discoveries||[]};
-   }
-   if(!Number.isInteger(n))throw Error("Не определена партия.");
-   const db=await Empire.connect();
-   const r=await db.rpc("empire_iv17",{p_session:n,p_step:step,p_pick:pick});
-   if(r.error)throw r.error;
-   if(r.data?.character!==me)throw Error("Проверьте выбранную роль.");
-   return r.data;
-  }
-  function add(tag,cls,txt,parent=el){
-   const b=document.createElement(tag);b.className=cls;b.textContent=txt;
-   parent.append(b);return b;
-  }
-  const say=t=>add("p","",t);
-  const note=t=>add("div","iv-prison-status",t);
-  const paper=t=>add("div","iv-prison-paper",t);
-  function btn(t,fn,parent=el){
-   const b=add("button","iv-prison-button",t,parent);
-   b.type="button";b.onclick=fn;return b;
-  }
-  function option(k,t){
-   btn(t,async()=>{
-    if(busy)return;
-    busy=true;
-    try{
-     const step=d.first?2:1;
-     const ok=await EmpireConfirm({department:a?"ОСОБЫЙ АРХИВ":"КАМЕРА № 17",icon:"◆",
-      title:"Подтвердить решение?",text:t,warning:["vote","source"].includes(k)?
-      "Способность будет израсходована до конца игры.":"Изменить решение будет невозможно.",
-      yes:"Подтвердить",no:"Подумать"});
-     if(!ok||!live())return;
-     d=await rpc(step,k);
-     if(!live())return;
-     key=JSON.stringify(d);
-     draw();EmpireSoyka.refresh().catch(()=>{});
-     if(!demo)window.Empire?.relationsLive?.refresh?.();
-    }catch(e){if(live())note(e.message)}finally{busy=false}
-   });
-  }
-  function archive(){
-   say("— До смены караула пять минут. Если спросят, я Вас сюда не пускал.");
-   note("В описи три раздела. Найдите ордер № 17 и проверьте, кому поручили следить за редакцией.");
-   const box=add("div","iv17-box","");
-   const img=add("img","","",box);img.src=base+"alla-archive.png";img.alt="Архив";
-   const labels=["01–15","16–30","31–45","Личные дела","Связь","Резерв"];
-   labels.forEach((v,i)=>{
-    const b=btn((seen.has(i)?"✓ ":"")+v,()=>{drawer=i;seen.add(i);draw()},box);
-    b.style.left=(i%2*50+3)+"%";b.style.top=(Math.floor(i/2)*33+8)+"%";
-   });
-   if(drawer>=0){
-    const im=add("img","iv17-open","");im.src=base+"alla-archive-open.png";
-    paper([
-     "№ 12. Задержать машиниста за изготовление лишнего экземпляра. На полях его рукой — «Их было восемь».",
-     "№ 17 · Артём Двапутин. Ордер оформлен в 23:17. Доставлен в 01:04. Основание вписать после эфира.",
-     "№ 42. Редакцию перевести на резервную линию. Ответственный — отдел связи.",
-     "Алла Благонадёжная. Камера № 18. Время поступления __________. К карточке приколота Ваша вчерашняя фотография.",
-     "23:22 · По первой публикации Двапутина из-под стражи закрыть ему доступ к печати. Отметку о выполнении поставить через шесть секунд.",
-     "00:31 · Приложение № 2. В случае выбытия Императора полномочия переходят Верховному канцлеру."
-    ][drawer]);
-    if(drawer===1){
-     const photo=add("img","iv17-photo","");photo.alt="Артём · 17";photo.src=base+"artem-prisoner.png";
-     photo.onerror=()=>photo.remove();
-    }
-   }
-   if(!seen.has(1)||!seen.has(4)){note("Найдено документов — "+(+seen.has(1)+ +seen.has(4))+" из 2");return}
-   if(!seen.has(3)){say("За ордером зацепилась фотография. На обороте Ваша фамилия. Посмотрите личные дела.");return}
-   say("К двери приближаются шаги. Что оставите в архиве?");
-   option("file","Вернуть карточки и сдать сведения дежурному.");
-   option("copy","Снять копию ордера и передать машинисту для Артёма.");
-   option("hide","Забрать оригинал карточки Артёма.");
-  }
-  function draw(){
-   el.replaceChildren();
-   const back=el.closest(".intro-card")?.querySelector(".iv17-back");if(back)back.hidden=!!d.first;
-   if(d.help)paper(a?"От Артёма через машиниста. «Восьмой ордер на тебя. Через главный выход не ходи».":"Вам передали копию ордера № 17. На сгибе маленькая буква «А».");
-   if(d.second){
-    paper(ends[d.second]);
-    if(a)say("В коридоре надзиратель называет Вашу фамилию. Вы уже знаете, куда он собирается Вас отвести.");
-    else say("В замке поворачивается ключ. — Двапутин, с вещами. — Домой? — На заседание правительства.");
-    btn("Завершить дело № 17",()=>{
-     result={...d,me,changes:[effects[d.first],effects[d.second]]};
-     const link=el.closest(".intro-card").querySelector(".iv17-save tw-link");if(link)link.click();else note("Не найден переход. Проверьте пассаж IV — Дело 17.");
-    });return;
-   }
-   if(!d.first){
-    if(a){
-     if(!d.sent){note("Сначала оформите передачу.");return}
-     if(past==="warn")note("Вы уже предупреждали Артёма. Значит, за ним пришли ещё раньше, чем Вы думали.");
-     if(past==="loyal")note("В папке лежит Ваш доклад. Ордер выписан раньше. Вы не были причиной ареста.");
-     archive();
-    }else{
-     say("— У меня есть знакомый в ночной смене «Сойки». Могу передать одну строчку. Только напишите сами.");
-     paper("Тайная канцелярия сообщает. Жалоб не поступало.");
-     if((d.searched||[]).length<3){note("Осмотрите хотя бы три места в камере.");return}
-     if((d.items||[]).includes("pencil"))option("post","Передать в «Сойку» два слова. «Я жаловался».")
-     else note(d.received?"В свёртке нет карандаша. Устное сообщение редакция не примет.":"Можно дождаться передачи. Если продолжите, машинист уйдёт.");
-     option("quiet","Вернуть лист. Не выдавать машиниста.");
-     option("private","Попросить его на словах предупредить Аллу про восьмой ордер.");
-    }
-    return;
-   }
-   paper(ends[d.first]);
-   if(a){
-    say("В соседней комнате пятеро членов комиссии решают, способен ли Император исполнять обязанности. Трое считают, что нет.");
-    paper("Приложение № 2 · 00:31. До особого распоряжения управление переходит Верховному канцлеру.");
-    option("delay","Внести особое мнение и потребовать нового заседания.");
-    if(d.first==="copy"||d.trust>=8)option("appeal","Сверить номера с журналом выдачи и оспорить передачу власти.");
-    else note("Для сверки нужна копия ордера или отношения с Артёмом 8/10.");
-    option("approve","Подтвердить решение большинства и принять место в новой Канцелярии.");
-    if(!spent&&!d.used)option("vote","◆ По многочисленным просьбам трудящихся. Изменить итог голосования в пользу Императора.");
-   }else{
-    if(protocol)note("Договорённость о сверке итогов голосования остаётся в силе. Сохраните контрольный экземпляр до выборов.");
-    say("Машинист читает по слогам текст от Вашего имени.");
-    paper("«Прошу считать полномочия Императора прекращёнными добровольно». Ниже — Ваша подпись. До печати две минуты.");
-    option("refuse","Потребовать адвоката. Ничего не подписывать.");
-    if(d.help||d.discoveries.includes("bed")||d.trust>=8)option("audit","Передать образец подписи дежурному и потребовать сверки до печати.");
-    else note("Для сверки нужен проявленный ордер, копия от Аллы или отношения с ней 8/10.");
-    option("sign","Подписать обращение в обмен на пересмотр дела.");
-    if(!spent&&!d.used)option("source","◆ Из надёжных источников. Выяснить, кто заказал тираж, и отозвать его.");
-   }
-   if(spent||d.used)note("Здесь Вы могли бы воспользоваться особой способностью. Но злоупотреблять полномочиями не стоит.");
-  }
-  async function refresh(){
-   if(!live())return;
-   if(!busy&&!document.hidden){
-    try{
-     const old=key;
-     const next=await rpc();
-     if(!live())return;if(busy||key!==old){timer=setTimeout(refresh,3200);return}
-     const str=JSON.stringify(next);
-     if(str!==key){d=next;key=str;draw()}
-    }catch(e){if(live()&&!d)el.textContent=e.message}
-    
-   }
-   if(live())timer=setTimeout(refresh,3200);
-  }
-  refresh();
- }
- return {mount,read:()=>result};
-})();
 /* ======================================
    ГЛАВА IV — ЗВУКИ ТЮРЬМЫ
 ====================================== */
@@ -85403,7 +85214,7 @@ window.EmpireSoyka?.sync(
 );
 
 &lt;/script&gt;
-
+}
 
 {
 &lt;script&gt;
@@ -86752,7 +86563,10 @@ $player + &quot; — Глава 3&quot;)
 
 &lt;/div&gt;
 
-]</tw-passagedata><tw-passagedata pid="35" name="I — Радио" tags="" position="400,875" size="100,100">{
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="35" name="I — Радио" tags="" position="400,875" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -113825,15 +113639,14 @@ window.PrisonSound.play(&quot;pages&quot;);
 Дверь остаётся открытой.
 &lt;/p&gt;
 
-(if: $ar3Source is &quot;alla&quot;)[
-
 &lt;p class=&quot;chapter-gold&quot;&gt;
-Возможно, сегодня Вы наконец узнаете,
-почему Артём так настаивал
-на сохранении документов.
+В журнале посещений напротив
+Вашей фамилии уже стоит подпись.
 &lt;/p&gt;
 
-]
+&lt;p&gt;
+Вы ещё даже не успели расписаться.
+&lt;/p&gt;
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
@@ -114379,7 +114192,41 @@ if ($player === &quot;Алла&quot;) {
         );
 
     }
+/* УЛИКИ ИЗ КАМЕРЫ */
 
+const prisonEvidence = {
+
+    bed:
+
+        &quot;№ 409 · Проявленная копия ордера об аресте от 23:17&quot;,
+
+    vent:
+
+        &quot;№ 410 · Приложение № 2 о передаче полномочий&quot;,
+
+    drawer:
+
+        &quot;№ 411 · Жетон Особой канцелярии № 04 с инициалами Р. В.&quot;,
+
+    bread:
+
+        &quot;№ 412 · Тайная записка Аллы&quot;
+
+};
+
+for (const spot of $ivProof) {
+
+    if (prisonEvidence[spot]) {
+
+        found.push(
+
+            prisonEvidence[spot]
+
+        );
+
+    }
+
+}
     if ($ivSecond === &quot;audit&quot;) {
 
         found.push(
