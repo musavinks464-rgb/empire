@@ -28636,6 +28636,826 @@ body.empire-final-running #barcelona-fm {
 
     font-family: Georgia, serif;
     cursor: pointer;
+}
+/* ==========================================
+   ФИНАЛ — ЛИЧНАЯ ТЕЛЕГРАММА
+========================================== */
+
+.f5-letter-wrap {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    background: #000;
+
+    padding: 35px 20px;
+}
+
+.f5-letter {
+    position: relative;
+
+    width: min(100%, 430px);
+
+    margin: auto;
+
+    padding: 27px 28px;
+
+    color: #3a291b;
+
+    background:
+        linear-gradient(
+            90deg,
+            #d7bc87,
+            #f5e5bb 12%,
+            #f2e1b5 49%,
+            #e7d3a6 51%,
+            #f3e5bf 85%,
+            #d8be8e
+        );
+
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: left;
+
+    border-left: 5px dotted #a98e62;
+    border-right: 5px dotted #a98e62;
+
+    box-shadow:
+        0 15px 70px #000,
+        0 0 55px #d4ae6120;
+
+    animation:
+        f5-unfold 1.2s ease both;
+
+    transform-origin: center top;
+}
+
+@keyframes f5-unfold {
+
+    from {
+        opacity: 0;
+        transform: perspective(900px)
+                   rotateX(-75deg)
+                   scale(.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: perspective(900px)
+                   rotateX(0)
+                   rotate(-1deg);
+    }
+}
+
+.f5-letter-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    padding-bottom: 12px;
+    border-bottom: 2px solid #6d5939;
+}
+
+.f5-letter-info {
+    margin: 15px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #806c49;
+    font-size: 13px;
+}
+
+.f5-letter p {
+    margin: 16px 0;
+}
+
+.f5-stamp {
+    display: inline-block;
+
+    margin: 10px 0 22px;
+    padding: 4px 12px;
+
+    transform: rotate(-6deg);
+
+    color: #8d2923;
+    border: 2px solid #8d2923;
+
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.f5-button {
+    display: block;
+
+    width: min(100%, 420px);
+
+    margin: 20px auto 0;
+    padding: 15px 12px;
+
+    color: #f3ddae;
+    background:
+        linear-gradient(
+            #513b29,
+            #21160f
+        );
+
+    border: 1px solid #b79661;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+
+    cursor: pointer;
+
+    text-align: center;
+}
+
+.f5-button:hover {
+    background: #66482d;
+}
+
+.f5-button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+
+/* ==========================================
+   КОРИДОР И КАБИНЕТ
+========================================== */
+
+.f5-cinema {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+.f5-camera {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.f5-door {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center center;
+
+    transform-origin: 50% 25%;
+
+    animation:
+        f5-door-approach 8.5s
+        ease-in-out both;
+}
+
+@keyframes f5-door-approach {
+
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.62);
+    }
+}
+
+.f5-walking {
+    animation:
+        f5-walk 1.12s
+        ease-in-out infinite;
+}
+
+@keyframes f5-walk {
+
+    0%, 100% {
+        transform:
+            translate(0,0)
+            rotate(0);
+    }
+
+    25% {
+        transform:
+            translate(-2px,3px)
+            rotate(-.18deg);
+    }
+
+    50% {
+        transform:
+            translate(0,-2px)
+            rotate(0);
+    }
+
+    75% {
+        transform:
+            translate(2px,3px)
+            rotate(.18deg);
+    }
+}
+
+.f5-room {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    animation:
+        f5-room-enter 6s
+        ease-in-out both;
+}
+
+@keyframes f5-room-enter {
+
+    from {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+/* ==========================================
+   ДОСКА РАССЛЕДОВАНИЯ
+========================================== */
+
+.f5-board-world {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #382316,
+            #080503 80%
+        );
+}
+
+.f5-board {
+    position: relative;
+
+    width: min(95vw, 130dvh, 1050px);
+
+    aspect-ratio: 1.5;
+
+    flex-shrink: 0;
+
+    background-position: center;
+    background-size: 100% 100%;
+
+    box-shadow:
+        0 15px 70px #000;
+
+    transform-origin: center;
+
+    will-change: transform;
+}
+
+.f5-photo {
+    position: absolute;
+
+    z-index: 3;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--angle, 0deg));
+
+    width: 18%;
+
+    padding: .5%;
+
+    background: #e7d2ab;
+
+    border: none;
+
+    box-shadow:
+        2px 4px 9px #0009;
+
+    cursor: default;
+}
+
+.f5-photo img {
+    width: 100%;
+    aspect-ratio: 1.5;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.f5-photo::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    top: 5%;
+
+    width: 6%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ff937c,
+            #971911 60%,
+            #430500
+        );
+
+    box-shadow: 1px 2px 3px #0009;
+}
+
+.f5-threads {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 4;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(1px 2px 1px #0006);
+}
+
+.f5-threads line {
+    stroke: #aa1717;
+    stroke-width: 2;
+    stroke-linecap: round;
+
+    vector-effect: non-scaling-stroke;
+
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.f5-center {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 19%;
+
+    transform:
+        translate(-50%,-50%)
+        rotate(-2deg);
+
+    padding: .55%;
+
+    background: #ead8b5;
+
+    border: none;
+
+    z-index: 6;
+
+    box-shadow:
+        0 5px 15px #000b;
+
+    cursor: default;
+}
+
+.f5-center img {
+    width: 100%;
+    display: block;
+}
+
+.f5-center .f5-unknown {
+    position: absolute;
+
+    inset: 3%;
+
+    width: 94%;
+    height: 94%;
+
+    object-fit: cover;
+
+    transition: opacity 4s ease;
+}
+
+.f5-board-ready .f5-photo,
+.f5-board-ready .f5-center {
+    cursor: pointer;
+}
+
+.f5-board-ready .f5-photo:hover,
+.f5-board-ready .f5-center:hover {
+    z-index: 10;
+
+    filter: brightness(1.16);
+
+    outline: 2px solid #f6da9b;
+}
+
+.f5-film-caption {
+    position: absolute;
+
+    z-index: 15;
+
+    bottom: 5%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(90%,650px);
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: clamp(16px,3.8vw,22px);
+
+    line-height: 1.55;
+
+    color: #f5e9d4;
+
+    text-shadow:
+        0 2px 5px black,
+        0 0 12px black;
+
+    pointer-events: none;
+
+    transition: opacity .65s ease;
+}
+
+
+/* ==========================================
+   ПРОСМОТР СОБЫТИЯ
+========================================== */
+
+.f5-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 40;
+
+    overflow-y: auto;
+
+    background: #050302f5;
+
+    padding: 30px 16px 60px;
+
+    animation:
+        f5-fade-in .65s ease both;
+}
+
+@keyframes f5-fade-in {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.f5-document {
+    width: min(100%,620px);
+
+    margin: 0 auto;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #d6bc8e,
+            #f3e4c3 40%,
+            #e4cea3
+        );
+
+    border: 1px solid #b99a61;
+
+    color: #34251b;
+
+    text-align: left;
+
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.f5-document > img {
+    width: 100%;
+
+    display: block;
+
+    max-height: 57dvh;
+
+    object-fit: contain;
+
+    margin-bottom: 20px;
+}
+
+.f5-document h2 {
+    font-size: 25px;
+    font-weight: normal;
+
+    text-align: center;
+
+    color: #4b2b1d;
+}
+
+.f5-document h3 {
+    font-size: 18px;
+    margin: 18px 0 8px;
+}
+
+.f5-document p {
+    margin: 12px 0;
+}
+
+.f5-record {
+    margin: 18px 0;
+
+    padding: 15px 0;
+
+    border-top: 1px solid #98764e;
+}
+
+.f5-record-option {
+    font-size: 15px;
+
+    padding: 7px 10px;
+
+    margin: 6px 0;
+
+    opacity: .8;
+}
+
+.f5-record-selected {
+    color: #851e18;
+
+    font-weight: bold;
+
+    opacity: 1;
+
+    border: 2px solid #932c22;
+
+    border-radius: 38% 13% 35% 15% /
+                   14% 55% 18% 44%;
+}
+
+.f5-consequence {
+    font-size: 15px;
+
+    font-style: italic;
+
+    color: #704322;
+}
+
+
+/* ==========================================
+   НАГРАЖДЕНИЕ
+========================================== */
+
+.f5-hall {
+    position: absolute;
+    inset: 0;
+
+    background-position: center;
+    background-size: cover;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 40px 18px;
+
+    font-family: Georgia, serif;
+
+    color: #f9e3ad;
+
+    text-align: center;
+}
+
+.f5-award-card {
+    margin: auto;
+
+    width: min(100%,470px);
+
+    padding: 25px 20px;
+
+    border: 1px solid #c29d62;
+
+    background: #140c09db;
+
+    box-shadow:
+        0 10px 60px #000a,
+        inset 0 0 0 4px #0005;
+}
+
+.f5-award-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.f5-award-name {
+    font-size: 29px;
+    line-height: 1.25;
+
+    margin: 14px 0;
+}
+
+.f5-award-description {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #f1e7d8;
+}
+
+.f5-medal {
+    width: min(58vw,230px);
+    aspect-ratio: 1;
+
+    margin: 20px auto;
+
+    background-repeat: no-repeat;
+    background-size: 200% 200%;
+
+    animation:
+        f5-medal-arrival
+        1.5s ease both;
+
+    filter:
+        drop-shadow(0 10px 16px #0009);
+}
+
+@keyframes f5-medal-arrival {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-45px)
+            scale(.75);
+    }
+
+    65% {
+        opacity: 1;
+
+        transform:
+            translateY(3px)
+            scale(1.04);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================
+   ТИТРЫ
+========================================== */
+
+.f5-credits {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    background: #000;
+
+    color: #e9d6ad;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+}
+
+.f5-credits-track {
+    position: absolute;
+
+    left: 5%;
+    width: 90%;
+
+    top: 100%;
+
+    animation:
+        f5-credits-move
+        48s linear forwards;
+}
+
+.f5-credits-track h2 {
+    font-size: 29px;
+    font-weight: normal;
+    margin: 30px 0 55px;
+}
+
+.f5-credits-track h3 {
+    color: #c39b61;
+
+    font-size: 14px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    margin: 42px 0 10px;
+}
+
+.f5-credits-track p {
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+@keyframes f5-credits-move {
+
+    to {
+        transform: translateY(
+            calc(-100% - 110dvh)
+        );
+    }
+}
+
+.f5-restart {
+    position: absolute;
+    inset: 0;
+
+    overflow-y: auto;
+
+    background: #20150f;
+
+    color: #f0e5d4;
+
+    padding: 35px 16px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.f5-restart .intro-card {
+    width: min(100%,560px);
+    margin: auto;
+}
+
+.f5-denied {
+    margin: 20px auto 0;
+
+    padding: 18px;
+
+    border: 1px solid #95734c;
+
+    color: #e3cda9;
+
+    background: #120d0be8;
+
+    line-height: 1.6;
+
+    font-size: 16px;
+
+    animation:
+        f5-fade-in 1.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .f5-walking {
+        animation: none;
+    }
+
+    .f5-medal {
+        animation: none;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -80276,6 +81096,73 @@ running = false;
 
         }
 
+if (
+    !demo &&
+    data?.reactions &&
+    data?.speaker &&
+    Number(data.question) > 0
+) {
+
+    try {
+
+        const storageKey =
+            "EmpireFinalDebate-" + session;
+
+        const saved = JSON.parse(
+
+            localStorage.getItem(storageKey)
+            || "{}"
+
+        );
+
+        const key =
+            data.question + "|" + data.speaker;
+
+        const previous =
+            saved[key] || {};
+
+        const current = {};
+
+        for (const reaction of [
+            "heart",
+            "laugh",
+            "dislike",
+            "shock"
+        ]) {
+
+            current[reaction] = Math.max(
+
+                Number(previous[reaction] || 0),
+
+                Number(
+                    data.reactions[reaction] || 0
+                )
+
+            );
+
+        }
+
+        saved[key] = current;
+
+        localStorage.setItem(
+
+            storageKey,
+
+            JSON.stringify(saved)
+
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Статистика дебатов не сохранена",
+            error
+        );
+
+    }
+
+}
+
         const end = Date.now()/1000;
 
         if (end-start < 4) {
@@ -95081,7 +95968,13 @@ window.EmpireFinalSeven = (() => {
         paper:
             "mixkit-paper-slide-1530.wav",
 
-        fireworks: "final-fireworks.png"
+        fireworks: "final-fireworks.png",
+
+triumph: "triumf.mp3",
+
+steps: "shagi.mp3",
+
+door: "skrip.mp3"
 
     };
 
@@ -95205,6 +96098,9 @@ window.EmpireFinalSeven = (() => {
         load("telegram");
 
         load("paper");
+if (files.steps) load("steps");
+
+if (files.door) load("door");
 
         const image = new Image();
 
@@ -95822,7 +96718,57 @@ window.EmpireFinalSeven = (() => {
 
                     : await window.Empire.connect();
 
-                const before = performance.now();
+                if (!admin && !root.dataset.memorySaved) {
+
+    const record = window.EmpireFinalMemory;
+
+    if (
+
+        !record ||
+
+        record.player !== player ||
+
+        record.session !== session
+
+    ) {
+
+        throw new Error(
+            "Не подготовлен личный архив."
+        );
+
+    }
+
+    const saved = await db.rpc(
+
+        "empire_final_memory",
+
+        {
+
+            p_session: session,
+
+            p_memory: record.memory
+
+        }
+
+    );
+
+    if (saved.error) {
+        throw saved.error;
+    }
+
+    if (!saved.data?.success) {
+
+        throw new Error(
+            "Архив не зарегистрирован."
+        );
+
+    }
+
+    root.dataset.memorySaved = "1";
+
+}
+
+const before = performance.now();
 
                 const response = await db.rpc(
 
@@ -96042,18 +96988,154 @@ window.EmpireFinalSeven = (() => {
 
     );
 
+let triumphSource = null;
 
+let triumphGain = null;
+
+
+async function startTriumph() {
+
+    unlock();
+
+    if (!context) return;
+
+    dangerVolume(0, 3);
+
+    const buffer = await load("triumph");
+
+    if (!buffer) return;
+
+    if (triumphSource) {
+
+        try {
+            triumphSource.stop();
+        } catch (error) {}
+
+    }
+
+    triumphSource =
+        context.createBufferSource();
+
+    triumphGain =
+        context.createGain();
+
+    triumphSource.buffer = buffer;
+
+    triumphSource.loop = true;
+
+    triumphSource.connect(triumphGain);
+
+    triumphGain.connect(
+        context.destination
+    );
+
+    const now = context.currentTime;
+
+    triumphGain.gain.setValueAtTime(
+        0,
+        now
+    );
+
+    triumphGain.gain.linearRampToValueAtTime(
+        .65,
+        now + 3
+    );
+
+    triumphSource.start();
+
+    sources.add(triumphSource);
+
+}
+
+
+function stopTriumph(seconds = 4) {
+
+    if (!context || !triumphGain) return;
+
+    const now = context.currentTime;
+
+    const volume = triumphGain.gain.value;
+
+    triumphGain.gain.cancelScheduledValues(now);
+
+    triumphGain.gain.setValueAtTime(
+        volume,
+        now
+    );
+
+    triumphGain.gain.linearRampToValueAtTime(
+        0,
+        now + seconds
+    );
+
+    try {
+
+        triumphSource.stop(
+            now + seconds
+        );
+
+    } catch (error) {}
+
+}
+
+
+function optionalSound(key, volume = 1) {
+
+    if (!files[key]) return;
+
+    sound(key, volume);
+
+}
+
+
+function finishFinal() {
+
+    running = false;
+
+    generation++;
+
+    clearTimeout(polling);
+
+    for (const source of sources) {
+
+        try {
+            source.stop();
+        } catch (error) {}
+
+    }
+
+    sources.clear();
+
+    screen?.remove();
+
+    screen = null;
+
+    document.body.classList.remove(
+        "empire-final-running"
+    );
+
+    window.BarcelonaFM?.debateRelease?.();
+
+}
     return {
 
-        mount,
+    mount,
 
-        victoria,
+    victoria,
 
-        unlock,
+    unlock,
 
-        sound,
+    sound,
 
-        dangerVolume,
+    dangerVolume,
+
+    startTriumph,
+
+    stopTriumph,
+
+    optionalSound,
+
+    finishFinal,
 
         getCharacter() {
             return character;
@@ -96066,6 +97148,3716 @@ window.EmpireFinalSeven = (() => {
         getScreen() {
             return screen;
         }
+
+    };
+
+})();
+/* ==========================================
+   ФИНАЛ — ВОСЕМЬ ТЕЛЕГРАММ
+========================================== */
+
+window.EmpireFinalLetter = (() => {
+
+    const letters = {
+
+        "Ася": {
+
+            to: "АСЕ",
+
+            paragraphs: [
+
+                "Вы совершенно справедливо обратили внимание на то, что некоторые государственные документы были подготовлены значительно раньше, чем возникла необходимость в их подписании.",
+
+                "Боюсь, во время экспертизы Вам предоставили далеко не все экземпляры.",
+
+                "Оригинал документа, с которого началась эта история, хранится во дворце. На этот раз Вам не придётся сравнивать подписи. Автор предусмотрительно оставил на первом листе своё настоящее имя.",
+
+                "Поднимитесь в кабинет № 4. Дверь открыта."
+
+            ]
+
+        },
+
+
+        "Алла": {
+
+            to: "АЛЛЕ БЛАГОНАДЁЖНОЙ",
+
+            paragraphs: [
+
+                "В ходе заключительной проверки государственных архивов обнаружен документ, содержащий сведения обо всех подготовленных вариантах итогового протокола.",
+
+                "В том числе о тех, которые Вы никогда не передавали в избирательную комиссию.",
+
+                "Уверяю Вас, Алла, никто не собирается возбуждать ещё одно уголовное дело. Мне всего лишь хотелось бы познакомить Вас с человеком, который первым догадался подготовить несколько вариантов развития событий.",
+
+                "Оригинал находится в кабинете № 4."
+
+            ]
+
+        },
+
+
+        "Артём": {
+
+            to: "АРТЁМУ ДВАПУТИНУ",
+
+            paragraphs: [
+
+                "Государственная редакция благодарит Вас за участие в подготовке сегодняшнего эфира.",
+
+                "К сожалению, при проверке материалов выяснилось, что окончательный монтаж происходящего осуществлялся за пределами Министерства пропаганды.",
+
+                "В архиве сохранилась первоначальная версия сценария. Полагаю, Вам будет особенно интересно узнать, какие сцены в него вошли и сколько вариантов пришлось подготовить для одного только финала.",
+
+                "Материалы оставлены в кабинете № 4."
+
+            ]
+
+        },
+
+
+        "Мария": {
+
+            to: "МАРИИ НЕСКРОМНОЙ",
+
+            paragraphs: [
+
+                "Маша, надеюсь, ты сохранила хотя бы одну копию своего расследования.",
+
+                "Ты была права насчёт поставок во дворец. И насчёт документов, которые невозможно было составить в указанное на них время. Даже номер кабинета тебе удалось установить совершенно верно.",
+
+                "В твоём материале по-прежнему не хватает одной фотографии. Я оставила её там, где ты с самого начала собиралась искать.",
+
+                "Кабинет № 4. Можешь приходить без предварительной записи."
+
+            ]
+
+        },
+
+
+        "Валерий": {
+
+            to: "ВАЛЕРИЮ, БАРОНУ ИНДЕЗИТУ",
+
+            paragraphs: [
+
+                "Технический департамент завершил проверку учётной записи, с которой производились изменения в работе государственных систем.",
+
+                "Вынуждена сообщить, что Ваши предположения относительно административных полномочий оказались несколько оптимистичными.",
+
+                "Существует ещё один уровень доступа. Его владелец может изменять государственные распоряжения, назначать должностных лиц и при необходимости создавать для них дополнительные личные цели.",
+
+                "Ознакомиться с полномочиями владельца можно в кабинете № 4."
+
+            ]
+
+        },
+
+
+        "Роман": {
+
+            to: "РОМАНУ ВЕРНОПОДДАННОМУ",
+
+            paragraphs: [
+
+                "В ходе проверки деятельности Тайной канцелярии установлено, что на протяжении всего расследования лицо, представлявшее наибольшую угрозу действующей власти, находилось значительно ближе, чем предполагали Ваши сотрудники.",
+
+                "Отдельного внимания заслуживает тот факт, что некоторые сведения Вы могли получить без проведения допросов и привлечения агентурной сети.",
+
+                "В частности, за ужином.",
+
+                "Прошу Вас лично ознакомиться с материалами дела в кабинете № 4."
+
+            ]
+
+        },
+
+
+        "Артемий": {
+
+            to: "АРТЕМИЮ I ВЕЛИКОМУ",
+
+            paragraphs: [
+
+                "Ваше Величество, перед окончанием сегодняшнего вечера мне хотелось бы вернуть Вам одну фотографию.",
+
+                "Вы наверняка помните, как долго нам пришлось расставлять всех перед камерой. Роман постоянно отходил в сторону, Ася смеялась, а Вы несколько раз спрашивали, почему я сама не собираюсь вставать в кадр.",
+
+                "Думаю, теперь я наконец могу ответить на этот вопрос.",
+
+                "Фотография находится в кабинете № 4."
+
+            ]
+
+        },
+
+
+        "Виктория": {
+
+            to: "ВИКТОРИИ САЖЕНЕВОЙ",
+
+            paragraphs: [
+
+                "Все семь приглашений доставлены адресатам. Индивидуальные распоряжения исполнены.",
+
+                "Материалы заседания, результаты выборов и окончательные решения участников внесены в соответствующие разделы Вашего экземпляра.",
+
+                "Сотрудники покинули помещение. Дополнительного вмешательства в развитие событий больше не требуется.",
+
+                "Ваш кабинет открыт, Виктория. Можете возвращаться."
+
+            ]
+
+        }
+
+    };
+
+
+    function open(state) {
+
+        const {
+
+            screen,
+
+            character,
+
+            winner,
+
+            session
+
+        } = state;
+
+        const letter = letters[character];
+
+        if (!letter) return;
+
+        screen.replaceChildren();
+
+        const wrap =
+            document.createElement("div");
+
+        wrap.className = "f5-letter-wrap";
+
+        const paper =
+            document.createElement("div");
+
+        paper.className = "f5-letter";
+
+        paper.innerHTML = `
+
+            <div class="f5-letter-title">
+
+                ${character === "Виктория"
+
+                    ? "СЛУЖЕБНАЯ ТЕЛЕГРАММА"
+
+                    : "ЧАСТНАЯ ТЕЛЕГРАММА"
+
+                }
+
+            </div>
+
+            <div class="f5-letter-info">
+
+                № 0004 · 1 ЯНВАРЯ
+
+                <br><br>
+
+                КОМУ — ${letter.to}
+
+                <br>
+
+                ОТ КОГО — НЕ УКАЗАНО
+
+            </div>
+
+        `;
+
+
+        for (const paragraph of letter.paragraphs) {
+
+            const p = document.createElement("p");
+
+            p.textContent = paragraph;
+
+            paper.appendChild(p);
+
+        }
+
+
+        const stamp =
+            document.createElement("div");
+
+        stamp.className = "f5-stamp";
+
+        stamp.textContent = "ЛИЧНО";
+
+        paper.appendChild(stamp);
+
+
+        const button =
+            document.createElement("button");
+
+        button.className = "f5-button";
+
+        button.textContent =
+
+            character === "Виктория"
+
+            ? "Вернуться в кабинет № 4"
+
+            : "Подняться к кабинету № 4";
+
+
+        button.onclick = () => {
+
+            if (!window.EmpireCabinetFour) return;
+
+            button.disabled = true;
+
+            window.EmpireFinalSeven.unlock();
+
+            window.EmpireCabinetFour.start(state);
+
+        };
+
+
+        paper.appendChild(button);
+
+        wrap.appendChild(paper);
+
+        screen.appendChild(wrap);
+
+
+        window.EmpireCabinetFour?.prepare(
+            state
+        );
+
+    }
+
+
+    return {
+
+        open
+
+    };
+
+})();
+/* ==========================================
+   КАБИНЕТ № 4 — КИНЕМАТОГРАФИЧНАЯ СЦЕНА
+========================================== */
+
+window.EmpireCabinetFour = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const image = name => base + name + ".png";
+
+    let state = null;
+
+    let archive = null;
+
+    let archiveRequest = null;
+
+    let board = null;
+
+    let active = false;
+
+
+    const events = [
+
+        {
+
+            id: "family",
+
+            title: "До коронации",
+
+            x: 13,
+            y: 16,
+            angle: -5,
+
+            caption:
+                "Когда была сделана эта фотография, никто из присутствующих ещё не занимал государственных должностей."
+
+        },
+
+        {
+
+            id: "bread",
+
+            title: "Цена стабильности",
+
+            x: 36,
+            y: 15,
+            angle: 3,
+
+            caption:
+                "Пока Император приветствовал подданных с балкона дворца, на соседней улице занимали очередь за хлебом."
+
+        },
+
+        {
+
+            id: "caviar",
+
+            title: "Государственные закупки",
+
+            x: 62,
+            y: 16,
+            angle: -3,
+
+            caption:
+                "В тот же день во дворец доставили очередную партию чёрной икры. Расходы предусмотрительно распределили между несколькими ведомствами."
+
+        },
+
+        {
+
+            id: "press",
+
+            title: "Официальная версия",
+
+            x: 86,
+            y: 15,
+            angle: 4,
+
+            caption:
+                "На следующее утро государственные газеты сообщили об очередном улучшении качества жизни населения."
+
+        },
+
+        {
+
+            id: "reporter",
+
+            title: "Журналистское расследование",
+
+            x: 87,
+            y: 38,
+            angle: -4,
+
+            caption:
+                "Мария решила проверить опубликованные сведения. Очень скоро редакцию заинтересовали документы, которые никто не собирался публиковать."
+
+        },
+
+        {
+
+            id: "switchboard",
+
+            title: "Административные полномочия",
+
+            x: 86,
+            y: 61,
+            angle: 3,
+
+            caption:
+                "В государственном архиве сохранились следы распоряжений, поступавших с одной и той же служебной линии."
+
+        },
+
+        {
+
+            id: "debate",
+
+            title: "Последний прямой эфир",
+
+            x: 86,
+            y: 84,
+            angle: -5,
+
+            caption:
+                "Вечером вся страна наблюдала за дебатами двух кандидатов. У каждого из них были основания считать, что происходящее ещё можно изменить."
+
+        },
+
+        {
+
+            id: "martial",
+
+            title: "Военное положение",
+
+            x: 62,
+            y: 85,
+            angle: 3,
+
+            caption:
+                "К моменту введения военного положения необходимые распоряжения уже были составлены и переданы исполнителям."
+
+        },
+
+        {
+
+            id: "arrests",
+
+            title: "Список задержанных",
+
+            x: 37,
+            y: 84,
+            angle: -3,
+
+            caption:
+                "Тайной канцелярии оставалось выяснить, почему некоторые ордера появились раньше преступлений, указанных в качестве основания для ареста."
+
+        },
+
+        {
+
+            id: "expertise",
+
+            title: "Право подписи",
+
+            x: 13,
+            y: 84,
+            angle: 4,
+
+            caption:
+                "Для изготовления недостающих документов потребовались государственная печать, несколько образцов подписей и немного предусмотрительности."
+
+        },
+
+        {
+
+            id: "protocol",
+
+            title: "Два экземпляра",
+
+            x: 13,
+            y: 61,
+            angle: -4,
+
+            caption:
+                "Избирательной комиссии предстояло зарегистрировать результаты голосования. Оба возможных результата к этому времени уже существовали на бумаге."
+
+        },
+
+        {
+
+            id: "council",
+
+            title: "Чрезвычайное заседание",
+
+            x: 13,
+            y: 38,
+            angle: 3,
+
+            caption:
+                "Семь человек собрались за одним столом, чтобы решить дальнейшую судьбу государства."
+
+        },
+
+        {
+
+            id: "vote",
+
+            title: "Всеобщие выборы",
+
+            x: 50,
+            y: 73,
+            angle: -2,
+
+            caption:
+                "Каждому предоставили возможность сделать собственный выбор. Даже отказ от предложенных вариантов был заранее предусмотрен."
+
+        }
+
+    ];
+
+
+    const sleep = ms => new Promise(
+
+        resolve => setTimeout(resolve, ms)
+
+    );
+
+
+    async function getArchive() {
+
+        if (archive) return archive;
+
+        if (archiveRequest) return archiveRequest;
+
+        archiveRequest = (async () => {
+
+            const db =
+
+                state.character === "Виктория"
+
+                ? window.Empire.adminDb
+
+                : await window.Empire.connect();
+
+
+            const response = await db.rpc(
+
+                "empire_final_archive",
+
+                {
+
+                    p_session: state.session
+
+                }
+
+            );
+
+
+            if (response.error) {
+                throw response.error;
+            }
+
+            if (
+
+                !response.data?.success ||
+
+                response.data.character !==
+                    state.character
+
+            ) {
+
+                throw new Error(
+                    "Не удалось получить архив."
+                );
+
+            }
+
+            archive = response.data;
+
+            return archive;
+
+        })();
+
+
+        try {
+
+            return await archiveRequest;
+
+        } finally {
+
+            archiveRequest = null;
+
+        }
+
+    }
+
+
+    function prepare(newState) {
+
+        if (
+
+            state && (
+
+                state.session !== newState.session ||
+
+                state.character !==
+                    newState.character
+
+            )
+
+        ) {
+
+            archive = null;
+
+            archiveRequest = null;
+
+        }
+
+        state = newState;
+
+
+        const names = [
+
+            "cabinet4-corridor",
+
+            "cabinet4-room",
+
+            "cabinet4-board",
+
+            "cabinet4-unknown",
+
+            "cabinet4-victoria",
+
+            "cabinet4-folder",
+
+            ...events.map(e => "board-" + e.id)
+
+        ];
+
+
+        for (const name of names) {
+
+            const picture = new Image();
+
+            picture.src = image(name);
+
+        }
+
+
+        getArchive().catch(
+            error => console.warn(error)
+        );
+
+    }
+
+
+    function createBoard() {
+
+        const screen = state.screen;
+
+        screen.innerHTML = `
+
+            <div class="f5-board-world">
+
+                <div class="f5-board"></div>
+
+                <div class="f5-film-caption"></div>
+
+            </div>
+
+        `;
+
+        board = screen.querySelector(
+            ".f5-board"
+        );
+
+        board.style.backgroundImage =
+            'url("' + image("cabinet4-board") + '")';
+
+
+        const svg = document.createElementNS(
+
+            "http://www.w3.org/2000/svg",
+
+            "svg"
+
+        );
+
+        svg.setAttribute(
+            "class",
+            "f5-threads"
+        );
+
+        board.appendChild(svg);
+
+
+        for (const event of events) {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "f5-photo";
+
+            button.disabled = true;
+
+            button.dataset.event = event.id;
+
+            button.style.left = event.x + "%";
+
+            button.style.top = event.y + "%";
+
+            button.style.setProperty(
+                "--angle",
+                event.angle + "deg"
+            );
+
+            button.setAttribute(
+                "aria-label",
+                event.title
+            );
+
+
+            const img = new Image();
+
+            img.src = image("board-" + event.id);
+
+            img.alt = event.title;
+
+            button.appendChild(img);
+
+            board.appendChild(button);
+
+
+            button.onclick = () => {
+
+                window.EmpireFinalHistory.openEvent(
+
+                    event,
+
+                    state,
+
+                    getArchive
+
+                );
+
+            };
+
+
+            const line = document.createElementNS(
+
+                "http://www.w3.org/2000/svg",
+
+                "line"
+
+            );
+
+            line.setAttribute("x1", "50%");
+
+            line.setAttribute("y1", "48%");
+
+            line.setAttribute(
+                "x2",
+                event.x + "%"
+            );
+
+            line.setAttribute(
+                "y2",
+                event.y + "%"
+            );
+
+            line.dataset.thread = event.id;
+
+            svg.appendChild(line);
+
+        }
+
+
+        const center =
+            document.createElement("button");
+
+        center.type = "button";
+
+        center.className = "f5-center";
+
+        center.disabled = true;
+
+        center.setAttribute(
+            "aria-label",
+            "Виктория Саженева"
+        );
+
+        center.innerHTML = `
+
+            <img
+                src="${image("cabinet4-victoria")}"
+                alt="Виктория Саженева">
+
+            <img
+                class="f5-unknown"
+                src="${image("cabinet4-unknown")}"
+                alt="Неизвестная личность">
+
+        `;
+
+        board.appendChild(center);
+
+
+        center.onclick = () => {
+
+            window.EmpireFinalHistory.openVictoria(
+
+                state,
+
+                getArchive
+
+            );
+
+        };
+
+    }
+
+
+    function camera(event, scale, duration) {
+
+        if (!board) return;
+
+        board.style.transition =
+
+            "transform " + duration +
+
+            "ms cubic-bezier(.45,.02,.28,1)";
+
+
+        if (!event) {
+
+            board.style.transform =
+                "translate(0,0) scale(1)";
+
+            return;
+
+        }
+
+
+        const x =
+            (50 - event.x) * scale;
+
+        const y =
+            (50 - event.y) * scale;
+
+
+        board.style.transform =
+
+            "translate(" +
+
+            x + "%," +
+
+            y + "%) scale(" +
+
+            scale + ")";
+
+    }
+
+
+    function caption(text) {
+
+        const element =
+            state.screen.querySelector(
+                ".f5-film-caption"
+            );
+
+        if (!element) return;
+
+        element.style.opacity = "0";
+
+        setTimeout(() => {
+
+            element.textContent = text;
+
+            element.style.opacity = "1";
+
+        }, 500);
+
+    }
+
+
+    async function start(newState) {
+
+        if (active) return;
+
+        active = true;
+
+        state = newState;
+
+        const screen = state.screen;
+
+        try {
+
+            window.EmpireFinalSeven.dangerVolume(
+                .23,
+                2
+            );
+
+
+            /* ШАГИ */
+
+            screen.innerHTML = `
+
+                <div class="f5-cinema">
+
+                    <div class="f5-camera f5-walking">
+
+                        <img
+                            class="f5-door"
+                            src="${image("cabinet4-corridor")}"
+                            alt="Кабинет № 4">
+
+                    </div>
+
+                </div>
+
+            `;
+
+            window.EmpireFinalSeven.optionalSound(
+                "steps",
+                .75
+            );
+
+            await sleep(7600);
+
+
+            screen.querySelector(
+                ".f5-camera"
+            )?.classList.remove("f5-walking");
+
+
+            await sleep(900);
+
+
+            /* ДВЕРЬ */
+
+            window.EmpireFinalSeven.optionalSound(
+                "door",
+                .9
+            );
+
+
+            const door =
+                screen.querySelector(".f5-cinema");
+
+            await door.animate(
+
+                [
+
+                    { opacity: 1 },
+
+                    { opacity: 0 }
+
+                ],
+
+                {
+
+                    duration: 1800,
+
+                    fill: "forwards"
+
+                }
+
+            ).finished;
+
+
+            /* КАБИНЕТ */
+
+            screen.innerHTML = `
+
+                <div class="f5-cinema">
+
+                    <img
+                        class="f5-room"
+                        src="${image("cabinet4-room")}"
+                        alt="Кабинет № 4">
+
+                </div>
+
+            `;
+
+            await sleep(5500);
+
+
+            /* ДОСКА */
+
+            createBoard();
+
+            const reduce =
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches;
+
+            const scale =
+                innerWidth < 650 ? 4.4 : 3.6;
+
+            if (!reduce) {
+
+                camera(events[0], scale, 0);
+
+            }
+
+            await sleep(800);
+
+
+            for (const event of events) {
+
+                if (!reduce) {
+
+                    camera(
+                        event,
+                        scale,
+                        2000
+                    );
+
+                }
+
+                const line =
+                    board.querySelector(
+
+                        '[data-thread="' +
+                        event.id +
+                        '"]'
+
+                    );
+
+                if (line) {
+                    line.style.opacity = "1";
+                }
+
+                caption(event.caption);
+
+                await sleep(5500);
+
+            }
+
+
+            /* ОБЩИЙ ПЛАН */
+
+            caption("");
+
+            camera(null, 1, 4200);
+
+            await sleep(4500);
+
+
+            /* ЦЕНТРАЛЬНОЕ ФОТО */
+
+            caption(
+                "Оставалось установить, " +
+                "кто занимал кабинет № 4."
+            );
+
+            await sleep(3500);
+
+
+            const unknown =
+                board.querySelector(
+                    ".f5-unknown"
+                );
+
+            window.EmpireFinalSeven.dangerVolume(
+                .42,
+                3
+            );
+
+            unknown.style.opacity = "0";
+
+            await sleep(4400);
+
+
+            caption("Виктория Саженева");
+
+            await sleep(3200);
+
+
+            /* ПЕРЕХОД В ИНТЕРАКТИВНЫЙ РЕЖИМ */
+
+            window.EmpireFinalSeven.dangerVolume(
+                .2,
+                3
+            );
+
+            board.classList.add(
+                "f5-board-ready"
+            );
+
+            board.querySelectorAll(
+                "button"
+            ).forEach(button => {
+
+                button.disabled = false;
+
+            });
+
+            caption(
+                "Вы можете ознакомиться " +
+                "с материалами дела."
+            );
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            active = false;
+
+            screen.innerHTML = `
+
+                <button class="f5-button">
+                    Продолжить осмотр кабинета
+                </button>
+
+            `;
+
+            screen.querySelector(
+                "button"
+            ).onclick = () => start(newState);
+
+        }
+
+    }
+
+
+    return {
+
+        start,
+
+        prepare,
+
+        getArchive,
+
+        events
+
+    };
+
+})();
+/* ==========================================
+   КАБИНЕТ № 4 — АРХИВ РЕШЕНИЙ
+========================================== */
+
+window.EmpireFinalHistory = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    let catalog = null;
+
+    let fourthCatalog = null;
+
+
+    const names = {
+
+        power: "Власть",
+
+        influence: "Влияние",
+
+        awareness: "Осведомлённость",
+
+        cunning: "Хитрость",
+
+        authority: "Авторитет",
+
+        resources: "Ресурсы"
+
+    };
+
+
+    function make(tag, text, className) {
+
+        const el = document.createElement(tag);
+
+        if (className) {
+            el.className = className;
+        }
+
+        if (text !== undefined) {
+            el.textContent = text;
+        }
+
+        return el;
+
+    }
+
+
+    function clean(text) {
+
+        return String(text || "")
+
+            .replace(/<[^>]*>/g, " ")
+
+            .replace(/\s+/g, " ")
+
+            .trim();
+
+    }
+
+
+    function buildCatalog() {
+
+        if (catalog) return;
+
+        catalog = {};
+
+        fourthCatalog = {};
+
+
+        const passages =
+            document.querySelectorAll(
+                "tw-passagedata"
+            );
+
+
+        for (const passage of passages) {
+
+            const source =
+                passage.textContent || "";
+
+            const title =
+                passage.getAttribute("name");
+
+
+            let key =
+
+                source.match(
+
+                    /(?:DecisionKey|extraKey)\s+to\s+"([^"]+)"/i
+
+                )?.[1]
+
+                ||
+
+                source.match(
+
+                    /EmpireStory\.start\([^)]*?"([^"]+)"/
+
+                )?.[1];
+
+
+            if (
+                title === "Валерий — Радиоперехват"
+            ) {
+                key = "v3_signal";
+            }
+
+
+            if (key) {
+
+                const options = {};
+
+                const regex =
+
+                    /<button\b[^>]*data-answer=["'](\d+)["'][^>]*>([\s\S]*?)<\/button>/gi;
+
+                let result;
+
+                while (
+                    (result = regex.exec(source))
+                ) {
+
+                    options[result[1]] =
+                        clean(result[2]);
+
+                }
+
+
+                if (Object.keys(options).length) {
+
+                    catalog[key] = {
+
+                        title,
+
+                        options
+
+                    };
+
+                }
+
+            }
+
+
+            /* Варианты решений главы IV */
+
+            const links = [
+
+                ...source.matchAll(
+
+                    /\(link:\s*"([^"]+)"\s*\)\s*\[/gi
+
+                )
+
+            ];
+
+
+            for (
+                let i = 0;
+                i < links.length;
+                i++
+            ) {
+
+                const link = links[i];
+
+                const from =
+                    link.index + link[0].length;
+
+                const to = Math.min(
+
+                    links[i+1]?.index ||
+
+                    source.length,
+
+                    from + 600
+
+                );
+
+                const fragment =
+                    source.slice(from, to);
+
+
+                const changes = [
+
+                    ...fragment.matchAll(
+
+                        /\(set:\s*\$(\w+)\s+to\s+"([^"]+)"\s*\)/gi
+
+                    )
+
+                ];
+
+
+                for (const change of changes) {
+
+                    const variable = change[1];
+
+                    const value = change[2];
+
+                    if (
+
+                        !/^(m4|v4|a4|r4|c4|ivEnd)/.test(
+
+                            variable
+
+                        )
+
+                    ) continue;
+
+
+                    if (!fourthCatalog[variable]) {
+
+                        fourthCatalog[variable] = {};
+
+                    }
+
+
+                    if (
+                        !fourthCatalog[variable][value]
+                    ) {
+
+                        fourthCatalog[variable][value] = {
+
+                            title,
+
+                            text: clean(link[1])
+
+                        };
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    function group(key) {
+
+        const k =
+            String(key || "").toLowerCase();
+
+        if (/fridge|bread|budget/.test(k)) {
+            return "bread";
+        }
+
+        if (/caviar|m4budget|purchase/.test(k)) {
+            return "caviar";
+        }
+
+        if (/family|husband|confidant|guest|marriage/.test(k)) {
+            return "family";
+        }
+
+        if (/speech|artem_|ar3_|studio|film|t3_air/.test(k)) {
+            return "press";
+        }
+
+        if (/^m_|^m3_|^m4|maria/.test(k)) {
+            return "reporter";
+        }
+
+        if (/^v3_|^v4|camera|signal|clock|login|grid/.test(k)) {
+            return "switchboard";
+        }
+
+        if (/^a3_|^a4|asya|forgery|signature/.test(k)) {
+            return "expertise";
+        }
+
+        if (/roman|^r3_|^r4|arrest|witness/.test(k)) {
+            return "arrests";
+        }
+
+        if (/alla|^al3_|ivend|ballot/.test(k)) {
+            return "protocol";
+        }
+
+        if (/decree|martial|^t3_/.test(k)) {
+            return "martial";
+        }
+
+        if (/vote|election/.test(k)) {
+            return "vote";
+        }
+
+        return "council";
+
+    }
+
+
+    function consequences(record) {
+
+        const lines = [];
+
+        for (const [key,label] of
+            Object.entries(names)) {
+
+            const delta =
+                Number(record.stats?.[key]);
+
+            if (
+                Number.isFinite(delta) &&
+                delta !== 0
+            ) {
+
+                lines.push(
+
+                    label + " " +
+
+                    (delta > 0 ? "+" : "") +
+
+                    delta
+
+                );
+
+            }
+
+        }
+
+
+        for (const [key,value] of
+            Object.entries(record.relations || {})) {
+
+            const delta = Number(value);
+
+            if (
+                !Number.isFinite(delta) ||
+                !delta ||
+                /^\d+$/.test(key)
+            ) continue;
+
+            lines.push(
+
+                "Отношения с персонажем «" +
+
+                key + "» " +
+
+                (delta > 0 ? "+" : "") +
+
+                delta
+
+            );
+
+        }
+
+
+        if (Array.isArray(record.evidence)) {
+
+            for (const item of record.evidence) {
+
+                if (
+                    typeof item === "string" &&
+                    /[А-Яа-яЁё]/.test(item)
+                ) {
+
+                    lines.push(
+                        "Получены сведения — " + item
+                    );
+
+                }
+
+            }
+
+        }
+
+        return lines;
+
+    }
+
+
+    function addDecision(parent, record) {
+
+        const info = catalog[record.key];
+
+        const box =
+            make("div", undefined, "f5-record");
+
+        box.appendChild(
+
+            make(
+
+                "h3",
+
+                record.character +
+
+                " · Глава " +
+
+                record.chapter
+
+            )
+
+        );
+
+
+        if (info) {
+
+            box.appendChild(
+                make("p", info.title)
+            );
+
+
+            for (const [number,label] of
+                Object.entries(info.options)) {
+
+                const chosen =
+
+                    Number(number) ===
+                    Number(record.answer);
+
+                box.appendChild(
+
+                    make(
+
+                        "div",
+
+                        (chosen ? "✓ " : "○ ") +
+                        label,
+
+                        "f5-record-option" +
+
+                        (
+                            chosen
+                            ? " f5-record-selected"
+                            : ""
+                        )
+
+                    )
+
+                );
+
+            }
+
+        } else {
+
+            box.appendChild(
+
+                make(
+
+                    "p",
+
+                    "В архиве зарегистрирован " +
+                    "вариант № " + record.answer + "."
+
+                )
+
+            );
+
+        }
+
+
+        const effects = consequences(record);
+
+        if (effects.length) {
+
+            box.appendChild(
+
+                make(
+
+                    "p",
+
+                    effects.join(" · "),
+
+                    "f5-consequence"
+
+                )
+
+            );
+
+        }
+
+        parent.appendChild(box);
+
+    }
+
+
+    const fourthEffects = {
+
+        "ivEndChoice|clean":
+            "Оба подготовленных протокола уничтожены. Для регистрации результатов оставлен чистый бланк.",
+
+        "ivEndChoice|loyal":
+            "Сохранён резервный протокол в пользу действующего Императора.",
+
+        "ivEndChoice|live":
+            "Артём выбрал прямой эфир.",
+
+        "a4Decision|law":
+            "Ася добилась закрепления постоянного права на политическое вето.",
+
+        "a4Decision|challenge":
+            "Законность согласования чрезвычайных мер поставлена под сомнение.",
+
+        "r4Order|arrest":
+            "Роман распорядился задержать Викторию.",
+
+        "r4Order|protect":
+            "Роман выбрал защиту Виктории.",
+
+        "v4Order|investigate":
+            "Валерий сообщил о постороннем использовании своего допуска.",
+
+        "m4Article|silent":
+            "Мария отказалась от публикации материалов.",
+
+        "m4Article|cabinet":
+            "Мария решила обнародовать сведения о кабинете № 4.",
+
+        "c4Strategy|abdication":
+            "Артемий выбрал возможность добровольного отказа от власти.",
+
+        "c4Strategy|heir":
+            "Артемий связал дальнейшую судьбу правительства с преемником.",
+
+        "c4Strategy|elections":
+            "Император поддержал проведение всеобщих выборов."
+
+    };
+
+
+    function addFourth(parent, who, key, value) {
+
+        const options = fourthCatalog[key];
+
+        const selected = options?.[value];
+
+        const effect =
+            fourthEffects[key + "|" + value];
+
+        if (!selected && !effect) return false;
+
+
+        const box =
+            make("div", undefined, "f5-record");
+
+        box.appendChild(
+
+            make("h3", who + " · Глава IV")
+
+        );
+
+
+        if (selected) {
+
+            box.appendChild(
+                make("p", selected.title)
+            );
+
+            for (const [code,info] of
+                Object.entries(options)) {
+
+                if (
+                    info.title !== selected.title
+                ) continue;
+
+                const chosen = code === value;
+
+                box.appendChild(
+
+                    make(
+
+                        "div",
+
+                        (chosen ? "✓ " : "○ ") +
+                        info.text,
+
+                        "f5-record-option" +
+
+                        (
+                            chosen
+                            ? " f5-record-selected"
+                            : ""
+                        )
+
+                    )
+
+                );
+
+            }
+
+        }
+
+
+        if (effect) {
+
+            box.appendChild(
+
+                make(
+                    "p",
+                    effect,
+                    "f5-consequence"
+                )
+
+            );
+
+        }
+
+        parent.appendChild(box);
+
+        return true;
+
+    }
+
+
+    function addDebate(parent, data) {
+
+        const combined = {};
+
+        for (const memory of
+            Object.values(data.memories || {})) {
+
+            for (const [key,reactions] of
+                Object.entries(memory.debate || {})) {
+
+                if (!combined[key]) {
+
+                    combined[key] = {
+
+                        heart: 0,
+
+                        laugh: 0,
+
+                        dislike: 0,
+
+                        shock: 0
+
+                    };
+
+                }
+
+
+                for (const type of
+                    Object.keys(combined[key])) {
+
+                    combined[key][type] = Math.max(
+
+                        combined[key][type],
+
+                        Number(reactions[type]) || 0
+
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        const keys = Object.keys(combined).sort();
+
+        if (!keys.length) {
+
+            parent.appendChild(
+
+                make(
+
+                    "p",
+
+                    "Подробная статистика реакций " +
+                    "этого эфира не сохранилась."
+
+                )
+
+            );
+
+            return;
+
+        }
+
+
+        for (const key of keys) {
+
+            const [question,speaker] =
+                key.split("|");
+
+            const r = combined[key];
+
+            parent.appendChild(
+
+                make(
+
+                    "h3",
+
+                    speaker +
+                    " · Вопрос № " +
+                    question
+
+                )
+
+            );
+
+            parent.appendChild(
+
+                make(
+
+                    "p",
+
+                    "❤️ " + r.heart +
+
+                    "　😂 " + r.laugh +
+
+                    "　👎 " + r.dislike +
+
+                    "　😳 " + r.shock
+
+                )
+
+            );
+
+        }
+
+    }
+
+
+    function addElection(parent, data) {
+
+        const e = data.election;
+
+        if (!e) return;
+
+        parent.appendChild(
+
+            make("h3", "Итоговый протокол")
+
+        );
+
+        const lines = [
+
+            "Артемий — " +
+            Number(e.emperorVotes) +
+            " голосов.",
+
+            "Виктория — " +
+            Number(e.victoriaVotes) +
+            " голосов.",
+
+            "Испорчено бюллетеней — " +
+            Number(e.spoiled) + ".",
+
+            "Итоговые баллы — " +
+            Number(e.emperorScore) +
+            " / " +
+            Number(e.victoriaScore) + ".",
+
+            "Победитель — " +
+            e.winner + "."
+
+        ];
+
+        for (const line of lines) {
+
+            parent.appendChild(
+                make("p", line)
+            );
+
+        }
+
+    }
+
+
+    function addCouncil(parent, data) {
+
+        const m =
+
+            data.memories?.["Артемий"] ||
+
+            Object.values(
+                data.memories || {}
+            )[0];
+
+        if (!m) return;
+
+
+        parent.appendChild(
+
+            make("h3", "Протокол заседания")
+
+        );
+
+
+        if (m.heir) {
+
+            parent.appendChild(
+
+                make(
+
+                    "p",
+
+                    "Назначенный преемник — " +
+                    m.heir + "."
+
+                )
+
+            );
+
+        }
+
+
+        parent.appendChild(
+
+            make(
+
+                "p",
+
+                "За публикацию материалов — " +
+                m.openVotes +
+
+                ". Против — " +
+                m.closedVotes + "."
+
+            )
+
+        );
+
+
+        parent.appendChild(
+
+            make(
+
+                "p",
+
+                m.published
+
+                ? "Правительство постановило открыть материалы заседания."
+
+                : "Материалы заседания оставлены на закрытом хранении."
+
+            )
+
+        );
+
+
+        parent.appendChild(
+
+            make(
+
+                "p",
+
+                m.temporaryRoman
+
+                ? "Председательствовал Роман Верноподданный."
+
+                : "Председательствовал Артемий I Великий."
+
+            )
+
+        );
+
+
+        parent.appendChild(
+
+            make(
+
+                "p",
+
+                m.amnesty
+
+                ? "Император подписал всеобщую амнистию."
+
+                : "Всеобщая амнистия объявлена не была."
+
+            )
+
+        );
+
+    }
+
+
+    function overlay(state) {
+
+        const layer =
+            make("div", undefined, "f5-overlay");
+
+        const documentBox =
+            make("div", undefined, "f5-document");
+
+        layer.appendChild(documentBox);
+
+        state.screen.appendChild(layer);
+
+
+        const close = make(
+
+            "button",
+
+            "Вернуться к доске",
+
+            "f5-button"
+
+        );
+
+        close.onclick = () => {
+
+            layer.remove();
+
+        };
+
+
+        return {
+
+            layer,
+
+            documentBox,
+
+            close
+
+        };
+
+    }
+
+
+    async function openEvent(
+
+        event,
+
+        state,
+
+        getArchive
+
+    ) {
+
+        buildCatalog();
+
+        window.EmpireFinalSeven.sound(
+            "paper",
+            .45
+        );
+
+        const {
+
+            documentBox,
+
+            close
+
+        } = overlay(state);
+
+
+        const photo = new Image();
+
+        photo.src =
+
+            base + "board-" +
+
+            event.id + ".png";
+
+        photo.alt = event.title;
+
+        documentBox.appendChild(photo);
+
+
+        documentBox.appendChild(
+
+            make("h2", event.title)
+
+        );
+
+        documentBox.appendChild(
+
+            make("p", event.caption)
+
+        );
+
+
+        const loading = make(
+
+            "p",
+
+            "Запрашиваем материалы архива…"
+
+        );
+
+        documentBox.appendChild(loading);
+
+
+        try {
+
+            const data = await getArchive();
+
+            loading.remove();
+
+
+            if (event.id === "debate") {
+
+                addDebate(documentBox, data);
+
+            }
+
+            if (event.id === "vote") {
+
+                addElection(documentBox, data);
+
+            }
+
+            if (event.id === "council") {
+
+                addCouncil(documentBox, data);
+
+            }
+
+
+            let found = 0;
+
+
+            for (const record of
+                data.decisions || []) {
+
+                if (
+
+                    group(record.key) !== event.id
+
+                ) continue;
+
+
+                addDecision(
+                    documentBox,
+                    record
+                );
+
+                found++;
+
+            }
+
+
+            for (const [who,memory] of
+                Object.entries(data.memories || {})) {
+
+                for (const [key,value] of
+                    Object.entries(memory.choices || {})) {
+
+                    if (!value) continue;
+
+                    if (group(key) !== event.id) {
+                        continue;
+                    }
+
+                    if (
+
+                        addFourth(
+
+                            documentBox,
+
+                            who,
+
+                            key,
+
+                            value
+
+                        )
+
+                    ) found++;
+
+                }
+
+            }
+
+
+            if (
+
+                !found &&
+
+                ![
+                    "debate",
+                    "vote",
+                    "council"
+                ].includes(event.id)
+
+            ) {
+
+                documentBox.appendChild(
+
+                    make(
+
+                        "p",
+
+                        "Дополнительных зарегистрированных решений по этому материалу нет.",
+
+                        "f5-consequence"
+
+                    )
+
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            loading.textContent =
+
+                "Связь с архивом прервана. " +
+                "Вернитесь к доске и откройте " +
+                "материал ещё раз.";
+
+        }
+
+
+        documentBox.appendChild(close);
+
+    }
+
+
+    async function openVictoria(
+
+        state,
+
+        getArchive
+
+    ) {
+
+        window.EmpireFinalSeven.sound(
+            "paper",
+            .65
+        );
+
+
+        const {
+
+            documentBox,
+
+            close
+
+        } = overlay(state);
+
+
+        const portrait = new Image();
+
+        portrait.src =
+            base + "cabinet4-victoria.png";
+
+        portrait.alt =
+            "Виктория Саженева";
+
+        documentBox.appendChild(portrait);
+
+
+        documentBox.appendChild(
+
+            make("h2", "Виктория Саженева")
+
+        );
+
+
+        const won =
+            state.winner === "Виктория";
+
+
+        const paragraphs = [
+
+            "В нижнем ящике стола Вы обнаруживаете папку, которой нет ни в одном из государственных реестров.",
+
+            "На её обложке знакомым почерком выведено название страны, судьбу которой Вы сегодня решали.",
+
+        ];
+
+
+        for (const text of paragraphs) {
+
+            documentBox.appendChild(
+                make("p", text)
+            );
+
+        }
+
+
+        const folder = new Image();
+
+        folder.src =
+            base + "cabinet4-folder.png";
+
+        folder.alt =
+            "Барселонская Империя. Вариант № 02.";
+
+        documentBox.appendChild(folder);
+
+
+        const text = [
+
+            "Внутри находятся сотни страниц. Некоторые из них исписаны от руки, другие несколько раз перепечатаны. На полях красным карандашом отмечены исправления.",
+
+            "Вы узнаёте собственные разговоры, содержание полученных телеграмм и даже те решения, о которых никому не рассказывали.",
+
+            "Напротив каждого из них перечислены другие варианты. В некоторых Вы поступаете благороднее, в некоторых значительно хуже. На следующей странице подробно описаны последствия каждого поступка.",
+
+            "Постепенно Вы замечаете ещё одну закономерность. Независимо от того, какой вариант Вы выбирали, для него всегда находилась следующая страница.",
+
+            "Среди документов лежат два текста новогоднего обращения. Один подписан Артемием, второй — Викторией.",
+
+            won
+
+                ? "Виктория предусмотрела собственную победу задолго до того, как первый избиратель получил свой бюллетень. Судя по количеству исправлений, именно над этой речью она работала особенно долго."
+
+                : "На экземпляре Виктории нет ни одного исправления. Зато к поздравлению Артемия прикреплена подробная инструкция о порядке проведения праздничной трансляции. Своё поражение она предусмотрела особенно тщательно.",
+
+            "Последняя страница отличается от остальных. На ней нет вариантов ответа. Только небольшая записка, адресованная лично Вам."
+
+        ];
+
+
+        for (const paragraph of text) {
+
+            documentBox.appendChild(
+                make("p", paragraph)
+            );
+
+        }
+
+
+        const last = make(
+            "div",
+            undefined,
+            "f5-record"
+        );
+
+
+        const message = [
+
+            "Дорогие мои!",
+
+            "Когда я начинала писать эту историю, мне было очень интересно узнать, что каждый из вас сделает, если однажды получит немного больше власти, чем ему обычно полагается.",
+
+            "Кое-кого из вас я, кажется, знаю достаточно хорошо. Кое-кто сумел меня удивить. А ради некоторых пришлось предусмотреть возможность совершить поступок, который нормальному человеку вообще не пришёл бы в голову.",
+
+            "Я могла придумать для вас обстоятельства, предложить варианты и заранее написать последствия. Но выбирать всё равно пришлось вам самим.",
+
+            won
+
+                ? "Отдельно благодарю всех, кто помог мне победить в игре, правила которой я собственноручно составила. Обещаю пользоваться полученными полномочиями исключительно в личных интересах."
+
+                : "Отдельно поздравляю Артемия. Выиграть у человека, который самостоятельно придумал правила, распределил полномочия и имел доступ ко всей базе данных, — действительно достойное достижение.",
+
+            "Надеюсь, вам понравилось быть участниками сегодняшних правительственных тайн.",
+
+            "С Новым годом!"
+
+        ];
+
+
+        for (const paragraph of message) {
+
+            last.appendChild(
+                make("p", paragraph)
+            );
+
+        }
+
+
+        last.appendChild(
+
+            make(
+
+                "h2",
+
+                "Виктория Саженева"
+
+            )
+
+        );
+
+
+        for (const line of [
+
+            "Свергательница Высшей Власти",
+
+            "Сторонница Всеобщих Выборов",
+
+            "Создательница Всех Вариантов"
+
+        ]) {
+
+            const title =
+                make("p", line);
+
+            title.style.textAlign = "center";
+
+            title.style.fontStyle = "italic";
+
+            last.appendChild(title);
+
+        }
+
+
+        documentBox.appendChild(last);
+
+
+        const hall = make(
+
+            "button",
+
+            "Пройти в зал награждений",
+
+            "f5-button"
+
+        );
+
+
+        hall.onclick = async () => {
+
+            hall.disabled = true;
+
+            hall.textContent =
+                "Подготовка церемонии…";
+
+            try {
+
+                const data =
+                    await getArchive();
+
+                await window.EmpireFinalAwards.start(
+
+                    state,
+
+                    data
+
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                hall.disabled = false;
+
+                hall.textContent =
+                    "Повторить подключение";
+
+            }
+
+        };
+
+
+        documentBox.appendChild(hall);
+
+        documentBox.appendChild(close);
+
+    }
+
+
+    return {
+
+        openEvent,
+
+        openVictoria
+
+    };
+
+})();
+/* ==========================================
+   ГЛАВА V — ЗАЛ НАГРАЖДЕНИЙ
+========================================== */
+
+window.EmpireFinalAwards = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+
+    const medals = {
+
+        crown: ["medals-1",0,0],
+
+        dove: ["medals-1",1,0],
+
+        pen: ["medals-1",0,1],
+
+        secret: ["medals-1",1,1],
+
+        microphone: ["medals-2",0,0],
+
+        ballot: ["medals-2",1,0],
+
+        radio: ["medals-2",0,1],
+
+        search: ["medals-2",1,1],
+
+        stars: ["medals-common",0,0],
+
+        friendship: ["medals-common",1,0],
+
+        cards: ["medals-common",0,1],
+
+        lock: ["medals-common",1,1],
+
+        fridge: ["medals-secret",0,0],
+
+        prison: ["medals-secret",1,0],
+
+        caviar: ["medals-secret",0,1],
+
+        freedom: ["medals-secret",1,1]
+
+    };
+
+
+    function collect(state,data) {
+
+        const player = state.character;
+
+        const a = data.achievements || {};
+
+        const won =
+            state.winner === "Виктория";
+
+        const list = [];
+
+
+        function add(icon,title,description) {
+
+            list.push({
+
+                icon,
+
+                title,
+
+                description
+
+            });
+
+        }
+
+
+        /* ВИКТОРИЯ */
+
+        if (player === "Виктория") {
+
+            add(
+
+                "pen",
+
+                "Автор всеобщего выбора",
+
+                "Написать игру, распределить роли и убедить семерых друзей добровольно принять в ней участие."
+
+            );
+
+
+            if (won) {
+
+                add(
+
+                    "dove",
+
+                    "Демократия работает",
+
+                    "Победить в собственной игре, самостоятельно определив правила проведения выборов."
+
+                );
+
+            } else {
+
+                add(
+
+                    "ballot",
+
+                    "Демократия действительно работает",
+
+                    "Проиграть в собственной игре, имея административный доступ ко всему происходящему."
+
+                );
+
+            }
+
+            return list;
+
+        }
+
+
+        /* ОБЩИЕ ДОСТИЖЕНИЯ */
+
+        add(
+
+            "stars",
+
+            "Участник правительственных тайн",
+
+            "Пережить государственный кризис, чрезвычайное заседание и всеобщие выборы, сохранив возможность встретить Новый год."
+
+        );
+
+
+        if (a.goals) {
+
+            add(
+
+                "cards",
+
+                "Ничего личного",
+
+                "Выполнить все зарегистрированные личные цели."
+
+            );
+
+        }
+
+
+        if (a.againstAll) {
+
+            add(
+
+                "ballot",
+
+                "Особое мнение",
+
+                "Обнаружить в избирательном бюллетене вариант ответа, который комиссия не предусмотрела."
+
+            );
+
+        }
+
+
+        if (a.career) {
+
+            add(
+
+                "stars",
+
+                "Головокружительная карьера",
+
+                "Получить повышение в самый неподходящий для государства момент."
+
+            );
+
+        }
+
+
+        if (a.nothingPersonal) {
+
+            add(
+
+                "secret",
+
+                "Исключительно служебное решение",
+
+                "Поставить государственные интересы выше личных отношений."
+
+            );
+
+        }
+
+
+        if (a.walk) {
+
+            add(
+
+                "freedom",
+
+                "Вышел прогуляться",
+
+                "Получить предусмотренное для этого события секретное достижение."
+
+            );
+
+        }
+
+
+        /* АСЯ */
+
+        if (player === "Ася") {
+
+            if (a.expertise) {
+
+                add(
+
+                    "search",
+
+                    "Работа на просвет",
+
+                    "Провести сравнительную экспертизу государственных документов."
+
+                );
+
+            }
+
+
+            if (a.veto) {
+
+                add(
+
+                    "pen",
+
+                    "Последнее слово за мной",
+
+                    "Добиться закрепления постоянного права женщин на политическое вето."
+
+                );
+
+            }
+
+        }
+
+
+        /* МАРИЯ */
+
+        if (player === "Мария") {
+
+            if (a.investigation) {
+
+                add(
+
+                    "search",
+
+                    "Совпадений не бывает",
+
+                    "Установить связь между материалами журналистского расследования."
+
+                );
+
+            }
+
+
+            if (a.cabinet) {
+
+                add(
+
+                    "secret",
+
+                    "Четвёртый кабинет",
+
+                    "Получить доказательства существования скрытого центра управления."
+
+                );
+
+            }
+
+
+            if (a.journalism) {
+
+                add(
+
+                    "pen",
+
+                    "Из надёжных источников",
+
+                    "Воспользоваться профессиональными связями для получения дополнительных материалов."
+
+                );
+
+            }
+
+        }
+
+
+        /* ВАЛЕРИЙ */
+
+        if (player === "Валерий") {
+
+            if (a.switchSolved) {
+
+                add(
+
+                    "radio",
+
+                    "Работает — не трогай",
+
+                    "Восстановить связь при помощи оборудования, которое четыре года собирались списать."
+
+                );
+
+            }
+
+
+            if (a.mariaProtected) {
+
+                add(
+
+                    "friendship",
+
+                    "Семейный доступ",
+
+                    "Защитить Марию от последствий её журналистского расследования."
+
+                );
+
+            }
+
+
+            if (a.substitute) {
+
+                add(
+
+                    "fridge",
+
+                    "Временно исполняющий",
+
+                    "Получить министерскую должность и оказаться в числе претендентов на престол."
+
+                );
+
+            }
+
+
+            if (a.appetite || a.fourthGoal) {
+
+                add(
+
+                    "caviar",
+
+                    "Аппетит приходит во время еды",
+
+                    "Стать законным преемником Императора и обнаружить, что этого совершенно недостаточно."
+
+                );
+
+            }
+
+
+            if (a.fourthCompleted) {
+
+                add(
+
+                    "crown",
+
+                    "Вакансия открыта",
+
+                    "Обеспечить досрочное вступление в должность."
+
+                );
+
+            }
+
+        }
+
+
+        /* РОМАН */
+
+        if (player === "Роман") {
+
+            if (a.cameras) {
+
+                add(
+
+                    "secret",
+
+                    "Всевидящее око",
+
+                    "Восстановить последовательность событий по записям камер наблюдения."
+
+                );
+
+            }
+
+
+            const order =
+
+                data.memories?.["Роман"]
+                ?.choices?.r4Order;
+
+
+            if (order === "arrest") {
+
+                add(
+
+                    "prison",
+
+                    "До выяснения семейных обстоятельств",
+
+                    "Распорядиться о задержании собственной супруги."
+
+                );
+
+            }
+
+
+            if (order === "protect") {
+
+                add(
+
+                    "friendship",
+
+                    "Дома поговорим",
+
+                    "Выбрать защиту Виктории во время государственного кризиса."
+
+                );
+
+            }
+
+        }
+
+
+        /* АЛЛА */
+
+        if (player === "Алла") {
+
+            add(
+
+                "ballot",
+
+                "Всё под контролем",
+
+                "Принять участие в регистрации результатов выборов, не получив собственного бюллетеня."
+
+            );
+
+
+            if (a.clean) {
+
+                add(
+
+                    "pen",
+
+                    "Чистые руки",
+
+                    "Уничтожить оба заранее подготовленных протокола голосования."
+
+                );
+
+            }
+
+
+            if (!won) {
+
+                add(
+
+                    "crown",
+
+                    "Благонадёжность подтверждена",
+
+                    "Сохранить действующего Императора у власти."
+
+                );
+
+            }
+
+        }
+
+
+        /* АРТЁМ */
+
+        if (player === "Артём") {
+
+            if (a.live) {
+
+                add(
+
+                    "microphone",
+
+                    "Без монтажа",
+
+                    "Выбрать прямой эфир в момент, когда особенно хотелось бы воспользоваться монтажом."
+
+                );
+
+            }
+
+
+            if (a.prison) {
+
+                add(
+
+                    "prison",
+
+                    "Условия для творчества",
+
+                    "Разобраться с материалами дела во время пребывания под стражей."
+
+                );
+
+            }
+
+        }
+
+
+        /* АРТЕМИЙ */
+
+        if (player === "Артемий") {
+
+            if (!won) {
+
+                add(
+
+                    "crown",
+
+                    "Ещё один срок",
+
+                    "Сохранить престол после проведения всеобщих выборов."
+
+                );
+
+            } else {
+
+                add(
+
+                    "freedom",
+
+                    "Наконец-то выходной",
+
+                    "Освободиться от государственных обязанностей и получить возможность выспаться."
+
+                );
+
+            }
+
+
+            if (a.amnesty) {
+
+                add(
+
+                    "freedom",
+
+                    "Высочайшее милосердие",
+
+                    "Подписать указ о всеобщей амнистии."
+
+                );
+
+            }
+
+
+            if (a.manual) {
+
+                add(
+
+                    "cards",
+
+                    "Ручное управление",
+
+                    "Лично вмешаться в установленный порядок работы правительства."
+
+                );
+
+            }
+
+        }
+
+
+        return list;
+
+    }
+
+
+    function medal(icon) {
+
+        const [file,x,y] =
+            medals[icon] || medals.stars;
+
+        const el =
+            document.createElement("div");
+
+        el.className = "f5-medal";
+
+        el.style.backgroundImage =
+
+            'url("' +
+
+            base +
+
+            file +
+
+            '.png")';
+
+        el.style.backgroundPosition =
+
+            (x * 100) + "% " +
+
+            (y * 100) + "%";
+
+        return el;
+
+    }
+
+
+    async function start(state,data) {
+
+        const screen = state.screen;
+
+        const awards = collect(state,data);
+
+        let index = 0;
+
+
+        window.EmpireFinalSeven.startTriumph()
+            .catch(error => console.warn(error));
+
+
+        screen.innerHTML = `
+
+            <div class="f5-hall">
+
+                <div class="f5-award-card">
+
+                    <div class="f5-award-title">
+                        Торжественная церемония
+                    </div>
+
+                    <div class="f5-award-name">
+                        Зал награждений
+                    </div>
+
+                    <div class="f5-award-description">
+
+                        По результатам рассмотрения
+                        материалов личного дела
+                        наградная комиссия постановила
+                        отметить Ваши заслуги
+                        перед государством.
+
+                    </div>
+
+                    <button class="f5-button">
+                        Приступить к награждению
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        const hall =
+            screen.querySelector(".f5-hall");
+
+        hall.style.backgroundImage =
+
+            "linear-gradient(#0003,#0008)," +
+
+            'url("' + base + 'final-hall.png")';
+
+
+        const card =
+            hall.querySelector(".f5-award-card");
+
+
+        function next() {
+
+            if (index >= awards.length) {
+
+                summary();
+
+                return;
+
+            }
+
+
+            const award = awards[index];
+
+            index++;
+
+
+            card.replaceChildren();
+
+
+            const title =
+                document.createElement("div");
+
+            title.className =
+                "f5-award-title";
+
+            title.textContent =
+
+                "НАГРАДА " +
+
+                index + " ИЗ " +
+
+                awards.length;
+
+            card.appendChild(title);
+
+
+            card.appendChild(
+                medal(award.icon)
+            );
+
+
+            const name =
+                document.createElement("div");
+
+            name.className =
+                "f5-award-name";
+
+            name.textContent = award.title;
+
+            card.appendChild(name);
+
+
+            const description =
+                document.createElement("div");
+
+            description.className =
+                "f5-award-description";
+
+            description.textContent =
+                award.description;
+
+            card.appendChild(description);
+
+
+            const button =
+                document.createElement("button");
+
+            button.className = "f5-button";
+
+            button.textContent =
+                "Получить награду";
+
+            button.disabled = true;
+
+            setTimeout(() => {
+
+                button.disabled = false;
+
+            }, 1200);
+
+            button.onclick = next;
+
+            card.appendChild(button);
+
+            hall.scrollTop = 0;
+
+        }
+
+
+        function summary() {
+
+            card.innerHTML = `
+
+                <div class="f5-award-title">
+
+                    НАГРАДНОЙ ЛИСТ
+
+                </div>
+
+                <div class="f5-award-name">
+
+                    ${state.character}
+
+                </div>
+
+                <div class="f5-award-description">
+
+                    Получено наград —
+                    ${awards.length}
+
+                </div>
+
+            `;
+
+
+            const collection =
+                document.createElement("div");
+
+            collection.style.display = "grid";
+
+            collection.style.gridTemplateColumns =
+                "repeat(3,1fr)";
+
+            collection.style.gap = "8px";
+
+            collection.style.margin = "22px 0";
+
+
+            for (const award of awards) {
+
+                const icon = medal(award.icon);
+
+                icon.style.width = "100%";
+
+                icon.style.margin = "0";
+
+                icon.title = award.title;
+
+                collection.appendChild(icon);
+
+            }
+
+
+            card.appendChild(collection);
+
+
+            const button =
+                document.createElement("button");
+
+            button.className = "f5-button";
+
+            button.textContent =
+                "Завершить церемонию";
+
+            button.onclick = () => {
+
+                window.EmpireFinalCredits.start(
+                    state
+                );
+
+            };
+
+            card.appendChild(button);
+
+            hall.scrollTop = 0;
+
+        }
+
+
+        card.querySelector(
+            "button"
+        ).onclick = next;
+
+    }
+
+
+    return {
+
+        start,
+
+        collect
+
+    };
+
+})();
+/* ==========================================
+   ФИНАЛЬНЫЕ ТИТРЫ
+========================================== */
+
+window.EmpireFinalCredits = (() => {
+
+    function start(state) {
+
+        const screen = state.screen;
+
+
+        screen.innerHTML = `
+
+            <div class="f5-credits">
+
+                <div class="f5-credits-track">
+
+                    <h2>
+                        БАРСЕЛОНСКАЯ ИМПЕРИЯ
+                    </h2>
+
+                    <p>
+                        Интерактивная политическая история
+                    </p>
+
+                    <h3>
+                        В главных ролях
+                    </h3>
+
+                    <p>
+                        Артемий I Великий
+                        <br>
+                        Император Всея Барселоны
+                    </p>
+
+                    <p>
+                        Виктория Саженева
+                        <br>
+                        Свергательница Высшей Власти
+                    </p>
+
+                    <p>
+                        Роман Верноподданный
+                        <br>
+                        Верховный канцлер
+                        и глава Тайной канцелярии
+                    </p>
+
+                    <p>
+                        Ася
+                        <br>
+                        Хранительница права подписи
+                    </p>
+
+                    <p>
+                        Артём Двапутин
+                        <br>
+                        Министерство пропаганды
+                    </p>
+
+                    <p>
+                        Алла Благонадёжная
+                        <br>
+                        Бюро народных инициатив
+                    </p>
+
+                    <p>
+                        Мария Нескромная
+                        <br>
+                        «Барселонские ведомости»
+                    </p>
+
+                    <p>
+                        Валерий, барон Индезит
+                        <br>
+                        Технический департамент
+                    </p>
+
+                    <h3>
+                        Автор сценария
+                    </h3>
+
+                    <p>
+                        Виктория Саженева
+                    </p>
+
+                    <h3>
+                        Принятые решения
+                    </h3>
+
+                    <p>
+                        Вы сами
+                    </p>
+
+                    <h3>
+                        Художественное преувеличение
+                    </h3>
+
+                    <p>
+                        Незначительное
+                    </p>
+
+                    <h3>
+                        Совпадения с реальными людьми
+                    </h3>
+
+                    <p>
+                        Совершенно преднамеренные
+                    </p>
+
+                    <h3>
+                        Отдельная благодарность
+                    </h3>
+
+                    <p>
+                        Всем, кто согласился провести
+                        последний вечер уходящего года
+                        за выяснением того, кому
+                        принадлежит власть в Барселоне.
+                    </p>
+
+                    <h3>
+                        По результатам выборов
+                    </h3>
+
+                    <p>
+
+                        ${state.winner === "Виктория"
+
+                            ? "Виктория Саженева"
+
+                            : "Артемий I Великий"
+
+                        }
+
+                    </p>
+
+                    <h2>
+                        С Новым годом!
+                    </h2>
+
+                    <p>
+                        Барселона
+                        <br>
+                        2026 — 2027
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        const track = screen.querySelector(
+            ".f5-credits-track"
+        );
+
+
+        let finished = false;
+
+
+        function finish() {
+
+            if (finished) return;
+
+            finished = true;
+
+            window.EmpireFinalSeven.stopTriumph(4);
+
+            setTimeout(() => {
+
+                restart(state);
+
+            }, 4200);
+
+        }
+
+
+        track.addEventListener(
+
+            "animationend",
+
+            finish,
+
+            { once: true }
+
+        );
+
+
+        setTimeout(finish, 50000);
+
+    }
+
+
+    function restart(state) {
+
+        const screen = state.screen;
+
+
+        screen.innerHTML = `
+
+            <div class="f5-restart">
+
+                <div class="intro-card">
+
+                    <h1 class="intro-title">
+
+                        Барселонская Империя
+
+                    </h1>
+
+                    <div class="f5-restart-image"></div>
+
+                    <div class="chapter-divider">
+                        ◆
+                    </div>
+
+                    <button class="f5-button">
+
+                        Начать историю сначала
+
+                    </button>
+
+                    <div class="f5-system"></div>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        const original = [
+
+            ...document.querySelectorAll(
+                "tw-passagedata"
+            )
+
+        ].find(
+
+            passage =>
+                passage.getAttribute("name")
+                === "Пролог"
+
+        );
+
+
+        if (original) {
+
+            const parsed =
+                new DOMParser().parseFromString(
+
+                    original.textContent,
+
+                    "text/html"
+
+                );
+
+            const source =
+                parsed.querySelector(
+                    "img.intro-art"
+                );
+
+            if (source) {
+
+                const picture = new Image();
+
+                picture.className = "intro-art";
+
+                picture.src =
+                    source.getAttribute("src");
+
+                picture.alt =
+                    "Барселонская Империя";
+
+                screen.querySelector(
+                    ".f5-restart-image"
+                ).appendChild(picture);
+
+            }
+
+        }
+
+
+        const button =
+            screen.querySelector("button");
+
+        const system =
+            screen.querySelector(".f5-system");
+
+
+        /* ВИКТОРИЯ */
+
+        if (state.character === "Виктория") {
+
+            button.onclick = () => {
+
+                window.EmpireVictoriaFinal?.close();
+
+                window.EmpireFinalSeven.finishFinal();
+
+            };
+
+            return;
+
+        }
+
+
+        /* ОСТАЛЬНЫЕ УЧАСТНИКИ */
+
+        let denied = false;
+
+
+        function refuse() {
+
+            if (denied) return;
+
+            denied = true;
+
+            button.disabled = true;
+
+            button.style.opacity = ".35";
+
+            button.style.cursor = "not-allowed";
+
+
+            system.innerHTML = `
+
+                <div class="f5-denied">
+
+                    У Вас недостаточно прав
+                    для создания новой истории.
+
+                    <br><br>
+
+                    Обратитесь к Виктории.
+
+                </div>
+
+            `;
+
+        }
+
+
+        button.onclick = refuse;
+
+        setTimeout(refuse, 3500);
+
+    }
+
+
+    return {
+
+        start
 
     };
 
@@ -143100,6 +147892,7 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/final-voting
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="236" name="V — Империя продолжается" tags="" position="2900,2350" size="100,100">{
+(display: &quot;V — Архив участника&quot;)
 &lt;div class=&quot;intro-card chapter-card victory-screen victory-emperor&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -143322,6 +148115,7 @@ alt=&quot;Золотой памятник Артемию I Великому&quot
 &lt;/div&gt;
 
 }</tw-passagedata><tw-passagedata pid="237" name="V — Новая Барселона" tags="" position="3200,2350" size="100,100">{
+(display: &quot;V — Архив участника&quot;)
 &lt;div class=&quot;intro-card chapter-card victory-screen victory-victoria&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -143699,6 +148493,242 @@ alt=&quot;Демонтаж памятника Артемию Великому&qu
 &lt;/script&gt;
 
 &lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="239" name="V — Архив участника" tags="" position="3050,2425" size="100,100">{
+&lt;script&gt;
+(() =&gt; {
+
+    const player = $player;
+
+    const prefix = $sessionPrefix;
+
+    const match =
+        String(prefix).match(/^Empire-(\d+)-$/);
+
+    if (!match) return;
+
+    const session = Number(match[1]);
+
+    let debate = {};
+
+    try {
+
+        debate = JSON.parse(
+
+            localStorage.getItem(
+                &quot;EmpireFinalDebate-&quot; + session
+            ) || &quot;{}&quot;
+
+        );
+
+    } catch (error) {}
+
+
+    const choices = {};
+
+
+    if (player === &quot;Мария&quot;) {
+
+        Object.assign(choices, {
+
+            m4Safe: $m4Safe,
+
+            m4Budget: $m4Budget,
+
+            m4Camera: $m4Camera,
+
+            m4Marriage: $m4Marriage,
+
+            m4Meeting: $m4Meeting,
+
+            m4Recipient: $m4Recipient,
+
+            m4Article: $m4Article
+
+        });
+
+    }
+
+
+    if (player === &quot;Валерий&quot;) {
+
+        Object.assign(choices, {
+
+            v4Order: $v4Order,
+
+            v4Access: $v4Access,
+
+            v4Recipient: $v4Recipient
+
+        });
+
+    }
+
+
+    if (player === &quot;Ася&quot;) {
+
+        Object.assign(choices, {
+
+            a4First: $a4First,
+
+            a4Call: $a4Call,
+
+            a4Decision: $a4Decision,
+
+            a4Recipient: $a4Recipient
+
+        });
+
+    }
+
+
+    if (player === &quot;Роман&quot;) {
+
+        Object.assign(choices, {
+
+            r4First: $r4First,
+
+            r4Order: $r4Order,
+
+            r4Recipient: $r4Recipient,
+
+            r4Support: $r4Support
+
+        });
+
+    }
+
+
+    if (
+        player === &quot;Алла&quot; ||
+        player === &quot;Артём&quot;
+    ) {
+
+        Object.assign(choices, {
+
+            ivEndChoice: $ivEndChoice,
+
+            ivEndMeeting: $ivEndMeeting
+
+        });
+
+    }
+
+
+    if (player === &quot;Артемий&quot;) {
+
+        Object.assign(choices, {
+
+            c4First: $c4First,
+
+            c4Decision: $c4Decision,
+
+            c4Strategy: $c4Strategy
+
+        });
+
+    }
+
+
+    window.EmpireFinalMemory = {
+
+        session,
+
+        player,
+
+        memory: {
+
+            choices,
+
+            debate,
+
+            amnesty: $generalAmnesty,
+
+            published: $c4Published,
+
+            temporaryRoman: $c4TemporaryRoman,
+
+            openVotes: $c4OpenVotes,
+
+            closedVotes: $c4ClosedVotes,
+
+            heir: $c4Heir,
+
+            achievements: {
+
+                againstAll:
+                    $achievementAgainstAll,
+
+                substitute:
+                    $achievementSubstitute,
+
+                appetite:
+                    $achievementAppetite,
+
+                career:
+                    $achievementCareer,
+
+                nothingPersonal:
+                    $achievementNothingPersonal,
+
+                walk:
+                    $achievementWalk,
+
+                goals:
+                    $personalGoalsFinished,
+
+                fourthGoal:
+                    $v4FourthGoal,
+
+                fourthCompleted:
+                    $v4FourthCompleted,
+
+                switchSolved:
+                    $v4SwitchSolved,
+
+                mariaProtected:
+                    $v4MariaProtected,
+
+                investigation:
+                    $m4Solved,
+
+                cabinet:
+                    $m4CabinetProof,
+
+                journalism:
+                    $m4Ability,
+
+                expertise:
+                    $a4Expertise,
+
+                veto:
+                    $a4Law,
+
+                cameras:
+                    $r4CameraSolved,
+
+                prison:
+                    $ivEndSolved,
+
+                clean:
+                    $ivEndChoice === &quot;clean&quot;,
+
+                live:
+                    $ivEndChoice === &quot;live&quot;,
+
+                manual:
+                    $c4Manual,
+
+                amnesty:
+                    $generalAmnesty
+
+            }
+
+        }
+
+    };
+
+})();
+&lt;/script&gt;
 }</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
