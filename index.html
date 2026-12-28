@@ -27978,6 +27978,664 @@ html body #barcelona-fm .sy-count {
     text-align: center;
     margin: 20px 0;
     animation: tvRestore 1.5s ease both;
+}
+/* ==========================================
+   ГЛАВА V — ПОБЕДА НА ВЫБОРАХ
+========================================== */
+
+body:has(.victory-victoria) {
+    --victory-main: #602477;
+    --victory-light: #9955b4;
+    --victory-dark: #210c30;
+    --victory-deep: #100717;
+    --victory-gold: #f0d397;
+    --victory-border: #b98dca;
+}
+
+body:has(.victory-emperor) {
+    --victory-main: #781d25;
+    --victory-light: #b33a3e;
+    --victory-dark: #330d13;
+    --victory-deep: #190708;
+    --victory-gold: #f3d28b;
+    --victory-border: #c29a59;
+}
+
+/* Общий фон страницы */
+
+body:has(.victory-screen)::before {
+    background-color: var(--victory-dark) !important;
+    background-blend-mode: luminosity !important;
+}
+
+body:has(.victory-screen)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            color-mix(
+                in srgb,
+                var(--victory-main) 48%,
+                transparent
+            ),
+            color-mix(
+                in srgb,
+                var(--victory-deep) 85%,
+                transparent
+            )
+        );
+}
+
+/* Основное окно */
+
+.intro-card.chapter-card.victory-screen {
+    position: relative;
+
+    background:
+        linear-gradient(
+            165deg,
+            var(--victory-main) 0%,
+            var(--victory-dark) 38%,
+            var(--victory-deep) 100%
+        ) !important;
+
+    border: 1px solid var(--victory-border) !important;
+
+    box-shadow:
+        0 15px 55px #000000a0,
+        inset 0 0 0 4px #00000035,
+        inset 0 0 0 5px #efce8a40 !important;
+
+    color: #f6eddb !important;
+
+    padding: 27px 19px !important;
+
+    animation: victory-reveal 1.5s ease both;
+}
+
+@keyframes victory-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовки */
+
+.victory-screen .chapter-title {
+    color: var(--victory-gold) !important;
+    font-size: clamp(29px, 6vw, 39px) !important;
+    text-shadow: 0 2px 12px #00000080;
+    margin: 15px 0 20px;
+}
+
+.victory-screen .chapter-number {
+    color: var(--victory-gold) !important;
+    font-size: 13px !important;
+    letter-spacing: 3px !important;
+}
+
+.victory-screen .chapter-gold {
+    color: var(--victory-gold) !important;
+}
+
+.victory-screen .chapter-divider {
+    color: var(--victory-gold) !important;
+}
+
+.victory-screen .chapter-divider::before,
+.victory-screen .chapter-divider::after {
+    background: var(--victory-gold) !important;
+    opacity: .48;
+}
+
+/* Фотография площади */
+
+.victory-image-frame {
+    position: relative;
+    width: 100%;
+    margin: 24px auto;
+    padding: 4px;
+
+    background: #160e0b;
+
+    border: 1px solid var(--victory-gold);
+
+    box-shadow:
+        0 8px 25px #00000080,
+        0 0 22px #eac57b20;
+}
+
+.victory-image-frame img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.victory-image-caption {
+    margin: -10px 0 24px;
+    color: var(--victory-gold);
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* Официальный документ остаётся бумажным */
+
+.victory-screen .v4-document {
+    background:
+        linear-gradient(
+            110deg,
+            #d8be8c,
+            #f5e6c1 45%,
+            #e1c999
+        ) !important;
+
+    color: #382719 !important;
+
+    border: 1px solid #b99458 !important;
+
+    box-shadow: 0 8px 24px #00000070 !important;
+}
+
+.victory-screen .v4-document br {
+    display: initial !important;
+}
+
+/* Итоговая табличка */
+
+.victory-screen .chapter-task {
+    background: #00000030 !important;
+
+    border-top: 1px solid var(--victory-border) !important;
+    border-bottom: 1px solid var(--victory-border) !important;
+
+    padding: 22px 12px !important;
+    margin: 25px 0 !important;
+}
+
+.victory-screen .chapter-task-title {
+    color: var(--victory-gold) !important;
+    letter-spacing: 3px !important;
+}
+
+/* Кнопки финала */
+
+.victory-screen .chapter-choice tw-link,
+.victory-screen .victory-button {
+    display: block !important;
+
+    width: 100%;
+    padding: 16px 12px;
+    margin: 12px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--victory-main),
+            var(--victory-dark)
+        ) !important;
+
+    border: 1px solid var(--victory-gold) !important;
+
+    color: #ffebc1 !important;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    text-align: center;
+    cursor: pointer;
+
+    box-shadow: inset 0 0 0 3px #00000035;
+}
+
+.victory-screen .chapter-choice tw-link:hover,
+.victory-screen .victory-button:hover {
+    background: var(--victory-light) !important;
+    color: #fff !important;
+}
+
+/* Нижнее меню */
+
+body:has(.victory-screen) .agent-menu {
+    background:
+        linear-gradient(
+            180deg,
+            var(--victory-main),
+            var(--victory-deep)
+        ) !important;
+
+    border-color: var(--victory-border) !important;
+}
+
+body:has(.victory-screen) .agent-menu-item tw-link {
+    color: var(--victory-gold) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .victory-screen {
+        animation: none !important;
+    }
+}
+/* ==========================================
+   ФИНАЛ В ЛИЧНОМ КАБИНЕТЕ ВИКТОРИИ
+========================================== */
+
+body.victoria-final-open {
+    overflow: hidden !important;
+}
+
+#victoria-personal-final {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2147483600;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 40px 18px 90px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            var(--victory-main),
+            var(--victory-dark) 55%,
+            var(--victory-deep)
+        );
+
+    font-family: Georgia, serif;
+
+    color: #f6eddb;
+}
+
+#victoria-personal-final .victory-screen {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+#victoria-personal-final p {
+    margin: 16px 0;
+}
+
+#victoria-final-access {
+    display: block;
+    width: 100%;
+    margin: 14px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #643479,
+            #281331
+        ) !important;
+
+    border: 1px solid #bc96c9 !important;
+
+    color: #f4dfb6 !important;
+
+    padding: 15px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#victoria-final-access:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+/* ==========================================
+   ГЛАВА V — ОЖИДАНИЕ ФИНАЛА
+========================================== */
+
+.finale-wait {
+    margin: 28px 0 12px;
+    padding: 22px 12px;
+
+    border-top: 1px solid #cba66a;
+    border-bottom: 1px solid #cba66a;
+
+    text-align: center;
+    background: #00000029;
+}
+
+.finale-wait-title {
+    color: #e8cd93;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.finale-wait-number {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #f1dba9;
+    margin: 16px 0;
+}
+
+.finale-wait-note {
+    font-size: 15px;
+    font-style: italic;
+    color: #dfd1b6;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   НОВОГОДНИЙ ЭКРАН
+========================================== */
+
+#empire-new-year {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw;
+    height: 100dvh;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #000 !important;
+
+    z-index: 2147483647 !important;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    isolation: isolate;
+}
+
+body.empire-final-running {
+    overflow: hidden !important;
+}
+
+body.empire-final-running .agent-menu,
+body.empire-final-running #barcelona-fm {
+    display: none !important;
+}
+
+.finale-celebration {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: black;
+}
+
+.finale-fireworks {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+
+    opacity: .8;
+
+    animation:
+        finale-fireworks-camera
+        24s linear both;
+}
+
+@keyframes finale-fireworks-camera {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+.finale-celebration::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #00000020 0%,
+            #00000065 65%,
+            #000000e0 100%
+        );
+
+    pointer-events: none;
+}
+
+.finale-new-year-text {
+    position: absolute;
+    z-index: 2;
+
+    left: 50%;
+    top: 50%;
+
+    width: 94%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(36px, 8vw, 82px);
+
+    line-height: 1.3;
+
+    font-weight: normal;
+
+    color: #ffe2a0;
+
+    text-shadow:
+        0 3px 12px #000,
+        0 0 30px #000,
+        0 0 50px #c28a3740;
+
+    animation:
+        finale-greeting-appear
+        3s ease both;
+}
+
+@keyframes finale-greeting-appear {
+
+    from {
+        opacity: 0;
+        letter-spacing: 5px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* ==========================================
+   ЗАКРЫТЫЙ КОНВЕРТ
+========================================== */
+
+.finale-envelope-button {
+    position: relative;
+
+    display: block;
+
+    width: min(76vw, 360px);
+
+    aspect-ratio: 1.65;
+
+    padding: 0;
+    margin: 0;
+
+    border: 1px solid #ae9061;
+
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ead5a6,
+            #c7a674
+        );
+
+    cursor: pointer;
+
+    box-shadow:
+        0 20px 70px #000,
+        0 0 75px #d5ab5420;
+
+    animation:
+        finale-envelope-arrival
+        1.35s ease both;
+}
+
+.finale-envelope-button::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f3e3be,
+            #d3b88a
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 65%
+        );
+
+    filter: drop-shadow(0 3px 3px #0005);
+
+    z-index: 2;
+}
+
+.finale-envelope-button::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            0deg,
+            #e6c997,
+            #d4b784
+        );
+
+    clip-path:
+        polygon(
+            0 100%,
+            50% 40%,
+            100% 100%
+        );
+}
+
+.finale-envelope-seal {
+    position: absolute;
+    z-index: 3;
+
+    left: 50%;
+    top: 58%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-8deg);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    color: #e1a77b;
+
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 5vw, 29px);
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #b4493b,
+            #781916 60%,
+            #3d0808
+        );
+
+    border: 3px double #b45540;
+
+    box-shadow:
+        0 3px 6px #0008,
+        inset 0 0 8px #420707;
+}
+
+@keyframes finale-envelope-arrival {
+
+    from {
+        opacity: 0;
+        transform: translateY(28px) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-2deg);
+    }
+}
+
+.finale-envelope-button:hover {
+    filter: brightness(1.08);
+}
+
+.finale-envelope-button:focus-visible {
+    outline: 2px solid #e8ce91;
+    outline-offset: 8px;
+}
+
+.finale-audio-unlock {
+    position: absolute;
+
+    z-index: 20;
+
+    right: 15px;
+    bottom: 20px;
+
+    background: #17110e;
+
+    border: 1px solid #997848;
+
+    color: #e0c58f;
+
+    padding: 10px 15px;
+
+    font-family: Georgia, serif;
+    cursor: pointer;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -30218,7 +30876,134 @@ election.onclick = async () => {
 
 paper.appendChild(election);
 
-    paper.appendChild(logout);
+const finalAccess = document.createElement("button");
+
+finalAccess.type = "button";
+
+finalAccess.id = "victoria-final-access";
+
+finalAccess.className = "ev-action ev-special";
+
+finalAccess.textContent = "◆ Перейти к финалу";
+
+finalAccess.onclick = async function () {
+
+    if (finalAccess.disabled) return;
+
+    finalAccess.disabled = true;
+
+    finalAccess.textContent =
+        "Проверка итогового протокола…";
+
+    try {
+
+        const db = window.Empire.adminDb;
+
+        if (!db) {
+            throw new Error(
+                "Необходимо повторно войти в кабинет."
+            );
+        }
+
+        const state = await db
+            .from("empire_state")
+            .select("session_number,current_chapter")
+            .eq("id", 1)
+            .single();
+
+        if (state.error) throw state.error;
+
+        if (Number(state.data.current_chapter) !== 5) {
+
+            alert(
+                "Пятая глава ещё не открыта."
+            );
+
+            return;
+        }
+
+        const session =
+            Number(state.data.session_number);
+
+        const response = await db.rpc(
+
+            "empire_election_v",
+
+            {
+                p_session: session,
+                p_vote: null,
+                p_loyal: null
+            }
+
+        );
+
+        if (response.error) {
+            throw response.error;
+        }
+
+        const data = response.data;
+
+        if (
+            !data?.success ||
+            data.character !== "Виктория"
+        ) {
+
+            throw new Error(
+                "Не удалось подтвердить полномочия Виктории."
+            );
+        }
+
+        if (!data.finished) {
+
+            alert(
+                "Голосование ещё не завершено. " +
+                "Получено бюллетеней — " +
+                (data.count || 0) +
+                " из 7."
+            );
+
+            return;
+        }
+
+        const winner = data.result?.winner;
+
+        if (
+            winner !== "Виктория" &&
+            winner !== "Артемий"
+        ) {
+            throw new Error(
+                "Победитель ещё не определён."
+            );
+        }
+
+        window.EmpireVictoriaFinal.open(
+            session,
+            data.result
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            error.message ||
+            "Не удалось открыть финал."
+        );
+
+    } finally {
+
+        finalAccess.disabled = false;
+
+        finalAccess.textContent =
+            "◆ Перейти к финалу";
+
+    }
+
+};
+
+paper.appendChild(finalAccess);
+
+paper.appendChild(logout);
 };
 
 
@@ -94044,6 +94829,1246 @@ window.EmpireElectionV = (() => {
 
     };
 
+})();
+/* ==========================================
+   ГЛАВА V — ЛИЧНЫЙ ФИНАЛ ВИКТОРИИ
+========================================== */
+
+window.EmpireVictoriaFinal = (() => {
+
+    let currentSession = null;
+    let currentResult = null;
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    function close() {
+
+        document.getElementById(
+            "victoria-personal-final"
+        )?.remove();
+
+        document.body.classList.remove(
+            "victoria-final-open"
+        );
+
+    }
+
+    function open(session, result) {
+
+        close();
+
+        currentSession = session;
+        currentResult = result;
+
+        const won =
+            result.winner === "Виктория";
+
+        const screen =
+            document.createElement("div");
+
+        screen.id = "victoria-personal-final";
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "intro-card chapter-card victory-screen " +
+            (
+                won
+                ? "victory-victoria"
+                : "victory-emperor"
+            );
+
+        const image = won
+
+            ? base + encodeURIComponent(
+                "Победа Виктории Падение золотого императора.png"
+            )
+
+            : base + "victory-artimii.jpg";
+
+        card.innerHTML = `
+
+            <div class="chapter-number">
+                1 ЯНВАРЯ · БАРСЕЛОНА
+            </div>
+
+            <div class="chapter-title">
+
+                ${won
+                    ? "Новая Барселона"
+                    : "Империя продолжается"
+                }
+
+            </div>
+
+            <div class="chapter-divider">
+                ◆
+            </div>
+
+            <div class="victory-image-frame">
+
+                <img
+                    src="${image}"
+                    alt="Центральная площадь Барселоны">
+
+            </div>
+
+            <div class="v4-document">
+
+                <div class="v4-document-title">
+                    ОФИЦИАЛЬНЫЕ РЕЗУЛЬТАТЫ ВЫБОРОВ
+                </div>
+
+                <br>
+
+                Артемий I Великий —
+                ${Number(result.emperorScore)}
+                баллов.
+
+                <br><br>
+
+                Виктория Саженева —
+                ${Number(result.victoriaScore)}
+                баллов.
+
+                <br><br>
+
+                Испорчено бюллетеней —
+                ${Number(result.spoiled || 0)}.
+
+            </div>
+
+            <div class="chapter-divider">
+                ◆
+            </div>
+
+            ${won ? `
+
+                <p>
+                Председатель избирательной комиссии
+                поздравляет Вас с победой и передаёт
+                подготовленный текст новогоднего
+                обращения.
+                </p>
+
+                <p>
+                Вы благодарите его и возвращаете
+                документ обратно.
+                </p>
+
+                <p class="chapter-gold">
+                Свой текст Вы написали значительно
+                раньше.
+                </p>
+
+                <div class="chapter-task">
+
+                    <div class="chapter-task-title">
+                        ВИКТОРИЯ САЖЕНЕВА
+                    </div>
+
+                    <p class="chapter-gold">
+                    Сторонница Всеобщих Выборов
+                    </p>
+
+                </div>
+
+            ` : `
+
+                <p>
+                Представители государственной прессы
+                некоторое время ждут Вашего заявления
+                по поводу результатов выборов.
+                </p>
+
+                <p>
+                — Виктория, Вы предполагали,
+                что всё закончится именно так?
+                </p>
+
+                <p>
+                Вы смотрите на восстановленный
+                памятник Артемию Великому
+                и улыбаетесь.
+                </p>
+
+                <p class="chapter-gold">
+                — Разумеется. Такой вариант
+                я тоже предусмотрела.
+                </p>
+
+                <div class="chapter-task">
+
+                    <div class="chapter-task-title">
+                        БАРСЕЛОНСКАЯ ИМПЕРИЯ
+                    </div>
+
+                    <p class="chapter-gold">
+                    Да здравствует Император!
+                    </p>
+
+                </div>
+
+            `}
+
+            <div class="victoria-final-next"></div>
+
+            <button
+                type="button"
+                class="victory-button victoria-return">
+                Вернуться в кабинет
+            </button>
+
+        `;
+
+        screen.appendChild(card);
+
+        document.body.appendChild(screen);
+
+        document.body.classList.add(
+            "victoria-final-open"
+        );
+
+        card.querySelector(
+            ".victoria-return"
+        ).onclick = close;
+
+        screen.scrollTop = 0;
+
+    }
+
+    return {
+
+        open,
+
+        close,
+
+        session() {
+            return currentSession;
+        },
+
+        result() {
+            return currentResult;
+        }
+
+    };
+
+})();
+/* ==========================================
+   ГЛАВА V — ОБЩИЙ ФИНАЛ
+========================================== */
+
+window.EmpireFinalSeven = (() => {
+
+    const base =
+        "https://raw.githubusercontent.com/" +
+        "musavinks464-rgb/-/main/";
+
+    const files = {
+
+        victoria: "final-victoria.mp3",
+
+        emperor: "Nutcracker-march.mp3",
+
+        danger: "trevoga.mp3",
+
+        telegram:
+            "mixkit-typewriter-return-bell-1368.wav",
+
+        paper:
+            "mixkit-paper-slide-1530.wav",
+
+        fireworks: "final-fireworks.png"
+
+    };
+
+    let context = null;
+
+    let screen = null;
+
+    let polling = null;
+
+    let running = false;
+
+    let character = "";
+
+    let winner = "";
+
+    let session = null;
+
+    let dangerGain = null;
+
+    let generation = 0;
+
+    const buffers = {};
+
+    const sources = new Set();
+
+
+    /* --------------------------------------
+       Подготовка звука
+    -------------------------------------- */
+
+    function unlock() {
+
+        try {
+
+            if (!context) {
+
+                const Engine =
+                    window.AudioContext ||
+                    window.webkitAudioContext;
+
+                if (!Engine) return;
+
+                context = new Engine();
+
+            }
+
+            if (context.state !== "running") {
+
+                context.resume().catch(() => {});
+
+            }
+
+        } catch (error) {
+
+            console.warn(error);
+
+        }
+
+    }
+
+
+    async function load(key) {
+
+        if (!context) return null;
+
+        if (buffers[key]) {
+            return buffers[key];
+        }
+
+        buffers[key] = (async () => {
+
+            const response = await fetch(
+
+                base + encodeURIComponent(files[key])
+
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Не загружен звук " + files[key]
+                );
+
+            }
+
+            const bytes =
+                await response.arrayBuffer();
+
+            return await context.decodeAudioData(
+                bytes
+            );
+
+        })().catch(error => {
+
+            console.warn(error);
+
+            delete buffers[key];
+
+            return null;
+
+        });
+
+        return buffers[key];
+
+    }
+
+
+    function preload(resultWinner) {
+
+        unlock();
+
+        const music =
+            resultWinner === "Виктория"
+            ? "victoria"
+            : "emperor";
+
+        load(music);
+
+        load("danger");
+
+        load("telegram");
+
+        load("paper");
+
+        const image = new Image();
+
+        image.src = base + files.fireworks;
+
+    }
+
+
+    /* --------------------------------------
+       Подготовка экрана
+    -------------------------------------- */
+
+    function makeScreen() {
+
+        if (screen) return;
+
+        screen = document.createElement("div");
+
+        screen.id = "empire-new-year";
+
+        document.body.appendChild(screen);
+
+        document.body.classList.add(
+            "empire-final-running"
+        );
+
+        window.BarcelonaFM?.debateSilence?.();
+
+    }
+
+
+    /* --------------------------------------
+       Воспроизведение отдельных звуков
+    -------------------------------------- */
+
+    async function sound(key, volume = 1) {
+
+        if (!context) return;
+
+        const buffer = await load(key);
+
+        if (!buffer) return;
+
+        const source =
+            context.createBufferSource();
+
+        const gain =
+            context.createGain();
+
+        source.buffer = buffer;
+
+        gain.gain.value = volume;
+
+        source.connect(gain);
+
+        gain.connect(context.destination);
+
+        sources.add(source);
+
+        source.onended = () => {
+            sources.delete(source);
+        };
+
+        source.start();
+
+    }
+
+
+    /* --------------------------------------
+       Музыка победителя
+    -------------------------------------- */
+
+    async function victoryMusic(zero) {
+
+        if (!context) return;
+
+        const key =
+            winner === "Виктория"
+            ? "victoria"
+            : "emperor";
+
+        const buffer = await load(key);
+
+        if (!buffer || !running) return;
+
+        const elapsed =
+            (performance.now() - zero) / 1000;
+
+        if (elapsed >= 24) return;
+
+        const source =
+            context.createBufferSource();
+
+        const gain =
+            context.createGain();
+
+        source.buffer = buffer;
+
+        source.connect(gain);
+
+        gain.connect(context.destination);
+
+        const now = context.currentTime;
+
+        const volume = .85;
+
+        const initialVolume =
+            elapsed <= 20
+            ? volume
+            : volume * (24 - elapsed) / 4;
+
+        gain.gain.setValueAtTime(
+            initialVolume,
+            now
+        );
+
+        if (elapsed < 20) {
+
+            gain.gain.setValueAtTime(
+
+                volume,
+
+                now + 20 - elapsed
+
+            );
+
+        }
+
+        gain.gain.linearRampToValueAtTime(
+
+            0,
+
+            now + 24 - elapsed
+
+        );
+
+        sources.add(source);
+
+        source.onended = () => {
+            sources.delete(source);
+        };
+
+        source.start(
+
+            now + Math.max(0, -elapsed),
+
+            Math.max(0, elapsed)
+
+        );
+
+        source.stop(
+            now + 24 - elapsed
+        );
+
+    }
+
+
+    /* --------------------------------------
+       Тревожная музыка
+    -------------------------------------- */
+
+    async function startDanger(zero) {
+
+        if (!context) return;
+
+        const buffer = await load("danger");
+
+        if (!buffer || !running) return;
+
+        const source =
+            context.createBufferSource();
+
+        dangerGain =
+            context.createGain();
+
+        source.buffer = buffer;
+
+        source.loop = true;
+
+        source.connect(dangerGain);
+
+        dangerGain.connect(
+            context.destination
+        );
+
+        const now = context.currentTime;
+
+        const elapsed = Math.max(
+
+            0,
+
+            (performance.now() - zero) / 1000 - 26
+
+        );
+
+        const volume =
+            Math.min(.38, .03 + elapsed * .04375);
+
+        dangerGain.gain.setValueAtTime(
+            volume,
+            now
+        );
+
+        if (elapsed < 8) {
+
+            dangerGain.gain.linearRampToValueAtTime(
+
+                .38,
+
+                now + 8 - elapsed
+
+            );
+
+        }
+
+        sources.add(source);
+
+        source.start(
+            now,
+            elapsed % buffer.duration
+        );
+
+    }
+
+
+    function dangerVolume(
+        volume,
+        duration = 2
+    ) {
+
+        if (!context || !dangerGain) return;
+
+        const now = context.currentTime;
+
+        const current =
+            dangerGain.gain.value;
+
+        dangerGain.gain.cancelScheduledValues(
+            now
+        );
+
+        dangerGain.gain.setValueAtTime(
+            current,
+            now
+        );
+
+        dangerGain.gain.linearRampToValueAtTime(
+            volume,
+            now + duration
+        );
+
+    }
+
+
+    /* --------------------------------------
+       Закрытый конверт
+    -------------------------------------- */
+
+    function envelope() {
+
+        const button =
+            document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+            "finale-envelope-button";
+
+        button.setAttribute(
+            "aria-label",
+            "Открыть телеграмму"
+        );
+
+        button.innerHTML = `
+
+            <span class="finale-envelope-seal">
+                ◆
+            </span>
+
+        `;
+
+        screen.appendChild(button);
+
+        button.onclick = () => {
+
+            unlock();
+
+            if (
+                !window.EmpireFinalLetter?.open
+            ) {
+                return;
+            }
+
+            button.disabled = true;
+
+            sound("paper", .8);
+
+            window.EmpireFinalLetter.open({
+
+                screen,
+
+                character,
+
+                winner,
+
+                session
+
+            });
+
+        };
+
+    }
+
+
+    /* --------------------------------------
+       Общая временная шкала
+    -------------------------------------- */
+
+    function playScene(delayMs) {
+
+        if (running) return;
+
+        running = true;
+
+        clearTimeout(polling);
+
+        const zero =
+            performance.now() + delayMs;
+
+
+        function cue(seconds, action) {
+
+            const wait =
+
+                zero +
+                seconds * 1000 -
+                performance.now();
+
+            setTimeout(() => {
+
+                if (running) action();
+
+            }, Math.max(0, wait));
+
+        }
+
+
+        victoryMusic(zero);
+
+
+        cue(0, () => {
+
+            makeScreen();
+
+            const elapsed = Math.max(
+
+                0,
+
+                (performance.now() - zero) / 1000
+
+            );
+
+            if (elapsed >= 24) return;
+
+            screen.innerHTML = `
+
+                <div class="finale-celebration">
+
+                    <img
+                        class="finale-fireworks"
+                        src="${base + files.fireworks}"
+                        alt="">
+
+                    <div class="finale-new-year-text">
+
+                        С Новым годом!
+
+                    </div>
+
+                </div>
+
+            `;
+
+            const scene =
+                screen.querySelector(
+                    ".finale-celebration"
+                );
+
+            scene.animate(
+
+                [
+                    {
+                        opacity: 1,
+                        offset: 0
+                    },
+
+                    {
+                        opacity: 1,
+                        offset: 20 / 24
+                    },
+
+                    {
+                        opacity: 0,
+                        offset: 1
+                    }
+                ],
+
+                {
+
+                    duration: 24000,
+
+                    delay: -elapsed * 1000,
+
+                    fill: "forwards",
+
+                    easing: "linear"
+
+                }
+
+            );
+
+        });
+
+
+        /* Полная темнота */
+
+        cue(24, () => {
+
+            makeScreen();
+
+            screen.replaceChildren();
+
+        });
+
+
+        /* Прибытие телеграммы */
+
+        cue(25, () => {
+
+            makeScreen();
+
+            if (
+                performance.now() - zero < 27000
+            ) {
+
+                sound("telegram", .95);
+
+            }
+
+            envelope();
+
+        });
+
+
+        /* Тревожная музыка */
+
+        cue(26, () => {
+
+            startDanger(zero);
+
+        });
+
+
+        /* Защита от блокировки звука браузером */
+
+        cue(.3, () => {
+
+            if (
+                !context ||
+                context.state === "running"
+            ) return;
+
+            const button =
+                document.createElement("button");
+
+            button.className =
+                "finale-audio-unlock";
+
+            button.textContent =
+                "Включить звук";
+
+            button.onclick = async () => {
+
+                try {
+
+                    await context.resume();
+
+                    button.remove();
+
+                } catch (error) {
+
+                    console.warn(error);
+
+                }
+
+            };
+
+            screen.appendChild(button);
+
+        });
+
+    }
+
+
+    /* --------------------------------------
+       Серверное ожидание
+    -------------------------------------- */
+
+    async function wait(
+
+        root,
+
+        prefix,
+
+        player,
+
+        resultWinner,
+
+        admin = false
+
+    ) {
+
+        if (running || !root) return;
+
+        const token = ++generation;
+
+        clearTimeout(polling);
+
+        character = player;
+
+        winner = resultWinner;
+
+        if (admin) {
+
+            session = Number(prefix);
+
+        } else {
+
+            const match =
+                String(prefix).match(
+                    /^Empire-(\\d+)-$/
+                );
+
+            if (!match) {
+
+                root.textContent =
+                    "Не удалось определить партию.";
+
+                return;
+
+            }
+
+            session = Number(match[1]);
+
+        }
+
+        preload(winner);
+
+        window.BarcelonaFM?.debateSilence?.();
+
+        root.innerHTML = `
+
+            <div class="finale-wait">
+
+                <div class="finale-wait-title">
+
+                    Праздничная трансляция
+
+                </div>
+
+                <div class="finale-wait-number">
+
+                    — / 7
+
+                </div>
+
+                <div class="finale-wait-note">
+
+                    Ожидание остальных участников…
+
+                </div>
+
+            </div>
+
+        `;
+
+        const counter =
+            root.querySelector(
+                ".finale-wait-number"
+            );
+
+        const note =
+            root.querySelector(
+                ".finale-wait-note"
+            );
+
+
+        async function check() {
+
+            if (
+
+                running ||
+
+                token !== generation ||
+
+                !root.isConnected
+
+            ) return;
+
+            try {
+
+                const db = admin
+
+                    ? window.Empire.adminDb
+
+                    : await window.Empire.connect();
+
+                const before = performance.now();
+
+                const response = await db.rpc(
+
+                    "empire_finale_seven",
+
+                    {
+
+                        p_session: session,
+
+                        p_ready: !admin
+
+                    }
+
+                );
+
+                const after = performance.now();
+
+                if (
+                    token !== generation ||
+                    !root.isConnected
+                ) return;
+
+                if (response.error) {
+                    throw response.error;
+                }
+
+                const data = response.data;
+
+                if (
+
+                    !data?.success ||
+
+                    data.character !== player
+
+                ) {
+
+                    throw new Error(
+                        "Не подтверждён участник."
+                    );
+
+                }
+
+                winner = data.winner;
+
+                counter.textContent =
+                    data.count + " / 7";
+
+                if (data.startsAt) {
+
+                    note.textContent =
+                        "Все участники на месте.";
+
+                    const delay =
+
+                        Number(data.startsAt) -
+
+                        Number(data.serverNow) -
+
+                        (after - before) / 2;
+
+                    playScene(delay);
+
+                    return;
+
+                }
+
+                note.textContent = admin
+
+                    ? "Ожидание участников. " +
+                      "Ваше подтверждение не требуется."
+
+                    : "Ваше присутствие подтверждено. " +
+                      "Ожидайте остальных участников.";
+
+            } catch (error) {
+
+                console.error(error);
+
+                note.textContent =
+
+                    "Ошибка подключения. " +
+
+                    "Повторная попытка через несколько секунд.";
+
+            }
+
+            if (
+                !running &&
+                token === generation
+            ) {
+
+                polling = setTimeout(
+                    check,
+                    1500
+                );
+
+            }
+
+        }
+
+        check();
+
+    }
+
+
+    /* --------------------------------------
+       Вход обычных участников
+    -------------------------------------- */
+
+    function mount(
+
+        root,
+
+        prefix,
+
+        player,
+
+        resultWinner
+
+    ) {
+
+        if (!root || root.dataset.mounted) {
+            return;
+        }
+
+        root.dataset.mounted = "1";
+
+        const button =
+            document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "victory-button";
+
+        button.textContent =
+            "Остаться до конца салюта";
+
+        button.onclick = () => {
+
+            button.disabled = true;
+
+            unlock();
+
+            wait(
+
+                root,
+
+                prefix,
+
+                player,
+
+                resultWinner,
+
+                false
+
+            );
+
+        };
+
+        root.appendChild(button);
+
+    }
+
+
+    /* --------------------------------------
+       Вход Виктории без подтверждения
+    -------------------------------------- */
+
+    function victoria(
+
+        root,
+
+        currentSession,
+
+        resultWinner
+
+    ) {
+
+        wait(
+
+            root,
+
+            currentSession,
+
+            "Виктория",
+
+            resultWinner,
+
+            true
+
+        );
+
+    }
+
+
+    document.addEventListener(
+
+        "click",
+
+        event => {
+
+            if (
+
+                event.target.closest?.(
+                    "#victoria-final-access"
+                )
+
+            ) {
+
+                unlock();
+
+            }
+
+        },
+
+        true
+
+    );
+
+
+    return {
+
+        mount,
+
+        victoria,
+
+        unlock,
+
+        sound,
+
+        dangerVolume,
+
+        getCharacter() {
+            return character;
+        },
+
+        getWinner() {
+            return winner;
+        },
+
+        getScreen() {
+            return screen;
+        }
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -141075,7 +143100,7 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/final-voting
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="236" name="V — Империя продолжается" tags="" position="2900,2350" size="100,100">{
-&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+&lt;div class=&quot;intro-card chapter-card victory-screen victory-emperor&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
 1 ЯНВАРЯ · БАРСЕЛОНСКАЯ ИМПЕРИЯ
@@ -141126,6 +143151,19 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/final-voting
 &lt;p class=&quot;chapter-gold&quot;&gt;
 Как выяснилось, монумент действительно нуждался в небольшой реставрации.
 &lt;/p&gt;
+
+&lt;div class=&quot;victory-image-frame&quot;&gt;
+
+&lt;img
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/victory-artimii.jpg&quot;
+alt=&quot;Золотой памятник Артемию I Великому&quot;&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;victory-image-caption&quot;&gt;
+Центральная площадь Барселоны.
+1 января.
+&lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
@@ -141245,9 +143283,46 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/final-voting
 
 &lt;/div&gt;
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div id=&quot;final-seven-emperor&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const player = $player;
+
+    const prefix = $sessionPrefix;
+
+    setTimeout(() =&gt; {
+
+        const root = document.getElementById(
+            &quot;final-seven-emperor&quot;
+        );
+
+        if (!root) return;
+
+        window.EmpireFinalSeven.mount(
+
+            root,
+
+            prefix,
+
+            player,
+
+            &quot;Артемий&quot;
+
+        );
+
+    }, 100);
+
+})();
+&lt;/script&gt;
+
 &lt;/div&gt;
+
 }</tw-passagedata><tw-passagedata pid="237" name="V — Новая Барселона" tags="" position="3200,2350" size="100,100">{
-&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+&lt;div class=&quot;intro-card chapter-card victory-screen victory-victoria&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
 1 ЯНВАРЯ · БАРСЕЛОНА
@@ -141306,6 +143381,19 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/final-voting
 &lt;p class=&quot;chapter-gold&quot;&gt;
 Предусмотрительно установленные строительные леса существенно упрощают задачу.
 &lt;/p&gt;
+
+&lt;div class=&quot;victory-image-frame&quot;&gt;
+
+&lt;img
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/Победа%20Виктории%20Падение%20золотого%20императора.png&quot;
+alt=&quot;Демонтаж памятника Артемию Великому&quot;&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;victory-image-caption&quot;&gt;
+Центральная площадь Барселоны.
+1 января.
+&lt;/div&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
@@ -141435,7 +143523,44 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/final-voting
 
 &lt;/div&gt;
 
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div id=&quot;final-seven-victoria&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const player = $player;
+
+    const prefix = $sessionPrefix;
+
+    setTimeout(() =&gt; {
+
+        const root = document.getElementById(
+            &quot;final-seven-victoria&quot;
+        );
+
+        if (!root) return;
+
+        window.EmpireFinalSeven.mount(
+
+            root,
+
+            prefix,
+
+            player,
+
+            &quot;Виктория&quot;
+
+        );
+
+    }, 100);
+
+})();
+&lt;/script&gt;
+
 &lt;/div&gt;
+
 }</tw-passagedata><tw-passagedata pid="238" name="V — Тайное голосование" tags="" position="3050,2300" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
