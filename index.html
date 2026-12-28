@@ -100883,11 +100883,11 @@ window.EmpireFinalCredits = (() => {
 
                     <button class="f5-button">
 
-                        Начать историю сначала
+                        ${state.character === "Виктория" ? "Вернуться в кабинет" : "Записаться на госрасстрел"}
 
                     </button>
 
-                    <div class="f5-system"></div>
+                    <div class="f5-system" role="status" aria-live="polite"></div>
 
                 </div>
 
@@ -100974,43 +100974,12 @@ window.EmpireFinalCredits = (() => {
 
         /* ОСТАЛЬНЫЕ УЧАСТНИКИ */
 
-        let denied = false;
-
-
-        function refuse() {
-
-            if (denied) return;
-
-            denied = true;
-
+        button.onclick = () => {
             button.disabled = true;
-
             button.style.opacity = ".35";
-
             button.style.cursor = "not-allowed";
-
-
-            system.innerHTML = `
-
-                <div class="f5-denied">
-
-                    У Вас недостаточно прав
-                    для создания новой истории.
-
-                    <br><br>
-
-                    Обратитесь к Виктории.
-
-                </div>
-
-            `;
-
-        }
-
-
-        button.onclick = refuse;
-
-        setTimeout(refuse, 3500);
+            system.innerHTML = '<div class="f5-denied">Обратитесь к Виктории.</div>';
+        };
 
     }
 
