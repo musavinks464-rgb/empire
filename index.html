@@ -28425,6 +28425,15 @@ body.empire-final-running #barcelona-fm {
     pointer-events: none;
 }
 
+.finale-new-year-text .chapter-divider {
+    width:min(460px,85%); margin:22px auto 0; gap:16px;
+    color:#ffe2a0; font-size:clamp(13px,2vw,20px);
+    filter:drop-shadow(0 0 7px #ffc45b80);
+}
+.finale-new-year-text .chapter-divider::before,
+.finale-new-year-text .chapter-divider::after {
+    width:40%; background:linear-gradient(90deg,transparent,#ffe2a0);
+}
 .finale-new-year-text {
     position: absolute;
     z-index: 2;
@@ -37526,6 +37535,7 @@ if (
                 return;
             }
 
+            if (FM.finalLock) return;
             FM.enabled = true;
 FM.syncProgram?.();
 
@@ -95921,7 +95931,13 @@ window.EmpireVictoriaFinal = (() => {
 
         card.querySelector(
             ".victoria-return"
-        ).onclick = close;
+        ).onclick = () => {
+            window.EmpireFinalSeven.finishFinal();
+            close();
+        };
+        window.EmpireFinalSeven.victoria(
+            card.querySelector(".victoria-final-next"), session, result.winner
+        );
 
         screen.scrollTop = 0;
 
@@ -96136,13 +96152,25 @@ if (files.door) load("door");
        Воспроизведение отдельных звуков
     -------------------------------------- */
 
+    let steps = null, walkToken = 0;
+    function stopWalking() {
+        walkToken++;
+        if (steps) {
+            try { steps.stop(); } catch {}
+            steps = null;
+        }
+    }
+
     async function sound(key, volume = 1) {
+        if (key === "door" || key === "steps") stopWalking();
+        const token = walkToken, soundGeneration = generation;
 
         if (!context) return;
 
         const buffer = await load(key);
 
-        if (!buffer) return;
+        if (!buffer || soundGeneration !== generation ||
+            (key === "steps" && token !== walkToken)) return;
 
         const source =
             context.createBufferSource();
@@ -96164,6 +96192,7 @@ if (files.door) load("door");
             sources.delete(source);
         };
 
+        if (key === "steps") steps = source;
         source.start();
 
     }
@@ -96419,12 +96448,59 @@ if (files.door) load("door");
        Общая временная шкала
     -------------------------------------- */
 
+    function fireworks(scene) {
+        const canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-hidden","true");
+        canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen";
+        scene.appendChild(canvas);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const palette = ["#fff7cd","#ffd271","#ffdca1",winner === "Виктория" ? "#dba1ff" : "#ff8e78"];
+        const sparks = [];
+        let next=0, last=performance.now(), w=0,h=0;
+        function frame(t) {
+            if (!scene.isConnected) return;
+            if (w!==scene.clientWidth || h!==scene.clientHeight) {
+                w=scene.clientWidth; h=scene.clientHeight;
+                const d=Math.min(2,devicePixelRatio || 1);
+                canvas.width=w*d; canvas.height=h*d;
+                ctx.setTransform(d,0,0,d,0,0);
+            }
+            const dt=Math.max(0,Math.min(.055,(t-last)/1000));
+            last=t;
+            ctx.clearRect(0,0,w,h);
+            if(t>=next) {
+                const x=w*(.12+Math.random()*.76), y=h*(.1+Math.random()*.21);
+                const color=palette[Math.floor(Math.random()*4)];
+                for(let i=0;i<56;i++){
+                    const angle=i*Math.PI/28, v=Math.min(w,h)*(.08+.17*Math.random());
+                    sparks.push({x,y,vx:v*Math.cos(angle),vy:v*Math.sin(angle),color,life:1.3+Math.random()});
+                }
+                next=t+490+Math.random()*580;
+            }
+            ctx.lineCap="round";
+            for(let i=sparks.length-1;i>=0;i--){
+                const p=sparks[i];
+                p.life-=dt;
+                if(p.life<=0){sparks.splice(i,1);continue}
+                p.x+=p.vx*dt; p.y+=p.vy*dt;
+                p.vx*=Math.exp(-dt); p.vy=p.vy*Math.exp(-dt)+dt*35;
+                ctx.globalAlpha=Math.min(1,p.life)*(.7+.3*Math.random());
+                ctx.strokeStyle=p.color; ctx.lineWidth=1.65;
+                ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.052,p.y-p.vy*.052);ctx.stroke();
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+
     function playScene(delayMs) {
 
         if (running) return;
 
         running = true;
-
+        const runId = generation;
+        stopTriumph(Math.max(0, Math.min(3,delayMs/1000)));
         clearTimeout(polling);
 
         const zero =
@@ -96441,7 +96517,7 @@ if (files.door) load("door");
 
             setTimeout(() => {
 
-                if (running) action();
+                if (running && runId === generation) action();
 
             }, Math.max(0, wait));
 
@@ -96477,7 +96553,7 @@ if (files.door) load("door");
                     <div class="finale-new-year-text">
 
                         С Новым годом!
-
+                        <div class="chapter-divider" aria-hidden="true">◆</div>
                     </div>
 
                 </div>
@@ -96489,6 +96565,7 @@ if (files.door) load("door");
                     ".finale-celebration"
                 );
 
+            fireworks(scene);
             scene.animate(
 
                 [
@@ -96895,6 +96972,7 @@ const before = performance.now();
         }
 
         root.dataset.mounted = "1";
+        beginVictoryMusic();
 
         const button =
             document.createElement("button");
@@ -96984,6 +97062,7 @@ button.onclick = () => {
 
     ) {
 
+        beginVictoryMusic();
         wait(
 
             root,
@@ -97030,7 +97109,18 @@ let triumphSource = null;
 let triumphGain = null;
 
 
+let musicVersion = 0;
+function beginVictoryMusic() {
+    const radio = window.BarcelonaFM;
+    if (radio) {
+        radio.finalLock = true;
+        radio.enabled = false;
+        radio.debateSilence();
+    }
+    startTriumph().catch(console.warn);
+}
 async function startTriumph() {
+    const version = ++musicVersion;
 
     unlock();
 
@@ -97039,8 +97129,7 @@ async function startTriumph() {
     dangerVolume(0, 3);
 
     const buffer = await load("triumph");
-
-    if (!buffer) return;
+    if (!buffer || version !== musicVersion) return;
 
     if (triumphSource) {
 
@@ -97078,6 +97167,8 @@ async function startTriumph() {
         now + 3
     );
 
+    const current = triumphSource;
+    current.onended = () => sources.delete(current);
     triumphSource.start();
 
     sources.add(triumphSource);
@@ -97086,6 +97177,7 @@ async function startTriumph() {
 
 
 function stopTriumph(seconds = 4) {
+    musicVersion++;
 
     if (!context || !triumphGain) return;
 
@@ -97128,7 +97220,10 @@ function optionalSound(key, volume = 1) {
 function finishFinal() {
 
     running = false;
-
+    musicVersion++;
+    stopWalking();
+    dangerGain = triumphGain = triumphSource = null;
+    if (window.BarcelonaFM) window.BarcelonaFM.finalLock = false;
     generation++;
 
     clearTimeout(polling);
@@ -97171,6 +97266,7 @@ function finishFinal() {
     stopTriumph,
 
     optionalSound,
+    stopWalking,
 
     finishFinal,
 
@@ -97711,6 +97807,21 @@ window.EmpireCabinetFour = (() => {
     );
 
 async function getArchive() {
+        if (state.session === 0 && window.Empire?.rehearsal === true) {
+            const record = window.EmpireFinalMemory;
+            const m = record?.player === state.character ? record.memory : null;
+            const election = window.EmpireElectionV?.result?.()?.result;
+            return {
+                success: true, rehearsal: true, character: state.character,
+                decisions: [], memories: m ? { [state.character]: m } : {},
+                achievements: m?.achievements || {},
+                election: election?.winner === state.winner ? election : null
+            };
+        }
+        if (archive) return archive;
+        if (archiveRequest) return archiveRequest;
+        const requested = state;
+
 
         archiveRequest = (async () => {
 
@@ -97729,7 +97840,7 @@ async function getArchive() {
 
                 {
 
-                    p_session: state.session
+                    p_session: requested.session
 
                 }
 
@@ -97745,7 +97856,7 @@ async function getArchive() {
                 !response.data?.success ||
 
                 response.data.character !==
-                    state.character
+                    requested.character
 
             ) {
 
@@ -97755,6 +97866,7 @@ async function getArchive() {
 
             }
 
+            if (state !== requested) throw new Error("Сеанс изменился.");
             archive = response.data;
 
             return archive;
@@ -97768,7 +97880,7 @@ async function getArchive() {
 
         } finally {
 
-            archiveRequest = null;
+            if (state === requested) archiveRequest = null;
 
         }
 
@@ -97776,6 +97888,11 @@ async function getArchive() {
 
 
     function prepare(newState) {
+        if (state !== newState) {
+            active = false;
+            archive = null;
+            archiveRequest = null;
+        }
 
         if (
 
@@ -98108,6 +98225,7 @@ async function getArchive() {
             );
 
             await sleep(7600);
+            window.EmpireFinalSeven.stopWalking();
 
 
             screen.querySelector(
@@ -98267,6 +98385,7 @@ async function getArchive() {
                 3
             );
 
+            active = false;
             board.classList.add(
                 "f5-board-ready"
             );
@@ -98567,6 +98686,7 @@ window.EmpireFinalHistory = (() => {
         const k =
             String(key || "").toLowerCase();
 
+        if (k === "m4budget") return "caviar";
         if (/fridge|bread|budget/.test(k)) {
             return "bread";
         }
@@ -99044,7 +99164,11 @@ window.EmpireFinalHistory = (() => {
 
         const e = data.election;
 
-        if (!e) return;
+        if (!e || !["emperorVotes","victoriaVotes","spoiled","emperorScore","victoriaScore"]
+            .every(k => Number.isFinite(e[k]))) {
+            parent.appendChild(make("p", "Подробный протокол голосования недоступен."));
+            return;
+        }
 
         parent.appendChild(
 
@@ -99096,7 +99220,11 @@ window.EmpireFinalHistory = (() => {
                 data.memories || {}
             )[0];
 
-        if (!m) return;
+        if (!m || !Number.isInteger(m.openVotes) || !Number.isInteger(m.closedVotes) ||
+            m.openVotes + m.closedVotes === 0) {
+            parent.appendChild(make("p", "Результаты заседания в этом прохождении не зарегистрированы."));
+            return;
+        }
 
 
         parent.appendChild(
@@ -99579,7 +99707,7 @@ window.EmpireFinalHistory = (() => {
 
                 "h2",
 
-                "Виктория Саженева"
+                "Ваша Виктория Саженева"
 
             )
 
