@@ -27280,6 +27280,247 @@ html body #barcelona-fm .sy-count {
 
 .iv-end-hidden {
     display: none !important;
+}
+/* ======================================
+   АРТЕМИЙ I · ЧЕТВЁРТАЯ ГЛАВА
+   ====================================== */
+
+.c4-photo {
+    width: 100%;
+    display: block;
+    margin: 20px auto;
+    border: 1px solid #aa8b55;
+    box-sizing: border-box;
+    box-shadow: 0 9px 22px #0007;
+}
+
+.c4-report {
+    background:
+        linear-gradient(
+            110deg,
+            #d9bf92,
+            #f3e5c4 48%,
+            #dfc79b
+        );
+    color: #38281b;
+    padding: 21px 17px;
+    margin: 20px 0;
+    box-sizing: border-box;
+    text-align: left;
+    box-shadow: 0 8px 18px #0006;
+    font: 14px/1.65 "Courier New", monospace;
+}
+
+.c4-report p {
+    color: #38281b !important;
+    font: inherit !important;
+    text-align: left !important;
+    margin: 12px 0 !important;
+}
+
+.c4-report-title {
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #94794e;
+    letter-spacing: 1px;
+}
+
+.c4-line {
+    padding: 10px 0;
+    border-bottom: 1px dotted #94794e;
+}
+
+.c4-line strong {
+    display: block;
+    color: #6b3825;
+}
+
+.c4-stamp {
+    display: inline-block;
+    border: 3px double #922f26;
+    color: #922f26;
+    font-weight: bold;
+    transform: rotate(-4deg);
+    padding: 5px 10px;
+    margin: 12px 0;
+    text-transform: uppercase;
+}
+
+.c4-royal {
+    padding: 20px 15px;
+    margin: 20px auto;
+    border: 3px double #b49562;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #642a24,
+            #311715
+        );
+    color: #f0dfb8;
+    box-shadow:
+        inset 0 0 20px #0005,
+        0 5px 16px #0004;
+}
+
+.c4-royal-title {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #dbb878;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.c4-number {
+    font-size: 48px;
+    line-height: 1.3;
+    color: #edcc8b;
+    text-shadow: 0 2px 6px #0007;
+}
+
+.c4-council {
+    padding: 17px 10px;
+    margin: 20px 0;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #67462b,
+            #342016 75%
+        );
+    border: 3px double #b49562;
+    box-shadow:
+        inset 0 0 30px #0009,
+        0 8px 20px #0006;
+}
+
+.c4-throne {
+    width: 70%;
+    margin: 0 auto 17px;
+    padding: 12px 5px;
+    border: 3px double #d5b577;
+    box-sizing: border-box;
+    background: linear-gradient(#762e28,#421613);
+    color: #f6db9d;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+#c4grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 13%;
+    row-gap: 24px;
+    padding: 24px 8px;
+    border: 2px solid #ad8c57;
+    border-radius: 22px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #ffffff04 0px,
+            #ffffff04 2px,
+            transparent 3px,
+            transparent 12px
+        ),
+        linear-gradient(
+            115deg,
+            #41271b,
+            #745036,
+            #41271b
+        );
+    box-shadow:
+        inset 0 0 25px #0008,
+        0 4px 10px #0007;
+}
+
+#c4grid button {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 15px 3px;
+    box-sizing: border-box;
+    border: 3px double #b99a61;
+    background:
+        linear-gradient(
+            #eedbb1,
+            #c6a575
+        );
+    color: #382315;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px #0008;
+    transition: .2s ease;
+}
+
+#c4grid button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.09);
+}
+
+#c4grid button[aria-pressed="true"] {
+    background: linear-gradient(#9b4435,#64241e);
+    color: #ffebbc;
+    border-color: #ffdfa2;
+    transform: translateY(-4px);
+    box-shadow: 0 0 13px #eeba6388;
+}
+
+#c4grid button:disabled {
+    cursor: default;
+    opacity: 1;
+    transform: none;
+}
+
+#c4status {
+    color: #edd4a1;
+    text-align: center;
+    font-style: italic;
+    font-size: 15px;
+    margin: 17px 0;
+}
+
+.c4-hidden {
+    display: none !important;
+}
+
+.c4-dispatch {
+    padding: 14px 0;
+    border-bottom: 1px solid #a68a5866;
+    margin: 10px 0;
+}
+
+.c4-dispatch-title {
+    color: #d7ba82;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+@media (max-width: 480px) {
+
+    #c4grid {
+        column-gap: 8%;
+        row-gap: 18px;
+        padding: 20px 6px;
+    }
+
+    #c4grid button {
+        font-size: 14px;
+        padding: 13px 2px;
+    }
+
+    .c4-report {
+        font-size: 13px;
+        padding: 16px 13px;
+    }
+
+    .c4-number {
+        font-size: 40px;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -90875,12 +91116,220 @@ const correct = {
 
     };
 
+})();
+/* ==========================================
+   АРТЕМИЙ I · ГЛАВА IV
+   ========================================== */
+
+;(() => {
+
+    let reports = {};
+
+    let result = null;
+
+    function session(prefix) {
+
+        const match = String(prefix).match(
+            /^Empire-(\d+)-$/
+        );
+
+        if (!match) {
+
+            throw new Error(
+                "Не удалось определить номер партии."
+            );
+        }
+
+        return Number(match[1]);
+    }
+
+    async function request(prefix, choices = null) {
+
+        const db = await window.Empire.connect();
+
+        const {data, error} = await db.rpc(
+
+            "empire_emperor_iv",
+
+            {
+
+                p_session: session(prefix),
+
+                p_choices: choices
+
+            }
+
+        );
+
+        if (error) throw error;
+
+        if (!data?.success) {
+
+            throw new Error(
+                "Нет ответа Императорской канцелярии."
+            );
+        }
+
+        return data;
+    }
+
+    async function load(prefix, demo) {
+
+        const root = document.getElementById(
+            "c4-load"
+        );
+
+        if (!root) return;
+
+        const status = root.querySelector(
+            ".c4-status"
+        );
+
+        const retry = root.querySelector(
+            ".c4-retry"
+        );
+
+        const next = document.getElementById(
+            "c4-load-next"
+        );
+
+        retry.classList.add("c4-hidden");
+
+        try {
+
+            if (demo) {
+
+                reports = {
+
+                    asya: true,
+
+                    valery: true,
+
+                    maria: true,
+
+                    roman: "both",
+
+                    victoria_arrested: true,
+
+                    artem: "custody",
+
+                    alla: "free"
+
+                };
+
+            } else {
+
+                reports = await request(prefix);
+            }
+
+            if (!root.isConnected) return;
+
+            status.textContent =
+                "Сводка подготовлена.";
+
+            next?.classList.remove("c4-hidden");
+
+        } catch (error) {
+
+            console.error("Emperor IV load", error);
+
+            status.textContent =
+                "Донесения не получены. " +
+                "Повторите запрос.";
+
+            retry.classList.remove("c4-hidden");
+
+            retry.onclick = () =>
+                load(prefix, demo);
+        }
+    }
+
+    async function finish(prefix, choices, demo) {
+
+        const root = document.getElementById(
+            "c4-save"
+        );
+
+        if (!root) return;
+
+        const status = root.querySelector(
+            ".c4-status"
+        );
+
+        const retry = root.querySelector(
+            ".c4-retry"
+        );
+
+        const next = document.getElementById(
+            "c4-save-next"
+        );
+
+        retry.classList.add("c4-hidden");
+
+        result = null;
+
+        try {
+
+            if (demo) {
+
+                result = {
+
+                    success: true,
+
+                    choices,
+
+                    relations: {}
+
+                };
+
+            } else {
+
+                result = await request(
+                    prefix,
+                    choices
+                );
+            }
+
+            if (!root.isConnected) return;
+
+            status.textContent =
+                "Распоряжение зарегистрировано.";
+
+            next?.classList.remove("c4-hidden");
+
+        } catch (error) {
+
+            console.error("Emperor IV save", error);
+
+            status.textContent =
+                "Не удалось зарегистрировать указ. " +
+                "Повторите отправку.";
+
+            retry.classList.remove("c4-hidden");
+
+            retry.onclick = () =>
+                finish(prefix, choices, demo);
+        }
+    }
+
+    window.EmpireEmperorIV = {
+
+        load,
+
+        finish,
+
+        reports: () => reports,
+
+        result: () => result
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
 Устанавливаем связь с канцелярией…
 &lt;/div&gt;
-&lt;img class=&quot;intro-art&quot; src=&quot;https://github.com/musavinks464-rgb/-/blob/main/49487.jpeg?raw=true&quot;&gt;
+&lt;img class=&quot;intro-art&quot; src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/Победа%20Артемия%20Золотой%20император.jpeg&quot;&gt;
 &lt;div class=&quot;intro-text&quot;&gt;
 &lt;p&gt;Ещё совсем недавно власть в Барселоне сменялась мирно, по итогам выборов. Последним правителем, чьё правление обошлось без политических потрясений, была Виктория.&lt;/p&gt;
 &lt;p&gt;Затем народ избрал Артемия. Когда пришло время очередных выборов, всё указывало на то, что власть достанется Роману или вновь вернётся к Виктории.&lt;/p&gt;
@@ -91531,6 +91980,27 @@ const correct = {
 (set: $ivEndCustody to true)
 (set: $ivEndElection to false)
 (set: $ivEndEvidence to false)
+(set: $c4First to &quot;&quot;)
+(set: $c4Seats to &quot;&quot;)
+(set: $c4Keeper to &quot;&quot;)
+(set: $c4Manual to false)
+(set: $c4Decision to &quot;&quot;)
+(set: $c4Strategy to &quot;&quot;)
+(set: $c4Saved to false)
+(set: $c4Completed to false)
+(set: $c4Evidence to false)
+(set: $c4Asya to false)
+(set: $c4Valery to false)
+(set: $c4Maria to false)
+(set: $c4Roman to &quot;&quot;)
+(set: $c4VictoriaArrest to false)
+(set: $c4ArtemStatus to &quot;&quot;)
+(set: $c4AllaStatus to &quot;&quot;)
+(set: $c4Minister to &quot;&quot;)
+(set: $c4Dismissed to &quot;&quot;)
+(set: $c4Confidant to &quot;&quot;)
+(set: $c4Heir to &quot;&quot;)
+(set: $c4Started to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -120254,6 +120724,13 @@ window.EmpireSoyka?.refresh()
 &lt;/div&gt;
 ]
 
+(else-if: $player is &quot;Артемий&quot;)[
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Вызвать личного секретаря&quot;)[
+(go-to: &quot;Артемий — Сто процентов&quot;)
+]
+&lt;/div&gt;
+]
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="167" name="Алла — Передача" tags="" position="2800,400" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
@@ -134294,6 +134771,2647 @@ _resources
 изучить досье, ознакомиться с новостями
 и обменяться телеграммами
 с другими участниками.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link-repeat: &quot;Открыть «Сойку»&quot;)[
+&lt;script&gt;
+window.EmpireSoyka?.open?.();
+&lt;/script&gt;
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="222" name="Артемий — Сто процентов" tags="" position="3050,275" size="100,100">{
+(set: $storyChapter to 4)
+
+(if: $c4Started is false)[
+
+(set: $c4Started to true)
+
+(set: $c4Minister to $thirdMinisterName)
+(set: $c4Dismissed to $thirdDismissedName)
+(set: $c4Confidant to $thirdConfidantName)
+(set: $c4Heir to $thirdHeirName)
+
+(if: $tsarMinister &gt; 0)[
+(set: $c4Minister to $tsarMinisterName)
+(set: $c4Dismissed to $tsarDismissedName)
+]
+
+(if: $tsarConfidant &gt; 0)[
+(set: $c4Confidant to $tsarConfidantName)
+]
+
+(if: $tsarHeir &gt; 0 and $tsarHeir &lt; 7)[
+(set: $c4Heir to $tsarHeirName)
+]
+
+(if: $tsarHeir is 7)[
+(set: $c4Heir to &quot;&quot;)
+]
+
+(if: $rehearsal is true and $c4Minister is &quot;&quot;)[
+(set: $c4Minister to &quot;Роман&quot;)
+(set: $c4Dismissed to &quot;Мария&quot;)
+(set: $c4Confidant to &quot;Ася&quot;)
+(if: $tsarHeir is 0 and $c4Heir is &quot;&quot;)[
+(set: $c4Heir to &quot;Валерий&quot;)
+]
+]
+
+]
+
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:03 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Сто процентов
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;img class=&quot;c4-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/emperor-empty.png&quot;
+alt=&quot;Императорский дворец&quot;&gt;
+
+&lt;p&gt;
+За всё время Вашего правления
+Вы неоднократно представляли себе день,
+когда каждый житель Барселонской Империи
+будет полностью поддерживать
+проводимую Вами политику.
+&lt;/p&gt;
+
+&lt;p&gt;
+В Ваших представлениях этот день
+обычно сопровождался праздничным парадом,
+торжественным обращением к народу
+и открытием ещё одного памятника.
+&lt;/p&gt;
+
+&lt;p&gt;
+В действительности Вы сидите
+в собственном кабинете,
+слушаете, как по коридору
+передвигают мебель, и уже в третий раз
+безуспешно пытаетесь дозвониться
+до начальника дворцовой охраны.
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-royal&quot;&gt;
+
+&lt;div class=&quot;c4-royal-title&quot;&gt;
+ПОДДЕРЖКА ИМПЕРАТОРА
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-number&quot;&gt;
+100%
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+По результатам экстренного
+исследования общественного мнения.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Личный секретарь появляется
+с очередной папкой документов.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, разрешите
+поздравить Вас с историческим достижением.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Спасибо. А сколько человек
+участвовало в исследовании?
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь переворачивает страницу.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Один.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Кто?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вы, Ваше Величество.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы ещё раз читаете подписанный
+Вами указ о введении военного положения.
+Все шесть пунктов соответствуют тому,
+что обсуждалось накануне.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ни в одном из них Вы не обнаруживаете
+распоряжения прервать дебаты,
+задержать членов правительства
+или ограничить собственный доступ
+к государственной связи.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Кто сейчас руководит происходящим?
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь смотрит на Вас
+с некоторым беспокойством.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Мы рассчитывали, что Вы.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Что необходимо выяснить в первую очередь?
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Потребовать отчёт о местонахождении всех членов правительства&quot;)[
+(set: $c4First to &quot;government&quot;)
+(go-to: &quot;Артемий — Моё правительство&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Распорядиться проверить подлинность всех приказов, подписанных Вашим именем&quot;)[
+(set: $c4First to &quot;documents&quot;)
+(go-to: &quot;Артемий — Моё правительство&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Установить, кто контролирует дворцовую охрану и государственную связь&quot;)[
+(set: $c4First to &quot;security&quot;)
+(go-to: &quot;Артемий — Моё правительство&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Для начала убедиться, что Ася в безопасности&quot;)[
+(set: $c4First to &quot;asya&quot;)
+(go-to: &quot;Артемий — Моё правительство&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="223" name="Артемий — Моё правительство" tags="" position="3050,400" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:12 · ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Моё правительство
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $c4First is &quot;government&quot;)[
+
+&lt;p&gt;
+Секретарь возвращается со списком
+членов правительства и предупреждает,
+что сведения о местонахождении некоторых
+из них могли устареть непосредственно
+в процессе составления документа.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4First is &quot;documents&quot;)[
+
+&lt;p&gt;
+Сотрудники канцелярии обнаруживают
+несколько распоряжений, подписанных
+Вашим именем в то время,
+когда Вы находились на публичных дебатах.
+&lt;/p&gt;
+
+&lt;p&gt;
+На одном из документов стоит
+даже пометка «Рассмотрено лично».
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите впредь приглашать Вас
+на подобные рассмотрения.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4First is &quot;security&quot;)[
+
+&lt;p&gt;
+Начальник дворцовой охраны наконец
+отвечает на Ваш вызов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Он подтверждает, что все входы
+и выходы находятся под надёжной охраной.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Если я сейчас захочу выйти?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Потребуется Ваше письменное разрешение.
+&lt;/p&gt;
+
+]
+
+(else:)[
+
+&lt;p&gt;
+Сотрудница Департамента общественных
+инициатив подтверждает, что Ася находится
+в мастерской и работает с документами.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Передайте ей, пожалуйста,
+что я за неё переживаю.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Она просила передать Вам примерно
+то же самое, Ваше Величество.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Примерно?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Некоторые формулировки я позволила
+себе опустить.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы просите предоставить утверждённое
+Вами штатное расписание.
+Возможно, сейчас самое подходящее время
+вспомнить, кому именно Вы доверили
+управление государством.
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-report&quot;&gt;
+
+&lt;div class=&quot;c4-report-title&quot;&gt;
+СОСТАВ ПРАВИТЕЛЬСТВА
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-line&quot;&gt;
+Первый министр
+&lt;strong&gt;
+(if: $c4Minister is not &quot;&quot;)[
+(print: $c4Minister)
+](else:)[
+Сведения уточняются
+]
+&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-line&quot;&gt;
+Доверенное лицо Императора
+&lt;strong&gt;
+(if: $c4Confidant is not &quot;&quot;)[
+(print: $c4Confidant)
+](else:)[
+Сведения уточняются
+]
+&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-line&quot;&gt;
+Освобождён от должности
+&lt;strong&gt;
+(if: $c4Dismissed is not &quot;&quot;)[
+(print: $c4Dismissed)
+](else:)[
+Увольнения отсутствуют
+]
+&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-line&quot;&gt;
+Законный преемник
+&lt;strong&gt;
+(if: $c4Heir is not &quot;&quot;)[
+(print: $c4Heir)
+](else:)[
+Не назначен
+]
+&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-stamp&quot;&gt;
+ЛИЧНО ИМПЕРАТОРУ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $c4Minister is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Первый министр одновременно руководит
+Тайной канцелярией и состоит в браке
+с лидером оппозиции.
+&lt;/p&gt;
+
+&lt;p&gt;
+При назначении Вы считали,
+что это позволит сократить количество
+посредников при проведении переговоров.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Minister is &quot;Артём&quot;)[
+
+&lt;p&gt;
+Вы требуете немедленно пригласить
+Первого министра.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь сообщает, что для этого
+потребуется согласование с начальником
+следственного корпуса.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы просите уточнить, когда именно
+правительство переехало в тюрьму.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Minister is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Первый министр в настоящее время
+занимается проверкой законности
+Вашего собственного отстранения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы отмечаете, что при назначении
+Аллы совершенно справедливо оценили
+её административные способности.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Minister is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Назначение супруги Первым министром
+существенно упростило процедуру
+проведения правительственных заседаний.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Большинство из них теперь можно
+проводить за ужином.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Minister is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+Первый министр одновременно отвечает
+за государственную связь
+и техническое обеспечение выборов.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы просите секретаря уточнить,
+кто именно решил сосредоточить столько
+полномочий в одних руках.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Секретарь молча указывает
+на Вашу подпись.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Minister is &quot;Мария&quot;)[
+
+&lt;p&gt;
+Первый министр одновременно проводит
+журналистское расследование деятельности
+возглавляемого ею правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+С точки зрения экономии государственного
+бюджета решение представляется
+весьма удачным.
+&lt;/p&gt;
+
+]
+
+(if: $c4Dismissed is not &quot;&quot;)[
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Сотрудник отдела кадров просит
+разъяснить порядок участия в заседании
+лица, ранее освобождённого Вами
+от государственной должности.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+(print: $c4Dismissed)
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно чрезвычайному законодательству,
+все члены правительства обязаны
+присутствовать на заседании,
+включая недавно уволенных.
+&lt;/p&gt;
+
+&lt;p&gt;
+— И что Вы предлагаете?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Временно восстановить в должности
+без начисления заработной платы.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кажется, хоть кому-то военное положение
+открыло новые профессиональные возможности.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $c4Heir is &quot;&quot;)[
+
+&lt;p&gt;
+В графе преемника по-прежнему
+остаётся пустое место.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь осторожно напоминает,
+что в случае невозможности исполнения
+Вами государственных обязанностей
+порядок передачи власти придётся
+определять непосредственно на заседании.
+&lt;/p&gt;
+
+]
+
+(else:)[
+
+&lt;p&gt;
+Отдельно Вам передают запечатанный
+экземпляр распоряжения
+о престолонаследии.
+&lt;/p&gt;
+
+&lt;p&gt;
+Согласно документу, в случае досрочного
+прекращения Ваших полномочий
+право занять престол получает:
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-royal&quot;&gt;
+
+&lt;div class=&quot;c4-royal-title&quot;&gt;
+ЗАКОННЫЙ ПРЕЕМНИК
+&lt;/div&gt;
+
+&lt;p style=&quot;font-size:23px;&quot;&gt;
+(print: $c4Heir)
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $c4Heir is $c4Minister)[
+
+&lt;p&gt;
+Секретарь в очередной раз обращает
+Ваше внимание на то, что один человек
+одновременно возглавляет правительство
+и является Вашим законным преемником.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Вы всё ещё уверены, что это была
+хорошая идея?
+&lt;/p&gt;
+
+]
+
+(if: $c4Heir is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+В приложении обнаруживается запрос
+технического департамента на предоставление
+полного текста статьи 17
+об обстоятельствах досрочного прекращения
+императорских полномочий.
+&lt;/p&gt;
+
+&lt;p&gt;
+Особый интерес у заявителя вызвал
+четвёртый пункт.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«Иные обстоятельства».
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы просите усилить охрану дворца.
+&lt;/p&gt;
+
+]
+
+(if: $c4Heir is &quot;Артём&quot;)[
+
+&lt;p&gt;
+Вы уточняете, предусмотрена ли
+действующим законодательством процедура
+коронации лица, находящегося под стражей.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь обещает выяснить
+к следующему заседанию.
+&lt;/p&gt;
+
+]
+
+(if: $c4Heir is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Вы несколько секунд рассматриваете
+имя супруги.
+&lt;/p&gt;
+
+&lt;p&gt;
+В случае передачи власти внутри семьи
+переезжать из дворца, вероятно,
+не придётся.
+&lt;/p&gt;
+
+]
+
+(if: $c4Heir is &quot;Роман&quot;)[
+
+&lt;p&gt;
+В случае Вашего отречения Императором
+станет супруг женщины, которая последние
+несколько месяцев требует ликвидировать
+монархию.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Предстоящий семейный ужин
+Вы бы предпочли не пропускать.
+&lt;/p&gt;
+
+]
+
+(if: $c4Heir is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Вы вспоминаете, насколько искренне
+Алла всегда поддерживала
+действующего Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+Остаётся надеяться, что ключевым словом
+в этой формулировке было Ваше имя.
+&lt;/p&gt;
+
+]
+
+(if: $c4Heir is &quot;Мария&quot;)[
+
+&lt;p&gt;
+Вы просите удостовериться,
+что распоряжение до сих пор засекречено.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Секретарь уходит проверять
+завтрашний номер газеты.
+&lt;/p&gt;
+
+]
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На столе постепенно накапливаются
+донесения из государственных ведомств.
+Вы просите оставить Вас на несколько минут.
+&lt;/p&gt;
+
+&lt;div id=&quot;c4-load&quot;&gt;
+
+&lt;p class=&quot;chapter-note c4-status&quot;&gt;
+Подготовка правительственной сводки…
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+&lt;button type=&quot;button&quot;
+class=&quot;c4-retry c4-hidden&quot;&gt;
+Повторить запрос
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;c4-load-next&quot; class=&quot;c4-hidden&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Вскрыть поступившую корреспонденцию&quot;)[
+&lt;script&gt;
+(() =&gt; {
+
+    const d =
+        window.EmpireEmperorIV.reports();
+
+    $c4Asya = Boolean(d.asya);
+
+    $c4Valery = Boolean(d.valery);
+
+    $c4Maria = Boolean(d.maria);
+
+    $c4Roman = d.roman || &quot;&quot;;
+
+    $c4VictoriaArrest =
+        Boolean(d.victoria_arrested);
+
+    $c4ArtemStatus = d.artem || &quot;&quot;;
+
+    $c4AllaStatus = d.alla || &quot;&quot;;
+
+})();
+&lt;/script&gt;
+(go-to: &quot;Артемий — Особая корреспонденция&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+    const demo = $rehearsal;
+
+    setTimeout(() =&gt; {
+
+        window.EmpireEmperorIV.load(
+            prefix,
+            demo
+        );
+
+    },100);
+
+})();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="224" name="Артемий — Особая корреспонденция" tags="" position="3050,525" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:46 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Особая корреспонденция
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+К тому моменту, когда секретарь
+заканчивает сортировать бумаги,
+для обычной государственной
+корреспонденции приходится
+освободить отдельное кресло.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы начинаете с документов,
+имеющих пометку «Лично Императору».
+&lt;/p&gt;
+
+(if: $c4Asya is true)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ДЕПАРТАМЕНТ ОБЩЕСТВЕННЫХ ИНИЦИАТИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;ЛИЧНО&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Артемий, среди документов
+к чрезвычайному указу обнаружено
+приложение с моей подписью.
+
+&lt;br&gt;&lt;br&gt;
+
+Я его не подписывала.
+
+&lt;br&gt;&lt;br&gt;
+
+Пожалуйста, прежде чем утверждать
+что-либо ещё, убедись, что хотя бы
+один из нас действительно видел
+окончательный текст.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Ася
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы откладываете телеграмму отдельно.
+Если кто-то решил воспользоваться
+подписью Вашей супруги,
+Вам искренне жаль этого человека.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Хотя бы потому, что теперь
+его разыскиваете не только Вы.
+&lt;/p&gt;
+
+]
+
+(if: $c4Valery is true)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТЕХНИЧЕСКИЙ ДЕПАРТАМЕНТ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;ОСОБЫЙ ДОПУСК&lt;/span&gt;
+&lt;span&gt;СРОЧНО&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Обнаружена учётная запись
+с полномочиями, превышающими
+уровень государственного администратора.
+
+&lt;br&gt;&lt;br&gt;
+
+Распоряжения об ограничении связи
+передавались через Центральный архив.
+
+&lt;br&gt;&lt;br&gt;
+
+Кабинет № 4.
+
+&lt;br&gt;&lt;br&gt;
+
+Прошу сообщить, если Вы случайно
+знаете, кто руководит нашей страной.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Валерий, барон Индезит
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы переворачиваете телеграмму,
+надеясь обнаружить продолжение.
+&lt;/p&gt;
+
+&lt;p&gt;
+Продолжения нет.
+&lt;/p&gt;
+
+]
+
+(if: $c4Maria is true)[
+
+&lt;div class=&quot;c4-report&quot;&gt;
+
+&lt;div class=&quot;c4-report-title&quot;&gt;
+ОБЗОР ГОСУДАРСТВЕННОЙ ПРЕССЫ
+&lt;/div&gt;
+
+&lt;p&gt;
+Редакция «Барселонских ведомостей»
+опубликовала материалы журналистского
+расследования деятельности
+Центрального архива.
+&lt;/p&gt;
+
+&lt;p&gt;
+Среди упоминаемых обстоятельств —
+государственные закупки, ограничение связи
+и распоряжения о задержаниях.
+&lt;/p&gt;
+
+&lt;p&gt;
+Автор публикации —
+Мария Нескромная.
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-stamp&quot;&gt;
+ДЛЯ ОЗНАКОМЛЕНИЯ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы просите секретаря уточнить,
+каким образом журналистам удалось
+получить документы, доступ к которым
+Вам отказались предоставить
+двадцать минут назад.
+&lt;/p&gt;
+
+]
+
+(if: $c4VictoriaArrest is true)[
+
+&lt;div class=&quot;c4-report&quot;&gt;
+
+&lt;div class=&quot;c4-report-title&quot;&gt;
+ОСОБОЕ ДОНЕСЕНИЕ
+&lt;/div&gt;
+
+&lt;p&gt;
+Подтверждён факт задержания
+руководителя оппозиции
+Виктории Саженевой.
+&lt;/p&gt;
+
+&lt;p&gt;
+Распоряжение отдал Верховный канцлер
+Роман Верноподданный.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы некоторое время смотрите
+на фамилию Романа.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Он действительно арестовал
+собственную жену?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Так точно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Напомните мне никогда
+с ним не ссориться.
+&lt;/p&gt;
+
+]
+
+(if: $c4Roman is &quot;emperor&quot;)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Артемий, кто-то отдаёт приказы
+от нашего имени.
+
+&lt;br&gt;&lt;br&gt;
+
+Материалы переданы тебе лично.
+На заседании можешь рассчитывать
+на мою поддержку.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Роман
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+(else-if: $c4Roman is &quot;both&quot;)[
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ТАЙНАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Одинаковые материалы направлены
+Вам и Виктории.
+
+&lt;br&gt;&lt;br&gt;
+
+Настоятельно рекомендую провести
+личные переговоры до принятия
+окончательного решения.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+Роман
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $c4ArtemStatus is &quot;custody&quot;)[
+
+&lt;p&gt;
+Министр государственной пропаганды
+по-прежнему находится под стражей.
+Для участия в заседании ему предоставлен
+персональный сопровождающий.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4ArtemStatus is &quot;free&quot;)[
+
+&lt;p&gt;
+В отношении министра государственной
+пропаганды изменена мера пресечения.
+Артём сможет прибыть на заседание
+самостоятельно.
+&lt;/p&gt;
+
+]
+
+(if: $c4AllaStatus is &quot;custody&quot;)[
+
+&lt;p&gt;
+Представитель Бюро народных инициатив
+находится под надзором следственного корпуса.
+Избирательная документация передаётся
+в зал заседаний отдельно.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4AllaStatus is &quot;free&quot;)[
+
+&lt;p&gt;
+Исполнение ордера на задержание
+представителя Бюро народных инициатив
+приостановлено.
+&lt;/p&gt;
+
+]
+
+(if: $c4Asya is false and $c4Valery is false and $c4Maria is false and $c4Roman is &quot;&quot; and $c4VictoriaArrest is false and $c4ArtemStatus is &quot;&quot; and $c4AllaStatus is &quot;&quot;)[
+
+&lt;p&gt;
+Из шести государственных ведомств
+пока не поступило ни одного
+содержательного донесения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Зато отдел дворцового хозяйства
+просит утвердить цвет скатерти
+для чрезвычайного заседания.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы выбираете бордовый.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Среди служебных документов
+Вы обнаруживаете собственное обращение
+с просьбой временно передать управление
+государством Верховному канцлеру.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы совершенно уверены, что подобной
+просьбы к Роману у Вас не возникало.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А он согласился?
+&lt;/p&gt;
+
+&lt;p&gt;
+— Подтверждения о принятии полномочий
+пока не поступало.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Передайте ему мою благодарность.
+Пока устную.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+До начала чрезвычайного заседания
+остаётся совсем немного времени.
+Секретарь приносит проект размещения
+членов правительства.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Подготовить зал заседаний&quot;)[
+(go-to: &quot;Артемий — Протокол рассадки&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="225" name="Артемий — Протокол рассадки" tags="" position="3050,650" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:49 · ЗАЛ ГОСУДАРСТВЕННОГО СОВЕТА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Протокол рассадки
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;img class=&quot;c4-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/emperor-council.png&quot;
+alt=&quot;Зал заседаний правительства&quot;&gt;
+
+&lt;p&gt;
+Зал Государственного совета подготовлен
+к проведению чрезвычайного заседания.
+Сотрудники расставили стаканы с водой,
+разложили письменные принадлежности
+и предусмотрительно убрали со стола графин.
+&lt;/p&gt;
+
+&lt;p&gt;
+Последнее распоряжение поступило
+из Тайной канцелярии.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь сообщает, что первоначальный
+порядок размещения пришлось пересмотреть
+после получения нескольких взаимно
+исключающих требований.
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-report&quot;&gt;
+
+&lt;div class=&quot;c4-report-title&quot;&gt;
+ТРЕБОВАНИЯ К РАЗМЕЩЕНИЮ
+&lt;/div&gt;
+
+&lt;p&gt;
+Министр государственной пропаганды
+должен иметь возможность непосредственно
+сверять объявляемые результаты
+с документами Бюро народных инициатив.
+&lt;/p&gt;
+
+&lt;p&gt;
+Руководитель Тайной канцелярии
+и руководитель технического департамента
+должны совместно рассматривать
+журналы государственных распоряжений.
+&lt;/p&gt;
+
+&lt;p&gt;
+Редактор «Барселонских ведомостей»
+должна сопоставить материалы расследования
+с заключением Департамента
+общественных инициатив.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы просите предоставить Вам
+именные таблички.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Если я ещё имею право самостоятельно
+рассаживать собственных министров,
+предпочту воспользоваться им сейчас.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+РАЗМЕСТИТЕ ЧЛЕНОВ ПРАВИТЕЛЬСТВА
+&lt;/div&gt;
+
+&lt;p&gt;
+Каждая рабочая пара должна сидеть
+напротив друг друга, в одной строке.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Нажмите на две таблички,
+чтобы поменять их местами.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+◆ Место особого доверия
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Человек, занявший это место,
+получит подлинник Вашего указа.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;crown4&quot;&gt;
+
+&lt;div class=&quot;c4-council&quot;&gt;
+
+&lt;div class=&quot;c4-throne&quot;&gt;
+♛ АРТЕМИЙ I
+&lt;/div&gt;
+
+&lt;div id=&quot;c4grid&quot;&gt;&lt;/div&gt;
+
+&lt;p id=&quot;c4status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+&lt;button type=&quot;button&quot; id=&quot;c4ok&quot;&gt;
+Утвердить рассадку
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+&lt;button type=&quot;button&quot; id=&quot;c4auto&quot;&gt;
+Поручить рассадку секретарю
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;c4next&quot; style=&quot;display:none&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Вскрыть пакет председателя&quot;)[
+&lt;script&gt;
+const board = document.getElementById(&quot;crown4&quot;);
+
+$c4Seats = board.dataset.plan;
+
+$c4Manual = board.dataset.manual === &quot;yes&quot;;
+
+$c4Keeper = board.dataset.keeper;
+&lt;/script&gt;
+(go-to: &quot;Артемий — Седьмой пункт&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    setTimeout(() =&gt; {
+
+        const box =
+            document.getElementById(&quot;crown4&quot;);
+
+        if (!box || box.dataset.ready) return;
+
+        box.dataset.ready = &quot;1&quot;;
+
+        const grid = box.querySelector(&quot;#c4grid&quot;);
+
+        const msg = box.querySelector(&quot;#c4status&quot;);
+
+        const names = [
+            &quot;&quot;,
+            &quot;Ася&quot;,
+            &quot;Артём&quot;,
+            &quot;Алла&quot;,
+            &quot;Валерий&quot;,
+            &quot;Мария&quot;,
+            &quot;Роман&quot;
+        ];
+
+        let plan = [1,6,3,5,4,2];
+
+        let selected = -1;
+
+        function draw() {
+
+            grid.replaceChildren();
+
+            plan.forEach((v,i) =&gt; {
+
+                const b =
+                    document.createElement(&quot;button&quot;);
+
+                b.type = &quot;button&quot;;
+
+                b.textContent =
+                    (i === 0 ? &quot;◆ &quot; : &quot;&quot;) +
+                    names[v];
+
+                b.setAttribute(
+                    &quot;aria-pressed&quot;,
+                    String(i === selected)
+                );
+
+                b.onclick = () =&gt; {
+
+                    if (selected &lt; 0) {
+
+                        selected = i;
+
+                    } else {
+
+                        [plan[i],plan[selected]] =
+                            [plan[selected],plan[i]];
+
+                        selected = -1;
+                    }
+
+                    draw();
+                };
+
+                grid.append(b);
+            });
+
+            msg.textContent = selected &lt; 0
+
+                ? &quot;Подлинник получит &quot; +
+                  names[plan[0]] + &quot;.&quot;
+
+                : &quot;Выбрано имя «&quot; +
+                  names[plan[selected]] +
+                  &quot;». Нажмите на вторую табличку.&quot;;
+        }
+
+        function finish(manual) {
+
+            const opposite = (a,b) =&gt;
+                (plan.indexOf(a) ^ 1) ===
+                plan.indexOf(b);
+
+            if (
+                !opposite(2,3) ||
+                !opposite(4,6) ||
+                !opposite(1,5)
+            ) {
+
+                msg.textContent =
+                    &quot;Проверьте рабочие пары. &quot; +
+                    &quot;Напротив друг друга сидят &quot; +
+                    &quot;люди в одной строке.&quot;;
+
+                return;
+            }
+
+            box.dataset.plan = plan.join(&quot;&quot;);
+
+            box.dataset.keeper = names[plan[0]];
+
+            box.dataset.manual = manual
+                ? &quot;yes&quot;
+                : &quot;no&quot;;
+
+            box.querySelectorAll(&quot;button&quot;)
+                .forEach(b =&gt; b.disabled = true);
+
+            msg.textContent =
+                &quot;Рассадка утверждена. &quot; +
+                &quot;Подлинник получит &quot; +
+                names[plan[0]] + &quot;.&quot;;
+
+            document.getElementById(
+                &quot;c4next&quot;
+            ).style.display = &quot;block&quot;;
+        }
+
+        box.querySelector(&quot;#c4ok&quot;).onclick =
+            () =&gt; finish(true);
+
+        box.querySelector(&quot;#c4auto&quot;).onclick =
+            () =&gt; {
+
+                plan = [6,4,1,5,3,2];
+
+                selected = -1;
+
+                draw();
+
+                finish(false);
+            };
+
+        draw();
+
+    },80);
+
+})();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="226" name="Артемий — Седьмой пункт" tags="" position="3050,775" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:52 · ЗАЛ ГОСУДАРСТВЕННОГО СОВЕТА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Седьмой пункт
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $c4Manual is true)[
+
+&lt;p&gt;
+Секретарь переносит утверждённый
+Вами порядок размещения в протокол
+и раскладывает перед каждым креслом
+соответствующие материалы.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Секретарь самостоятельно размещает
+именные таблички и передаёт подлинник
+указа в распоряжение Верховного канцлера.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;c4-royal&quot;&gt;
+
+&lt;div class=&quot;c4-royal-title&quot;&gt;
+ХРАНИТЕЛЬ ПОДЛИННИКА
+&lt;/div&gt;
+
+&lt;p style=&quot;font-size:23px;&quot;&gt;
+(print: $c4Keeper)
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+(if: $c4Keeper is $c4Confidant)[
+
+&lt;p&gt;
+Вы передаёте документ человеку,
+которого ещё до начала кризиса
+назначили своим доверенным лицом.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+По крайней мере, в одном вопросе
+Ваше мнение с тех пор не изменилось.
+&lt;/p&gt;
+
+]
+
+(if: $c4Keeper is $c4Dismissed)[
+
+&lt;p&gt;
+Секретарь осторожно напоминает,
+что несколько часов назад Вы лично
+уволили этого человека.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Именно поэтому я уверен,
+что сейчас он особенно внимательно
+прочитает каждую строчку.
+&lt;/p&gt;
+
+]
+
+(if: $c4Keeper is $c4Heir)[
+
+&lt;p&gt;
+В руках назначенного Вами преемника
+оказывается единственный подлинный
+экземпляр документа, определяющего
+объём Ваших чрезвычайных полномочий.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь несколько раз собирается
+что-то сказать, но в итоге ограничивается
+глубоким вздохом.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Перед Вашим креслом лежит папка
+с материалами предстоящего заседания.
+На первом листе воспроизведён указ
+о введении военного положения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы уже собираетесь перевернуть страницу,
+когда замечаете, что текст заканчивается
+несколько ниже привычного места.
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-report&quot;&gt;
+
+&lt;div class=&quot;c4-report-title&quot;&gt;
+ЧРЕЗВЫЧАЙНЫЙ УКАЗ
+&lt;/div&gt;
+
+&lt;p&gt;
+VI. Обеспечить выявление лиц,
+представляющих угрозу действующей власти.
+&lt;/p&gt;
+
+&lt;p style=&quot;color:#8e3024 !important;&quot;&gt;
+VII. В случае установления угрозы
+политической стабильности государства
+предоставить чрезвычайной комиссии
+право временного отстранения
+любого должностного лица,
+включая действующего Императора.
+&lt;/p&gt;
+
+&lt;p&gt;
+До определения законного порядка
+передачи полномочий управление
+государственными учреждениями
+возложить на Верховного канцлера.
+&lt;/p&gt;
+
+&lt;p&gt;
+Утверждено.
+&lt;/p&gt;
+
+&lt;p&gt;
+Артемий I Великий.
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-stamp&quot;&gt;
+КОПИЯ ВЕРНА
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы просите вернуть только что
+переданный оригинал.
+&lt;/p&gt;
+
+&lt;p&gt;
+В нём шесть пунктов.
+&lt;/p&gt;
+
+&lt;p&gt;
+В экземпляре, направленном
+чрезвычайной комиссии, их семь.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Седьмым пунктом Вы собственноручно
+разрешили отстранить себя от власти.
+&lt;/p&gt;
+
+&lt;p&gt;
+Оставалось установить, кто именно
+оказался настолько любезен,
+чтобы избавить Вас от необходимости
+принимать это решение самостоятельно.
+&lt;/p&gt;
+
+(if: $c4Asya is true)[
+
+&lt;p&gt;
+Вы снова читаете телеграмму Аси.
+Теперь становится понятно,
+для чего понадобилось дополнительное
+согласование с её Департаментом.
+&lt;/p&gt;
+
+]
+
+(if: $c4Valery is true or $c4Maria is true)[
+
+&lt;p&gt;
+На обороте документа сохранилась
+небольшая отметка о регистрации
+в Центральном архиве.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Кабинет № 4.
+&lt;/p&gt;
+
+&lt;p&gt;
+Этот номер сегодня встречается
+подозрительно часто.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь спрашивает, следует ли
+немедленно отозвать все экземпляры указа.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы задумываетесь. Отмена документа
+целиком позволит восстановить работу
+избирательной комиссии, однако одновременно
+лишит Вас чрезвычайных полномочий.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сохранение действующего порядка
+оставит в руках Ваших противников
+документ с весьма убедительной подписью.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+Как поступить с поддельным приложением?
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Официально оспорить седьмой пункт и представить оригинал правительству&quot;)[
+(set: $c4Decision to &quot;expose&quot;)
+(set: $c4Evidence to true)
+(go-to: &quot;Артемий — Последняя редакция&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Передать оба экземпляра Асе для независимой юридической экспертизы&quot;)[
+(set: $c4Decision to &quot;asya&quot;)
+(set: $c4Evidence to true)
+(go-to: &quot;Артемий — Последняя редакция&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Поручить Роману установить происхождение документа втайне от остальных&quot;)[
+(set: $c4Decision to &quot;roman&quot;)
+(set: $c4Evidence to true)
+(go-to: &quot;Артемий — Последняя редакция&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Изъять поддельные экземпляры и сохранить чрезвычайные полномочия до заседания&quot;)[
+(set: $c4Decision to &quot;hide&quot;)
+(go-to: &quot;Артемий — Последняя редакция&quot;)
+]
+&lt;/div&gt;
+
+(if: $c4First is &quot;documents&quot; or $c4Valery is true or $awareness &gt;= 9)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Разыграть согласие с собственным отстранением и установить, кто явится принимать власть&quot;)[
+(set: $c4Decision to &quot;trap&quot;)
+(set: $c4Evidence to true)
+(go-to: &quot;Артемий — Последняя редакция&quot;)
+]
+&lt;/div&gt;
+
+]
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="227" name="Артемий — Последняя редакция" tags="" position="3050,900" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:55 · ЛИЧНЫЙ КАБИНЕТ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Последняя редакция
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $c4Decision is &quot;expose&quot;)[
+
+&lt;p&gt;
+Вы распоряжаетесь изготовить
+заверенные копии первоначального указа
+и приложить их к материалам заседания.
+&lt;/p&gt;
+
+&lt;p&gt;
+Впервые за сегодняшний вечер
+Вам предстоит официально объяснить
+правительству, какие именно распоряжения
+Вы действительно отдавали.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Decision is &quot;asya&quot;)[
+
+&lt;p&gt;
+Оба экземпляра передают в мастерскую Аси
+с просьбой подготовить заключение
+до начала заседания.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь уточняет, следует ли сделать
+пометку о чрезвычайной государственной
+важности документа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Напишите, что я очень прошу.
+Так будет быстрее.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Decision is &quot;roman&quot;)[
+
+&lt;p&gt;
+Вы передаёте материалы в Тайную канцелярию,
+отдельно указывая, что расследование
+необходимо провести без привлечения
+внимания остальных членов правительства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь напоминает, что именно Роману,
+согласно приложению, предполагалось
+передать государственные полномочия.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Поэтому просто посмотрите,
+как он отреагирует.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Decision is &quot;trap&quot;)[
+
+&lt;p&gt;
+Вы просите передать в Центральный архив
+предварительное согласие на рассмотрение
+вопроса о собственном отстранении.
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответ поступает значительно быстрее,
+чем Вы рассчитывали.
+&lt;/p&gt;
+
+&lt;div class=&quot;imperial-telegram&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ЦЕНТРАЛЬНЫЙ АРХИВ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;КАБИНЕТ № 4&lt;/span&gt;
+&lt;span&gt;01:55&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+Получение предварительного согласия
+подтверждено.
+
+&lt;br&gt;&lt;br&gt;
+
+Просим продолжить участие
+в предусмотренных мероприятиях
+до определения окончательного результата.
+
+&lt;br&gt;&lt;br&gt;
+
+В случае изменения решения
+предусмотрен дополнительный порядок
+развития событий.
+
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-sign&quot;&gt;
+СВВ
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Вы перечитываете последнее предложение
+и просите секретаря установить отправителя.
+&lt;/p&gt;
+
+&lt;p&gt;
+Через минуту выясняется,
+что кабинет № 4 официально пустует.
+&lt;/p&gt;
+
+]
+
+(else:)[
+
+&lt;p&gt;
+Поддельные экземпляры изымают
+из доступных Вам материалов.
+До начала заседания действие
+чрезвычайного указа сохраняется.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы решаете, что обсуждать законность
+собственных полномочий в присутствии
+всего правительства пока преждевременно.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Оставшись один, Вы открываете
+нижний ящик рабочего стола.
+Под стопкой старых поздравительных
+открыток лежит фотография,
+сделанная ещё до Вашей коронации.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы помните тот вечер значительно лучше,
+чем большинство государственных приёмов,
+состоявшихся за последние годы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Роман тогда ещё не занимался
+государственной безопасностью.
+Артём мог позволить себе говорить
+вслух всё, что думал.
+Ася совершенно искренне считала,
+что политикой Вы увлеклись ненадолго.
+&lt;/p&gt;
+
+&lt;p&gt;
+Виктория стояла рядом с фотографом
+и объясняла всем, куда необходимо
+встать, чтобы каждый попал в кадр.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Собственно, фотографию тоже
+предложила сделать она.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $t3Guest is &quot;roman&quot;)[
+
+&lt;p&gt;
+Вы вспоминаете свой последний разговор
+с Романом и его вопрос о том,
+придётся ли ему арестовывать Викторию
+в случае Вашей победы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Тогда Вы оба ещё могли позволить себе
+считать это шуткой.
+&lt;/p&gt;
+
+]
+
+(else-if: $t3Guest is &quot;asya&quot;)[
+
+&lt;p&gt;
+Совсем недавно Ася сказала,
+что выходила замуж за Вас,
+а не за занимаемую Вами должность.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы впервые всерьёз задумываетесь,
+насколько сильно за последние годы
+одно стало мешать другому.
+&lt;/p&gt;
+
+]
+
+(else-if: $t3Guest is &quot;artem&quot;)[
+
+&lt;p&gt;
+Вам вспоминается вопрос Артёма
+о том, останетесь ли вы друзьями,
+когда всё это закончится.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сложно давать убедительные гарантии
+человеку, которого несколько минут спустя
+увели из редакции под конвоем.
+&lt;/p&gt;
+
+]
+
+(else-if: $t3Guest is &quot;open&quot;)[
+
+&lt;p&gt;
+Вы вспоминаете, что лично разрешили
+Марии и Валерию проверить любые документы,
+даже если обнаруженные сведения
+окажутся направлены против Вас.
+&lt;/p&gt;
+
+&lt;p&gt;
+Теперь остаётся выполнить обещание.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь осторожно заглядывает
+в кабинет.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, правительство
+ожидает Вашего решения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы убираете фотографию обратно в ящик.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А если я сегодня проиграю?
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь несколько секунд
+обдумывает ответ.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— В таком случае, Артемий,
+завтра Вы сможете выспаться.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-question&quot;&gt;
+С какой позицией Вы выступите
+на чрезвычайном заседании?
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Поддержать отмену военного положения и проведение всеобщих выборов&quot;)[
+(set: $c4Strategy to &quot;elections&quot;)
+(go-to: &quot;Артемий — Регистрация решения&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Потребовать сохранения императорских полномочий до окончания расследования&quot;)[
+(set: $c4Strategy to &quot;power&quot;)
+(go-to: &quot;Артемий — Регистрация решения&quot;)
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Предложить Виктории личные переговоры и гарантировать безопасность проигравшей стороны&quot;)[
+(set: $c4Strategy to &quot;peace&quot;)
+(go-to: &quot;Артемий — Регистрация решения&quot;)
+]
+&lt;/div&gt;
+
+(if: $c4Heir is not &quot;&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Потребовать официального рассмотрения вопроса о престолонаследии&quot;)[
+(set: $c4Strategy to &quot;heir&quot;)
+(go-to: &quot;Артемий — Регистрация решения&quot;)
+]
+&lt;/div&gt;
+
+]
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Подготовить документ о добровольном отречении, оставив окончательное решение за собой&quot;)[
+(set: $c4Strategy to &quot;abdication&quot;)
+(go-to: &quot;Артемий — Регистрация решения&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="228" name="Артемий — Регистрация решения" tags="" position="3050,1025" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:57 · ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Собственноручно
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь кладёт перед Вами
+окончательный экземпляр распоряжения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы тщательно пересчитываете страницы,
+проверяете содержание каждого пункта
+и собственноручно перечёркиваете
+оставшиеся свободные строки.
+&lt;/p&gt;
+
+&lt;p&gt;
+Затем просите предоставить
+второй экземпляр.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+На этот раз в нём тоже шесть пунктов.
+&lt;/p&gt;
+
+&lt;div id=&quot;c4-save&quot;&gt;
+
+&lt;p class=&quot;chapter-note c4-status&quot;&gt;
+Регистрация императорского распоряжения…
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+&lt;button type=&quot;button&quot;
+class=&quot;c4-retry c4-hidden&quot;&gt;
+Повторить отправку
+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;c4-save-next&quot; class=&quot;c4-hidden&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Поставить государственную печать&quot;)[
+&lt;script&gt;
+(() =&gt; {
+
+    const data =
+        window.EmpireEmperorIV.result();
+
+    const c = data.choices;
+
+    $c4First = c.first;
+
+    $c4Seats = c.seats;
+
+    $c4Keeper = c.keeper;
+
+    $c4Manual = Boolean(c.manual);
+
+    $c4Decision = c.decision;
+
+    $c4Strategy = c.strategy;
+
+    $c4Evidence = c.decision !== &quot;hide&quot;;
+
+})();
+&lt;/script&gt;
+(go-to: &quot;Артемий — Перед закрытыми дверями&quot;)
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+
+    const demo = $rehearsal;
+
+    const choices = {
+
+        first: $c4First,
+
+        seats: $c4Seats,
+
+        keeper: $c4Keeper,
+
+        manual: $c4Manual,
+
+        decision: $c4Decision,
+
+        strategy: $c4Strategy
+
+    };
+
+    setTimeout(() =&gt; {
+
+        window.EmpireEmperorIV.finish(
+            prefix,
+            choices,
+            demo
+        );
+
+    },100);
+
+})();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="229" name="Артемий — Перед закрытыми дверями" tags="" position="3050,1150" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+01:59 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Перед закрытыми дверями
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $c4Saved is false)[
+
+(set: _power to 0)
+(set: _influence to 0)
+(set: _awareness to 0)
+(set: _cunning to 0)
+(set: _authority to 0)
+(set: _resources to 0)
+
+(if: $c4Manual is true)[
+(set: _authority to _authority + 1)
+]
+
+(if: $c4First is &quot;documents&quot;)[
+(set: _awareness to _awareness + 1)
+]
+
+(if: $c4First is &quot;security&quot;)[
+(set: _resources to _resources - 1)
+]
+
+(if: $c4Decision is &quot;expose&quot;)[
+(set: _authority to _authority + 1)
+(set: _power to _power - 1)
+]
+
+(if: $c4Decision is &quot;trap&quot;)[
+(set: _cunning to _cunning + 2)
+(set: _resources to _resources - 1)
+]
+
+(if: $c4Decision is &quot;hide&quot;)[
+(set: _authority to _authority - 2)
+]
+
+(if: $c4Strategy is &quot;elections&quot;)[
+(set: _power to _power - 1)
+(set: _influence to _influence + 1)
+]
+
+(if: $c4Strategy is &quot;power&quot;)[
+(set: _influence to _influence - 1)
+]
+
+(if: $c4Strategy is &quot;peace&quot;)[
+(set: _authority to _authority + 1)
+]
+
+(if: $c4Strategy is &quot;abdication&quot;)[
+(set: _power to _power - 2)
+]
+
+(set: $statChange to (a:
+_power,
+_influence,
+_awareness,
+_cunning,
+_authority,
+_resources
+))
+
+(display: &quot;Изменение характеристик&quot;)
+
+(if: $rehearsal is true)[
+
+(if: $c4Keeper is &quot;Ася&quot;)[
+(set: $relationAsya to
+(min:10,$relationAsya + 1))
+]
+
+(if: $c4Keeper is &quot;Артём&quot;)[
+(set: $relationArtem to
+(min:10,$relationArtem + 1))
+]
+
+(if: $c4Keeper is &quot;Алла&quot;)[
+(set: $relationAlla to
+(min:10,$relationAlla + 1))
+]
+
+(if: $c4Keeper is &quot;Валерий&quot;)[
+(set: $relationValera to
+(min:10,$relationValera + 1))
+]
+
+(if: $c4Keeper is &quot;Мария&quot;)[
+(set: $relationMaria to
+(min:10,$relationMaria + 1))
+]
+
+(if: $c4Keeper is &quot;Роман&quot;)[
+(set: $relationRoman to
+(min:10,$relationRoman + 1))
+]
+
+(if: $c4First is &quot;asya&quot;)[
+(set: $relationAsya to
+(min:10,$relationAsya + 1))
+]
+
+(if: $c4Decision is &quot;asya&quot;)[
+(set: $relationAsya to
+(min:10,$relationAsya + 1))
+]
+
+(if: $c4Decision is &quot;roman&quot;)[
+(set: $relationRoman to
+(min:10,$relationRoman + 1))
+]
+
+(if: $c4Strategy is &quot;peace&quot;)[
+(set: $relationVictoria to
+(min:10,$relationVictoria + 2))
+]
+
+]
+
+(else:)[
+
+&lt;script&gt;
+(() =&gt; {
+
+    const data =
+        window.EmpireEmperorIV.result();
+
+    const r = data?.relations || {};
+
+    if (Number.isFinite(r[&quot;Ася&quot;])) {
+        $relationAsya = r[&quot;Ася&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Артём&quot;])) {
+        $relationArtem = r[&quot;Артём&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Алла&quot;])) {
+        $relationAlla = r[&quot;Алла&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Валерий&quot;])) {
+        $relationValera = r[&quot;Валерий&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Мария&quot;])) {
+        $relationMaria = r[&quot;Мария&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Роман&quot;])) {
+        $relationRoman = r[&quot;Роман&quot;];
+    }
+
+    if (Number.isFinite(r[&quot;Виктория&quot;])) {
+        $relationVictoria = r[&quot;Виктория&quot;];
+    }
+
+})();
+&lt;/script&gt;
+
+]
+
+(if: $c4Evidence is true)[
+
+(unless: $evidence contains &quot;№ 701 · Поддельный седьмой пункт чрезвычайного указа&quot;)[
+(set: $evidence to it + (a:
+&quot;№ 701 · Поддельный седьмой пункт чрезвычайного указа&quot;
+))
+]
+
+]
+
+(if: $c4Decision is &quot;trap&quot;)[
+
+(unless: $evidence contains &quot;№ 702 · Ответ Центрального архива за подписью СВВ&quot;)[
+(set: $evidence to it + (a:
+&quot;№ 702 · Ответ Центрального архива за подписью СВВ&quot;
+))
+]
+
+]
+
+(set: $c4Saved to true)
+(set: $c4Completed to true)
+
+]
+
+(if: $c4Strategy is &quot;elections&quot;)[
+
+&lt;p&gt;
+Вы поручаете подготовить постановление
+о восстановлении работы избирательной
+комиссии после отмены военного положения.
+&lt;/p&gt;
+
+&lt;p&gt;
+Впервые за время своего правления
+Вы допускаете возможность того,
+что завтра государством будет
+руководить другой человек.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Strategy is &quot;power&quot;)[
+
+&lt;p&gt;
+Вы намерены сохранить за собой
+государственные полномочия
+до окончания расследования.
+&lt;/p&gt;
+
+&lt;p&gt;
+Остаётся убедить правительство,
+что интересы Империи и Ваши собственные
+интересы по-прежнему совпадают.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Strategy is &quot;peace&quot;)[
+
+&lt;p&gt;
+В штаб оппозиции направлено предложение
+о проведении переговоров и предоставлении
+гарантий безопасности проигравшей стороне.
+&lt;/p&gt;
+
+&lt;p&gt;
+В течение последних нескольких месяцев
+Вы неоднократно обсуждали с Викторией
+будущее государства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сегодня Вам впервые предстоит обсудить
+с ней собственное будущее.
+&lt;/p&gt;
+
+]
+
+(else-if: $c4Strategy is &quot;heir&quot;)[
+
+&lt;p&gt;
+Распоряжение о престолонаследии
+передано секретарю для официального
+рассмотрения на заседании.
+&lt;/p&gt;
+
+&lt;p&gt;
+До вскрытия конверта назначение
+остаётся государственной тайной
+для остальных участников.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+За исключением тех, кто уже успел
+с ней ознакомиться.
+&lt;/p&gt;
+
+]
+
+(else:)[
+
+&lt;p&gt;
+Документ о добровольном отречении
+подготовлен и помещён во внутренний
+карман Вашего кителя.
+&lt;/p&gt;
+
+&lt;p&gt;
+Строка для подписи остаётся пустой.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Пока что последнее слово
+действительно принадлежит Вам.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Вы подходите к дверям
+Государственного совета.
+&lt;/p&gt;
+
+&lt;p&gt;
+Из-за них доносятся голоса.
+Кто-то требует предоставить оригиналы
+документов, кто-то интересуется
+порядком голосования, а кто-то
+пытается выяснить, почему заседание
+назначили именно на два часа ночи.
+&lt;/p&gt;
+
+&lt;p&gt;
+У входа Вас останавливает
+сотрудник дворцовой охраны.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше удостоверение, пожалуйста.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы смотрите на него, затем
+на собственный портрет,
+висящий на стене непосредственно
+за его спиной.
+&lt;/p&gt;
+
+&lt;p&gt;
+Сотрудник тоже оборачивается.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— На фотографии Вы без короны.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ПРЕДАННОСТЬ
+&lt;/div&gt;
+
+(set: _loyal to 0)
+
+(if: $relationAsya is 10)[
+&lt;p&gt;◆ Ася&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationArtem is 10)[
+&lt;p&gt;◆ Артём&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationAlla is 10)[
+&lt;p&gt;◆ Алла&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationValera is 10)[
+&lt;p&gt;◆ Валерий&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationMaria is 10)[
+&lt;p&gt;◆ Мария&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: $relationRoman is 10)[
+&lt;p&gt;◆ Роман&lt;/p&gt;
+(set: _loyal to it + 1)
+]
+
+(if: _loyal is 0)[
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Никто из членов правительства
+пока не готов поддержать Вас
+безоговорочно.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Безоговорочно преданных лиц —
+(print: _loyal).
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Особая способность сохранена
+до окончательного голосования.
+&lt;/p&gt;
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ЛИЧНАЯ ЦЕЛЬ
+&lt;/div&gt;
+
+&lt;p&gt;
+Сохранить императорский престол
+и политическую стабильность.
+&lt;/p&gt;
+
+(set: _support to 0)
+
+(if: $relationAsya &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationArtem &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationAlla &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationValera &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationMaria &gt;= 7)[
+(set: _support to it + 1)
+]
+
+(if: $relationRoman &gt;= 7)[
+(set: _support to it + 1)
+]
+
+&lt;p&gt;
+Поддержка правительства —
+(print: _support) из 6.
+&lt;/p&gt;
+
+(if: _support &gt;= 4)[
+
+(unless: $personalGoals contains 1)[
+(set: $personalGoals to it + (a:1))
+]
+
+]
+
+(if: $personalGoals contains 1)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+✓ Поддержка большинства членов
+правительства получена.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Остальные условия будут проверены
+после завершения политического кризиса.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;c4-royal&quot;&gt;
+
+&lt;div class=&quot;c4-royal-title&quot;&gt;
+ОФИЦИАЛЬНАЯ ПОДДЕРЖКА ИМПЕРИИ
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-number&quot;&gt;
+100%
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Фактические сведения засекречены.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОЖИДАНИЕ ЧРЕЗВЫЧАЙНОГО ЗАСЕДАНИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Подготовка к заседанию завершена.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+До открытия дверей Государственного
+совета Вы можете изучить досье,
+ознакомиться с новостями
+и обменяться телеграммами.
 &lt;/p&gt;
 
 &lt;/div&gt;
