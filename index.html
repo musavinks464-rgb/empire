@@ -96639,10 +96639,10 @@ if (files.door) load("door");
 
         } else {
 
-            const match =
-                String(prefix).match(
-                    /^Empire-(\\d+)-$/
-                );
+const match =
+    String(prefix).match(
+        /^Empire-(\d+)-$/
+    );
 
             if (!match) {
 
@@ -96904,30 +96904,67 @@ const before = performance.now();
         button.className = "victory-button";
 
         button.textContent =
-            "Остаться до конца салюта";
+    "Остаться до конца салюта";
 
-        button.onclick = () => {
+button.onclick = () => {
 
-            button.disabled = true;
+    button.disabled = true;
 
-            unlock();
+    unlock();
 
-            wait(
+    if (window.Empire?.rehearsal === true) {
 
-                root,
+        character = player;
 
-                prefix,
+        winner = resultWinner;
 
-                player,
+        session = 0;
 
-                resultWinner,
+        preload(winner);
 
-                false
+        window.BarcelonaFM?.debateSilence?.();
 
-            );
+        root.innerHTML = `
 
-        };
+            <div class="finale-wait">
 
+                <div class="finale-wait-title">
+                    ПРАЗДНИЧНАЯ ТРАНСЛЯЦИЯ
+                </div>
+
+                <div class="finale-wait-number">
+                    7 / 7
+                </div>
+
+                <div class="finale-wait-note">
+                    Все участники на месте.
+                </div>
+
+            </div>
+
+        `;
+
+        playScene(4000);
+
+        return;
+
+    }
+
+    wait(
+
+        root,
+
+        prefix,
+
+        player,
+
+        resultWinner,
+
+        false
+
+    );
+
+};
         root.appendChild(button);
 
     }
@@ -97673,12 +97710,7 @@ window.EmpireCabinetFour = (() => {
 
     );
 
-
-    async function getArchive() {
-
-        if (archive) return archive;
-
-        if (archiveRequest) return archiveRequest;
+async function getArchive() {
 
         archiveRequest = (async () => {
 
@@ -131472,67 +131504,45 @@ $evidence = Array.from(
 
 (set: $storyChapter to 5)
 (set: $martialLaw to false)
+(set: $martialEnded to true)
+(set: $generalAmnesty to true)
 
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
-ГЛАВА V
+СЕКРЕТНЫЙ АРХИВ СОЗДАТЕЛЯ
 &lt;/div&gt;
 
 &lt;div class=&quot;chapter-title&quot;&gt;
-Последнее слово
+Всеобщие выборы
 &lt;/div&gt;
-
-&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
-
-&lt;p class=&quot;chapter-gold&quot;&gt;
-Военное положение отменено.
-&lt;/p&gt;
-
-&lt;p&gt;
-Впервые за последние сутки государственные
-информационные службы публикуют
-неотредактированные результаты
-общественного мнения.
-&lt;/p&gt;
-
-&lt;p&gt;
-На центральной площади собираются люди.
-&lt;/p&gt;
-
-&lt;p&gt;
-У подножия императорского монумента
-уже установлены строительные леса.
-&lt;/p&gt;
-
-&lt;p&gt;
-Никто пока не знает, для чего именно.
-&lt;/p&gt;
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;div class=&quot;chapter-task&quot;&gt;
 
 &lt;div class=&quot;chapter-task-title&quot;&gt;
-СЕКРЕТНЫЙ АРХИВ СОЗДАТЕЛЯ
+РЕПЕТИЦИЯ ФИНАЛА
 &lt;/div&gt;
 
 &lt;p&gt;
-Персонаж — (print: $player)
+Персонаж — (print: $player).
 &lt;/p&gt;
 
 &lt;p&gt;
-Выберите политическую обстановку
-для проверки финала.
+Выберите политическую обстановку,
+при которой состоятся выборы.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-gold&quot;&gt;
+&lt;p class=&quot;chapter-gold&quot;&gt;
 |finalRating&gt;[
 Империя — (print: $imperialRating)%
 
+&lt;br&gt;
+
 Оппозиция — (print: 100 - $imperialRating)%
 ]
-&lt;/div&gt;
+&lt;/p&gt;
 
 &lt;/div&gt;
 
@@ -131544,9 +131554,7 @@ $evidence = Array.from(
 (set: $debateSavedRating to 90)
 
 (replace: ?finalRating)[
-Империя — 90%
-
-Оппозиция — 10%
+Империя — 90% · Оппозиция — 10%
 ]
 
 ]
@@ -131561,9 +131569,7 @@ $evidence = Array.from(
 (set: $debateSavedRating to 51)
 
 (replace: ?finalRating)[
-Империя — 51%
-
-Оппозиция — 49%
+Империя — 51% · Оппозиция — 49%
 ]
 
 ]
@@ -131572,15 +131578,13 @@ $evidence = Array.from(
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
-(link-repeat: &quot;⚖ Равенство голосов — 50%&quot;)[
+(link-repeat: &quot;⚖ Равенство сторон — 50%&quot;)[
 
 (set: $imperialRating to 50)
 (set: $debateSavedRating to 50)
 
 (replace: ?finalRating)[
-Империя — 50%
-
-Оппозиция — 50%
+Империя — 50% · Оппозиция — 50%
 ]
 
 ]
@@ -131595,9 +131599,7 @@ $evidence = Array.from(
 (set: $debateSavedRating to 49)
 
 (replace: ?finalRating)[
-Империя — 49%
-
-Оппозиция — 51%
+Империя — 49% · Оппозиция — 51%
 ]
 
 ]
@@ -131612,9 +131614,7 @@ $evidence = Array.from(
 (set: $debateSavedRating to 10)
 
 (replace: ?finalRating)[
-Империя — 10%
-
-Оппозиция — 90%
+Империя — 10% · Оппозиция — 90%
 ]
 
 ]
@@ -131623,10 +131623,96 @@ $evidence = Array.from(
 
 &lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
-&lt;p class=&quot;chapter-note&quot;&gt;
-Финальная часть истории находится
-в разработке.
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ВСЕОБЩАЯ АМНИСТИЯ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+|demoAmnesty&gt;[Амнистия подписана.]
 &lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link-repeat: &quot;Изменить решение Императора&quot;)[
+
+(if: $generalAmnesty is true)[
+
+(set: $generalAmnesty to false)
+
+(replace: ?demoAmnesty)[
+В амнистии отказано.
+]
+
+](else:)[
+
+(set: $generalAmnesty to true)
+
+(replace: ?demoAmnesty)[
+Амнистия подписана.
+]
+
+]
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Перейти к всеобщим выборам&quot;)[
+
+(go-to: &quot;V — Выборы&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Быстрый переход к результатам
+без проведения голосования.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;♛ Победа Артемия&quot;)[
+
+(set: $electionWinner to &quot;Артемий&quot;)
+(set: $electionEmperorScore to 150)
+(set: $electionVictoriaScore to 90)
+(set: $electionSpoiled to 0)
+(set: $achievementAgainstAll to false)
+
+(go-to: &quot;V — Империя продолжается&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;◆ Победа Виктории&quot;)[
+
+(set: $electionWinner to &quot;Виктория&quot;)
+(set: $electionEmperorScore to 90)
+(set: $electionVictoriaScore to 150)
+(set: $electionSpoiled to 0)
+(set: $achievementAgainstAll to false)
+
+(go-to: &quot;V — Новая Барселона&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
@@ -131644,7 +131730,6 @@ $evidence = Array.from(
 &lt;/div&gt;
 
 ]
-
 }</tw-passagedata><tw-passagedata pid="174" name="Артём — Задержание" tags="" position="2800,275" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
