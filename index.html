@@ -29456,6 +29456,40 @@ body.empire-final-running #barcelona-fm {
     .f5-medal {
         animation: none;
     }
+}
+/* ==========================================
+   ФИНАЛ — НОВОГОДНИЙ РАЗДЕЛИТЕЛЬ
+========================================== */
+
+.finale-new-year-text .chapter-divider {
+
+    width: min(460px, 85%);
+
+    margin: 22px auto 0;
+
+    gap: 16px;
+
+    color: #ffe2a0;
+
+    font-size: clamp(13px, 2vw, 20px);
+
+    filter: drop-shadow(
+        0 0 7px #ffc45b80
+    );
+
+}
+
+.finale-new-year-text .chapter-divider::before,
+.finale-new-year-text .chapter-divider::after {
+
+    width: 40%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffe2a0
+    );
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -37526,7 +37560,9 @@ if (
                 return;
             }
 
-            FM.enabled = true;
+            if (FM.finalLock) return;
+
+FM.enabled = true;
 FM.syncProgram?.();
 
             notify("Поиск сигнала…");
@@ -95920,8 +95956,24 @@ window.EmpireVictoriaFinal = (() => {
         );
 
         card.querySelector(
-            ".victoria-return"
-        ).onclick = close;
+    ".victoria-return"
+).onclick = () => {
+
+    window.EmpireFinalSeven.finishFinal();
+
+    close();
+
+};
+
+window.EmpireFinalSeven.victoria(
+
+    card.querySelector(".victoria-final-next"),
+
+    session,
+
+    result.winner
+
+);
 
         screen.scrollTop = 0;
 
@@ -96136,38 +96188,86 @@ if (files.door) load("door");
        Воспроизведение отдельных звуков
     -------------------------------------- */
 
-    async function sound(key, volume = 1) {
+    let steps = null;
 
-        if (!context) return;
+let walkToken = 0;
 
-        const buffer = await load(key);
 
-        if (!buffer) return;
+function stopWalking() {
 
-        const source =
-            context.createBufferSource();
+    walkToken++;
 
-        const gain =
-            context.createGain();
+    if (steps) {
 
-        source.buffer = buffer;
+        try {
 
-        gain.gain.value = volume;
+            steps.stop();
 
-        source.connect(gain);
+        } catch (error) {}
 
-        gain.connect(context.destination);
-
-        sources.add(source);
-
-        source.onended = () => {
-            sources.delete(source);
-        };
-
-        source.start();
+        steps = null;
 
     }
 
+}
+
+
+async function sound(key, volume = 1) {
+
+    if (key === "door" || key === "steps") {
+
+        stopWalking();
+
+    }
+
+    const token = walkToken;
+
+    const soundGeneration = generation;
+
+    if (!context) return;
+
+    const buffer = await load(key);
+
+    if (
+        !buffer ||
+        soundGeneration !== generation ||
+        (key === "steps" && token !== walkToken)
+    ) return;
+
+
+    const source =
+        context.createBufferSource();
+
+    const gain =
+        context.createGain();
+
+    source.buffer = buffer;
+
+    gain.gain.value = volume;
+
+    source.connect(gain);
+
+    gain.connect(context.destination);
+
+    sources.add(source);
+
+
+    source.onended = () => {
+
+        sources.delete(source);
+
+    };
+
+
+    if (key === "steps") {
+
+        steps = source;
+
+    }
+
+    source.start();
+
+}
 
     /* --------------------------------------
        Музыка победителя
@@ -96418,14 +96518,252 @@ if (files.door) load("door");
     /* --------------------------------------
        Общая временная шкала
     -------------------------------------- */
+/* ==========================================
+   НОВОГОДНИЙ САЛЮТ
+========================================== */
+
+function fireworks(scene) {
+
+    const canvas =
+        document.createElement("canvas");
+
+    canvas.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    canvas.style.cssText = `
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+        mix-blend-mode: screen;
+    `;
+
+    scene.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+
+    const palette = [
+
+        "#fff7cd",
+
+        "#ffd271",
+
+        "#ffdca1",
+
+        winner === "Виктория"
+            ? "#dba1ff"
+            : "#ff8e78"
+
+    ];
+
+
+    const sparks = [];
+
+    let next = 0;
+
+    let last = performance.now();
+
+    let w = 0;
+
+    let h = 0;
+
+
+    function frame(t) {
+
+        if (!scene.isConnected) return;
+
+
+        if (
+
+            w !== scene.clientWidth ||
+
+            h !== scene.clientHeight
+
+        ) {
+
+            w = scene.clientWidth;
+
+            h = scene.clientHeight;
+
+            const d = Math.min(
+                2,
+                window.devicePixelRatio || 1
+            );
+
+            canvas.width = w * d;
+
+            canvas.height = h * d;
+
+            ctx.setTransform(
+                d, 0, 0, d, 0, 0
+            );
+
+        }
+
+
+        const dt = Math.max(
+
+            0,
+
+            Math.min(
+                .055,
+                (t - last) / 1000
+            )
+
+        );
+
+        last = t;
+
+        ctx.clearRect(0, 0, w, h);
+
+
+        if (t >= next) {
+
+            const x =
+                w * (.12 + Math.random() * .76);
+
+            const y =
+                h * (.1 + Math.random() * .21);
+
+            const color =
+                palette[
+                    Math.floor(Math.random() * 4)
+                ];
+
+
+            for (let i = 0; i < 56; i++) {
+
+                const angle =
+                    i * Math.PI / 28;
+
+                const v =
+                    Math.min(w, h) *
+                    (.08 + .17 * Math.random());
+
+
+                sparks.push({
+
+                    x,
+
+                    y,
+
+                    vx: v * Math.cos(angle),
+
+                    vy: v * Math.sin(angle),
+
+                    color,
+
+                    life: 1.3 + Math.random()
+
+                });
+
+            }
+
+            next =
+                t + 490 + Math.random() * 580;
+
+        }
+
+
+        ctx.lineCap = "round";
+
+
+        for (
+            let i = sparks.length - 1;
+            i >= 0;
+            i--
+        ) {
+
+            const p = sparks[i];
+
+            p.life -= dt;
+
+            if (p.life <= 0) {
+
+                sparks.splice(i, 1);
+
+                continue;
+
+            }
+
+
+            p.x += p.vx * dt;
+
+            p.y += p.vy * dt;
+
+            p.vx *= Math.exp(-dt);
+
+            p.vy =
+                p.vy * Math.exp(-dt) +
+                dt * 35;
+
+
+            ctx.globalAlpha =
+                Math.min(1, p.life) *
+                (.7 + .3 * Math.random());
+
+            ctx.strokeStyle = p.color;
+
+            ctx.lineWidth = 1.65;
+
+
+            ctx.beginPath();
+
+            ctx.moveTo(p.x, p.y);
+
+            ctx.lineTo(
+
+                p.x - p.vx * .052,
+
+                p.y - p.vy * .052
+
+            );
+
+            ctx.stroke();
+
+        }
+
+
+        requestAnimationFrame(frame);
+
+    }
+
+
+    requestAnimationFrame(frame);
+
+}
 
     function playScene(delayMs) {
 
         if (running) return;
 
-        running = true;
+running = true;
 
-        clearTimeout(polling);
+const runId = generation;
+
+stopTriumph(
+
+    Math.max(
+
+        0,
+
+        Math.min(
+            3,
+            delayMs / 1000
+        )
+
+    )
+
+);
+
+clearTimeout(polling);
 
         const zero =
             performance.now() + delayMs;
@@ -96441,7 +96779,10 @@ if (files.door) load("door");
 
             setTimeout(() => {
 
-                if (running) action();
+                if (
+    running &&
+    runId === generation
+) action();
 
             }, Math.max(0, wait));
 
@@ -96476,9 +96817,14 @@ if (files.door) load("door");
 
                     <div class="finale-new-year-text">
 
-                        С Новым годом!
+    С Новым годом!
 
-                    </div>
+    <div
+        class="chapter-divider"
+        aria-hidden="true"
+    >◆</div>
+
+</div>
 
                 </div>
 
@@ -96488,6 +96834,7 @@ if (files.door) load("door");
                 screen.querySelector(
                     ".finale-celebration"
                 );
+fireworks(scene);
 
             scene.animate(
 
@@ -96895,6 +97242,7 @@ const before = performance.now();
         }
 
         root.dataset.mounted = "1";
+beginVictoryMusic();
 
         const button =
             document.createElement("button");
@@ -96976,29 +97324,31 @@ button.onclick = () => {
 
     function victoria(
 
+    root,
+
+    currentSession,
+
+    resultWinner
+
+) {
+
+    beginVictoryMusic();
+
+    wait(
+
         root,
 
         currentSession,
 
-        resultWinner
+        "Виктория",
 
-    ) {
+        resultWinner,
 
-        wait(
+        true
 
-            root,
+    );
 
-            currentSession,
-
-            "Виктория",
-
-            resultWinner,
-
-            true
-
-        );
-
-    }
+}
 
 
     document.addEventListener(
@@ -97027,34 +97377,73 @@ button.onclick = () => {
 
 let triumphSource = null;
 
+let triumphSource = null;
+
 let triumphGain = null;
 
+let musicVersion = 0;
+
+
+/* ОТКЛЮЧЕНИЕ РАДИО И НАЧАЛО ФИНАЛА */
+
+function beginVictoryMusic() {
+
+    const radio = window.BarcelonaFM;
+
+    if (radio) {
+
+        radio.finalLock = true;
+
+        radio.enabled = false;
+
+        radio.debateSilence();
+
+    }
+
+    startTriumph().catch(console.warn);
+
+}
+
+
+/* ТРИУМФАЛЬНАЯ МУЗЫКА */
 
 async function startTriumph() {
+
+    const version = ++musicVersion;
 
     unlock();
 
     if (!context) return;
 
+
     dangerVolume(0, 3);
+
 
     const buffer = await load("triumph");
 
-    if (!buffer) return;
+    if (
+        !buffer ||
+        version !== musicVersion
+    ) return;
+
 
     if (triumphSource) {
 
         try {
+
             triumphSource.stop();
+
         } catch (error) {}
 
     }
+
 
     triumphSource =
         context.createBufferSource();
 
     triumphGain =
         context.createGain();
+
 
     triumphSource.buffer = buffer;
 
@@ -97066,17 +97455,36 @@ async function startTriumph() {
         context.destination
     );
 
+
     const now = context.currentTime;
 
+
     triumphGain.gain.setValueAtTime(
+
         0,
+
         now
+
     );
 
+
     triumphGain.gain.linearRampToValueAtTime(
+
         .65,
+
         now + 3
+
     );
+
+
+    const current = triumphSource;
+
+    current.onended = () => {
+
+        sources.delete(current);
+
+    };
+
 
     triumphSource.start();
 
@@ -97085,25 +97493,39 @@ async function startTriumph() {
 }
 
 
+/* ПЛАВНОЕ ЗАТУХАНИЕ */
+
 function stopTriumph(seconds = 4) {
 
+    musicVersion++;
+
     if (!context || !triumphGain) return;
+
 
     const now = context.currentTime;
 
     const volume = triumphGain.gain.value;
 
+
     triumphGain.gain.cancelScheduledValues(now);
 
     triumphGain.gain.setValueAtTime(
+
         volume,
+
         now
+
     );
 
+
     triumphGain.gain.linearRampToValueAtTime(
+
         0,
+
         now + seconds
+
     );
+
 
     try {
 
@@ -97116,6 +97538,8 @@ function stopTriumph(seconds = 4) {
 }
 
 
+/* ДОПОЛНИТЕЛЬНЫЕ ЗВУКИ */
+
 function optionalSound(key, volume = 1) {
 
     if (!files[key]) return;
@@ -97125,36 +97549,68 @@ function optionalSound(key, volume = 1) {
 }
 
 
+/* ЗАВЕРШЕНИЕ ФИНАЛА */
+
 function finishFinal() {
 
     running = false;
+
+    musicVersion++;
+
+    stopWalking();
+
+
+    dangerGain = null;
+
+    triumphGain = null;
+
+    triumphSource = null;
+
+
+    if (window.BarcelonaFM) {
+
+        window.BarcelonaFM.finalLock = false;
+
+    }
+
 
     generation++;
 
     clearTimeout(polling);
 
+
     for (const source of sources) {
 
         try {
+
             source.stop();
+
         } catch (error) {}
 
     }
 
+
     sources.clear();
+
 
     screen?.remove();
 
     screen = null;
 
+
     document.body.classList.remove(
+
         "empire-final-running"
+
     );
+
 
     window.BarcelonaFM?.debateRelease?.();
 
 }
-    return {
+
+
+return {
 
     mount,
 
@@ -97172,21 +97628,32 @@ function finishFinal() {
 
     optionalSound,
 
+    stopWalking,
+
     finishFinal,
 
-        getCharacter() {
-            return character;
-        },
 
-        getWinner() {
-            return winner;
-        },
+    getCharacter() {
 
-        getScreen() {
-            return screen;
-        }
+        return character;
 
-    };
+    },
+
+
+    getWinner() {
+
+        return winner;
+
+    },
+
+
+    getScreen() {
+
+        return screen;
+
+    }
+
+};
 
 })();
 /* ==========================================
@@ -97712,61 +98179,145 @@ window.EmpireCabinetFour = (() => {
 
 async function getArchive() {
 
-        archiveRequest = (async () => {
+    /* РЕПЕТИЦИЯ */
 
-            const db =
+    if (
 
-                state.character === "Виктория"
+        state.session === 0 &&
+
+        window.Empire?.rehearsal === true
+
+    ) {
+
+        const record =
+            window.EmpireFinalMemory;
+
+
+        const m =
+            record?.player === state.character
+                ? record.memory
+                : null;
+
+
+        const election =
+            window.EmpireElectionV
+                ?.result?.()
+                ?.result;
+
+
+        return {
+
+            success: true,
+
+            rehearsal: true,
+
+            character: state.character,
+
+            decisions: [],
+
+            memories: m
+                ? {
+                    [state.character]: m
+                }
+                : {},
+
+            achievements:
+                m?.achievements || {},
+
+            election:
+                election?.winner === state.winner
+                    ? election
+                    : null
+
+        };
+
+    }
+
+
+    /* НАСТОЯЩАЯ ПАРТИЯ */
+
+    if (archive) return archive;
+
+    if (archiveRequest) return archiveRequest;
+
+
+    const requested = state;
+
+
+    archiveRequest = (async () => {
+
+        const db =
+
+            requested.character === "Виктория"
 
                 ? window.Empire.adminDb
 
                 : await window.Empire.connect();
 
 
-            const response = await db.rpc(
+        const response = await db.rpc(
 
-                "empire_final_archive",
+            "empire_final_archive",
 
-                {
+            {
 
-                    p_session: state.session
+                p_session: requested.session
 
-                }
+            }
+
+        );
+
+
+        if (response.error) {
+
+            throw response.error;
+
+        }
+
+
+        if (
+
+            !response.data?.success ||
+
+            response.data.character !==
+                requested.character
+
+        ) {
+
+            throw new Error(
+
+                "Не удалось получить архив."
 
             );
 
-
-            if (response.error) {
-                throw response.error;
-            }
-
-            if (
-
-                !response.data?.success ||
-
-                response.data.character !==
-                    state.character
-
-            ) {
-
-                throw new Error(
-                    "Не удалось получить архив."
-                );
-
-            }
-
-            archive = response.data;
-
-            return archive;
-
-        })();
+        }
 
 
-        try {
+        if (state !== requested) {
 
-            return await archiveRequest;
+            throw new Error(
 
-        } finally {
+                "Сеанс изменился."
+
+            );
+
+        }
+
+
+        archive = response.data;
+
+        return archive;
+
+    })();
+
+
+    try {
+
+        return await archiveRequest;
+
+    } finally {
+
+        if (state === requested) {
 
             archiveRequest = null;
 
@@ -97774,8 +98325,19 @@ async function getArchive() {
 
     }
 
+}
+
 
     function prepare(newState) {
+if (state !== newState) {
+
+    active = false;
+
+    archive = null;
+
+    archiveRequest = null;
+
+}
 
         if (
 
@@ -98108,6 +98670,7 @@ async function getArchive() {
             );
 
             await sleep(7600);
+window.EmpireFinalSeven.stopWalking();
 
 
             screen.querySelector(
@@ -98266,7 +98829,7 @@ async function getArchive() {
                 .2,
                 3
             );
-
+active = false;
             board.classList.add(
                 "f5-board-ready"
             );
@@ -98562,58 +99125,139 @@ window.EmpireFinalHistory = (() => {
     }
 
 
-    function group(key) {
+   function group(key) {
 
-        const k =
-            String(key || "").toLowerCase();
+    const k =
+        String(key || "").toLowerCase();
 
-        if (/fridge|bread|budget/.test(k)) {
-            return "bread";
-        }
 
-        if (/caviar|m4budget|purchase/.test(k)) {
-            return "caviar";
-        }
+    /* ГОСУДАРСТВЕННЫЕ ЗАКУПКИ */
 
-        if (/family|husband|confidant|guest|marriage/.test(k)) {
-            return "family";
-        }
+    if (k === "m4budget") {
 
-        if (/speech|artem_|ar3_|studio|film|t3_air/.test(k)) {
-            return "press";
-        }
-
-        if (/^m_|^m3_|^m4|maria/.test(k)) {
-            return "reporter";
-        }
-
-        if (/^v3_|^v4|camera|signal|clock|login|grid/.test(k)) {
-            return "switchboard";
-        }
-
-        if (/^a3_|^a4|asya|forgery|signature/.test(k)) {
-            return "expertise";
-        }
-
-        if (/roman|^r3_|^r4|arrest|witness/.test(k)) {
-            return "arrests";
-        }
-
-        if (/alla|^al3_|ivend|ballot/.test(k)) {
-            return "protocol";
-        }
-
-        if (/decree|martial|^t3_/.test(k)) {
-            return "martial";
-        }
-
-        if (/vote|election/.test(k)) {
-            return "vote";
-        }
-
-        return "council";
+        return "caviar";
 
     }
+
+
+    /* ЦЕНА СТАБИЛЬНОСТИ */
+
+    if (/fridge|bread|budget/.test(k)) {
+
+        return "bread";
+
+    }
+
+
+    if (/caviar|purchase/.test(k)) {
+
+        return "caviar";
+
+    }
+
+
+    /* ДО КОРОНАЦИИ */
+
+    if (
+        /family|husband|confidant|guest|marriage/
+            .test(k)
+    ) {
+
+        return "family";
+
+    }
+
+
+    /* ПРЕССА И МОНТАЖ */
+
+    if (
+        /speech|artem_|ar3_|studio|film|t3_air/
+            .test(k)
+    ) {
+
+        return "press";
+
+    }
+
+
+    /* РАССЛЕДОВАНИЕ МАРИИ */
+
+    if (/^m_|^m3_|^m4|maria/.test(k)) {
+
+        return "reporter";
+
+    }
+
+
+    /* ВАЛЕРИЙ */
+
+    if (
+        /^v3_|^v4|camera|signal|clock|login|grid/
+            .test(k)
+    ) {
+
+        return "switchboard";
+
+    }
+
+
+    /* АСЯ */
+
+    if (
+        /^a3_|^a4|asya|forgery|signature/
+            .test(k)
+    ) {
+
+        return "expertise";
+
+    }
+
+
+    /* РОМАН */
+
+    if (
+        /roman|^r3_|^r4|arrest|witness/
+            .test(k)
+    ) {
+
+        return "arrests";
+
+    }
+
+
+    /* АЛЛА И АРТЁМ */
+
+    if (
+        /alla|^al3_|ivend|ballot/
+            .test(k)
+    ) {
+
+        return "protocol";
+
+    }
+
+
+    /* ВОЕННОЕ ПОЛОЖЕНИЕ */
+
+    if (/decree|martial|^t3_/.test(k)) {
+
+        return "martial";
+
+    }
+
+
+    /* ВЫБОРЫ */
+
+    if (/vote|election/.test(k)) {
+
+        return "vote";
+
+    }
+
+
+    return "council";
+
+}
 
 
     function consequences(record) {
@@ -99044,7 +99688,43 @@ window.EmpireFinalHistory = (() => {
 
         const e = data.election;
 
-        if (!e) return;
+if (
+
+    !e ||
+
+    ![
+
+        "emperorVotes",
+
+        "victoriaVotes",
+
+        "spoiled",
+
+        "emperorScore",
+
+        "victoriaScore"
+
+    ].every(key =>
+        Number.isFinite(e[key])
+    )
+
+) {
+
+    parent.appendChild(
+
+        make(
+
+            "p",
+
+            "Подробный протокол голосования недоступен."
+
+        )
+
+    );
+
+    return;
+
+}
 
         parent.appendChild(
 
@@ -99096,7 +99776,33 @@ window.EmpireFinalHistory = (() => {
                 data.memories || {}
             )[0];
 
-        if (!m) return;
+        if (
+
+    !m ||
+
+    !Number.isInteger(m.openVotes) ||
+
+    !Number.isInteger(m.closedVotes) ||
+
+    m.openVotes + m.closedVotes === 0
+
+) {
+
+    parent.appendChild(
+
+        make(
+
+            "p",
+
+            "Результаты заседания в этом прохождении не зарегистрированы."
+
+        )
+
+    );
+
+    return;
+
+}
 
 
         parent.appendChild(
@@ -99579,7 +100285,7 @@ window.EmpireFinalHistory = (() => {
 
                 "h2",
 
-                "Виктория Саженева"
+                "Ваша Виктория Саженева"
 
             )
 
@@ -100730,168 +101436,179 @@ window.EmpireFinalCredits = (() => {
     }
 
 
-    function restart(state) {
+    /* ==========================================
+   ВОЗВРАЩЕНИЕ К НАЧАЛУ ИСТОРИИ
+========================================== */
 
-        const screen = state.screen;
+function restart(state) {
+
+    const screen = state.screen;
 
 
-        screen.innerHTML = `
+    screen.innerHTML = `
 
-            <div class="f5-restart">
+        <div class="f5-restart">
 
-                <div class="intro-card">
+            <div class="intro-card">
 
-                    <h1 class="intro-title">
+                <h1 class="intro-title">
 
-                        Барселонская Империя
+                    Барселонская Империя
 
-                    </h1>
+                </h1>
 
-                    <div class="f5-restart-image"></div>
 
-                    <div class="chapter-divider">
-                        ◆
-                    </div>
+                <div class="f5-restart-image"></div>
 
-                    <button class="f5-button">
 
-                        Начать историю сначала
+                <div class="chapter-divider">
 
-                    </button>
-
-                    <div class="f5-system"></div>
+                    ◆
 
                 </div>
+
+
+                <button class="f5-button">
+
+                    ${state.character === "Виктория"
+
+                        ? "Вернуться в кабинет"
+
+                        : "Записаться на госрасстрел"
+
+                    }
+
+                </button>
+
+
+                <div
+                    class="f5-system"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    /* ВОЗВРАЩАЕМ ИЗОБРАЖЕНИЕ ИЗ ПРОЛОГА */
+
+    const original = [
+
+        ...document.querySelectorAll(
+            "tw-passagedata"
+        )
+
+    ].find(
+
+        passage =>
+            passage.getAttribute("name")
+            === "Пролог"
+
+    );
+
+
+    if (original) {
+
+        const parsed =
+            new DOMParser().parseFromString(
+
+                original.textContent,
+
+                "text/html"
+
+            );
+
+
+        const source =
+            parsed.querySelector(
+                "img.intro-art"
+            );
+
+
+        if (source) {
+
+            const picture = new Image();
+
+            picture.className = "intro-art";
+
+            picture.src =
+                source.getAttribute("src");
+
+            picture.alt =
+                "Барселонская Империя";
+
+
+            screen.querySelector(
+
+                ".f5-restart-image"
+
+            ).appendChild(picture);
+
+        }
+
+    }
+
+
+    const button =
+        screen.querySelector("button");
+
+
+    const system =
+        screen.querySelector(".f5-system");
+
+
+    /* ВИКТОРИЯ */
+
+    if (state.character === "Виктория") {
+
+        button.onclick = () => {
+
+            window.EmpireVictoriaFinal?.close();
+
+            window.EmpireFinalSeven.finishFinal();
+
+        };
+
+        return;
+
+    }
+
+
+    /* ОСТАЛЬНЫЕ УЧАСТНИКИ */
+
+    button.onclick = () => {
+
+        button.disabled = true;
+
+        button.style.opacity = ".35";
+
+        button.style.cursor = "not-allowed";
+
+
+        system.innerHTML = `
+
+            <div class="f5-denied">
+
+                Обратитесь к Виктории.
 
             </div>
 
         `;
 
-
-        const original = [
-
-            ...document.querySelectorAll(
-                "tw-passagedata"
-            )
-
-        ].find(
-
-            passage =>
-                passage.getAttribute("name")
-                === "Пролог"
-
-        );
-
-
-        if (original) {
-
-            const parsed =
-                new DOMParser().parseFromString(
-
-                    original.textContent,
-
-                    "text/html"
-
-                );
-
-            const source =
-                parsed.querySelector(
-                    "img.intro-art"
-                );
-
-            if (source) {
-
-                const picture = new Image();
-
-                picture.className = "intro-art";
-
-                picture.src =
-                    source.getAttribute("src");
-
-                picture.alt =
-                    "Барселонская Империя";
-
-                screen.querySelector(
-                    ".f5-restart-image"
-                ).appendChild(picture);
-
-            }
-
-        }
-
-
-        const button =
-            screen.querySelector("button");
-
-        const system =
-            screen.querySelector(".f5-system");
-
-
-        /* ВИКТОРИЯ */
-
-        if (state.character === "Виктория") {
-
-            button.onclick = () => {
-
-                window.EmpireVictoriaFinal?.close();
-
-                window.EmpireFinalSeven.finishFinal();
-
-            };
-
-            return;
-
-        }
-
-
-        /* ОСТАЛЬНЫЕ УЧАСТНИКИ */
-
-        let denied = false;
-
-
-        function refuse() {
-
-            if (denied) return;
-
-            denied = true;
-
-            button.disabled = true;
-
-            button.style.opacity = ".35";
-
-            button.style.cursor = "not-allowed";
-
-
-            system.innerHTML = `
-
-                <div class="f5-denied">
-
-                    У Вас недостаточно прав
-                    для создания новой истории.
-
-                    <br><br>
-
-                    Обратитесь к Виктории.
-
-                </div>
-
-            `;
-
-        }
-
-
-        button.onclick = refuse;
-
-        setTimeout(refuse, 3500);
-
-    }
-
-
-    return {
-
-        start
-
     };
+
+}
+
+
+return {
+
+    start
+
+};
 
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
@@ -148393,7 +149110,7 @@ alt=&quot;Демонтаж памятника Артемию Великому&qu
 &lt;div class=&quot;chapter-task&quot;&gt;
 
 &lt;div class=&quot;chapter-task-title&quot;&gt;
-ВИКТОРИЯ САЖЕНЕВА
+ВИКТОРИЯ
 &lt;/div&gt;
 
 &lt;p class=&quot;chapter-gold&quot;&gt;
