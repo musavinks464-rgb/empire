@@ -27521,6 +27521,157 @@ html body #barcelona-fm .sy-count {
     .c4-number {
         font-size: 40px;
     }
+}
+#c4-room {
+    width: 100%;
+    box-sizing: border-box;
+    scroll-margin-top: 85px;
+}
+
+.c4-content {
+    width: 100%;
+    text-align: center;
+}
+
+.c4-content p {
+    margin: 15px 0;
+    line-height: 1.55;
+}
+
+.c4-heading {
+    color: #dec68d;
+    font-size: 15px;
+    letter-spacing: 1.8px;
+    text-align: center;
+    padding: 17px 0;
+    margin: 22px 0 16px;
+    border-top: 1px solid rgba(198,166,107,.55);
+    border-bottom: 1px solid rgba(198,166,107,.55);
+}
+
+.c4-document {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 24px 19px;
+    margin: 20px 0;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #39291b;
+    background:
+        linear-gradient(
+            105deg,
+            #e1c99b,
+            #f5e8c5 38%,
+            #ead8af
+        );
+    border: 1px solid #a68a59;
+    box-shadow:
+        inset 0 0 27px rgba(106,66,23,.18),
+        0 7px 17px rgba(0,0,0,.32);
+    text-shadow: none;
+}
+
+.c4-member {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(202,177,125,.22);
+    color: #b7ab96;
+    font-size: 15px;
+}
+
+.c4-member span:last-child {
+    font-style: italic;
+    font-size: 13px;
+}
+
+.c4-member.c4-present {
+    color: #dfc790;
+}
+
+.c4-present span:last-child {
+    color: #b9c499;
+}
+
+#c4-room .c4-button {
+    display: block;
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 49px;
+    margin: 10px 0;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 16px;
+    font-style: normal;
+    line-height: 1.4;
+    text-align: center;
+    color: #f0dfb8;
+    cursor: pointer;
+    background:
+        linear-gradient(
+            180deg,
+            #574233,
+            #30231c
+        );
+    border: 1px solid #b39761;
+    border-radius: 0;
+    box-shadow:
+        inset 0 0 0 3px #392b21,
+        inset 0 0 0 4px rgba(193,162,100,.32);
+    transition:
+        filter .2s ease,
+        transform .2s ease;
+}
+
+#c4-room .c4-button:hover {
+    filter: brightness(1.2);
+}
+
+#c4-room .c4-button:active {
+    transform: translateY(2px);
+}
+
+.c4-status {
+    color: #d7be8b;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    margin: 14px 0;
+}
+
+.c4-status:empty {
+    display: none;
+}
+
+.c4-council-photo {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border: 1px solid #ac8f58;
+    box-shadow: 0 7px 23px rgba(0,0,0,.5);
+}
+
+@media (max-width: 500px) {
+
+    .c4-document {
+        padding: 18px 14px;
+        font-size: 13px;
+    }
+
+    #c4-room .c4-button {
+        font-size: 15px;
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -91324,6 +91475,1209 @@ const correct = {
 
     };
 
+})();
+window.EmpireCouncilIV = (() => {
+
+    const names = [
+        "Ася",
+        "Артём",
+        "Алла",
+        "Валерий",
+        "Мария",
+        "Роман",
+        "Артемий"
+    ];
+
+    let current = null;
+    let timer = null;
+    let generation = 0;
+
+    const demoAnswers = {
+
+        "Ася": "first",
+        "Артём": "first",
+        "Алла": "first",
+        "Валерий": "first",
+        "Мария": "first",
+        "Роман": "second",
+        "Артемий": "second"
+
+    };
+
+    function demoState(player, options) {
+
+        return {
+
+            success: true,
+
+            character: player,
+
+            arrivals: [...names],
+
+            ready: true,
+
+            answered: false,
+
+            answerCount: 6,
+
+            finished: false,
+
+            snapshot: {
+
+                heir: options.heir || "Валерий",
+
+                minister: "Валерий",
+
+                dismissed: null,
+
+                commission: options.commission || "approve",
+
+                veto: !!options.veto,
+
+                transferAvailable:
+                    (options.commission || "approve") === "approve"
+                    && !options.veto
+
+            },
+
+            result: null
+
+        };
+
+    }
+
+    function demoFinish(state, player, pick) {
+
+        const answers = {
+
+            ...demoAnswers,
+
+            [player]: pick
+
+        };
+
+        const voters = [
+            "Ася",
+            "Артём",
+            "Мария",
+            "Валерий",
+            "Артемий"
+        ];
+
+        const open = voters.filter(
+            name => answers[name] === "first"
+        ).length;
+
+        const transfer = state.snapshot.transferAvailable;
+
+        state.answered = true;
+        state.myAnswer = pick;
+        state.answerCount = 7;
+        state.finished = true;
+
+        state.result = {
+
+            open,
+
+            closed: 5 - open,
+
+            published: open >= 3,
+
+            temporaryRoman:
+                transfer && answers["Роман"] === "first",
+
+            chancelleryPublic:
+                !transfer && answers["Роман"] === "first",
+
+            readyForDecree: true
+
+        };
+
+        return state;
+
+    }
+
+    async function request(prefix, pick) {
+
+        const match = String(prefix).match(/^Empire-(\d+)-$/);
+
+        if (!match) {
+            throw new Error("Не определён номер партии.");
+        }
+
+        const db = await window.Empire.connect();
+
+        const { data, error } = await db.rpc(
+
+            "empire_council_iv",
+
+            {
+
+                p_session: Number(match[1]),
+
+                p_pick: pick
+
+            }
+
+        );
+
+        if (error) throw error;
+
+        if (!data?.success) {
+            throw new Error("Регистрация не подтверждена.");
+        }
+
+        return data;
+
+    }
+
+    function choices(player, snapshot) {
+
+        const variants = {
+
+            "Ася": [
+
+                "Разрешить публикацию заключения экспертизы",
+
+                "Передать заключение на закрытое хранение"
+
+            ],
+
+            "Артём": [
+
+                "Подготовить открытый эфир по материалам заседания",
+
+                "Ограничиться официальным сообщением"
+
+            ],
+
+            "Мария": [
+
+                "Опубликовать материалы заседания до выборов",
+
+                "Отложить публикацию до объявления результатов"
+
+            ],
+
+            "Валерий": [
+
+                "Открыть доступ к материалам государственного архива",
+
+                "Сохранить действующие ограничения доступа"
+
+            ],
+
+            "Артемий": [
+
+                "Снять гриф секретности с материалов заседания",
+
+                "Сохранить материалы под грифом «Секретно»"
+
+            ],
+
+            "Алла": [
+
+                "Зарегистрировать единственный экземпляр протокола",
+
+                "Подготовить дополнительный экземпляр для особого хранения"
+
+            ],
+
+            "Роман": snapshot.transferAvailable
+
+                ? [
+
+                    "Принять временные полномочия главы государства",
+
+                    "Отказаться от временной передачи власти"
+
+                ]
+
+                : [
+
+                    "Разрешить публикацию материалов Тайной канцелярии",
+
+                    "Сохранить материалы в закрытом архиве"
+
+                ]
+
+        };
+
+        return variants[player];
+
+    }
+
+    function start(prefix, player, demo, options = {}) {
+
+        clearTimeout(timer);
+
+        const id = ++generation;
+
+        const root = document.getElementById("c4-room");
+
+        if (!root) return;
+
+        let busy = false;
+        let stage = 0;
+        let lastRender = "";
+
+        let simulated = demo
+            ? demoState(player, options)
+            : null;
+
+        const content = root.querySelector(".c4-content");
+        const status = root.querySelector(".c4-status");
+
+        function alive() {
+
+            return id === generation && root.isConnected;
+
+        }
+
+        function add(tag, text, className = "") {
+
+            const el = document.createElement(tag);
+
+            if (className) {
+                el.className = className;
+            }
+
+            el.textContent = text;
+
+            content.appendChild(el);
+
+            return el;
+
+        }
+
+        function paragraph(text) {
+            return add("p", text);
+        }
+
+        function gold(text) {
+            return add("p", text, "chapter-gold");
+        }
+
+        function heading(text) {
+            return add("div", text, "c4-heading");
+        }
+
+        function documentCard(text) {
+            return add("div", text, "c4-document");
+        }
+
+        function button(text, action) {
+
+            const el = add("button", text, "c4-button");
+
+            el.type = "button";
+
+            el.addEventListener("click", () => {
+
+                if (!busy) action();
+
+            });
+
+            return el;
+
+        }
+
+        function changeStage(next) {
+
+            stage = next;
+
+            lastRender = "";
+
+            render();
+
+            root.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }
+
+        function render() {
+
+            if (!alive() || !current) return;
+
+            const state = current;
+
+            const key = JSON.stringify([
+
+                stage,
+
+                state.arrivals,
+
+                state.answered,
+
+                state.answerCount,
+
+                state.finished,
+
+                state.snapshot,
+
+                state.result
+
+            ]);
+
+            if (key === lastRender) return;
+
+            lastRender = key;
+
+            content.replaceChildren();
+
+            status.textContent = "";
+
+            if (!state.ready) {
+
+                heading("РЕГИСТРАЦИЯ УЧАСТНИКОВ");
+
+                names.forEach(name => {
+
+                    const arrived = state.arrivals.includes(name);
+
+                    const row = add(
+
+                        "div",
+
+                        "",
+
+                        "c4-member" +
+                        (arrived ? " c4-present" : "")
+
+                    );
+
+                    const left = document.createElement("span");
+                    const right = document.createElement("span");
+
+                    left.textContent = name;
+
+                    right.textContent = arrived
+                        ? "В зале"
+                        : "Ожидается";
+
+                    row.append(left, right);
+
+                });
+
+                gold(
+
+                    "Прибыли — " +
+                    state.arrivals.length +
+                    " из 7."
+
+                );
+
+                paragraph(
+
+                    "До начала заседания Вы можете ознакомиться " +
+                    "с новостями и отправить телеграммы другим участникам."
+
+                );
+
+                return;
+
+            }
+
+            const s = state.snapshot;
+
+            if (stage === 0) {
+
+                heading("ЗАСЕДАНИЕ ОТКРЫТО");
+
+                paragraph(
+
+                    "Секретарь пересчитывает присутствующих, " +
+                    "сверяется со списком и на всякий случай " +
+                    "пересчитывает их ещё раз."
+
+                );
+
+                gold(
+
+                    "— Ваше Императорское Величество, " +
+                    "впервые за сегодняшний день правительство " +
+                    "присутствует в полном составе."
+
+                );
+
+                paragraph(
+
+                    "В зал вносят металлический ящик с документами, " +
+                    "изъятыми из государственного архива. " +
+                    "Сверху лежит знакомый некоторым из присутствующих " +
+                    "конверт с личной печатью Императора."
+
+                );
+
+                button(
+
+                    "Ознакомиться с распоряжением Императора",
+
+                    () => changeStage(1)
+
+                );
+
+                return;
+
+            }
+
+            if (stage === 1) {
+
+                heading("ПОРЯДОК ПРЕСТОЛОНАСЛЕДИЯ");
+
+                paragraph(
+
+                    "Секретарь осторожно вскрывает конверт. " +
+                    "До сегодняшнего дня содержание распоряжения " +
+                    "относилось к сведениям особой государственной важности."
+
+                );
+
+                documentCard(
+
+                    "ЛИЧНОЕ РАСПОРЯЖЕНИЕ ИМПЕРАТОРА\n\n" +
+
+                    "В случае досрочного прекращения полномочий " +
+                    "Артемия I Великого право вступления в должность " +
+                    "главы государства получает\n\n" +
+
+                    (s.heir
+                        ? s.heir.toUpperCase()
+                        : "ПРЕЕМНИК НЕ НАЗНАЧЕН") +
+
+                    "\n\nОснование — статья 17 Основного закона."
+
+                );
+
+                if (s.heir === "Валерий") {
+
+                    paragraph(
+
+                        "Валерий внимательно изучает документ. " +
+                        "Несколько членов правительства одновременно " +
+                        "поворачиваются в его сторону."
+
+                    );
+
+                    gold(
+
+                        "— Я правильно понимаю, что в этом случае " +
+                        "холодильник всё-таки понесёт кто-нибудь другой?"
+
+                    );
+
+                } else if (s.heir === "Ася") {
+
+                    paragraph(
+
+                        "Ася переводит взгляд с документа на супруга. " +
+                        "Судя по выражению её лица, некоторые семейные " +
+                        "вопросы сегодня ещё предстоит обсудить."
+
+                    );
+
+                } else if (s.heir === "Роман") {
+
+                    paragraph(
+
+                        "Роман просит уточнить, распространяется ли " +
+                        "его обязанность охранять действующего Императора " +
+                        "на период вступления в новую должность."
+
+                    );
+
+                } else if (s.heir === "Мария") {
+
+                    gold(
+
+                        "— Подождите. А я могу сначала закончить статью?"
+
+                    );
+
+                } else if (s.heir === "Артём") {
+
+                    gold(
+
+                        "— Тогда новогоднее обращение я, пожалуй, " +
+                        "запишу самостоятельно."
+
+                    );
+
+                } else if (s.heir === "Алла") {
+
+                    paragraph(
+
+                        "Алла просит выдать ей копию распоряжения. " +
+                        "Секретарь интересуется, достаточно ли одного экземпляра."
+
+                    );
+
+                    gold("— Пока да.");
+
+                } else {
+
+                    gold(
+
+                        "Секретарь уточняет, что отсутствие преемника " +
+                        "также является действительным волеизъявлением Императора."
+
+                    );
+
+                }
+
+                if (s.minister && s.minister === s.heir) {
+
+                    documentCard(
+
+                        "ДОПОЛНИТЕЛЬНАЯ ОТМЕТКА\n\n" +
+
+                        "Первый министр и законный преемник престола " +
+                        "являются одним и тем же лицом."
+
+                    );
+
+                }
+
+                if (s.dismissed) {
+
+                    paragraph(
+
+                        "Отдельным распоряжением к участию в заседании " +
+                        "временно допускается ранее освобождённый " +
+                        "от должности член правительства."
+
+                    );
+
+                    gold(
+
+                        s.dismissed +
+                        ". Восстановление производится без начисления " +
+                        "денежного содержания."
+
+                    );
+
+                }
+
+                button(
+
+                    "Перейти к рассмотрению чрезвычайного указа",
+
+                    () => changeStage(2)
+
+                );
+
+                return;
+
+            }
+
+            if (stage === 2) {
+
+                heading("СЕДЬМОЙ ПУНКТ");
+
+                paragraph(
+
+                    "Секретарь раскладывает перед присутствующими " +
+                    "два экземпляра указа о введении военного положения. " +
+                    "Первый содержит шесть пунктов и личную подпись Артемия. " +
+                    "Во втором к документу подшит дополнительный лист."
+
+                );
+
+                documentCard(
+
+                    "ЧРЕЗВЫЧАЙНОЕ ПРИЛОЖЕНИЕ\n\n" +
+
+                    "Пункт 7.\n\n" +
+
+                    "В случае возникновения угрозы устойчивости " +
+                    "государственного управления чрезвычайная комиссия " +
+                    "вправе временно отстранить действующего Императора " +
+                    "от исполнения обязанностей.\n\n" +
+
+                    "Исполнение полномочий возлагается на Верховного " +
+                    "канцлера Романа Верноподданного с его согласия.\n\n" +
+
+                    "Срок действия — до отмены военного положения."
+
+                );
+
+                paragraph(
+
+                    "Роман дочитывает документ до конца и возвращает " +
+                    "его секретарю."
+
+                );
+
+                gold(
+
+                    "— Прошу занести в протокол, что о своём назначении " +
+                    "я узнал одновременно с остальными присутствующими."
+
+                );
+
+                paragraph(
+
+                    "На последней странице приложения сохранилась " +
+                    "небольшая отметка государственной типографии."
+
+                );
+
+                documentCard(
+
+                    "Заказчик — кабинет № 4.\n" +
+                    "Дата оформления заказа — 30 декабря."
+
+                );
+
+                gold(
+
+                    "Указ о введении военного положения был подписан " +
+                    "только первого января."
+
+                );
+
+                button(
+
+                    "Огласить решение чрезвычайной комиссии",
+
+                    () => changeStage(3)
+
+                );
+
+                return;
+
+            }
+
+            if (stage === 3) {
+
+                heading("РЕШЕНИЕ КОМИССИИ");
+
+                const outcomes = {
+
+                    approve:
+
+                        "За временное отстранение Императора " +
+                        "проголосовали трое членов комиссии. " +
+                        "Двое выступили против. Результат зарегистрирован.",
+
+                    vote:
+
+                        "По результатам повторного подсчёта " +
+                        "два члена комиссии поддержали отстранение " +
+                        "Императора, трое выступили против. " +
+                        "Предложение отклонено.",
+
+                    appeal:
+
+                        "В ходе регистрации результатов обнаружены " +
+                        "нарушения установленной процедуры. " +
+                        "Исполнение решения комиссии приостановлено.",
+
+                    delay:
+
+                        "Результаты заседания комиссии своевременно " +
+                        "не зарегистрированы. До повторного рассмотрения " +
+                        "вопроса Император сохраняет свои полномочия."
+
+                };
+
+                documentCard(outcomes[s.commission]);
+
+                if (s.veto) {
+
+                    paragraph(
+
+                        "До завершения регистрации в канцелярию поступает " +
+                        "постановление Департамента общественных инициатив."
+
+                    );
+
+                    documentCard(
+
+                        "ПОЛИТИЧЕСКОЕ ВЕТО\n\n" +
+
+                        "Действие чрезвычайного приложения приостановлено.\n\n" +
+
+                        "Основание — особые полномочия Департамента."
+
+                    );
+
+                    gold(
+
+                        "Решение Аси исключает возможность временной " +
+                        "передачи власти по седьмому пункту."
+
+                    );
+
+                } else if (s.transferAvailable) {
+
+                    gold(
+
+                        "Для вступления решения в силу требуется " +
+                        "личное согласие Верховного канцлера."
+
+                    );
+
+                } else {
+
+                    gold(
+
+                        "Артемий продолжает исполнять обязанности " +
+                        "главы государства."
+
+                    );
+
+                }
+
+                paragraph(
+
+                    "Секретарь отдельно разъясняет, что временное " +
+                    "отстранение Императора не является отречением " +
+                    "и не приводит к вступлению преемника в должность."
+
+                );
+
+                button(
+
+                    "Перейти к закрытому совещанию",
+
+                    () => changeStage(4)
+
+                );
+
+                return;
+
+            }
+
+            if (stage === 4 && !state.answered) {
+
+                heading("ЗАКРЫТОЕ СОВЕЩАНИЕ");
+
+                paragraph(
+
+                    "Пока присутствующие обсуждают подлинность " +
+                    "приложения, секретарь обращает внимание " +
+                    "на ещё одно обстоятельство. Через несколько минут " +
+                    "правительству предстоит объявить населению " +
+                    "о результатах сегодняшнего заседания."
+
+                );
+
+                gold(
+
+                    "— Что именно, господа, мы собираемся им рассказать?"
+
+                );
+
+                if (player === "Алла") {
+
+                    documentCard(
+
+                        "ПОРЯДОК РЕГИСТРАЦИИ\n\n" +
+
+                        "Вам поручено оформить итоговый протокол. " +
+                        "Право личного голосования не предоставляется."
+
+                    );
+
+                    paragraph(
+
+                        "Согласно инструкции дополнительный экземпляр " +
+                        "может быть изготовлен исключительно в случае " +
+                        "утраты основного."
+
+                    );
+
+                    gold(
+
+                        "В инструкции, однако, ничего не сказано о том, " +
+                        "когда именно разрешается начать его подготовку."
+
+                    );
+
+                } else if (player === "Роман") {
+
+                    documentCard(
+
+                        s.transferAvailable
+
+                        ? "ЛИЧНОЕ РЕШЕНИЕ ВЕРХОВНОГО КАНЦЛЕРА\n\n" +
+                          "Согласие на временное исполнение обязанностей " +
+                          "главы государства."
+
+                        : "ОСОБОЕ ХРАНЕНИЕ\n\n" +
+                          "Определите порядок доступа к материалам " +
+                          "Тайной канцелярии."
+
+                    );
+
+                    if (s.transferAvailable) {
+
+                        paragraph(
+
+                            "Артемий сидит напротив Вас. За долгие годы " +
+                            "дружбы Вам неоднократно приходилось оставаться " +
+                            "за него. Обычно речь шла о нескольких минутах."
+
+                        );
+
+                        gold(
+
+                            "На этот раз в документе предусмотрена " +
+                            "передача государственной печати."
+
+                        );
+
+                    }
+
+                } else {
+
+                    documentCard(
+
+                        "ВОПРОС НА РАССМОТРЕНИИ\n\n" +
+
+                        "Следует ли предоставить населению доступ " +
+                        "к материалам чрезвычайного заседания " +
+                        "до начала голосования?"
+
+                    );
+
+                    paragraph(
+
+                        "Решение принимается простым большинством. " +
+                        "После регистрации изменить его будет невозможно."
+
+                    );
+
+                }
+
+                const variants = choices(player, s);
+
+                button(
+
+                    variants[0],
+
+                    () => confirmPick("first", variants[0])
+
+                );
+
+                button(
+
+                    variants[1],
+
+                    () => confirmPick("second", variants[1])
+
+                );
+
+                return;
+
+            }
+
+            if (!state.finished) {
+
+                heading("РЕШЕНИЕ ЗАРЕГИСТРИРОВАНО");
+
+                gold(
+
+                    choices(player, s)[
+
+                        state.myAnswer === "first" ? 0 : 1
+
+                    ]
+
+                );
+
+                documentCard(
+
+                    "Получено решений — " +
+                    state.answerCount +
+                    " из 7."
+
+                );
+
+                paragraph(
+
+                    "Секретарь собирает подписанные документы. " +
+                    "До окончания регистрации Вы можете воспользоваться " +
+                    "служебной почтой."
+
+                );
+
+                return;
+
+            }
+
+            const r = state.result;
+
+            heading("ПРОТОКОЛ ЧРЕЗВЫЧАЙНОГО ЗАСЕДАНИЯ");
+
+            documentCard(
+
+                "О ПУБЛИКАЦИИ МАТЕРИАЛОВ\n\n" +
+
+                "За — " + r.open + ".\n" +
+
+                "Против — " + r.closed + ".\n\n" +
+
+                (r.published
+
+                    ? "Материалы подлежат опубликованию " +
+                      "до начала выборов."
+
+                    : "Материалы остаются на закрытом хранении " +
+                      "до объявления результатов выборов.")
+
+            );
+
+            if (r.temporaryRoman) {
+
+                paragraph(
+
+                    "Роман подписывает согласие на временное исполнение " +
+                    "обязанностей главы государства. Секретарь забирает " +
+                    "со стола Императора государственную печать " +
+                    "и переносит её на противоположную сторону."
+
+                );
+
+                gold(
+
+                    "Временно исполняющий обязанности главы государства — " +
+                    "Роман Верноподданный."
+
+                );
+
+            } else {
+
+                gold(
+
+                    "Полномочия главы государства сохраняет " +
+                    "Артемий I Великий."
+
+                );
+
+                if (s.transferAvailable) {
+
+                    paragraph(
+
+                        "Роман возвращает неподписанное распоряжение " +
+                        "секретарю. Решение комиссии остаётся без исполнения."
+
+                    );
+
+                }
+
+            }
+
+            if (r.chancelleryPublic) {
+
+                paragraph(
+
+                    "Верховный канцлер дополнительно разрешил " +
+                    "ознакомление с материалами Тайной канцелярии."
+
+                );
+
+            }
+
+            if (player === "Алла" && state.myAnswer === "second") {
+
+                gold(
+
+                    "Дополнительный экземпляр протокола " +
+                    "остаётся в Вашем распоряжении."
+
+                );
+
+            }
+
+            paragraph(
+
+                "Когда последний документ подписан, секретарь " +
+                "открывает лежащую перед ним папку и достаёт " +
+                "ещё один бланк."
+
+            );
+
+            gold(
+
+                "— Осталось решить, господа, когда мы собираемся " +
+                "вернуть населению его конституционные права."
+
+            );
+
+            const next = root.querySelector(".c4-next");
+
+            if (next) next.style.display = "block";
+
+        }
+
+        function confirmPick(code, label) {
+
+            content.replaceChildren();
+
+            heading("ПОДТВЕРЖДЕНИЕ РЕШЕНИЯ");
+
+            documentCard(label);
+
+            paragraph(
+
+                "После передачи документа секретарю " +
+                "изменить решение будет невозможно."
+
+            );
+
+            button(
+
+                "Подписать документ",
+
+                () => sync(code)
+
+            );
+
+            button(
+
+                "Вернуться к рассмотрению вопроса",
+
+                () => changeStage(4)
+
+            );
+
+            lastRender = "confirmation";
+
+        }
+
+        async function sync(pick = null) {
+
+            if (busy || !alive()) return;
+
+            busy = true;
+
+            clearTimeout(timer);
+
+            try {
+
+                status.textContent = pick
+                    ? "Регистрация документа…"
+                    : "";
+
+                const data = demo
+
+                    ? (
+
+                        pick && pick !== "enter"
+
+                        ? demoFinish(simulated, player, pick)
+
+                        : simulated
+
+                    )
+
+                    : await request(prefix, pick);
+
+                if (!alive()) return;
+
+                if (data.character !== player) {
+
+                    throw new Error(
+
+                        "Выбранная роль не совпадает " +
+                        "с зарегистрированным участником."
+
+                    );
+
+                }
+
+                current = data;
+
+                if (current.answered && pick !== "enter") {
+
+                    stage = 4;
+
+                }
+
+                status.textContent = "";
+
+                if (lastRender !== "confirmation" ||
+                    current.answered) {
+
+                    render();
+
+                }
+
+            } catch (error) {
+
+                if (!alive()) return;
+
+                status.textContent =
+
+                    "Не удалось получить подтверждение. " +
+
+                    (error.message || String(error));
+
+                const retry = document.createElement("button");
+
+                retry.className = "c4-button";
+
+                retry.textContent = "Повторить";
+
+                retry.onclick = () => sync(pick);
+
+                status.appendChild(retry);
+
+                return;
+
+            } finally {
+
+                busy = false;
+
+            }
+
+            if (
+
+                alive() &&
+
+                !demo &&
+
+                !current.finished &&
+
+                (!current.ready || current.answered)
+
+            ) {
+
+                timer = setTimeout(
+
+                    () => sync(),
+
+                    4000
+
+                );
+
+            }
+
+        }
+
+        sync("enter");
+
+    }
+
+    return {
+
+        start,
+
+        result() {
+
+            return current;
+
+        }
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -92001,6 +93355,15 @@ const correct = {
 (set: $c4Confidant to &quot;&quot;)
 (set: $c4Heir to &quot;&quot;)
 (set: $c4Started to false)
+(set: $c4Finished to false)
+(set: $c4Published to false)
+(set: $c4TemporaryRoman to false)
+(set: $c4Duplicate to false)
+(set: $c4Heir to &quot;&quot;)
+(set: $c4MyAnswer to &quot;&quot;)
+(set: $c4OpenVotes to 0)
+(set: $c4ClosedVotes to 0)
+(set: $c4ChancelleryPublic to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -93699,6 +95062,38 @@ window.EmpireStats.show($statDelta);
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 
+(link: &quot;⚙ IV — Чрезвычайное заседание&quot;)[
+
+(set: $debateSavedRating to $imperialRating)
+
+(set: $storyChapter to 4)
+
+(set: $debateEntered to true)
+
+(set: $debateFinished to true)
+
+(set: $chapterFourStarted to true)
+
+(set: $martialLaw to true)
+
+(set: $imperialRating to 100)
+
+(set: $lastRatingDelta to 0)
+
+(set: $ivSecond to &quot;approve&quot;)
+
+(set: $a4Ability to false)
+
+(set: $thirdHeirName to &quot;Валерий&quot;)
+
+(go-to: &quot;IV — Чрезвычайное заседание&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
 (link: &quot;⚙ Глава V — Финал&quot;)[
 
 (set: $storyChapter to 5)
@@ -94566,7 +95961,7 @@ window.EmpireDesk.start(
     $player
 );
 &lt;/script&gt;
-}</tw-passagedata><tw-passagedata pid="42" name="I — Допуск" tags="" position="1275,875" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="42" name="I — Допуск" tags="" position="1350,875" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-seal&quot;&gt;
@@ -121880,7 +123275,7 @@ $evidence = Array.from(
 ]
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="173" name="V — Репетиция финала" tags="" position="3875,225" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="173" name="V — Репетиция финала" tags="" position="3050,1425" size="100,100">{
 (if: $rehearsal is true)[
 
 (set: $storyChapter to 5)
@@ -126573,20 +127968,10 @@ window.EmpireSoyka?.open();
 
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-ПРОДОЛЖЕНИЕ СЛЕДУЕТ
-&lt;/div&gt;
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-Индивидуальный этап завершён.
-&lt;/p&gt;
+(display: &quot;IV — Приглашение&quot;)
 
 &lt;/div&gt;
-
-&lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="188" name="Мария — Регистрация выпуска" tags="" position="3175,1525" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="188" name="Мария — Регистрация выпуска" tags="" position="3175,25" size="100,100">{
 (if: $rehearsal is true)[
 
     (go-to: &quot;Мария — Последний экземпляр&quot;)
@@ -128457,9 +129842,15 @@ window.EmpireSoyka?.open();
 
 &lt;div class=&quot;chapter-task&quot;&gt;
 
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-ПРОДОЛЖЕНИЕ СЛЕДУЕТ
+(if: $thirdHeirName is &quot;Валерий&quot;)[
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Получить личное распоряжение&quot;)[
+(go-to: &quot;Валерий — Вакантная должность&quot;)
+]
 &lt;/div&gt;
+](else:)[
+(display: &quot;IV — Приглашение&quot;)
+]
 
 &lt;p class=&quot;chapter-note&quot;&gt;
 Индивидуальный этап завершён.
@@ -128844,19 +130235,7 @@ transform:rotate(-1deg);&quot;&gt;
 
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-ОЖИДАНИЕ ЧРЕЗВЫЧАЙНОГО ЗАСЕДАНИЯ
-&lt;/div&gt;
-
-&lt;p&gt;
-До начала заседания Вы можете
-воспользоваться служебной почтой
-и связаться с другими членами правительства.
-&lt;/p&gt;
-
-&lt;/div&gt;
+(display: &quot;IV — Приглашение&quot;)
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="198" name="Ася — Собственноручно" tags="" position="2675,275" size="100,100">{
@@ -130739,19 +132118,7 @@ window.EmpireSoyka?.open();
 
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-ОЖИДАНИЕ ЧРЕЗВЫЧАЙНОГО ЗАСЕДАНИЯ
-&lt;/div&gt;
-
-&lt;p&gt;
-Индивидуальный этап завершён.
-До начала заседания Вы можете
-воспользоваться служебной почтой.
-&lt;/p&gt;
-
-&lt;/div&gt;
+(display: &quot;IV — Приглашение&quot;)
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="206" name="Роман — Семейный адрес" tags="" position="3425,275" size="100,100">{
@@ -132830,13 +134197,7 @@ window.EmpireSoyka?.romanDemo?.(
 
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-choice&quot;&gt;
-(link-repeat: &quot;Открыть «Сойку»&quot;)[
-&lt;script&gt;
-window.EmpireSoyka?.open?.();
-&lt;/script&gt;
-]
-&lt;/div&gt;
+(display: &quot;IV — Приглашение&quot;)
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="214" name="Алла — Камера 18" tags="" position="2800,650" size="100,100">{
@@ -134755,25 +136116,7 @@ _resources
 Официальная поддержка Империи — 100%.
 &lt;/p&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-ОЖИДАНИЕ ЧРЕЗВЫЧАЙНОГО ЗАСЕДАНИЯ
-&lt;/div&gt;
-
-&lt;p&gt;
-Индивидуальный этап четвёртой главы
-завершён.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-До начала заседания Вы можете
-изучить досье, ознакомиться с новостями
-и обменяться телеграммами
-с другими участниками.
-&lt;/p&gt;
-
-&lt;/div&gt;
+(display: &quot;IV — Приглашение&quot;)
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 (link-repeat: &quot;Открыть «Сойку»&quot;)[
@@ -137407,24 +138750,7 @@ _resources
 
 &lt;/div&gt;
 
-&lt;div class=&quot;chapter-task&quot;&gt;
-
-&lt;div class=&quot;chapter-task-title&quot;&gt;
-ОЖИДАНИЕ ЧРЕЗВЫЧАЙНОГО ЗАСЕДАНИЯ
-&lt;/div&gt;
-
-&lt;p&gt;
-Подготовка к заседанию завершена.
-&lt;/p&gt;
-
-&lt;p class=&quot;chapter-note&quot;&gt;
-До открытия дверей Государственного
-совета Вы можете изучить досье,
-ознакомиться с новостями
-и обменяться телеграммами.
-&lt;/p&gt;
-
-&lt;/div&gt;
+(display: &quot;IV — Приглашение&quot;)
 
 &lt;div class=&quot;chapter-choice&quot;&gt;
 (link-repeat: &quot;Открыть «Сойку»&quot;)[
@@ -137435,7 +138761,419 @@ window.EmpireSoyka?.open?.();
 &lt;/div&gt;
 
 &lt;/div&gt;
-}</tw-passagedata></tw-storydata>
+}</tw-passagedata><tw-passagedata pid="230" name="IV — Приглашение" tags="" position="3050,1550" size="100,100">{
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;imperial-telegram official&quot;&gt;
+
+&lt;div class=&quot;telegram-paper-head&quot;&gt;
+ИМПЕРАТОРСКАЯ КАНЦЕЛЯРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-number&quot;&gt;
+&lt;span&gt;№ 01-004&lt;/span&gt;
+&lt;span&gt;01:55&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-address&quot;&gt;
+ЧЛЕНАМ ПРАВИТЕЛЬСТВА
+&lt;/div&gt;
+
+&lt;div class=&quot;telegram-paper-body&quot;&gt;
+
+В связи с обстоятельствами, выявленными в ходе исполнения чрезвычайного указа, предписывается прибыть на внеочередное заседание правительства.
+
+&lt;br&gt;&lt;br&gt;
+
+Место проведения — Императорский дворец, Большой зал заседаний.
+
+&lt;br&gt;&lt;br&gt;
+
+Начало заседания — 02:00.
+
+&lt;br&gt;&lt;br&gt;
+
+Явка обязательна независимо от занимаемой должности, действующего административного статуса и места содержания.
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вопросы, касающиеся законности настоящего распоряжения, будут рассмотрены после его исполнения.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Прибыть на чрезвычайное заседание&quot;)[
+(go-to: &quot;IV — Чрезвычайное заседание&quot;)
+]
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="231" name="IV — Чрезвычайное заседание" tags="" position="3050,1675" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+02:00 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Чрезвычайное заседание
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;img
+class=&quot;c4-council-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/emperor-council.png&quot;
+alt=&quot;Большой зал заседаний Императорского дворца&quot;&gt;
+
+&lt;p&gt;
+За последние несколько часов в Большом зале заседаний успели дважды сменить охрану, трижды проверить документы обслуживающего персонала и полностью заменить состав находившихся на столе закусок.
+&lt;/p&gt;
+
+&lt;p&gt;
+Перед каждым креслом лежит папка с государственной символикой. На обложке Вашей фамилии уже проставлено время прибытия.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы ещё не успели расписаться.
+&lt;/p&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Ваше кресло по-прежнему находится во главе стола. Некоторое беспокойство вызывает лишь тот факт, что рядом с ним появилось второе, совершенно такое же.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Сотрудник Тайной канцелярии интересуется, с какой стороны стола Вы предпочитаете расположиться. Раньше подобных вопросов Вам не задавали.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+Вы машинально проверяете расположение служебных розеток и обнаруживаете под столом отдельную линию связи, которой нет ни на одной из утверждённых Вами схем.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p&gt;
+На двери зала висит объявление о запрете присутствия представителей прессы. Секретарь замечает Ваш взгляд и предусмотрительно снимает табличку.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Рядом с Вашей папкой лежит запасной комплект государственных печатей. Вы просите секретаря убрать его подальше от документов.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+На столе перед Вами установлен микрофон. Вы проверяете выключатель и с некоторым облегчением обнаруживаете, что провод никуда не подключён.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Вам выдают журнал регистрации, две авторучки и упаковку копировальной бумаги. Последнюю секретарь после непродолжительного размышления забирает обратно.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div id=&quot;c4-room&quot;&gt;
+
+&lt;div class=&quot;c4-content&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;c4-status&quot;&gt;
+Регистрация участников заседания…
+&lt;/div&gt;
+
+&lt;div class=&quot;c4-next&quot; style=&quot;display:none;&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Перейти к подписанию итогового протокола&quot;)[
+
+&lt;script&gt;
+(() =&gt; {
+
+    const state = window.EmpireCouncilIV.result();
+
+    if (!state?.finished) return;
+
+    $c4Finished = true;
+
+    $c4Published = state.result.published;
+
+    $c4TemporaryRoman = state.result.temporaryRoman;
+
+    $c4Heir = state.snapshot.heir || &quot;&quot;;
+
+    $c4OpenVotes = state.result.open;
+
+    $c4ClosedVotes = state.result.closed;
+
+    $c4MyAnswer = state.myAnswer || &quot;&quot;;
+
+    $c4ChancelleryPublic =
+        state.result.chancelleryPublic;
+
+    $c4Duplicate =
+        state.character === &quot;Алла&quot; &amp;&amp;
+        state.myAnswer === &quot;second&quot;;
+
+})();
+&lt;/script&gt;
+
+(go-to: &quot;IV — Итоговый протокол&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+
+    const player = $player;
+
+    const demo = $rehearsal;
+
+    const options = {
+
+        heir: $thirdHeirName,
+
+        commission:
+            player === &quot;Алла&quot;
+            ? $ivSecond
+            : &quot;approve&quot;,
+
+        veto:
+            player === &quot;Ася&quot;
+            ? $a4Ability
+            : false
+
+    };
+
+    setTimeout(() =&gt; {
+
+        window.EmpireCouncilIV.start(
+
+            prefix,
+
+            player,
+
+            demo,
+
+            options
+
+        );
+
+    }, 100);
+
+})();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="232" name="IV — Итоговый протокол" tags="" position="3050,1800" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+02:17 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Итоговый протокол
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь заканчивает оформление документов и передаёт первый экземпляр председательствующему. За окнами дворца по-прежнему дежурят военные патрули.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+ЧРЕЗВЫЧАЙНОЕ ЗАСЕДАНИЕ ПРАВИТЕЛЬСТВА
+&lt;/div&gt;
+
+&lt;br&gt;
+
+1 января. Императорский дворец.
+
+&lt;br&gt;&lt;br&gt;
+
+Присутствовали — 7.
+
+&lt;br&gt;
+
+Отсутствовали — 0.
+
+&lt;br&gt;&lt;br&gt;
+
+По вопросу публикации материалов заседания получены следующие результаты.
+
+&lt;br&gt;&lt;br&gt;
+
+За — (print: $c4OpenVotes).
+
+&lt;br&gt;
+
+Против — (print: $c4ClosedVotes).
+
+&lt;br&gt;&lt;br&gt;
+
+(if: $c4Published is true)[
+
+Постановили предоставить населению доступ к материалам заседания до начала выборов.
+
+](else:)[
+
+Постановили сохранить материалы на закрытом хранении до официального объявления результатов выборов.
+
+]
+
+&lt;br&gt;&lt;br&gt;
+
+Председательствующий —
+
+(if: $c4TemporaryRoman is true)[
+
+Роман Верноподданный, временно исполняющий обязанности главы государства.
+
+](else:)[
+
+Артемий I Великий, Император Всея Барселоны.
+
+]
+
+&lt;/div&gt;
+
+(if: $c4TemporaryRoman is true)[
+
+&lt;p&gt;
+Роман некоторое время рассматривает государственную печать. Затем интересуется, где именно необходимо поставить подпись.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь показывает на нижнюю часть документа.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Обычно Его Величество здесь даже не читает.
+&lt;/p&gt;
+
+&lt;p&gt;
+Артемий медленно поворачивается в сторону секретаря.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Артемий подписывает протокол и возвращает государственную печать на привычное место. Секретарь с заметным облегчением вычёркивает несколько пунктов из своего рабочего блокнота.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $c4Published is true)[
+
+&lt;p&gt;
+Заверенные копии материалов готовят к передаче в редакцию «Барселонских ведомостей». До начала выборов население сможет ознакомиться с обстоятельствами введения военного положения.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за сегодняшний день официальная версия событий может оказаться длиннее одного предложения.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Документы возвращают в металлический ящик. Сотрудник Канцелярии опечатывает крышку и указывает на ней дату, после которой разрешается ознакомление с содержимым.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Дата будет определена дополнительно.
+&lt;/p&gt;
+
+]
+
+(if: $c4ChancelleryPublic is true)[
+
+&lt;p&gt;
+Несмотря на установленный порядок хранения документов, Роман разрешает отдельную публикацию материалов Тайной канцелярии.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Когда секретарь уже собирается объявить перерыв, один из сотрудников дворца приносит небольшой конверт без обратного адреса.
+&lt;/p&gt;
+
+&lt;p&gt;
+Внутри находится заранее подготовленный проект итогового протокола чрезвычайного заседания.
+&lt;/p&gt;
+
+&lt;div class=&quot;c4-document&quot;&gt;
+ОСОБОЕ ХРАНЕНИЕ&lt;br&gt;&lt;br&gt;
+Заседание правительства.&lt;br&gt;
+1 января, 02:00.&lt;br&gt;&lt;br&gt;
+Количество участников — 7.&lt;br&gt;&lt;br&gt;
+Варианты постановления — 2.&lt;br&gt;&lt;br&gt;
+Статус — исполнено.&lt;br&gt;&lt;br&gt;
+Дата составления — 30 декабря.&lt;br&gt;&lt;br&gt;
+Кабинет № 4.
+&lt;/div&gt;
+
+&lt;p&gt;
+Секретарь сравнивает полученный документ с только что подписанным протоколом. Затем переворачивает лист и проверяет оборотную сторону.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Простите, а кто-нибудь из присутствующих вообще знает, где находится этот кабинет?
+&lt;/p&gt;
+
+&lt;p&gt;
+Ответить на этот вопрос оказывается некому.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ГОСУДАРСТВЕННЫЙ СТАТУС
+&lt;/div&gt;
+
+&lt;p&gt;
+Военное положение продолжает действовать.
+&lt;/p&gt;
+
+&lt;p&gt;
+Официальная поддержка Империи — 100%.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Ожидается подписание распоряжения о восстановлении конституционного порядка.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="233" name="IV — Возвращение к нормальной жизни" tags="" position="3050,1925" size="100,100"></tw-passagedata><tw-passagedata pid="234" name="IV — Амнистия" tags="" position="3050,2050" size="100,100"></tw-passagedata><tw-passagedata pid="235" name="V — Выборы" tags="" position="3050,2175" size="100,100"></tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
