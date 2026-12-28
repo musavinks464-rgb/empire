@@ -27672,6 +27672,312 @@ html body #barcelona-fm .sy-count {
         font-size: 15px;
     }
 
+}
+#transition-v {
+    width: 100%;
+    margin: 20px auto;
+    box-sizing: border-box;
+}
+
+#transition-v .tv-status {
+    color: #dec68d;
+    font-size: 15px;
+    font-style: italic;
+    text-align: center;
+    margin: 18px 0;
+}
+
+#transition-v .c4-button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin: 10px 0;
+    padding: 14px;
+    color: #f0dfb8;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+    background: linear-gradient(#574233,#30231c);
+    border: 1px solid #b39761;
+    box-shadow:
+        inset 0 0 0 3px #392b21,
+        inset 0 0 0 4px rgba(193,162,100,.32);
+}
+
+#transition-v .c4-button:hover {
+    filter: brightness(1.2);
+}
+
+.tv-rating {
+    text-align: center;
+    padding: 24px 12px;
+    margin: 22px 0;
+    border-top: 1px solid #a48a56;
+    border-bottom: 1px solid #a48a56;
+}
+
+.tv-rating-old {
+    font-size: 27px;
+    color: #a89883;
+    text-decoration: line-through;
+    opacity: .65;
+}
+
+.tv-rating-new {
+    font-size: 48px;
+    line-height: 1.5;
+    color: #e6ca8b;
+    animation: tvRestore 1.8s ease both;
+}
+
+@keyframes tvRestore {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+.ev-ballot {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+    container-type: inline-size;
+    isolation: isolate;
+}
+
+.ev-ballot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ev-ballot-title {
+    position: absolute;
+    top: 23%;
+    left: 9%;
+    width: 67%;
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 3.1cqw;
+    line-height: 1.5;
+    color: #382719;
+    text-shadow: none;
+}
+
+.ev-ballot-title strong {
+    display: block;
+    font-size: 4cqw;
+    margin-top: 2cqw;
+}
+
+.ev-ballot .ev-option {
+    position: absolute;
+    box-sizing: border-box;
+    appearance: none;
+    left: 11%;
+    width: 64%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #35251a !important;
+    font-family: "Courier New", monospace;
+    font-size: 3.6cqw;
+    font-weight: bold;
+    text-align: left;
+    text-shadow: none !important;
+    cursor: pointer;
+}
+
+.ev-emperor {
+    top: 39%;
+}
+
+.ev-victoria {
+    top: 53%;
+}
+
+.ev-box {
+    flex: 0 0 7cqw;
+    width: 7cqw;
+    height: 7cqw;
+    box-sizing: border-box;
+    border: 1.5px solid #493424;
+    position: relative;
+}
+
+.ev-selected .ev-box::after {
+    content: "✓";
+    position: absolute;
+    color: #193d78;
+    font-family: "Segoe Print", cursive;
+    font-size: 10cqw;
+    font-weight: bold;
+    left: 0;
+    top: -5cqw;
+    transform: rotate(-12deg);
+    line-height: 1;
+    animation: evInk .3s ease both;
+}
+
+.ev-ballot .ev-pen {
+    position: absolute;
+    appearance: none;
+    top: 20%;
+    left: 84%;
+    width: 14%;
+    height: 64%;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ev-pen:focus-visible {
+    outline: 1px solid #bba06a;
+}
+
+.ev-against {
+    top: 67%;
+    transform: rotate(-5deg);
+    color: #193d78 !important;
+    font-family: "Segoe Print", "Comic Sans MS", cursive !important;
+}
+
+.ev-against .ev-box {
+    border-color: #193d78;
+    transform: rotate(7deg);
+}
+
+.ev-against span:last-child {
+    color: #193d78;
+    font-size: 5cqw;
+    font-style: italic;
+}
+
+.ev-ballot .ev-against[hidden] {
+    display: none !important;
+}
+
+.ev-ballot-note {
+    position: absolute;
+    bottom: 11%;
+    left: 10%;
+    width: 65%;
+    font-family: "Courier New", monospace;
+    font-size: 2.7cqw;
+    color: #594333;
+    text-align: center;
+    line-height: 1.4;
+    text-shadow: none;
+}
+
+@keyframes evInk {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.ev-action {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    margin: 10px 0;
+    padding: 13px;
+    background: linear-gradient(#584434,#30231c);
+    border: 1px solid #b39761;
+    color: #f0dfb8;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.ev-action:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.ev-action.ev-special {
+    background: linear-gradient(#5b365f,#29172f);
+    border-color: #b289bd;
+}
+
+.ev-action.ev-used {
+    box-shadow: inset 0 0 15px #ad75b4;
+}
+
+.ev-status {
+    margin: 20px 0;
+    text-align: center;
+    color: #e3cb96;
+    font-style: italic;
+}
+
+.ev-results {
+    margin: 20px 0;
+    padding: 20px 12px;
+    border-block: 1px solid #a68a58;
+}
+
+.ev-track {
+    display: flex;
+    width: 100%;
+    height: 20px;
+    margin: 18px 0;
+    overflow: hidden;
+    border: 1px solid #ab8d55;
+    background: #231b19;
+}
+
+.ev-red {
+    background: linear-gradient(#a94338,#651b1b);
+    transition: width 1s ease;
+}
+
+.ev-purple {
+    background: linear-gradient(#9253ac,#472453);
+    transition: width 1s ease;
+}
+
+.ev-score {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #ead4a6;
+    font-size: 15px;
+}
+
+.ev-winner {
+    font-size: 27px;
+    color: #e9cd8d;
+    text-align: center;
+    margin: 20px 0;
+    animation: tvRestore 1.5s ease both;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -29830,6 +30136,87 @@ Empire.addAdminLogout = function () {
 
         document.getElementById("shadow-office")?.remove();
     };
+
+const election = document.createElement("button");
+
+election.type = "button";
+
+election.className = "ev-action ev-special";
+
+election.textContent = "◆ Избирательный участок";
+
+election.onclick = async () => {
+
+    try {
+
+        const db = Empire.adminDb;
+
+        const { data, error } = await db
+            .from("empire_state")
+            .select("session_number,current_chapter")
+            .eq("id",1)
+            .single();
+
+        if (error) throw error;
+
+        if (data.current_chapter !== 5) {
+
+            alert("Избирательный участок ещё не открыт.");
+
+            return;
+
+        }
+
+        document.getElementById(
+            "victoria-election"
+        )?.remove();
+
+        const root = document.createElement("div");
+
+        root.id = "victoria-election";
+
+        root.innerHTML = `
+
+            <div class="ev-body"></div>
+
+            <div class="ev-status">
+                Проверка полномочий…
+            </div>
+
+        `;
+
+        election.after(root);
+
+        const prefix =
+            "Empire-" + data.session_number + "-";
+
+        window.EmpireElectionV.mount(
+
+            root,
+
+            prefix,
+
+            "Виктория",
+
+            false,
+
+            50,
+
+            [],
+
+            true
+
+        );
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+};
+
+paper.appendChild(election);
 
     paper.appendChild(logout);
 };
@@ -92678,6 +93065,985 @@ window.EmpireCouncilIV = (() => {
 
     };
 
+})();
+window.EmpireTransitionV = (() => {
+
+    let state = null;
+    let generation = 0;
+    let timer = null;
+
+    async function start(
+        prefix,
+        player,
+        demo,
+        section,
+        rating,
+        roman
+    ) {
+
+        const id = ++generation;
+
+        clearTimeout(timer);
+
+        const root = document.getElementById("transition-v");
+
+        if (!root) return;
+
+        const status = root.querySelector(".tv-status");
+        const actions = root.querySelector(".tv-actions");
+        const next = root.querySelector(".tv-next");
+
+        let busy = false;
+
+        function alive() {
+
+            return id === generation && root.isConnected;
+
+        }
+
+        function button(label, action) {
+
+            const b = document.createElement("button");
+
+            b.type = "button";
+            b.className = "c4-button";
+            b.textContent = label;
+
+            b.onclick = () => {
+
+                if (!busy) sync(action);
+
+            };
+
+            actions.appendChild(b);
+
+        }
+
+        function render() {
+
+            actions.replaceChildren();
+
+            next.style.display = "none";
+
+            if (section === "decree") {
+
+                if (state.ended) {
+
+                    status.textContent =
+                        "Указ подписан. Военное положение отменено.";
+
+                    next.style.display = "block";
+
+                } else if (player === state.signer) {
+
+                    status.textContent =
+                        "Документ ожидает Вашей подписи.";
+
+                    button(
+                        "Подписать указ об отмене военного положения",
+                        "decree"
+                    );
+
+                } else {
+
+                    status.textContent =
+                        "Ожидается подпись. " +
+                        state.signer + ".";
+
+                }
+
+            }
+
+            if (section === "amnesty") {
+
+                if (state.amnesty !== null) {
+
+                    status.textContent = state.amnesty
+
+                        ? "Император подписал указ об амнистии."
+
+                        : "Император отказался объявлять амнистию.";
+
+                    next.style.display = "block";
+
+                } else if (player === "Артемий") {
+
+                    status.textContent =
+                        "Решение является окончательным.";
+
+                    button(
+                        "Подписать указ о всеобщей амнистии",
+                        "pardon"
+                    );
+
+                    button(
+                        "Оставить действующие постановления в силе",
+                        "refuse"
+                    );
+
+                } else {
+
+                    status.textContent =
+                        "Ожидается решение Императора.";
+
+                }
+
+            }
+
+        }
+
+        async function sync(action = "status") {
+
+            if (busy || !alive()) return;
+
+            busy = true;
+
+            clearTimeout(timer);
+
+            try {
+
+                if (demo) {
+
+                    if (section === "decree") {
+
+                        const signer = roman
+                            ? "Роман"
+                            : "Артемий";
+
+                        state = {
+
+                            signer,
+
+                            rating: Number(rating),
+
+                            ended:
+                                action === "decree" ||
+                                player !== signer,
+
+                            amnesty: null
+
+                        };
+
+                    } else {
+
+                        state = {
+
+                            rating: Number(rating),
+
+                            ended: true,
+
+                            amnesty:
+
+                                action === "pardon" ? true :
+
+                                action === "refuse" ? false :
+
+                                player !== "Артемий" ? true :
+
+                                null
+
+                        };
+
+                    }
+
+                } else {
+
+                    const match =
+                        String(prefix).match(/^Empire-(\d+)-$/);
+
+                    if (!match) {
+                        throw Error("Не определена партия.");
+                    }
+
+                    const db = await window.Empire.connect();
+
+                    const { data, error } = await db.rpc(
+
+                        "empire_transition_v",
+
+                        {
+
+                            p_session: Number(match[1]),
+
+                            p_action: action
+
+                        }
+
+                    );
+
+                    if (error) throw error;
+
+                    if (!data?.success ||
+                        data.character !== player) {
+
+                        throw Error(
+                            "Не удалось подтвердить роль."
+                        );
+
+                    }
+
+                    if (!alive()) return;
+
+                    state = data;
+
+                }
+
+                render();
+
+                const waiting =
+
+                    section === "decree"
+
+                    ? !state.ended && player !== state.signer
+
+                    : state.amnesty === null &&
+                      player !== "Артемий";
+
+                if (!demo && waiting) {
+
+                    timer = setTimeout(
+                        () => sync(),
+                        4000
+                    );
+
+                }
+
+            } catch (error) {
+
+                if (!alive()) return;
+
+                status.textContent =
+                    "Ошибка регистрации. " + error.message;
+
+                actions.replaceChildren();
+
+                const retry = document.createElement("button");
+
+                retry.type = "button";
+                retry.className = "c4-button";
+                retry.textContent = "Повторить";
+
+                retry.onclick = () => sync(action);
+
+                actions.appendChild(retry);
+
+            } finally {
+
+                busy = false;
+
+            }
+
+        }
+
+        sync();
+
+    }
+
+    return {
+
+        start,
+
+        result() {
+            return state;
+        }
+
+    };
+
+})();
+window.EmpireElectionV = (() => {
+
+    let finalState = null;
+
+    async function mount(
+        root,
+        prefix,
+        player,
+        demo,
+        rating,
+        loyal = [],
+        admin = false
+    ) {
+
+        if (!root) return;
+
+        let selected = null;
+        let target = null;
+        let busy = false;
+        let timer = null;
+        let revealed = false;
+
+        const body = root.querySelector(".ev-body");
+        const status = root.querySelector(".ev-status");
+        const next = root.querySelector(".ev-next");
+
+        function button(label, fn, special = false) {
+
+            const b = document.createElement("button");
+
+            b.type = "button";
+
+            b.className =
+                "ev-action" +
+                (special ? " ev-special" : "");
+
+            b.textContent = label;
+            b.onclick = fn;
+
+            body.appendChild(b);
+
+            return b;
+
+        }
+
+        function demoResult(vote) {
+
+            const votes = {
+
+                "Ася": "emperor",
+                "Артём": "victoria",
+                "Валерий": "victoria",
+                "Мария": "victoria",
+                "Роман": "emperor",
+                "Артемий": "emperor",
+                "Виктория": "victoria"
+
+            };
+
+            if (player !== "Алла") {
+                votes[player] = vote;
+            }
+
+            if (target && votes[target] === "victoria") {
+                votes[target] = "emperor";
+            }
+
+            const values = Object.values(votes);
+
+            const e = values.filter(
+                x => x === "emperor"
+            ).length;
+
+            const v = values.filter(
+                x => x === "victoria"
+            ).length;
+
+            const a = rating + e * 20;
+            const b = 100 - rating + v * 20;
+
+            return {
+
+                voted: true,
+
+                count: 7,
+
+                finished: true,
+
+                myVote: vote,
+
+                result: {
+
+                    rating,
+
+                    emperorVotes: e,
+
+                    victoriaVotes: v,
+
+                    spoiled: 7 - e - v,
+
+                    emperorScore: a,
+
+                    victoriaScore: b,
+
+                    winner:
+
+                        a > b ||
+                        (a === b && rating >= 50)
+
+                        ? "Артемий"
+
+                        : "Виктория"
+
+                }
+
+            };
+
+        }
+
+        function ballot(available) {
+
+            body.replaceChildren();
+
+            if (
+                player === "Артемий" &&
+                available.length
+            ) {
+
+                const title = document.createElement("div");
+
+                title.className = "chapter-task";
+
+                title.innerHTML = `
+
+                    <div class="chapter-task-title">
+                        ОСОБАЯ СПОСОБНОСТЬ
+                    </div>
+
+                    <p class="chapter-gold">
+                        «Личная преданность»
+                    </p>
+
+                    <p>
+                        Вы можете воспользоваться
+                        безоговорочной поддержкой
+                        одного члена правительства.
+                    </p>
+
+                    <p class="chapter-note">
+                        Решение вступит в силу после
+                        отправки Вашего бюллетеня.
+                    </p>
+
+                `;
+
+                body.appendChild(title);
+
+                available.forEach(name => {
+
+                    const b = button(
+
+                        "◆ Воспользоваться преданностью — " +
+                        name,
+
+                        () => {
+
+                            if (busy) return;
+
+                            target =
+                                target === name ? null : name;
+
+                            body.querySelectorAll(
+                                ".ev-special"
+                            ).forEach(el => {
+
+                                el.classList.remove("ev-used");
+
+                            });
+
+                            if (target) {
+                                b.classList.add("ev-used");
+                            }
+
+                        },
+
+                        true
+
+                    );
+
+                });
+
+            }
+
+            const paper = document.createElement("div");
+
+            paper.className = "ev-ballot";
+
+            paper.innerHTML = `
+
+                <img
+                    src="https://raw.githubusercontent.com/musavinks464-rgb/-/main/election-ballot.png"
+                    alt="Избирательный бюллетень">
+
+                <div class="ev-ballot-title">
+
+                    ЦЕНТРАЛЬНАЯ
+                    ИЗБИРАТЕЛЬНАЯ КОМИССИЯ
+
+                    <strong>
+                        ИЗБИРАТЕЛЬНЫЙ БЮЛЛЕТЕНЬ
+                    </strong>
+
+                    Выборы главы государства
+
+                </div>
+
+                <button type="button"
+                    class="ev-option ev-emperor"
+                    data-vote="emperor">
+
+                    <span class="ev-box"></span>
+
+                    <span>АРТЕМИЙ I ВЕЛИКИЙ</span>
+
+                </button>
+
+                <button type="button"
+                    class="ev-option ev-victoria"
+                    data-vote="victoria">
+
+                    <span class="ev-box"></span>
+
+                    <span>ВИКТОРИЯ САЖЕНЕВА</span>
+
+                </button>
+
+                <button type="button"
+                    class="ev-option ev-against"
+                    data-vote="against"
+                    hidden>
+
+                    <span class="ev-box"></span>
+
+                    <span>Против всех</span>
+
+                </button>
+
+                <button type="button"
+                    class="ev-pen"
+                    aria-label="Перьевая ручка">
+                </button>
+
+                <div class="ev-ballot-note">
+
+                    Поставьте отметку напротив
+                    одного из кандидатов.
+
+                </div>
+
+            `;
+
+            body.appendChild(paper);
+
+            const submit = button(
+
+                "Опустить бюллетень в урну",
+
+                () => {
+
+                    if (!selected || busy) return;
+
+                    sync(selected);
+
+                }
+
+            );
+
+            submit.disabled = true;
+
+            function choose(value) {
+
+                if (busy) return;
+
+                selected = value;
+
+                paper.querySelectorAll(
+                    ".ev-option"
+                ).forEach(el => {
+
+                    const active =
+                        el.dataset.vote === value;
+
+                    el.classList.toggle(
+                        "ev-selected",
+                        active
+                    );
+
+                    el.setAttribute(
+                        "aria-pressed",
+                        String(active)
+                    );
+
+                });
+
+                submit.disabled = false;
+
+            }
+
+            paper.querySelectorAll(
+                ".ev-option"
+            ).forEach(el => {
+
+                el.onclick = () =>
+                    choose(el.dataset.vote);
+
+            });
+
+            paper.querySelector(".ev-pen").onclick =
+                () => {
+
+                    if (busy) return;
+
+                    const hidden =
+                        paper.querySelector(".ev-against");
+
+                    hidden.hidden = false;
+
+                    choose("against");
+
+                };
+
+        }
+
+        function result(data) {
+
+            if (revealed) return;
+
+            revealed = true;
+
+            clearTimeout(timer);
+
+            if (!admin) finalState = data;
+
+            body.replaceChildren();
+
+            const r = data.result;
+
+            status.textContent =
+                "Получены все семь бюллетеней.";
+
+            const panel = document.createElement("div");
+
+            panel.className = "ev-results";
+
+            panel.innerHTML = `
+
+                <div class="chapter-task-title">
+                    ПОДСЧЁТ ГОЛОСОВ
+                </div>
+
+                <p>Поддержка населения</p>
+
+                <div class="ev-score">
+
+                    <span>
+                        Артемий — ${r.rating}%
+                    </span>
+
+                    <span>
+                        Виктория — ${100-r.rating}%
+                    </span>
+
+                </div>
+
+                <div class="ev-track">
+
+                    <div class="ev-red"
+                        style="width:${r.rating}%">
+                    </div>
+
+                    <div class="ev-purple"
+                        style="width:${100-r.rating}%">
+                    </div>
+
+                </div>
+
+                <div class="ev-score">
+
+                    <span class="ev-e-score">
+                        ${r.rating}
+                    </span>
+
+                    <span class="ev-v-score">
+                        ${100-r.rating}
+                    </span>
+
+                </div>
+
+                <p class="ev-counter chapter-note">
+                    Вскрытие избирательной урны…
+                </p>
+
+            `;
+
+            body.appendChild(panel);
+
+            let e = r.rating;
+            let v = 100 - r.rating;
+
+            const list = [];
+
+            let er = r.emperorVotes;
+            let vr = r.victoriaVotes;
+
+            while (er > 0 || vr > 0) {
+
+                if (er > 0) {
+                    list.push("e");
+                    er--;
+                }
+
+                if (vr > 0) {
+                    list.push("v");
+                    vr--;
+                }
+
+            }
+
+            for (let i = 0; i < r.spoiled; i++) {
+                list.push("x");
+            }
+
+            let index = 0;
+
+            function reveal() {
+
+                if (!root.isConnected) return;
+
+                if (index < list.length) {
+
+                    const vote = list[index];
+
+                    index++;
+
+                    if (vote === "e") e += 20;
+                    if (vote === "v") v += 20;
+
+                    panel.querySelector(
+                        ".ev-e-score"
+                    ).textContent = e;
+
+                    panel.querySelector(
+                        ".ev-v-score"
+                    ).textContent = v;
+
+                    panel.querySelector(
+                        ".ev-red"
+                    ).style.width =
+
+                        (e / (e + v) * 100) + "%";
+
+                    panel.querySelector(
+                        ".ev-purple"
+                    ).style.width =
+
+                        (v / (e + v) * 100) + "%";
+
+                    const label =
+
+                        vote === "e"
+
+                        ? "Артемий I Великий"
+
+                        : vote === "v"
+
+                        ? "Виктория Саженева"
+
+                        : "Бюллетень испорчен";
+
+                    panel.querySelector(
+                        ".ev-counter"
+                    ).textContent =
+
+                        "Бюллетень № " +
+                        index + " — " + label;
+
+                    setTimeout(reveal, 1350);
+
+                    return;
+
+                }
+
+                const summary = document.createElement("div");
+
+                summary.innerHTML = `
+
+                    <div class="c4-document">
+                        ИТОГОВЫЙ ПРОТОКОЛ<br><br>
+                        Артемий — ${r.emperorVotes} голосов.<br>
+                        Виктория — ${r.victoriaVotes} голосов.<br>
+                        Испорчено — ${r.spoiled}.<br><br>
+                        Итоговые баллы — ${e} / ${v}.
+                    </div>
+
+                    <div class="ev-winner">
+                        ${r.winner === "Артемий"
+                            ? "♛ Артемий I Великий"
+                            : "◆ Виктория Саженева"}
+                    </div>
+
+                `;
+
+                body.appendChild(summary);
+
+                status.textContent =
+                    "Подсчёт завершён.";
+
+                if (next) next.style.display = "block";
+
+            }
+
+            setTimeout(reveal, 1600);
+
+        }
+
+        async function sync(vote = null) {
+
+            if (busy || !root.isConnected) return;
+
+            busy = true;
+
+            clearTimeout(timer);
+
+            try {
+
+                let data;
+
+                if (demo) {
+
+                    if (vote || player === "Алла") {
+
+                        data = demoResult(vote);
+
+                    } else {
+
+                        data = {
+
+                            voted: false,
+
+                            finished: false,
+
+                            loyal
+
+                        };
+
+                    }
+
+                } else {
+
+                    const db = admin
+
+                        ? window.Empire.adminDb
+
+                        : await window.Empire.connect();
+
+                    const match =
+                        String(prefix).match(/^Empire-(\d+)-$/);
+
+                    if (!match) {
+                        throw Error("Не определена партия.");
+                    }
+
+                    const response = await db.rpc(
+
+                        "empire_election_v",
+
+                        {
+
+                            p_session: Number(match[1]),
+
+                            p_vote: vote,
+
+                            p_loyal: vote ? target : null
+
+                        }
+
+                    );
+
+                    if (response.error) {
+                        throw response.error;
+                    }
+
+                    data = response.data;
+
+                    if (
+                        !data?.success ||
+                        data.character !== player
+                    ) {
+
+                        throw Error(
+                            "Не удалось подтвердить роль."
+                        );
+
+                    }
+
+                }
+
+                if (!root.isConnected) return;
+
+                status.textContent = "";
+
+                if (data.finished) {
+
+                    result(data);
+
+                } else if (
+
+                    data.voted ||
+                    player === "Алла"
+
+                ) {
+
+                    body.innerHTML = `
+
+                        <div class="c4-document">
+
+                            ЦЕНТРАЛЬНАЯ ИЗБИРАТЕЛЬНАЯ
+                            КОМИССИЯ<br><br>
+
+                            Выдано бюллетеней — 7.<br>
+
+                            Получено — ${data.count}.<br><br>
+
+                            Нарушений зафиксировано — 0.
+
+                        </div>
+
+                    `;
+
+                    status.textContent =
+
+                        player === "Алла"
+
+                        ? "Вы осуществляете регистрацию результатов."
+
+                        : "Ваш бюллетень принят.";
+
+                    timer = setTimeout(
+                        () => sync(),
+                        4000
+                    );
+
+                } else {
+
+                    ballot(data.loyal || []);
+
+                }
+
+            } catch (error) {
+
+                status.textContent = error.message;
+
+                const retry = document.createElement("button");
+
+                retry.className = "ev-action";
+
+                retry.textContent = "Повторить";
+
+                retry.onclick = () => sync();
+
+                status.appendChild(retry);
+
+            } finally {
+
+                busy = false;
+
+            }
+
+        }
+
+        sync();
+
+    }
+
+    return {
+
+        mount,
+
+        result() {
+            return finalState;
+        }
+
+    };
+
 })();</script><tw-tag name="asya" color="red"></tw-tag><tw-tag name="artem" color="blue"></tw-tag><tw-tag name="alla" color="green"></tw-tag><tw-tag name="maria" color="yellow"></tw-tag><tw-tag name="valera" color="yellow"></tw-tag><tw-tag name="roman" color="purple"></tw-tag><tw-passagedata pid="1" name="Пролог" tags="" position="800,375" size="100,100">&lt;div class=&quot;intro-card&quot;&gt;
 &lt;h1 class=&quot;intro-title&quot;&gt;Барселонская Империя&lt;/h1&gt;
 &lt;div id=&quot;empire-status&quot; class=&quot;empire-status&quot;&gt;
@@ -93364,6 +94730,15 @@ window.EmpireCouncilIV = (() => {
 (set: $c4OpenVotes to 0)
 (set: $c4ClosedVotes to 0)
 (set: $c4ChancelleryPublic to false)
+(set: $generalAmnesty to false)
+(set: $martialEnded to false)
+(set: $electionsStarted to false)
+(set: $electionWinner to &quot;&quot;)
+(set: $electionMyVote to &quot;&quot;)
+(set: $electionEmperorScore to 0)
+(set: $electionVictoriaScore to 0)
+(set: $electionSpoiled to 0)
+(set: $achievementAgainstAll to false)
 }
 </tw-passagedata><tw-passagedata pid="18" name="Панель агента" tags="footer" position="800,250" size="100,100">{
 (if: $rehearsal is false and $agentInterface is true and $player is not &quot;Тест&quot;)[
@@ -139172,8 +140547,1034 @@ alt=&quot;Большой зал заседаний Императорского 
 
 &lt;/div&gt;
 
+&lt;div class=&quot;chapter-choice&quot;&gt;
+(link: &quot;Рассмотреть вопрос об отмене военного положения&quot;)[
+(go-to: &quot;IV — Возвращение к нормальной жизни&quot;)
+]
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="233" name="IV — Возвращение к нормальной жизни" tags="" position="3050,1925" size="100,100"></tw-passagedata><tw-passagedata pid="234" name="IV — Амнистия" tags="" position="3050,2050" size="100,100"></tw-passagedata><tw-passagedata pid="235" name="V — Выборы" tags="" position="3050,2175" size="100,100"></tw-passagedata></tw-storydata>
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="233" name="IV — Возвращение к нормальной жизни" tags="" position="3050,1925" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+02:21 · ИМПЕРАТОРСКИЙ ДВОРЕЦ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Возвращение к нормальной жизни
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+К моменту окончания заседания чрезвычайная комиссия успевает получить четыре жалобы на действия правительства, семь требований об отмене военного положения и одну коллективную просьбу разрешить гражданам выйти за дополнительным алкоголем.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Последнее обращение собрало наибольшее количество подписей.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+УКАЗ
+&lt;/div&gt;
+
+&lt;div style=&quot;text-align:center;&quot;&gt;
+О восстановлении конституционного порядка
+&lt;/div&gt;
+
+&lt;br&gt;
+
+В связи с устранением обстоятельств, препятствовавших нормальному функционированию государства, постановляю:
+
+&lt;br&gt;&lt;br&gt;
+
+1. Отменить военное положение на всей территории Барселонской Империи.
+
+&lt;br&gt;&lt;br&gt;
+
+2. Восстановить свободное распространение информации и деятельность государственных средств массовой информации.
+
+&lt;br&gt;&lt;br&gt;
+
+3. Прекратить действие чрезвычайных полномочий.
+
+&lt;br&gt;&lt;br&gt;
+
+4. Возобновить проведение выборов главы государства.
+
+&lt;br&gt;&lt;br&gt;
+
+5. Разрешить проведение новогодних мероприятий без предварительного согласования с Тайной канцелярией.
+
+&lt;/div&gt;
+
+(if: $c4TemporaryRoman is true)[
+
+&lt;p&gt;
+Роман внимательно перечитывает третий пункт и просит секретаря уточнить, правильно ли он понимает его содержание.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Совершенно верно. С момента подписания настоящего указа Вы прекращаете исполнение обязанностей главы государства.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А сколько я успел пробыть у власти?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Сейчас уточним. Вы расписывались в начале страницы или в конце?
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Артемий просматривает документ и задерживается на последнем пункте.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А раньше нужно было согласовывать?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— С сегодняшнего дня, Ваше Величество.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div id=&quot;transition-v&quot;&gt;
+
+&lt;div class=&quot;tv-status&quot;&gt;
+Подготовка распоряжения…
+&lt;/div&gt;
+
+&lt;div class=&quot;tv-actions&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tv-next&quot; style=&quot;display:none;&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Ознакомиться с результатами общественного мнения&quot;)[
+
+&lt;script&gt;
+(() =&gt; {
+
+    const result = window.EmpireTransitionV.result();
+
+    $imperialRating = result.rating;
+
+    $debateSavedRating = result.rating;
+
+    $lastRatingDelta = 0;
+
+})();
+&lt;/script&gt;
+
+(set: $martialLaw to false)
+(set: $martialEnded to true)
+
+(go-to: &quot;IV — Амнистия&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+    const player = $player;
+    const demo = $rehearsal;
+    const rating = $debateSavedRating;
+    const roman = $c4TemporaryRoman;
+
+    setTimeout(() =&gt; {
+
+        window.EmpireTransitionV.start(
+            prefix,
+            player,
+            demo,
+            &quot;decree&quot;,
+            rating,
+            roman
+        );
+
+    },100);
+
+})();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="234" name="IV — Амнистия" tags="" position="3050,2050" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+02:24 · БАРСЕЛОНСКАЯ ИМПЕРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Погрешность исследования
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;img class=&quot;c4-council-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/news-martial-end.png&quot;&gt;
+
+&lt;p&gt;
+Военные патрули покидают центральную площадь. Сотрудники государственных учреждений снимают с дверей объявления об ограничении доступа, а Министерство правды возобновляет публикацию результатов общественного мнения.
+&lt;/p&gt;
+
+&lt;div class=&quot;tv-rating&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ОФИЦИАЛЬНАЯ ПОДДЕРЖКА ИМПЕРАТОРА
+&lt;/div&gt;
+
+&lt;div class=&quot;tv-rating-old&quot;&gt;
+100%
+&lt;/div&gt;
+
+&lt;div class=&quot;tv-rating-new&quot;&gt;
+(print: $imperialRating)%
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-note&quot;&gt;
+Поддержка оппозиции — (print: 100 - $imperialRating)%.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+(if: $imperialRating &gt;= 80)[
+
+&lt;p&gt;
+Сотрудники Министерства правды с облегчением обнаруживают, что на этот раз действительность не слишком сильно расходится с опубликованными ранее сведениями.
+&lt;/p&gt;
+
+](else-if: $imperialRating &gt; 50)[
+
+&lt;p&gt;
+Несмотря на некоторое снижение показателей, действующий Император сохраняет поддержку большинства населения.
+&lt;/p&gt;
+
+](else-if: $imperialRating is 50)[
+
+&lt;p&gt;
+Специалисты Министерства правды впервые за время существования учреждения затрудняются определить, какую именно половину населения следует считать большинством.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+После непродолжительного совещания сотрудники Министерства правды принимают решение временно отказаться от использования слова «незначительное» при описании снижения рейтинга Императора.
+&lt;/p&gt;
+
+]
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Погрешность исследования вновь допускается.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Последняя милость
+&lt;/div&gt;
+
+&lt;p&gt;
+Перед открытием избирательных участков на рассмотрение Артемия поступает ходатайство об освобождении лиц, задержанных в период действия чрезвычайных распоряжений.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+ПРОЕКТ УКАЗА ОБ АМНИСТИИ
+&lt;/div&gt;
+
+&lt;br&gt;
+
+Освободить от содержания под стражей всех граждан, задержанных на основании чрезвычайных постановлений.
+
+&lt;br&gt;&lt;br&gt;
+
+Прекратить производство по соответствующим административным делам.
+
+&lt;br&gt;&lt;br&gt;
+
+Снять ограничения на передвижение и восстановить действие гражданских прав.
+
+&lt;br&gt;&lt;br&gt;
+
+Настоящий указ не отменяет ограничений, связанных с исполнением обязанностей членов избирательной комиссии.
+
+&lt;/div&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Секретарь напоминает, что среди задержанных могут находиться граждане, чьи действия в последние часы существенно осложнили Ваше дальнейшее пребывание у власти.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы просматриваете список фамилий.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Большинство из них Вы совсем недавно приглашали на празднование Нового года.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot; and $ivEndCustody is true)[
+
+&lt;p&gt;
+Сопровождающий Вас сотрудник Тайной канцелярии интересуется, стоит ли ему возвращаться за Вашими личными вещами.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Давайте сначала посмотрим, в каком настроении сегодня Его Величество.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot; and $ivEndCustody is true)[
+
+&lt;p&gt;
+Вы обнаруживаете свою фамилию среди лиц, в отношении которых рассматривается вопрос об амнистии.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+К собственному удивлению, на этот раз Вы действительно ничего не подписывали.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Решение об амнистии относится к исключительным полномочиям действующего Императора. Правительство ожидает его распоряжения.
+&lt;/p&gt;
+
+]
+
+&lt;div id=&quot;transition-v&quot;&gt;
+
+&lt;div class=&quot;tv-status&quot;&gt;
+Рассмотрение ходатайства…
+&lt;/div&gt;
+
+&lt;div class=&quot;tv-actions&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;tv-next&quot; style=&quot;display:none;&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Перейти к выборам&quot;)[
+
+&lt;script&gt;
+(() =&gt; {
+
+    const result = window.EmpireTransitionV.result();
+
+    $generalAmnesty = result.amnesty;
+
+})();
+&lt;/script&gt;
+
+(if: $generalAmnesty is true)[
+(set: $ivEndCustody to false)
+]
+
+(set: $storyChapter to 5)
+(set: $electionsStarted to true)
+(set: $martialLaw to false)
+
+(go-to: &quot;V — Выборы&quot;)
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const prefix = $sessionPrefix;
+    const player = $player;
+    const demo = $rehearsal;
+    const rating = $imperialRating;
+
+    setTimeout(() =&gt; {
+
+        window.EmpireTransitionV.start(
+            prefix,
+            player,
+            demo,
+            &quot;amnesty&quot;,
+            rating,
+            false
+        );
+
+    },100);
+
+})();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="235" name="V — Выборы" tags="" position="3050,2175" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ГЛАВА V
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Последнее слово
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;img class=&quot;c4-council-photo&quot;
+src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/final-voting.png&quot;&gt;
+
+&lt;p&gt;
+К открытию избирательных участков на центральной площади Барселоны собираются несколько тысяч человек. Владельцы ближайших заведений возвращают на улицу столики, а сотрудники городской администрации устанавливают ограждения вокруг памятника действующему Императору.
+&lt;/p&gt;
+
+&lt;p&gt;
+У подножия монумента уже приготовлены строительные леса.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Представители администрации отказываются уточнять, для чего именно.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $generalAmnesty is true)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ВСЕОБЩАЯ АМНИСТИЯ
+&lt;/div&gt;
+
+&lt;p&gt;
+Указом Артемия I Великого все задержанные в период действия чрезвычайных распоряжений освобождены.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+](else:)[
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+В АМНИСТИИ ОТКАЗАНО
+&lt;/div&gt;
+
+&lt;p&gt;
+Ранее вынесенные постановления о задержании сохраняют юридическую силу.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+]
+
+(if: $player is &quot;Артём&quot; and $ivEndCustody is true)[
+
+&lt;p&gt;
+Сотрудник Тайной канцелярии сопровождает Вас к избирательному участку. Согласно действующему законодательству содержание под стражей не лишает Вас права выбирать главу государства.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы намерены воспользоваться предоставленной возможностью.
+&lt;/p&gt;
+
+]
+
+(if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Председатель избирательной комиссии передаёт Вам журнал регистрации и просит занять место рядом с урной для голосования.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А мой бюллетень?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Алла, мы с Вами это уже обсуждали.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+КАНДИДАТЫ НА ПОСТ ГЛАВЫ ГОСУДАРСТВА
+&lt;/div&gt;
+
+&lt;p&gt;
+♛ Артемий I Великий
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Действующий Император Всея Барселоны
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Поддержка населения — (print: $imperialRating)%.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+◆ Виктория Саженева
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-note&quot;&gt;
+Свергательница высшей власти
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Поддержка населения — (print: 100 - $imperialRating)%.
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Председатель комиссии проверяет целостность пломб и в присутствии наблюдателей демонстрирует пустую избирательную урну.
+&lt;/p&gt;
+
+&lt;p&gt;
+По просьбе одного из присутствующих процедура проводится повторно.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Алла выглядит несколько оскорблённой.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Пройти на избирательный участок&quot;)[
+(go-to: &quot;V — Тайное голосование&quot;)
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="236" name="V — Империя продолжается" tags="" position="2900,2350" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+1 ЯНВАРЯ · БАРСЕЛОНСКАЯ ИМПЕРИЯ
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Империя продолжается
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Председатель избирательной комиссии в последний раз сверяет результаты с протоколом и передаёт документ представителям государственной прессы.
+&lt;/p&gt;
+
+&lt;p&gt;
+На центральной площади начинается прямая трансляция из Императорского дворца.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+ОФИЦИАЛЬНЫЕ РЕЗУЛЬТАТЫ ВЫБОРОВ
+&lt;/div&gt;
+
+&lt;br&gt;
+
+По результатам состоявшегося голосования главой Барселонской Империи избран
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;div style=&quot;text-align:center;font-size:23px;&quot;&gt;
+♛
+&lt;br&gt;
+АРТЕМИЙ I ВЕЛИКИЙ
+&lt;/div&gt;
+
+&lt;br&gt;
+
+Действующий Император Всея Барселоны сохраняет свои полномочия.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+Над дворцом вновь поднимают государственный флаг. На площади разворачивают праздничные транспаранты, а сотрудники городской администрации приступают к демонтажу строительных лесов вокруг памятника.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Как выяснилось, монумент действительно нуждался в небольшой реставрации.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Вам возвращают государственную печать и предлагают выйти на балкон. Внизу уже собрались тысячи людей, ожидающих первого обращения избранного главы государства.
+&lt;/p&gt;
+
+&lt;p&gt;
+Секретарь протягивает Вам подготовленный текст.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Может быть, на этот раз я всё-таки напишу его сам?
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Вы находите супруга у окна его кабинета. Увидев Вас, он откладывает приготовленное обращение и осторожно интересуется, закончилось ли на сегодня обсуждение государственных вопросов.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Семейных — совершенно точно нет.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Артемий подходит к Вам с двумя бокалами и предлагает выпить за сохранение государственного порядка.
+&lt;/p&gt;
+
+&lt;p&gt;
+В этот момент сотрудник Канцелярии приносит Вам частную телеграмму от супруги.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете прочитать её после второго бокала.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+Вы получаете официальное уведомление о сохранении действующего состава государственного аппарата.
+&lt;/p&gt;
+
+(if: $c4Heir is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+Распоряжение о престолонаследии также остаётся в силе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Что ж, торопиться, в сущности, некуда.
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Через несколько минут поступает заявка на перемещение холодильника.
+&lt;/p&gt;
+
+]
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p&gt;
+Главный редактор просит Вас подготовить праздничный выпуск газеты. Вы открываете чистую страницу и некоторое время обдумываете заголовок.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+«В Барселонской Империи ничего не изменилось». На удивление точная формулировка.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+В редакцию поступает распоряжение подготовить праздничное обращение Императора. Вы привычным движением открываете архив прошлогодних выступлений.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+В конце концов, год можно заменить и вручную.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Вы аккуратно подшиваете итоговый протокол в папку и передаёте её председателю комиссии.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Поздравляю, Алла. Ваш кандидат победил.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Какой неожиданный результат.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+На улицах Барселоны начинается праздничный салют. Дворец открывает двери для приглашённых гостей, а государственные радиостанции готовятся к трансляции новогоднего обращения.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+БАРСЕЛОНСКАЯ ИМПЕРИЯ
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Да здравствует Император!
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="237" name="V — Новая Барселона" tags="" position="3200,2350" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+1 ЯНВАРЯ · БАРСЕЛОНА
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Новая Барселона
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+После оглашения результатов председатель избирательной комиссии ещё некоторое время остаётся за столом. Он сверяет цифры, просматривает последний бюллетень и просит секретаря принести новый государственный бланк.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Какой именно?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Желательно без Императора в верхнем углу.
+&lt;/p&gt;
+
+&lt;div class=&quot;v4-document&quot;&gt;
+
+&lt;div class=&quot;v4-document-title&quot;&gt;
+ОФИЦИАЛЬНЫЕ РЕЗУЛЬТАТЫ ВЫБОРОВ
+&lt;/div&gt;
+
+&lt;br&gt;
+
+По результатам состоявшегося голосования главой государства избрана
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;div style=&quot;text-align:center;font-size:23px;&quot;&gt;
+◆
+&lt;br&gt;
+ВИКТОРИЯ САЖЕНЕВА
+&lt;/div&gt;
+
+&lt;br&gt;
+
+Полномочия действующего Императора прекращены.
+
+&lt;/div&gt;
+
+&lt;p&gt;
+С центральной площади доносятся первые приветственные возгласы. Через несколько минут над зданием правительства поднимается фиолетовый флаг с тремя золотыми перьями.
+&lt;/p&gt;
+
+&lt;p&gt;
+Рабочие городской администрации получают распоряжение приступить к демонтажу памятника Артемию Великому.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Предусмотрительно установленные строительные леса существенно упрощают задачу.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Артемий&quot;)[
+
+&lt;p&gt;
+Вы в последний раз осматриваете кабинет, в котором провели последние годы. Секретарь помогает Вам собрать личные вещи и осторожно снимает со стола именную табличку.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Ваше Величество, куда доставить памятник?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы впервые задумываетесь о высоте потолков в собственной квартире.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Роман&quot;)[
+
+&lt;p&gt;
+Виктория появляется в дверях Вашего кабинета уже без сопровождения. Сотрудники Тайной канцелярии встают со своих мест.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Госпожа Президент, какие будут распоряжения?
+&lt;/p&gt;
+
+&lt;p&gt;
+Она смотрит на Вас и улыбается.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Ром, мы домой сегодня вообще пойдём?
+&lt;/p&gt;
+
+](else-if: $player is &quot;Ася&quot;)[
+
+&lt;p&gt;
+Вы находите Артемия у окна бывшего императорского кабинета. Он задумчиво наблюдает за происходящим на площади.
+&lt;/p&gt;
+
+&lt;p&gt;
+— Интересно, а позолоту они куда денут?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Вы решаете, что обсуждение семейного бюджета вполне может подождать до завтра.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Валерий&quot;)[
+
+&lt;p&gt;
+На Ваш стол ложится новое штатное расписание. Вы внимательно изучаете перечень обязанностей руководителя технического департамента.
+&lt;/p&gt;
+
+&lt;p&gt;
+Отдельный пункт о перемещении крупногабаритного холодильного оборудования отсутствует.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Возможно, именно ради этого и стоило бороться за перемены.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Мария&quot;)[
+
+&lt;p&gt;
+В редакции «Барселонских ведомостей» впервые за долгое время никто не требует предварительного согласования первой полосы.
+&lt;/p&gt;
+
+&lt;p&gt;
+Вы отправляете номер в печать и оставляете на столе записную книжку.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Завтра у Вас наконец будет выходной.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Артём&quot;)[
+
+&lt;p&gt;
+Представитель нового правительства сообщает о прекращении деятельности Министерства пропаганды и создании независимой государственной редакции.
+&lt;/p&gt;
+
+&lt;p&gt;
+— А кто будет её возглавлять?
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Собеседник несколько удивлён тем, что Вы вообще задаёте этот вопрос.
+&lt;/p&gt;
+
+](else-if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Вы ещё раз проверяете итоговый протокол, пересчитываете бюллетени и внимательно осматриваете избирательную урну.
+&lt;/p&gt;
+
+&lt;p&gt;
+Председатель комиссии осторожно интересуется, всё ли в порядке.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Нет. Но нарушений действительно не обнаружено.
+&lt;/p&gt;
+
+]
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+&lt;p&gt;
+Виктория выходит на балкон правительственного дворца. На площади разворачивают фиолетовые знамёна, а над крышами Барселоны вспыхивает праздничный салют.
+&lt;/p&gt;
+
+&lt;p&gt;
+Впервые за долгие годы новогоднее обращение к гражданам страны будет произносить другой человек.
+&lt;/p&gt;
+
+&lt;div class=&quot;chapter-task&quot;&gt;
+
+&lt;div class=&quot;chapter-task-title&quot;&gt;
+ВИКТОРИЯ САЖЕНЕВА
+&lt;/div&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Сторонница Всеобщих Выборов
+&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="238" name="V — Тайное голосование" tags="" position="3050,2300" size="100,100">{
+&lt;div class=&quot;intro-card chapter-card&quot;&gt;
+
+&lt;div class=&quot;chapter-number&quot;&gt;
+ИЗБИРАТЕЛЬНЫЙ УЧАСТОК № 1
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-title&quot;&gt;
+Тайное голосование
+&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;◆&lt;/div&gt;
+
+(if: $player is &quot;Алла&quot;)[
+
+&lt;p&gt;
+Вам выдают журнал регистрации и предлагают занять место непосредственно возле избирательной урны.
+&lt;/p&gt;
+
+&lt;p&gt;
+Председатель комиссии некоторое время наблюдает за Вами, после чего переставляет свой стул поближе.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+— Надеюсь, Вы не возражаете?
+&lt;/p&gt;
+
+](else:)[
+
+&lt;p&gt;
+Сотрудник избирательной комиссии сверяет Ваши документы с регистрационным списком и передаёт Вам бюллетень.
+&lt;/p&gt;
+
+&lt;p&gt;
+За плотной бархатной занавеской находится небольшой письменный стол.
+&lt;/p&gt;
+
+&lt;p class=&quot;chapter-gold&quot;&gt;
+Впервые за сегодняшний день Вы остаётесь наедине со своим решением.
+&lt;/p&gt;
+
+]
+
+&lt;div id=&quot;election-v&quot;&gt;
+
+&lt;div class=&quot;ev-body&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;ev-status&quot;&gt;
+Подготовка избирательного участка…
+&lt;/div&gt;
+
+&lt;div class=&quot;ev-next&quot; style=&quot;display:none;&quot;&gt;
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+(link: &quot;Огласить результаты выборов&quot;)[
+
+&lt;script&gt;
+(() =&gt; {
+
+    const state = window.EmpireElectionV.result();
+
+    const r = state.result;
+
+    $electionWinner = r.winner;
+
+    $electionMyVote = state.myVote || &quot;&quot;;
+
+    $electionEmperorScore = r.emperorScore;
+
+    $electionVictoriaScore = r.victoriaScore;
+
+    $electionSpoiled = r.spoiled;
+
+    $achievementAgainstAll =
+        state.myVote === &quot;against&quot;;
+
+})();
+&lt;/script&gt;
+
+(if: $electionWinner is &quot;Артемий&quot;)[
+
+(go-to: &quot;V — Империя продолжается&quot;)
+
+](else:)[
+
+(go-to: &quot;V — Новая Барселона&quot;)
+
+]
+
+]
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+
+    const player = $player;
+    const prefix = $sessionPrefix;
+    const demo = $rehearsal;
+    const rating = $imperialRating;
+
+    const loyal = [];
+
+    if ($relationAsya === 10) loyal.push(&quot;Ася&quot;);
+    if ($relationArtem === 10) loyal.push(&quot;Артём&quot;);
+    if ($relationValera === 10) loyal.push(&quot;Валерий&quot;);
+    if ($relationMaria === 10) loyal.push(&quot;Мария&quot;);
+    if ($relationRoman === 10) loyal.push(&quot;Роман&quot;);
+
+    setTimeout(() =&gt; {
+
+        window.EmpireElectionV.mount(
+
+            document.getElementById(&quot;election-v&quot;),
+
+            prefix,
+
+            player,
+
+            demo,
+
+            rating,
+
+            loyal
+
+        );
+
+    },100);
+
+})();
+&lt;/script&gt;
+
+&lt;/div&gt;
+}</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
