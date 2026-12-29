@@ -94393,6 +94393,25 @@ if (stage === 0) {
             if (stage === 4 && !state.answered) {
 
                 heading("ЗАКРЫТОЕ СОВЕЩАНИЕ");
+paragraph(
+    "Секретарь раздаёт бюллетени Асе, Артёму, " +
+    "Марии, Валерию и Артемию. Перед Аллой " +
+    "он кладёт журнал регистрации, а перед " +
+    "Романом — отдельную папку с грифом " +
+    "«Совершенно секретно»."
+);
+
+paragraph(
+    "Правом голоса по вопросу публикации материалов " +
+    "обладают пять членов правительства. " +
+    "Остальным двоим предстоит принять решения, " +
+    "которые в общий протокол голосования не войдут."
+);
+
+gold(
+    "— Прошу Вас не путать отсутствие права " +
+    "голоса с отсутствием ответственности."
+);
 
                 paragraph(
 
@@ -94554,21 +94573,35 @@ if (stage === 0) {
 
             documentCard(
 
-                "О ПУБЛИКАЦИИ МАТЕРИАЛОВ\n\n" +
+    "О ПУБЛИКАЦИИ МАТЕРИАЛОВ\n\n" +
 
-                "За — " + r.open + ".\n" +
+    "Присутствовали — 7.\n" +
 
-                "Против — " + r.closed + ".\n\n" +
+    "Обладали правом голоса — 5.\n" +
 
-                (r.published
+    "Получено бюллетеней — " +
+    (Number(r.open) + Number(r.closed)) +
+    ".\n\n" +
 
-                    ? "Материалы подлежат опубликованию " +
-                      "до начала выборов."
+    "За публикацию — " + r.open + ".\n" +
 
-                    : "Материалы остаются на закрытом хранении " +
-                      "до объявления результатов выборов.")
+    "Против публикации — " + r.closed + ".\n\n" +
 
-            );
+    (r.published
+
+        ? "ПОСТАНОВИЛИ\n\n" +
+
+          "Опубликовать материалы чрезвычайного " +
+          "заседания до начала голосования " +
+          "по вопросу о дальнейшей судьбе Империи."
+
+        : "ПОСТАНОВИЛИ\n\n" +
+
+          "Сохранить материалы чрезвычайного " +
+          "заседания в закрытом архиве до " +
+          "официального объявления результатов выборов.")
+
+);
 
             if (r.temporaryRoman) {
 
@@ -95129,6 +95162,26 @@ const waiting =
     };
 
 })();
+
+/* ==========================================
+   ВЫБОРЫ — СКЛОНЕНИЕ ГОЛОСОВ
+========================================== */
+
+window.EmpireVoteLabel = function (value) {
+
+    const n = Number(value);
+
+    if (n === 1) {
+        return n + " голос";
+    }
+
+    if (n >= 2 && n <= 4) {
+        return n + " голоса";
+    }
+
+    return n + " голосов";
+
+};
 window.EmpireElectionV = (() => {
 
     let finalState = null;
@@ -95464,17 +95517,74 @@ window.EmpireElectionV = (() => {
 
         function result(data) {
 
-            if (revealed) return;
+    if (revealed) return;
 
-            revealed = true;
+    const tally = data?.result;
 
-            clearTimeout(timer);
+    if (tally) {
 
-            if (!admin) finalState = data;
+        for (const key of [
 
-            body.replaceChildren();
+            "rating",
+            "emperorVotes",
+            "victoriaVotes",
+            "spoiled"
 
-            const r = data.result;
+        ]) {
+
+            if (
+                typeof tally[key] === "string" &&
+                /^\d+(\.\d+)?$/.test(tally[key])
+            ) {
+
+                tally[key] = Number(tally[key]);
+
+            }
+
+        }
+
+    }
+
+    if (
+        !tally ||
+
+        ![
+            tally.emperorVotes,
+            tally.victoriaVotes,
+            tally.spoiled
+
+        ].every(
+            n => Number.isInteger(n) && n >= 0
+        ) ||
+
+        tally.emperorVotes +
+        tally.victoriaVotes +
+        tally.spoiled !== 7 ||
+
+        !Number.isFinite(tally.rating) ||
+
+        tally.rating < 0 ||
+
+        tally.rating > 100
+
+    ) {
+
+        throw Error(
+            "Получен неполный протокол голосования. " +
+            "Обновите результаты."
+        );
+
+    }
+
+    revealed = true;
+
+    clearTimeout(timer);
+
+    if (!admin) finalState = data;
+
+    body.replaceChildren();
+
+    const r = data.result;
 
             status.textContent =
                 "Получены все семь бюллетеней.";
@@ -95535,8 +95645,9 @@ window.EmpireElectionV = (() => {
 
             body.appendChild(panel);
 
-            let e = r.rating;
-            let v = 100 - r.rating;
+            let e = Number(r.rating);
+
+let v = 100 - Number(r.rating);
 
             const list = [];
 
@@ -95625,21 +95736,93 @@ window.EmpireElectionV = (() => {
 
                 summary.innerHTML = `
 
-                    <div class="c4-document">
-                        ИТОГОВЫЙ ПРОТОКОЛ<br><br>
-                        Артемий — ${r.emperorVotes} голосов.<br>
-                        Виктория — ${r.victoriaVotes} голосов.<br>
-                        Испорчено — ${r.spoiled}.<br><br>
-                        Итоговые баллы — ${e} / ${v}.
-                    </div>
+    <div class="c4-document">
 
-                    <div class="ev-winner">
-                        ${r.winner === "Артемий"
-                            ? "♛ Артемий I Великий"
-                            : "◆ Виктория Саженева"}
-                    </div>
+        <div style="
+            text-align:center;
+            font-weight:bold;
+            letter-spacing:1.5px;
+        ">
+            ИТОГОВЫЙ ПРОТОКОЛ
+        </div>
 
-                `;
+        <br>
+
+        Избирательная комиссия
+        Барселонской Империи.
+
+        <br><br>
+
+        Выдано бюллетеней — 7.<br>
+
+        Получено бюллетеней — 7.<br>
+
+        Признано недействительными — ${r.spoiled}.
+
+        <br><br>
+
+        <strong>ПОДДЕРЖКА НАСЕЛЕНИЯ</strong>
+
+        <br><br>
+
+        Артемий — ${r.rating}%.<br>
+
+        Виктория — ${100 - r.rating}%.
+
+        <br><br>
+
+        <strong>РЕЗУЛЬТАТЫ ГОЛОСОВАНИЯ</strong>
+
+        <br><br>
+
+        Артемий —
+        ${window.EmpireVoteLabel(r.emperorVotes)}.
+
+        <br>
+
+        Виктория —
+        ${window.EmpireVoteLabel(r.victoriaVotes)}.
+
+        <br><br>
+
+        Каждый действительный голос
+        соответствует двадцати дополнительным
+        баллам поддержки.
+
+        <br><br>
+
+        <strong>ИТОГОВЫЕ БАЛЛЫ</strong>
+
+        <br><br>
+
+        Артемий —
+        ${Number(r.emperorScore ?? e)}.
+
+        <br>
+
+        Виктория —
+        ${Number(r.victoriaScore ?? v)}.
+
+        <br><br>
+
+        Подсчёт завершён.
+        Результаты зарегистрированы.
+
+    </div>
+
+    <div class="ev-winner">
+
+        ${r.winner === "Артемий"
+
+            ? "♛ Артемий I Великий"
+
+            : "◆ Виктория"
+
+        }
+
+    </div>
+
+`;
 
                 body.appendChild(summary);
 
@@ -99803,26 +99986,26 @@ if (
 
         const lines = [
 
-            "Артемий — " +
-            Number(e.emperorVotes) +
-            " голосов.",
+    "Артемий — " +
+    window.EmpireVoteLabel(e.emperorVotes) +
+    ".",
 
-            "Виктория — " +
-            Number(e.victoriaVotes) +
-            " голосов.",
+    "Виктория — " +
+    window.EmpireVoteLabel(e.victoriaVotes) +
+    ".",
 
-            "Испорчено бюллетеней — " +
-            Number(e.spoiled) + ".",
+    "Недействительных бюллетеней — " +
+    Number(e.spoiled) + ".",
 
-            "Итоговые баллы — " +
-            Number(e.emperorScore) +
-            " / " +
-            Number(e.victoriaScore) + ".",
+    "По итогам голосования Артемий получил " +
+    Number(e.emperorScore) +
+    " баллов, Виктория — " +
+    Number(e.victoriaScore) + ".",
 
-            "Победитель — " +
-            e.winner + "."
+    "Победитель — " +
+    e.winner + "."
 
-        ];
+];
 
         for (const line of lines) {
 
@@ -99905,11 +100088,21 @@ if (
 
                 "p",
 
-                "За публикацию материалов — " +
-                m.openVotes +
+                "На чрезвычайном заседании присутствовали " +
+"все семь членов правительства. " +
 
-                ". Против — " +
-                m.closedVotes + "."
+"Из пяти участников, обладавших правом голоса " +
+"по вопросу публикации материалов, " +
+
+"за публикацию проголосовали " +
+m.openVotes +
+
+", против — " +
+m.closedVotes +
+
+". Алла отвечала за регистрацию результатов, " +
+"а решение Романа было оформлено " +
+"отдельным документом."
 
             )
 
@@ -148136,15 +148329,35 @@ if (
 
 &lt;br&gt;&lt;br&gt;
 
-По вопросу публикации материалов заседания получены следующие результаты.
+По вопросу публикации материалов чрезвычайного заседания правом голоса обладали пять членов правительства.
 
 &lt;br&gt;&lt;br&gt;
 
-За — (print: $c4OpenVotes).
+Допущены к голосованию — Ася, Артём, Мария, Валерий и Артемий.
+
+&lt;br&gt;&lt;br&gt;
+
+Ответственная за регистрацию результатов — Алла.
+
+&lt;br&gt;&lt;br&gt;
+
+Решение Верховного канцлера зарегистрировано отдельным документом.
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;strong&gt;РЕЗУЛЬТАТЫ ГОЛОСОВАНИЯ&lt;/strong&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+За публикацию — (print: $c4OpenVotes).
 
 &lt;br&gt;
 
-Против — (print: $c4ClosedVotes).
+Против публикации — (print: $c4ClosedVotes).
+
+&lt;br&gt;
+
+Воздержались — 0.
 
 &lt;br&gt;&lt;br&gt;
 
