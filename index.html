@@ -81355,7 +81355,50 @@ if (
         });
 
     }
+/* ==========================================
+   ДЕБАТЫ — ОЧЕРЕДЬ РЕАКЦИЙ
+========================================== */
 
+let reactionTail = Promise.resolve();
+
+function queueReaction(packet) {
+
+    const id = generation;
+
+    reactionTail = reactionTail.then(() => {
+
+        if (
+
+            id !== generation ||
+
+            !root?.isConnected ||
+
+            current?.phase !== "speech" ||
+
+            current.question !== packet.p_question ||
+
+            current.speaker !== packet.p_speaker ||
+
+            clock() < current.clip_start ||
+
+            clock() >= current.clip_end ||
+
+            current.my_count >= 3
+
+        ) return;
+
+        return send("react", packet);
+
+    }).catch(error => {
+
+        console.warn(
+            "Ошибка отправки реакции:",
+            error
+        );
+
+    });
+
+}
 
     async function send(action,extra) {
 
@@ -81539,15 +81582,15 @@ if (
 
                     } else {
 
-                        send("react",{
+                        queueReaction({
 
-                            p_question:data.question,
+    p_question: data.question,
 
-                            p_speaker:data.speaker,
+    p_speaker: data.speaker,
 
-                            p_reaction:key
+    p_reaction: key
 
-                        });
+});
 
                     }
 
