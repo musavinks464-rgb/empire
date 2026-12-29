@@ -29490,6 +29490,51 @@ body.empire-final-running #barcelona-fm {
         #ffe2a0
     );
 
+}
+/* ==========================================
+   ФИНАЛ — СИСТЕМНОЕ УВЕДОМЛЕНИЕ
+========================================== */
+
+.f5-denied {
+
+    margin: 20px auto 0;
+
+    padding: 18px;
+
+    border: 1px solid #95734c;
+
+    color: #e3cda9;
+
+    background: #120d0be8;
+
+    line-height: 1.6;
+
+    font-size: 16px;
+
+    text-align: center;
+
+    animation: empireDeniedAppear 1.2s ease both;
+
+}
+
+@keyframes empireDeniedAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function () {
     const base = "https://raw.githubusercontent.com/musavinks464-rgb/-/main/";
 
@@ -34348,17 +34393,130 @@ window.EmpireDebate?.attach(
             }
         };
 
-        refresh.onclick = function () {
-            command("status");
-        };
+        /* ==========================================
+   КАБИНЕТ ВИКТОРИИ
+   АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ РЕЙТИНГА
+========================================== */
 
-        block.addEventListener("toggle", function () {
+refresh.onclick = function () {
 
-            if (block.open) {
-                command("status");
-            }
+    command("status");
 
-        });
+};
+
+let ratingTimer = null;
+
+let ratingLoading = false;
+
+async function refreshLiveRating() {
+
+    if (!block.isConnected || !block.open) {
+
+        clearInterval(ratingTimer);
+
+        ratingTimer = null;
+
+        return;
+
+    }
+
+    if (
+        document.hidden ||
+        busy ||
+        ratingLoading ||
+        !session ||
+        !Empire.adminDb
+    ) return;
+
+    ratingLoading = true;
+
+    const currentSession = session;
+
+    try {
+
+        const { data, error } =
+            await Empire.adminDb.rpc(
+
+                "empire_control",
+
+                {
+
+                    p_action: "status",
+
+                    p_session: currentSession
+
+                }
+
+            );
+
+        if (error) throw error;
+
+        if (
+            !block.isConnected ||
+            !block.open ||
+            busy ||
+            session !== currentSession ||
+            data?.session !== currentSession ||
+            data.rating == null
+        ) return;
+
+        const rating = Number(data.rating);
+
+        if (
+            !Number.isFinite(rating) ||
+            rating < 0 ||
+            rating > 100
+        ) return;
+
+        /* ПОДДЕРЖКА ИМПЕРАТОРА */
+
+        find(".control-imperial").textContent =
+            rating + "%";
+
+        /* ПОДДЕРЖКА ВИКТОРИИ */
+
+        find(".control-victoria").textContent =
+            (100 - rating) + "%";
+
+        /* ПОЛОСА РЕЙТИНГА */
+
+        find(".control-scale-fill").style.width =
+            rating + "%";
+
+    } catch (error) {
+
+        console.warn(
+            "Не удалось обновить рейтинг:",
+            error
+        );
+
+    } finally {
+
+        ratingLoading = false;
+
+    }
+
+}
+
+block.addEventListener("toggle", function () {
+
+    clearInterval(ratingTimer);
+
+    ratingTimer = null;
+
+    if (!block.open) return;
+
+    command("status");
+
+    ratingTimer = setInterval(
+
+        refreshLiveRating,
+
+        8000
+
+    );
+
+});
 
     }
 
@@ -98939,6 +99097,68 @@ if (state !== newState) {
                 2
             );
 
+/* ==========================================
+   КАБИНЕТ № 4 — СОХРАНЕНИЕ ПРОСМОТРА
+========================================== */
+
+const boardKey =
+
+    Number(state.session) > 0 &&
+    state.character &&
+    state.winner
+
+    ? "Empire.board.v1:" +
+
+      JSON.stringify([
+
+          state.session,
+          state.character,
+          state.winner
+
+      ])
+
+    : null;
+
+let seen = false;
+
+try {
+
+    seen =
+
+        !!boardKey &&
+
+        sessionStorage.getItem(boardKey) === "ready";
+
+} catch {}
+
+
+/* ПОВТОРНОЕ ПОСЕЩЕНИЕ */
+
+if (seen) {
+
+    createBoard();
+
+    camera(null, 1, 0);
+
+    board.querySelectorAll(
+        "[data-thread]"
+    ).forEach(line => {
+
+        line.style.transition = "none";
+
+        line.style.opacity = "1";
+
+    });
+
+    const cover = board.querySelector(
+        ".f5-unknown"
+    );
+
+    cover.style.transition = "none";
+
+    cover.style.opacity = "0";
+
+} else {
 
             /* ШАГИ */
 
@@ -99113,12 +99333,33 @@ window.EmpireFinalSeven.stopWalking();
             await sleep(4400);
 
 
-            caption("Виктория Саженева");
+            caption("Виктория");
 
-            await sleep(3200);
+await sleep(3200);
 
 
-            /* ПЕРЕХОД В ИНТЕРАКТИВНЫЙ РЕЖИМ */
+/* СОХРАНЯЕМ ЗАВЕРШЕНИЕ РОЛИКА */
+
+if (boardKey) {
+
+    try {
+
+        sessionStorage.setItem(
+
+            boardKey,
+
+            "ready"
+
+        );
+
+    } catch {}
+
+}
+
+}
+
+
+/* ПЕРЕХОД В ИНТЕРАКТИВНЫЙ РЕЖИМ */
 
             window.EmpireFinalSeven.dangerVolume(
                 .2,
@@ -101745,10 +101986,14 @@ window.EmpireFinalCredits = (() => {
    ВОЗВРАЩЕНИЕ К НАЧАЛУ ИСТОРИИ
 ========================================== */
 
+/* ==========================================
+   ПОСЛЕ ТИТРОВ
+   ПОСЛЕДНЯЯ ГОСУДАРСТВЕННАЯ УСЛУГА
+========================================== */
+
 function restart(state) {
 
     const screen = state.screen;
-
 
     screen.innerHTML = `
 
@@ -101762,16 +102007,13 @@ function restart(state) {
 
                 </h1>
 
-
                 <div class="f5-restart-image"></div>
-
 
                 <div class="chapter-divider">
 
                     ◆
 
                 </div>
-
 
                 <button class="f5-button">
 
@@ -101785,12 +102027,11 @@ function restart(state) {
 
                 </button>
 
-
                 <div
                     class="f5-system"
                     role="status"
-                    aria-live="polite"
-                ></div>
+                    aria-live="polite">
+                </div>
 
             </div>
 
@@ -101810,29 +102051,23 @@ function restart(state) {
     ].find(
 
         passage =>
-            passage.getAttribute("name")
-            === "Пролог"
+            passage.getAttribute("name") === "Пролог"
 
     );
 
-
     if (original) {
 
-        const parsed =
-            new DOMParser().parseFromString(
+        const parsed = new DOMParser().parseFromString(
 
-                original.textContent,
+            original.textContent,
 
-                "text/html"
+            "text/html"
 
-            );
+        );
 
-
-        const source =
-            parsed.querySelector(
-                "img.intro-art"
-            );
-
+        const source = parsed.querySelector(
+            "img.intro-art"
+        );
 
         if (source) {
 
@@ -101840,12 +102075,9 @@ function restart(state) {
 
             picture.className = "intro-art";
 
-            picture.src =
-                source.getAttribute("src");
+            picture.src = source.getAttribute("src");
 
-            picture.alt =
-                "Барселонская Империя";
-
+            picture.alt = "Барселонская Империя";
 
             screen.querySelector(
 
@@ -101858,12 +102090,9 @@ function restart(state) {
     }
 
 
-    const button =
-        screen.querySelector("button");
+    const button = screen.querySelector("button");
 
-
-    const system =
-        screen.querySelector(".f5-system");
+    const system = screen.querySelector(".f5-system");
 
 
     /* ВИКТОРИЯ */
@@ -101892,7 +102121,6 @@ function restart(state) {
         button.style.opacity = ".35";
 
         button.style.cursor = "not-allowed";
-
 
         system.innerHTML = `
 
