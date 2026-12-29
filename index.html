@@ -68794,7 +68794,18 @@ root.dataset.fourthCompleted = String(
                 );
 
             }
+if (
+    player === "Валерий" &&
+    typeof data.fourthGoal === "boolean"
+) {
+    root.dataset.fourthGoal = String(
+        data.fourthGoal
+    );
 
+    if (!data.fourthGoal) {
+        root.dataset.fourthCompleted = "false";
+    }
+}
             const visibleCompleted = new Set(
 
     data.completed.map(Number)
@@ -93978,11 +93989,40 @@ window.EmpireCouncilIV = (() => {
 
             }
 
-            const s = state.snapshot;
+        const s = state.snapshot;
 
-            if (stage === 0) {
+if (
+    !demo &&
+    player === "Валерий" &&
+    s?.heir === player
+) {
 
-                heading("ЗАСЕДАНИЕ ОТКРЫТО");
+    const route = root.querySelector(
+        ".c4-heir-route tw-link"
+    );
+
+    if (route) {
+
+        heading("ЛИЧНО В РУКИ");
+
+        paragraph(
+            "Пока секретарь сверяет список присутствующих, " +
+            "сотрудник Императорской канцелярии просит " +
+            "Вас на минуту выйти в коридор."
+        );
+
+        button(
+            "Получить личное распоряжение",
+            () => route.click()
+        );
+
+        return;
+    }
+}
+
+if (stage === 0) {
+
+    heading("ЗАСЕДАНИЕ ОТКРЫТО");
 
                 paragraph(
 
@@ -138834,7 +138874,7 @@ window.EmpireSoyka?.open();
 
 &lt;div class=&quot;chapter-task&quot;&gt;
 
-(if: $thirdHeirName is &quot;Валерий&quot;)[
+(if: $rehearsal is true and $thirdHeirName is &quot;Валерий&quot;)[
 &lt;div class=&quot;chapter-choice&quot;&gt;
 (link: &quot;Получить личное распоряжение&quot;)[
 (go-to: &quot;Валерий — Вакантная должность&quot;)
@@ -139227,7 +139267,19 @@ transform:rotate(-1deg);&quot;&gt;
 
 &lt;/div&gt;
 
+(if: $c4Heir is &quot;Валерий&quot;)[
+
+&lt;div class=&quot;chapter-choice&quot;&gt;
+
+[[Вернуться в зал заседаний-&gt;IV — Чрезвычайное заседание]]
+
+&lt;/div&gt;
+
+](else:)[
+
 (display: &quot;IV — Приглашение&quot;)
+
+]
 
 &lt;/div&gt;
 }</tw-passagedata><tw-passagedata pid="198" name="Ася — Собственноручно" tags="" position="2675,275" size="100,100">{
@@ -147878,6 +147930,29 @@ alt=&quot;Большой зал заседаний Императорского 
 
 &lt;div id=&quot;c4-room&quot;&gt;
 
+(if: $player is &quot;Валерий&quot; and $v4FourthGoal is false)[
+
+&lt;div class=&quot;c4-heir-route&quot; style=&quot;display:none;&quot;&gt;
+
+(link: &quot;Получить личное распоряжение&quot;)[
+
+&lt;script&gt;
+const appointment = window.EmpireCouncilIV.result().snapshot;
+
+$thirdMinister = appointment.minister === &quot;Валерий&quot;;
+&lt;/script&gt;
+
+(set: $thirdHeirName to &quot;Валерий&quot;)
+(set: $c4Heir to &quot;Валерий&quot;)
+
+(go-to: &quot;Валерий — Вакантная должность&quot;)
+
+]
+
+&lt;/div&gt;
+
+]
+
 &lt;div class=&quot;c4-content&quot;&gt;&lt;/div&gt;
 
 &lt;div class=&quot;c4-status&quot;&gt;
@@ -147904,6 +147979,23 @@ alt=&quot;Большой зал заседаний Императорского 
     $c4TemporaryRoman = state.result.temporaryRoman;
 
     $c4Heir = state.snapshot.heir || &quot;&quot;;
+
+if (
+    !$rehearsal &amp;&amp;
+    state.character === &quot;Валерий&quot; &amp;&amp;
+    state.snapshot.heir === &quot;Валерий&quot;
+) {
+
+    $v4Heir = true;
+
+    $v4FourthGoal = true;
+
+    $achievementAppetite = true;
+
+    $achievementSubstitute =
+        state.snapshot.minister === &quot;Валерий&quot;;
+
+}
 
     $c4OpenVotes = state.result.open;
 
