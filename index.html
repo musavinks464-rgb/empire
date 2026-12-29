@@ -81717,19 +81717,20 @@ clock() >= data.clip_end;
 
             root.replaceChildren(
 
-                node(
+    node(
 
-                    "div",
+        "div",
 
-                    "martial-notice",
+        "martial-notice",
 
-                    "ВВЕДЕНО ВОЕННОЕ ПОЛОЖЕНИЕ. " +
+        "Дебаты завершены. " +
 
-                    "Поддержка Императора — 100%."
+        "Текущий рейтинг можно проверить " +
+        "в сводке управления игрой."
 
-                )
+    )
 
-            );
+);
 
         } else {
 
@@ -95032,13 +95033,43 @@ window.EmpireTransitionV = (() => {
 
                     if (!alive()) return;
 
-                    state = data;
+state = data;
 
-                }
+}
 
-                render();
+/* ВОССТАНОВЛЕНИЕ РЕЙТИНГА
+ПОСЛЕ ОТМЕНЫ ВОЕННОГО ПОЛОЖЕНИЯ */
 
-                const waiting =
+if (
+    !demo &&
+    section === "decree" &&
+    state.ended
+) {
+
+    if (
+        state.rating == null ||
+        state.rating === "" ||
+        !Number.isFinite(Number(state.rating)) ||
+        Number(state.rating) < 0 ||
+        Number(state.rating) > 100
+    ) {
+
+        throw Error(
+            "Рейтинг после отмены военного положения " +
+            "ещё не получен."
+        );
+
+    }
+
+    state.rating = Number(state.rating);
+
+    window.Empire.rating = state.rating;
+
+}
+
+render();
+
+const waiting =
 
                     section === "decree"
 
@@ -139166,7 +139197,7 @@ window.EmpireSoyka?.open();
 ]
 
 &lt;/div&gt;
-}</tw-passagedata><tw-passagedata pid="197" name="Валерий — Порядок престолонаследия" tags="" position="3300,25" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="197" name="Валерий — Порядок престолонаследия" tags="" position="3300,1150" size="100,100">{
 &lt;div class=&quot;intro-card chapter-card&quot;&gt;
 
 &lt;div class=&quot;chapter-number&quot;&gt;
@@ -148375,11 +148406,9 @@ if (
 
     const result = window.EmpireTransitionV.result();
 
-    $imperialRating = result.rating;
+$imperialRating = Number(result.rating);
 
-    $debateSavedRating = result.rating;
-
-    $lastRatingDelta = 0;
+$lastRatingDelta = 0;
 
 })();
 &lt;/script&gt;
@@ -148449,9 +148478,13 @@ src=&quot;https://raw.githubusercontent.com/musavinks464-rgb/-/main/news-martial
 ОФИЦИАЛЬНАЯ ПОДДЕРЖКА ИМПЕРАТОРА
 &lt;/div&gt;
 
+(unless: $imperialRating is 100)[
+
 &lt;div class=&quot;tv-rating-old&quot;&gt;
 100%
 &lt;/div&gt;
+
+]
 
 &lt;div class=&quot;tv-rating-new&quot;&gt;
 (print: $imperialRating)%
