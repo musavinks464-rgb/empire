@@ -68780,6 +68780,11 @@ root.dataset.fourthCompleted = String(
 
             }
 
+            if (player === "Валерий" && typeof data.fourthGoal === "boolean") {
+                root.dataset.fourthGoal = String(data.fourthGoal);
+                if (!data.fourthGoal) root.dataset.fourthCompleted = "false";
+            }
+
             const visibleCompleted = new Set(
 
     data.completed.map(Number)
