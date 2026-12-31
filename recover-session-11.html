@@ -1,0 +1,73 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Восстановление личного дела</title><style>body{margin:0;padding:24px;background:#171711;color:#ece1c9;font:17px/1.5 system-ui,sans-serif}main{max-width:520px;margin:12vh auto;border:1px solid #6f5a32;padding:24px;background:#242219}h1{font-size:25px;color:#dcbb70}button,select{width:100%;padding:14px;margin:12px 0;border-radius:4px;font:inherit}button{background:#d6b66f;color:#15140d;border:0;font-weight:bold}button:disabled{opacity:.5}a{color:#f4d184}#status{white-space:pre-wrap;overflow-wrap:anywhere}select{background:#f7ecd5;color:#111;box-sizing:border-box}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><main><h1>Восстановление личного дела</h1><p>Откройте эту страницу в том же браузере, в котором играли. Она не сбрасывает решения или характеристики.</p><div id="status" role="status">Проверяем архив…</div><select id="choices" hidden aria-label="Локальные сохранения"></select><button id="recover" disabled hidden>Восстановить выбранное сохранение</button><a id="back" href="./index.html" hidden>Вернуться в игру</a></main><script>
+"use strict";
+const db = supabase.createClient("https://pkjmsaravltvnfsswpqh.supabase.co","sb_publishable_tiLlk2NTD8BR87TCSuZyMg_dahtCZ2i",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const names=new Set(["Пролог","Выбор персонажа","Досье Аси","Досье Артёма","Досье Аллы","Досье Валерия","Досье Марии","Досье Романа","Досье Артемия","Ася — Глава 1","Артём — Глава 1","Алла — Глава 1","Мария — Глава 1","Валерий — Глава 1","Роман — Глава 1","Артемий — Глава 1","Игровые данные","Панель агента","Панель — личность","Панель — улики","Рейтинг репетиции","Панель — досье","Репетиция","Панель — рейтинг","Проверка прессы","Продолжение игры","Проверка сохранения","Тест — Глава 1","Тест — Глава 2","Архив прохождения","Запечатанный приказ","Приказ о начале операции","Изменение характеристик","I — Адаптация","I — Радио","I — Решение радио","I — Аттестация","I — Телеграф","I — Тайна переписки","I — Пресса","I — Инвентаризация","I — Допуск","II — Интриги","Ася — Глава 2","Артём — Глава 2","Алла — Глава 2","Валерий — Глава 2","Мария — Глава 2","Артемий — Глава 2","Роман — Глава 2","Валерий — Связь","Валерий — Семейные обстоятельства","Валерий — Семейное положение","Репетиция — Дружба","Валерий — Предложение","Валерий — Отчёт № 17","Валерий — Особое доверие","Мария — Обработка решения","Мария — Большой брат","Мария — Несанкционированный доступ","Мария — Семейная тайна","Мария — Источники","Мария — Свобода слова","Мария — Профессиональная этика","Ася — Супружеские обязанности","Ася — Женская солидарность","Ася — Авторское право","Ася — Законодательная инициатива","Ася — Семейный совет","Артём — Обработка решения","Артём — Женский вопрос","Артём — Из надёжных источников","Артём — Семейные ценности","Артём — Искусство монтажа","Личные цели","Артём — Оригинал","Артём — Эфирное время","Алла — Обработка решения","Алла — Личная жизнь","Алла — Глас народа","Алла — Народное волеизъявление","Алла — Гражданская сознательность","Алла — Служебный рапорт","Алла — Совершенно секретно","Роман — Обработка решения","Роман — Особое внимание","Роман — Семейные обстоятельства","Роман — Задержание","Роман — Именем Императора","Роман — Государственная тайна","Роман — Расстановка сил","Артемий — Обработка решения","Артемий — Законотворчество","Артемий — Рабочий кабинет","Артемий — Государственная необходимость","Артемий — Доверенные лица","Артемий — Семейное законодательство","Артемий — После меня","Артемий — Всё под контролем","III — Непредвиденные обстоятельства","III — Кадровая проверка","III — Кадровые решения","III — Доверенное лицо","Артём — Глава 3","Алла — Глава 3","Артемий — Глава 3","Валерий — Глава 3","Мария — Глава 3","Ася — Глава 3","Роман — Глава 3","II — Завершение","III — Ответ Императору","Валерий — Посторонний сигнал","Валерий — Радиоперехват","Валерий — Резервный архив","Валерий — Цена информации","Валерий — Административные права","Мария — Приглашение","Мария — У стен есть уши","Мария — Совпадения","Мария — Редакционная политика","Мария — Семейная тайна 3","Ася — Обработка решения 3","Ася — Государственный заказ","Ася — Мастерская","Ася — Пробный оттиск","Ася — Последнее слово","Ася — Право голоса","Ася — Государственный интерес","Роман — Посетитель","Роман — Допрос","Роман — Обработка решения 3","Роман — Показания","Роман — Цена молчания","Роман — Два имени","Роман — Последняя гарантия","Роман — До полуночи","Алла — Камера номер шесть","Алла — Человеческий подход","Алла — Обработка решения 3","Алла — Между нами","Алла — Обещание","Алла — Очень хороший мальчик","Алла — По многочисленным просьбам","Алла — Государственная служба","III — Дополнительное решение","Валерий — Нулевой протокол","Валерий — Время создания","Мария — Вчерашние новости","Мария — Право знать","Артемий — Авторская редакция","Артемий — Чрезвычайное положение","Артемий — Ручное управление","Артемий — Обратная связь","Артемий — Круг доверия","Артемий — Личная преданность","Артём — Новая профессия","Артём — Закрытый показ","Артём — Киностудия","Артём — Премьера","Артём — Волеизъявление","Артём — Последний сеанс","Артём — После титров","III — Завершение","III — Вопрос доверия","IV — Чрезвычайные обстоятельства","Алла — Передача","Алла — Тюремный архив","Артём — Камера 17","Артём — Соседняя камера","IV — Дело 17","IV — После отбоя","V — Репетиция финала","Артём — Задержание","Артём — Доставка","Алла — Список","Мария — Ночной выпуск","Мария — Профессиональная тайна","Мария — Откуда деньги на икру","Мария — Слепая зона","Мария — Семейные обстоятельства","Мария — Человек за соседним столиком","Мария — Редакционное расследование","Мария — Цена правды","Мария — Без права на ответ","Мария — Последний экземпляр","Мария — Завтрашний номер","Мария — Регистрация выпуска","Валерий — Плановое обслуживание","Валерий — Чужая подпись","Валерий — Ручное управление","Валерий — Первоначальный доступ","Валерий — Владелец системы","Валерий — Служебная необходимость","Валерий — Государственная должность","Валерий — Вакантная должность","Валерий — Порядок престолонаследия","Ася — Собственноручно","Ася — Работа на просвет","Ася — Семейный разговор","Ася — Мелкий шрифт","Ася — Женский вопрос","Ася — Право подписи","Ася — Последний экземпляр","Ася — Семейный архив","Роман — Семейный адрес","Роман — Наружное наблюдение","Роман — Особое распоряжение","Роман — Конфликт интересов","Роман — Государственные гарантии","Роман — Служебное соответствие","Роман — Регистрация распоряжения","Роман — После службы","Алла — Камера 18","Алла — Второй экземпляр","Алла — Чистые руки","Артём — Прямой эфир","Артём — Последнее слово","IV — Свидание","IV — Закрытое производство","IV — До заседания","Артемий — Сто процентов","Артемий — Моё правительство","Артемий — Особая корреспонденция","Артемий — Протокол рассадки","Артемий — Седьмой пункт","Артемий — Последняя редакция","Артемий — Регистрация решения","Артемий — Перед закрытыми дверями","IV — Приглашение","IV — Чрезвычайное заседание","IV — Итоговый протокол","IV — Возвращение к нормальной жизни","IV — Амнистия","V — Выборы","V — Империя продолжается","V — Новая Барселона","V — Тайное голосование","V — Архив участника","проверка"]);
+const ifid="8258948d-0789-44c6-96b7-98c459d97ab9";
+const status=document.getElementById("status"), select=document.getElementById("choices"),button=document.getElementById("recover"),back=document.getElementById("back");
+let server, candidates=[],key,title,reservePrefix;
+function show(s){status.textContent=s}
+function decode(raw){
+  const h=JSON.parse(raw);
+  if(!Array.isArray(h)||!h.length)throw Error("Некорректный архив");
+  const turns=h.map(x=>typeof x==="string"?x:x?.passage);
+  if(turns.some(n=>typeof n!=="string"||!names.has(n)))throw Error("Другая версия игры");
+  let chapter=0;
+  for(const x of h){
+    if(x&&typeof x==="object"){
+      let c=Number(x.variables?.storyChapter);
+      if(Number.isInteger(c)&&c>0)chapter=c;
+    }
+  }
+  return {raw,turns,passage:turns[turns.length-1],chapter};
+}
+async function load(){
+  const {data:auth,error:authError}=await db.auth.getSession();
+  if(authError)throw authError;
+  if(!auth.session)throw Error("Нет игровой авторизации. Откройте игру в прежнем браузере и войдите под своим персонажем, затем снова откройте эту страницу.");
+  const {data,error}=await db.rpc("empire_load_progress");
+  if(error)throw error;
+  if(!data?.success||data.session!==11||!data.started||data.game_finished||data.finished)throw Error("Не удалось подтвердить активную партию №11.");
+  server=data;
+  const slot="Empire-11-"+data.character;
+  key="(Saved Game "+ifid+") "+slot;title="(Saved Game Filename "+ifid+") "+slot;
+  reservePrefix="EmpireReserve:"+ifid+":"+slot+":";
+  let old=null;try{old=decode(data.harlowe_save)}catch{}
+  const add=(raw,label,stamp)=>{
+    if(!raw||candidates.some(c=>c.raw===raw))return;
+    try{
+      const c=decode(raw);
+      if(!c.turns.includes(data.character+" — Глава 1"))return;
+      if(old&&(c.chapter<old.chapter || c.turns.length<old.turns.length))return;
+      if(old&&c.raw===old.raw&&c.passage===data.passage)return;
+      if(c.chapter<2)return;
+      candidates.push({...c,label,stamp});
+    }catch{}
+  };
+  add(localStorage.getItem(key),"Текущее сохранение",Number.MAX_SAFE_INTEGER);
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(reservePrefix)){try{const item=JSON.parse(localStorage.getItem(k));add(item.save,"Резерв",Number(k.slice(reservePrefix.length))||0)}catch{}}}
+  candidates.sort((a,b)=>b.chapter-a.chapter||b.turns.length-a.turns.length||b.stamp-a.stamp);
+  if(!candidates.length)throw Error("Свежая локальная копия не найдена. Не сбрасывайте игру! Сообщите Виктории, какой браузер использовали.");
+  show(data.character+" — партия №11\nНа сервере: "+(old?.passage||data.passage||"нет сохранения")+"\nВыберите самое свежее сохранение. Обычно это первый вариант.");
+  for(const [i,c] of candidates.entries()){
+    const option=document.createElement("option");option.value=String(i);option.textContent=c.label+" · глава "+c.chapter+" · "+c.passage;select.append(option);
+  }
+  select.hidden=false;button.hidden=false;button.disabled=false;
+}
+button.addEventListener("click",async()=>{
+  const c=candidates[Number(select.value)];if(!c)return;
+  if(!confirm("Восстановить: "+c.passage+"?"))return;
+  button.disabled=true;select.disabled=true;show("Отправляем копию…");
+  try{
+    const oldLocal=localStorage.getItem(key);
+    if(oldLocal&&oldLocal!==c.raw)localStorage.setItem(reservePrefix+Date.now(),JSON.stringify({save:oldLocal,passage:localStorage.getItem(title)}));
+    const {data,error}=await db.rpc("empire_save_backup",{p_session:server.session,p_character:server.character,p_passage:c.passage,p_save:c.raw,p_version:server.version,p_story_version:"1.0"});
+    if(error)throw error;
+    if(!data?.success)throw Error(data?.message||"Сохранение не принято");
+    const result=await db.rpc("empire_load_progress");
+    if(result.error||result.data?.harlowe_save!==c.raw||result.data?.passage!==c.passage)throw Error("Не удалось подтвердить запись; не закрывайте страницу");
+    localStorage.setItem(key,c.raw);localStorage.setItem(title,c.passage);
+    show("Готово! Архив восстановлен: "+c.passage+". Теперь вернитесь в игру и выберите своего персонажа.");button.hidden=true;select.hidden=true;back.hidden=false;back.href="./index.html?recovery="+Date.now();
+  }catch(e){show("Не удалось завершить восстановление: "+(e.message||String(e))+"\nНе очищайте данные браузера. Сообщите Виктории.");}
+});
+load().catch(e=>show(e.message||String(e)));
+</script></body></html>
